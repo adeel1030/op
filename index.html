@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-02-firestore-preview140">
+<meta name="app-build" content="2026-12-02-firestore-preview141">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3352,6 +3352,50 @@
   .oi .w{ fill:currentColor; fill-opacity:.35; }
   .oi .th{ stroke-width:1.35; }
   .oi .th2{ stroke-width:2.6; }
+  /* ROUND 113 -- Document Verification */
+  .vt-h{ display:flex; align-items:center; gap:8px; } .vt-h .oi{ width:1.3em; height:1.3em; color:var(--primary); }
+  .vt-check{ display:grid; grid-template-columns:1.4fr 1fr auto; gap:10px; align-items:end; }
+  .vt-check .field{ margin:0; } .vt-check .btn{ min-height:46px; } .vt-check input{ text-transform:uppercase; font-family:var(--font-mono); letter-spacing:.03em; }
+  @media (max-width:640px){ .vt-check{ grid-template-columns:1fr; } .vt-check .btn{ width:100%; } }
+  .vt-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .vt-filters{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-bottom:10px; }
+  .vt-filters #vtSearch{ flex:1 1 200px; min-width:0; padding:11px 12px; border:1.5px solid var(--border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; }
+  .vt-date{ margin:0; flex:1 1 140px; } .vt-filters select{ flex:1 1 150px !important; }
+  .vt-list{ display:flex; flex-direction:column; gap:8px; }
+  .vt-row{ display:block; width:100%; text-align:start; padding:10px 12px; border:1px solid var(--border); border-radius:14px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+  .vt-row:hover{ border-color:var(--primary); }
+  .vt-row-top{ display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .vt-row-name{ font-weight:700; margin:3px 0 1px; }
+  .vt-chip{ display:inline-block; white-space:nowrap; font-size:.6875rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+  .vt-active{ background:color-mix(in srgb, var(--success) 16%, transparent); color:var(--success); }
+  .vt-expired, .vt-not_yet{ background:color-mix(in srgb, var(--warning) 16%, transparent); color:var(--warning); }
+  .vt-revoked{ background:color-mix(in srgb, var(--danger) 14%, transparent); color:var(--danger); }
+  .vt-replaced{ background:color-mix(in srgb, #7A4FB8 16%, transparent); color:#7A4FB8; }
+  .vt-kv{ display:flex; flex-direction:column; gap:6px; }
+  .vt-kv > div{ display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .vt-kv > div > span{ color:var(--ink-soft); font-size:.8125rem; flex:0 0 auto; } .vt-kv > div > b{ text-align:end; overflow-wrap:anywhere; }
+  .vt-url{ font-size:.75rem; font-weight:600; }
+  .vt-err{ color:var(--danger); }
+  .vt-public{ margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+  .vt-switch{ display:flex; align-items:center; gap:8px; margin:0 0 4px; font-weight:600; } .vt-switch input{ width:20px; height:20px; }
+  .vt-keybox{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:8px 0; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2, var(--surface)); }
+  .vt-keybox > span{ font-size:.75rem; color:var(--ink-soft); flex:0 0 100%; } .vt-keybox code{ flex:1 1 auto; overflow-wrap:anywhere; font-size:.875rem; user-select:all; }
+  .vt-errlist{ max-height:240px; overflow:auto; font-size:.8125rem; display:flex; flex-direction:column; gap:4px; margin-top:8px; }
+  .vt-link{ background:none; border:0; padding:0; color:var(--primary); text-decoration:underline; cursor:pointer; font:inherit; }
+  .vt-mh{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .vt-form-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; } @media (max-width:560px){ .vt-form-row{ grid-template-columns:1fr; } }
+  .vr-card{ margin-top:12px; border-radius:18px; padding:14px 16px; border:2px solid; }
+  .vr-ok{ border-color:var(--success); background:color-mix(in srgb, var(--success) 8%, var(--surface)); } .vr-ok .vr-head .oi, .vr-ok .vr-title{ color:var(--success); }
+  .vr-warn{ border-color:#C98A12; background:color-mix(in srgb, #C98A12 9%, var(--surface)); } .vr-warn .vr-head .oi, .vr-warn .vr-title{ color:var(--warning); }
+  .vr-bad{ border-color:var(--danger); background:color-mix(in srgb, var(--danger) 8%, var(--surface)); } .vr-bad .vr-head .oi, .vr-bad .vr-title{ color:var(--danger); }
+  .vr-rep{ border-color:#7A4FB8; background:color-mix(in srgb, #7A4FB8 8%, var(--surface)); } .vr-rep .vr-head .oi, .vr-rep .vr-title{ color:#7A4FB8; }
+  .vr-head{ display:flex; gap:12px; align-items:center; } .vr-head .oi{ width:42px; height:42px; flex:0 0 auto; }
+  .vr-title{ font-size:1.25rem; font-weight:900; letter-spacing:.03em; } .vr-msg{ font-size:.9rem; margin-top:2px; }
+  .vr-days{ margin:10px 0 0; font-size:.95rem; } .vr-days .btn{ margin-inline-start:6px; } .vr-reason{ margin-top:4px; }
+  .vr-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 16px; margin-top:12px; }
+  @media (max-width:520px){ .vr-grid{ grid-template-columns:1fr; } }
+  .vr-row{ display:flex; flex-direction:column; } .vr-row > span{ font-size:.72rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; } .vr-row > b{ overflow-wrap:anywhere; }
+  .vr-foot{ margin-top:12px; font-size:.75rem; color:var(--ink-soft); }
   /* ROUND 112 -- Firebase reads */
   .reads-me{ display:flex; gap:8px; align-items:flex-start; margin:2px 0 10px; } .reads-me .oi{ width:1.3em; height:1.3em; flex:0 0 auto; color:var(--primary); }
   .reads-sum{ display:flex; align-items:baseline; gap:8px; margin:6px 0 8px; } .reads-sum b{ font-size:1.5rem; color:var(--primary); }
@@ -4299,7 +4343,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-02-firestore-preview140"; // ROUND 112 (2026-12-02). Fewer Firebase reads: read meter (rides in the heartbeat; admin > App problems > Firebase reads), admin hears everyone's online status only on Attendance / that tab, stock movement log + tracking logs loaded when their window opens, coming back within 30 min restarts the connection instead of re-listening to everything. // ROUND 111 (2026-12-02). Emoji -> app icons everywhere (iconizeEmojiIn), Hindi/Urdu fonts (Noto Sans Devanagari / Noto Nastaliq Urdu), tile grows into its window and back (tileMorph), What's new window after an update. // ROUND 110 (2026-11-30). Films: every work film is full screen like the dispatch truck -- the screen frosts over, the scene is big (up to 640 px, fitted to the height) and stands in its own place drawn behind it (factory hall with windows, light, lamps, racks, drums and a pallet; the oil yard with sky, tanks and fence; the office with blinds, plant, calendar, clock and shelves; the shop with bottle shelves and a bunting banner). A film now CATCHES taps: a tap anywhere (or Esc) ends it at once, a small card says what was saved, and the tap never reaches the screen underneath (the truck film too). The scan card stays small so the scanner keeps working; a tap on it closes it. Slow phones: no blur, still room. No Firestore change. ROUND 109 (2026-11-30). (1) Hold an order (admin / manager), at any stage before dispatch: status On hold, its reserved stock goes back to Ready stock (one guarded transaction with the order), no tasks / auto-advance / edit / scan / merge / dispatch while held; Unhold reserves the stock again and returns it to its stage (In packing / Ready to Dispatch only if every line is covered, otherwise Processing with the short items named); both in the journey and the stock log; Orders chip and section "On hold". (2) Problem Catcher: every device keeps its own list of red messages (with their label), app errors, data errors, page reopened by the phone / after a crash, freezes, slow screens and internet drops (localStorage, 100 / 7 days); Profile > App problems shows it, Copy for WhatsApp, Send to admin = one chat message of type problem (no rules change); admin sees From staff. (3) Tab switch on tablets: the top bar and side / bottom bar no longer fade, only the page body fades (no slide); slow devices switch at once. ROUND 108 (2026-11-27). Scan feedback: every carton scan (camera, scanner gun, typed number; cartons on an order, carton lookup, goods return) gives a short high beep + vibration + green flash when added, an amber tone/flash when already on this order, two low buzzes + double vibration + red flash when refused. Sound made on the phone (Web Audio), Profile > Preferences > Scan sound On/Off (this device). The camera's red line sweeps gently. No Firestore change. ROUND 107 (2026-11-26). Work films, Factory today, the detailed dispatch truck. (1) A short frosted-glass film after the work is saved, only on the device of the person who did it: filling (machine fills the bottle), packing (label, mono carton, case), Ready to Dispatch (the items go into one big carton, taped), purchase (tanker into the tank), Domino print, carton scan (small card at the bottom), accept (slip stamped ACCEPTED), merge, retail sale (cash drawer), goods return, own attendance (punch card), salary paid. Never blocks a tap; Animations Light = the old confirmation, Off = nothing. A film replaces the green Saved window only when the full film plays. (2) Slow phones: every film counts its frames; two poor films in a row move the phone to a plain film (no blur), two more to no film (old confirmation, small truck, Factory today still); three smooth films move it back up; a film stuttering badly right after it starts is cut at once. Kept on the device (localStorage oms:fmPerf). (3) Factory today (tablet and laptop, 768 px and up, in place of the Today card; a phone keeps Today): one line of moving stations showing ONLY what happened today -- orders, oil in, filled, packed, printed, dispatched, and for admin retail sale, returned, present. Each station is a button: a small window says what it counts, today vs yesterday, and today's entries (newest 8). Present opens the present-today list. Stations pause when scrolled off screen. (4) The dispatch truck in detail: ribbed cargo box, brand band, roof lights, cab glass, mirror, grille, headlight beam, rims, a road with lane marks; the carton has print and a barcode label. The company name is written in full: M A Products INDIA. No new Firestore reads, writes or listeners; rules and indexes unchanged. ROUND 106 (2026-11-26). (9) App opens instantly and without internet: the service worker in OneSignalSDKWorker.js (same file as push -- a page gets one worker) keeps the app page and its fixed-version libraries; normal opens get the saved copy at once and refresh it quietly, the Update button (?_v=) always goes to the internet, the version check (Range) is never intercepted, Firebase traffic is never touched; kill switch: a meta named oms-sw with content off placed right under the app-build meta. The page registers that worker only if no worker exists for its folder. (10) Old records (admin): Orders tab chip "🗄 Old records" reads one older month of orders / expenses / returns on request (not live), filter, Excel; party profile "🗄 Old orders" reads every order of that party. Read-only, single-field queries (no new index). Rules unchanged. ROUND 105 (2026-11-25). "bar bar refresh": every re-listen (internet back, or back to the app after 2+ min) reset today's attendance, so everyone except admin saw the whole screen swap to "Checking your attendance…" and back -- it looked like a reload. The same person re-listening now keeps their data until the fresh snapshot lands (a different person still starts clean). Network blips under 4 s are ignored entirely (no toasts, no re-listen; Firestore reconnects itself); a real outage still shows No connection / Back online and re-listens. ROUND 104 (2026-11-25). Smoothness. Tab changes cross-fade (old screen stays painted under the new one fading in -- no dark frame; a data refresh landing mid-switch waits for it). Data arriving (orders, expenses, anything) no longer moves the screen: the item at the top of the view stays in place even when something is inserted above it (anchor by layout offset, tiles laid out for real for that one frame so content-visibility placeholders cannot shift it), every scroll box keeps its place (sidebar, detail pane, tables, bottom bar), the condensed top bar stays condensed with no bounce, a list that was briefly short does not ratchet you to the top, a focused field keeps focus and cursor, and a refresh waits (max ~1.2s) while a finger is on the screen / a flick is gliding. A reload (new build, push tap) lands back on the same tab and place (sessionStorage, same person, 30 min). Tapping a push with the app open focuses it instead of reloading (OneSignal click: origin/focus). Tasks / check-in / back-to-Home fade too. ROUND 103 (2026-11-25). Merge / duplicate orders (admin): a party with 2+ open orders (New..Ready to Dispatch) gets a banner on Orders and a "Possible duplicate" tag on its tiles, "Same items" in red when the lines are identical. The merge window ticks the orders to join; the OLDEST keeps its number and date, lines add up, cancelled source lines are dropped, stock never moves (a New + accepted mix must accept first), scanned cartons move to the kept order, In packing / Ready to Dispatch go back to In packing, notes are joined, the journey shows "Merged #..". One transaction re-checks booked / dispatched / stock state. "Delete this one" uses the same delete flow (deleteOrderFlow). "Not a duplicate" stops the flag. Rules unchanged. ROUND 102 (2026-11-25). The dispatch film: the order tile lifts out and grows, folds into a carton (flaps, tape, party label), a big truck drives in, the carton drops in, the shutter rolls down, the truck drives off with "On its way!". ~4s, never blocks taps; Light = small truck, Off = nothing. ROUND 101 (2026-11-25). Place and transport show on every order tile for every role (were only for stage-movers, so a manager without that permission never saw them). Order delete is findable: the fold button reads "⋯ More N", Delete is a red "🗑 Delete order"; on a booked or dispatched order admin sees it greyed and a tap explains what to undo first (the delete rules are unchanged). ROUND 100 (2026-11-25). Compact order tiles: place / transport / date on one line, value and Details on one line, a thin stage rail without its label, tighter item rows and padding. Same buttons and hooks. ROUND 99 (2026-11-25). Order tiles: items in three columns -- Item | Status (green ✔ or red short-by) | Qty, with a small header. Laptop sidebar rows tighter (20px icons). Windows: Save / Cancel stick to the bottom only when the window is really long (watchModalLength adds .is-long), flush with the bottom edge (no white strip); short windows such as Record filling show their buttons in place again. ROUND 98 (2026-11-25). Daily Work entries are cards (what / figure / who-when / Book) instead of 6-column tables that ran together on a phone; the ID card sits centred under the sheet's X; one colour per order stage everywhere (badge, strip, rail, headings, chips, Home tiles); thicker frosted bottom bar; the app's own two-tone icons replace emoji in the bottom bar, sidebar, More, top bar, Quick Actions and stage tiles (Domino = MRP printer); order tiles list items as rows with the quantity on the right; Today card deltas are small tags; Customers is a slim list that opens a party profile (stats, last order, top item, 6-month bars; money only for admin); Save/Cancel ride the bottom edge of long windows; new welcome/login screen. No rules or index change. ROUND 97 (2026-11-24). Also: carton labels can be REPRINTED (labels window has New / Reprint; a Reprint button on every printed batch in the Cartons tab; "Print this label again" on a scanned box) -- a reprint uses no new number, is logged as kind:reprint and is not counted as new labels; Scan a carton / Carton labels left the Stock tab (they live in the Cartons tab). Round 97 main: Owner picked 1, 2, 6, 7, 8, 9: (1) the stage rail on order tiles is bigger, ticks in done steps, a filled line and a pulsing current dot; (2) an Order journey (who did what, when) inside Details and the two-pane detail -- acceptedAt/By, rejectedAt/By, readyAt/By, dispatchedBy are recorded from now on, only on admin/manager writes so the rules are unchanged; (6) party avatars are coloured coins with two initials; (7) a truck drives across the screen on dispatch; (8) empty screens get a floating picture; (9) search marks what was typed in Customers, stock lists and the Cartons tab. ROUND 96b (2026-11-24). (1) Shine in every theme, in its own colours (Green green-gold, Indigo blue, Sand amber, Maroon rose, dark versions silver): drifting light, top-bar sweep, glints on Today/count tiles and big buttons, glowing Quick Action icons, light over the greeting with dust, urgent-bell ring, login logo, and the save burst -- transform/opacity only. Light keeps only the top-bar sweep and a small burst. (2) Several loose boxes per item: pieces already in loose boxes are counted, the tick list offers only what is left, the header says Loose box no. N, the loose column shows pieces boxed/left. ROUND 96 (2026-11-24). "Loose wle me Carton Scanner me Multiple Items aa skte h na ... Sometimes Bade cartons bna diye jaate h loose items ke": a LOOSE box label can now carry any number of items, each with its own pieces (carton.items[] {key,label,pcs}; itemKey = the first, itemLabel = all of them, pcs = the total, so older screens still read it). The cartons window shows a tick list with pieces when Loose box is chosen, pre-ticked with the items whose loose pieces are not yet boxed; the counter treats one mixed box as covering every item in it; lookup, Cartons tab, Excel and goods-return scanning read every item in the box. Full cartons unchanged; old boxes unchanged; no rules or index change. PREVIOUSLY, ROUND 95 (2026-11-24). BEAUTY ROUND, owner's choices: Black + Gold, Full animations with a switch, everyone may pick it, polish every theme. (1) Carton scanner: the camera is the big primary button, typing (and a scanner gun) the small row under it. (2) Every theme: Inter font, a stage-colour strip on every order tile, a sliding pill under the chosen bottom-bar tab, a tap ripple, empty screens on a plate, a soft press on buttons, the username on the profile card readable. (3) New theme family "lux": Royal Black & Gold (dark) and Ivory & Gold (light) -- serif gold-foil headings, drifting gold light behind the page, black lacquer top bar with a sweeping light, gold hairline glass cards, a glint across the figures and tiles, gold foil buttons, glowing gold nav pill with a hop, gold edge windows, gold dust on the greeting, a gold burst on every saved entry, a light across the login logo, a heartbeat on the stock bell. (4) Profile > Preferences > Animations: Full / Light / Off (this device; "reduce motion" phones start at Light); looping effects pause when the app is in the background. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 94 (2026-11-24). DESIGN ROUND, owner picked 1,2,3,4,5,6,8,9,11,12: (1) Clients on a phone are one compact row each; (2) Today labels 11px; (3) small buttons 40px tall on a phone; (4) one date format -- "24 Nov 2026", "24 Nov", "24 Nov 03:21 PM" (fmtDayMonth); (5) quantities in words -- "1 case + 4 pc" instead of "1c 4pc", "Stock after:" instead of "Updated Qty:"; (6) ONE stock bell in the top bar instead of up to three, opening one panel; (8) Daily Work jump chips with what is still to book; (9) the order window shows the picked item's free Ready stock and what is left after this order; (11) Profile > Bottom bar: pick the four tabs beside Home (this device); (12) from 1100px wide the Orders screen is two panes -- list and the chosen order in full. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 93 (2026-11-24). "client search krne ke baad us client ke ya kisi ke bhi ... kaam nhi krte": a search redraws only the list, and the ⋯ (more actions) buttons on the redrawn cards/rows were never wired -- that only happened on a full render. Every search box (Clients; Stock raw/filled/ready) now re-wires them, and re-labels the phone's stacked rows. ALSO: Users A to Z; Clients A to Z with parties added today on top for that day (byNameAZ). firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 92 (2026-11-24). Owner's list, checked on phone, tablet and laptop. (1) Today numbers were shrunk as if every figure were nine characters long; the size now follows each figure's own length (--nchars, markNumberLengths). (2) Order Edit stays until the order is dispatched -- a booked order too: the window says so, and saving un-books it with a message (book it again after changing the bill). (3) Users on a phone: one horizontal row per person. (4) Order tiles inside a Home stage window were three-across in a 520px window; one full-width tile per row now. (5) Editing an order line: the boxes and buttons ran off a phone and hid Save; boxes with names on one row, buttons under. An order line typed but not saved is asked about on Save changes, and Cancel/✕/Back with unsaved changes asks before closing. (6) Daily Work rows: buttons sit at the end of the last line instead of a line of their own. (7) Orders show MRP (discount %) → final value (orderValueHtml). (8) Home: Retail and Samples are one icon that opens a two-choice window; admin gets a Carton scan icon. A Cartons tab (admin only, under More): scan, new labels, every scanned box with search, labels printed, Excel export (SheetJS from the CDN, CSV if it cannot load). (9) Carton lookup shows party, transport, the box and every item -- no money. (10) Mark Ready to Dispatch always opens the Cartons & loose boxes window first (Skip or Done); a label can be scanned as a full carton or a loose box; the dispatch window fills Total cases from the boxes scanned. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 91 (2026-11-24). "Jo reh gya vo b kr do" -- the four things Round 90 left open. (1) PHONE TABLES: every cell allowed a break after any character, so 5-6 column tables were squeezed until names, headers, amounts and times broke mid-word ("Moham|mad", "03:4|7"), and some tables still hung past their card. Words are now never broken; a table that does not fit its card on a phone becomes stacked rows (first cell on top, the rest labelled with their column name, buttons at the end) -- fitTablesIn(); a table that fits stays a table, so laptop/tablet are unchanged. Big figures shrink to their tile instead of breaking; the bottom bar shares its width (at 360px with the largest text "Home" sat half off the left edge); the screen name under OMS stays on one line. (2) HINDI/URDU: ~130 headings, buttons and lines were written straight into the page, not through t(). translateTextNodesIn() checks every piece of text that lands on the page against the dictionary (typed content and chat are never touched), lines with a number or name inside use templates (I18N_PATTERNS), 112 new entries per language, Permission Manager and notification settings included; month/day names follow the language (uiDateLocale; the PDF stays English, its font has no Hindi/Urdu). (3) Ready to Dispatch, its undo and Undo Dispatch write only the fields they change (saveOrderStageFields) -- a field another device had just written is no longer wiped on a slow connection. (4) Short stock counts products, not rows (one item short in Filled and Ready was "2"); and a part fill/pack no longer closes the stock task while the item is still short. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 90 (2026-11-24). THE FULL TEST PASS -- "Complete har Nazarye se testing krlo ab. Ik point b nahi chorna h." No new feature; every fix below was found by a test. ORDERS: (1) the Round 89 booked lock also blocked Undo Ready to Dispatch, Undo Dispatch and carton scanning on a booked order, and orders are usually booked before they are packed -- the lock now covers only Edit, Delete and Undo Ready; (2) a sales phone tried to write the automatic status change it is not allowed to write (canWriteOrderStatus; a permitted device finishes it); (3) an LR number typed in the dispatch window without a photo was thrown away; (4) an order edit window left open while another device deleted, dispatched or changed the same order used to bring it back / pull it back to In packing / leave the reserved stock different from the order -- it is refused now and the freshest copy is the one saved; (5) the packing entry advanced the order before the tasks, leaving its packaging step "pending". ENTRIES: (6) editing or deleting a filling/packing/purchase entry could push oil or Filled stock below zero (stockShortfallSince) -- refused with the reason; (7) a rejected date in the edit window left the stock reverted on that device and the stock log switched off until reload; (8) an empty quantity box saved as 0 (edit window and Adjust); (9) changing the pieces of a filling entry did not change the oil used; (10) fractions of a piece are refused in bulk edit, Adjust, retail and order lines; (11) bulk edit with nothing changed wrote zero-quantity log rows and rounded the oil; (12) the same stale-window check for entries. ALSO: a product whose name differs only by capitals/spaces is a duplicate; Domino has a typo ceiling; a tap on a window that is closing no longer saves twice; attendance cannot be marked for a future day or a day this device has not loaded; admin loads attendance back to the oldest salary month it can still pay, staff at least 7 weeks; Daily Work ignores a future date. BARCODES: label bars are exactly 2 printer dots wide at 203 dpi; the camera reader runs its own frame loop (the library helper never decoded a frame) at full HD; closing any window releases the camera; admin can free a label for reuse. LOOK: typed text in fields was unreadable in the dark themes (no text colour was ever set), a white month box in dark themes, the sticky date heading sat 14px low, the maroon alert colours, Urdu numbers, and the Domino table is 3 columns instead of 6 on a phone. firestore.rules and firestore.indexes.json UNCHANGED since Round 89. PREVIOUSLY, ROUND 89 (2026-11-23). UNDO UNTIL BOOKED, CARTON BARCODES, GOODS RETURN, STOCK COUNT, SMALLER DOWNLOADS. (1) "Har Ek Action ko Undoable rkho jb tk vo Daily me ja k book nahi hojata": own entries can be taken back from Home until booked (was 5 minutes), a manager can undo his own entries, a salary marked paid can be unmarked, a Domino entry can be taken back the same day, a sales order can be deleted by its creator while it is still only an order; and the other way round, a booked order/attendance day/return/count can no longer be unwound until the booking is undone (BOOKED_LOCK_MSG). (2) Carton barcodes: admin prints Code 128 labels, 2 x 1.5 in, one per page, numbers reserved by a transaction so none repeats; admin/manager/packing scan cartons onto an order at Ready to Dispatch (scanner gun, typing or camera -- BarcodeDetector, else ZXing from the CDN), a carton already on another order is refused; admin scans any carton and gets the whole bill. (3) Goods return against an order (or without one): good pieces back to Ready stock, damaged recorded, credit value after party discount, cartons can be scanned in, undo until booked, in Daily Work. (4) Stock count: count any pool, the DIFFERENCE is applied so entries made during the count survive; staff counts go to admin for approval; undo until booked; in Daily Work. (5) Downloads: chat 60 days (screen and download now the same; was 7 shown, all downloaded), retail/samples 60 days (was 180), a staff phone\'s own attendance from the 1st of last month (was all history; admin keeps >= 60 days for weekly payroll). The chat and staff-attendance windows need firestore.indexes.json and fall back to the old queries until it is deployed. firestore.rules CHANGED. PREVIOUSLY, ROUND 88 (2026-11-23). TABLET, KEYBOARD, USAGE. (1) "Tablet pr jb b m kholta hu to beech me phone bana ajata h": the decorative phone mock was dropped only at <=520px wide or <=760px tall and the laptop layout starts at 900px, so every tablet in portrait (521-899px wide, taller than 760) drew a 412px phone in the middle. Below 900px the app is now always full-bleed. And the nav/layout decision now comes from the same media query the CSS uses (isDesktopLayout), plus orientationchange/late rechecks, because on some Android tablets innerWidth lags a rotation -- that left the phone nav inside the laptop layout until the next rotation. (2) "search krte hn to keyboard k niche ghus jata hai": the viewport asks Android to shrink the page for the keyboard (interactive-widget=resizes-content); for browsers that still overlay (iPhone) --kb takes the covered height off the app; the bottom bar steps aside while typing; and a focused field is scrolled to the top of what is visible so the suggestion list under it fits. (3) Usage: a return to the app re-made all ~30 listeners every time (each billed at least one read); now only after 2+ minutes in the background. Domino is downloaded only by posts that can open or record it. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 87 (2026-10-21). FIREBASE COST. Owner: "4-5 users me bhi Firebase m payment mang rha h ... koi b chiz be wja to nhi h". The payment prompt itself is the Blaze plan that Cloud Functions require (seven callables: create/delete user, reset password, force logout, clear notifications, clear lockout, reset data) -- not usage. Two real wastes fixed: (1) the heartbeat wrote every MINUTE even with the app in the background or a tab left open overnight (~1,440 writes a day per device, each read again by every admin device); it now beats every 5 minutes and only while the app is on screen, once immediately on coming back, and the online window is 10 minutes; (2) Domino loaded the latest 500 entries on every phone on every cold open; it now loads from the 1st of last month (cap 500 kept), and the monthly report says plainly when an older month is partial. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 86 (2026-10-20). Owner: "employees k home page pe details nahi do. Sirf Tab me dedo. jese admin ko h." The My salary card is gone from an employee's Home; their pay is on their own Salary tab only (beside Attendance), the same as admin's is on his. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 85 (2026-10-20). THE SALARY PORTAL -- the owner's confirmed plan, plus all five of the suggestions. Round 84 removed the running-cycle table from admin; the owner meant RENAME it, so it is back as "To be paid as of now", net of the advance it would cut. Admin: four figures (to pay now, to be paid as of now, advance to recover, paid this month), the owed table, the running table, advances as a dated running ledger per person, Not on payroll, and a month-by-month payment history -- and every name opens that person's sheet (khata). Employees: their own Salary tab beside Attendance, which is the SAME sheet for themselves -- figures, days of leave month by month, advances, payments -- and their device holds no one else's salary (Round 82 rules). The five suggestions: (1) a most-to-cut-per-salary on each advance, which needs EVERY ADVANCE TO KNOW ITS OWN RECOVERY -- payments now store advanceCuts {advanceId: amount}; older ones are allocated oldest-first, the way they were taken; (2) paid leave per month, monthly cycles only, in halves, paid as days worked; (3) a working day already past with NO mark is counted, listed, and warned about before Mark paid -- it is not leave and is not paid; (4) salary payments and advances are entries in Daily Work, bookable, counted, in Book all and in the backlog, and a booked advance cannot be edited until unbooked; (5) a printable salary slip per payment. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 84 (2026-10-20). HALF DAY, and the admin's Salary tab no longer shows "Earned so far". Owner: "Admin ko Earned so far, this cycle ye q dikh rha h ye to Employee ko dikhna chahiye na" -- the running cycle's figure is the employee's own number and stays on their card; the admin's middle figure is now the advance still to recover. And "Half day attendence ka b option do. Salary m b": a third mark, type 'halfday', stored on the same one-record-per-person-per-day document as present and absent, so every rule about a mark (one per day, final once made, admin-only to change) applies to it unchanged. Two questions, answered once: attendanceIsWorking (a half day opens the app, allows entries, counts as present today) and attendanceDayValue (present 1, half day 0.5). Eleven places asked `type === 'present'`; each would have treated a half day as an ABSENCE -- locked the person out, put it on the monthly summary's absent list and paid nothing. Salary: a half day is 0.5 of a day for both bases; the monthly summary shows 4.5 present and lists the half days on their own line. Marked by admin or by whoever holds "mark others" (the team card has a third button); never self-marked. firestore.rules UNCHANGED -- the attendance rules never constrained the type. PREVIOUSLY, ROUND 83 (2026-10-20). SALARY ADVANCES, and the new-user role default. Owner: "Kisi b Employee ko Advance dene ka b Option rkho. (Date editable)", with his two answers: cut in FULL from the next salary marked paid (the rest from the one after if that salary is smaller), and shown to the employee in their own card. The ledger is two sums, never a stored balance: given = the salaryAdvances documents, recovered = advanceDeducted on the payrollRuns records; nothing holds a running figure two devices could overwrite. The cut is decided at the moment of Mark paid, min(outstanding, that salary), and recorded beside the gross as advanceDeducted and netPaid; every screen shows the same cut BEFORE that by allocating the outstanding to owed cycles oldest first. The date (and amount and note) is editable only while none of that advance has been cut yet -- cuts are taken oldest-first, so "untouched" is exact, and changing an advance that has already come out of a paid salary would rewrite money already handed over. salaryAdvances in firestore.rules: admin writes, the person it is about may read. ALSO: the Add user form selected NOTHING in its Role list, and ROLES is admin-first, so every new person started out as an Admin -- one careless Create made them one. It starts on a placeholder now, and both the create and edit paths refuse a missing or unknown role (the edit path used to save the Round 28 placeholder as an empty role). PREVIOUSLY, ROUND 82 (2026-10-20). THE SALARY TAB, and two fixes to the payroll form. Owner: "Salary ka Tab bana do ... Kiska kya amount ho gya or kitna dena h. Also Employees ki Unka Kitna payment h aj ki Date me" -- plus "Not on Payroll pr click kre to aage q Puch rha h salary" and "Admins ko Not on Payroll Hi rkho. Owner ke devices hn vo saare." ADMIN gets a Salary tab (forced in beside Attendance, and deliberately NOT in the Permission Manager checklist, so the company's pay can never be handed to another post): To pay now (closed cycles not marked paid -- the same rows as the Home alert, drawn by ONE function now), Earned so far this cycle, Not on payroll with a Set salary button, and Recently paid. "So far" is not a new formula: it is payrollLineFor over the whole running cycle, so future working days sit in a fixed salary's divisor exactly as they will at the end and the figure never jumps when the cycle closes; the current weekly cycle starts the day AFTER the last closed one, so on a Saturday nothing is counted twice. EVERYONE ELSE gets a My salary card on Home, and firestore.rules lets them read their OWN payrollSettings and payrollRuns documents (resource.data.username == request.auth.uid -- the form a where('username','==',me) query can be proven against) and nobody else's: their device never receives another salary. Writing stays admin's. THE FORM: "Not on payroll" now hides the basis and the amount; the Admin role replaces the whole block with one sentence, live as the Role select changes, and the reader and the writer both force an admin to none; and a cycle with no amount is REFUSED instead of silently saving as "not on payroll" -- the old behaviour made an employee vanish from the Salary screen with no message. firestore.rules: two read rules widened to own-documents-only. PREVIOUSLY, ROUND 81 (2026-10-20). DATE OF JOINING AND LEAVING, and the name tag that refused "Imran Shaikh". The owner: "back date me koi naya employee ki attendance b mang rha h". Measured first: the app had no idea WHEN anybody worked here, so every person was on every day's roster -- the Attendance screen showed a new joiner unmarked on every past day, Mark-for-someone offered him for any date, and the Monthly summary, which counts anything that is not present as ABSENT, listed fourteen absences for a man who joined on the 15th. Eleven places each wrote their own `S.users.filter(u=>u.role!=='admin')`, and the bug was the same missing condition in every one; they all ask attendanceRosterUsers(dateKey) now. joinedOn / leftOn (inclusive) live on the user doc, both optional, so every existing record is employed on every date and nothing changed by itself. A mark that already exists outside the dates is NOT deleted and NOT hidden: the Attendance screen shows it with a warning and neither the summary nor the salary counts it. markAttendanceForUser and recordPresent refuse a day outside the dates (clear stays allowed). Salary: a non-employed working day stays in a fixed salary's divisor, which is what makes a mid-cycle joiner or leaver pro rata. Past the leaving date every screen is a lock card -- the owner's choice; the Auth account itself can only be removed by Delete, and the card says so. No leaving date on your own account or on the literal "admin" account. A temporary employee's name tag is now made from the name (temp1, temp2 for a Hindi or Urdu name) instead of refusing one nobody had been told the rules for. Also: "days present" from Round 80 was never translated. firestore.rules UNCHANGED.
+const APP_BUILD = "2026-12-02-firestore-preview141"; // ROUND 113 (2026-12-02). Document Verification tab (admin only): check a document, register (read once, 100 a page), revoke / undo / edit, JSON import, sync key for the office software. Server: oms-verify folder (codebase "verify"). // ROUND 112 (2026-12-02). Fewer Firebase reads: read meter (rides in the heartbeat; admin > App problems > Firebase reads), admin hears everyone's online status only on Attendance / that tab, stock movement log + tracking logs loaded when their window opens, coming back within 30 min restarts the connection instead of re-listening to everything. // ROUND 111 (2026-12-02). Emoji -> app icons everywhere (iconizeEmojiIn), Hindi/Urdu fonts (Noto Sans Devanagari / Noto Nastaliq Urdu), tile grows into its window and back (tileMorph), What's new window after an update. // ROUND 110 (2026-11-30). Films: every work film is full screen like the dispatch truck -- the screen frosts over, the scene is big (up to 640 px, fitted to the height) and stands in its own place drawn behind it (factory hall with windows, light, lamps, racks, drums and a pallet; the oil yard with sky, tanks and fence; the office with blinds, plant, calendar, clock and shelves; the shop with bottle shelves and a bunting banner). A film now CATCHES taps: a tap anywhere (or Esc) ends it at once, a small card says what was saved, and the tap never reaches the screen underneath (the truck film too). The scan card stays small so the scanner keeps working; a tap on it closes it. Slow phones: no blur, still room. No Firestore change. ROUND 109 (2026-11-30). (1) Hold an order (admin / manager), at any stage before dispatch: status On hold, its reserved stock goes back to Ready stock (one guarded transaction with the order), no tasks / auto-advance / edit / scan / merge / dispatch while held; Unhold reserves the stock again and returns it to its stage (In packing / Ready to Dispatch only if every line is covered, otherwise Processing with the short items named); both in the journey and the stock log; Orders chip and section "On hold". (2) Problem Catcher: every device keeps its own list of red messages (with their label), app errors, data errors, page reopened by the phone / after a crash, freezes, slow screens and internet drops (localStorage, 100 / 7 days); Profile > App problems shows it, Copy for WhatsApp, Send to admin = one chat message of type problem (no rules change); admin sees From staff. (3) Tab switch on tablets: the top bar and side / bottom bar no longer fade, only the page body fades (no slide); slow devices switch at once. ROUND 108 (2026-11-27). Scan feedback: every carton scan (camera, scanner gun, typed number; cartons on an order, carton lookup, goods return) gives a short high beep + vibration + green flash when added, an amber tone/flash when already on this order, two low buzzes + double vibration + red flash when refused. Sound made on the phone (Web Audio), Profile > Preferences > Scan sound On/Off (this device). The camera's red line sweeps gently. No Firestore change. ROUND 107 (2026-11-26). Work films, Factory today, the detailed dispatch truck. (1) A short frosted-glass film after the work is saved, only on the device of the person who did it: filling (machine fills the bottle), packing (label, mono carton, case), Ready to Dispatch (the items go into one big carton, taped), purchase (tanker into the tank), Domino print, carton scan (small card at the bottom), accept (slip stamped ACCEPTED), merge, retail sale (cash drawer), goods return, own attendance (punch card), salary paid. Never blocks a tap; Animations Light = the old confirmation, Off = nothing. A film replaces the green Saved window only when the full film plays. (2) Slow phones: every film counts its frames; two poor films in a row move the phone to a plain film (no blur), two more to no film (old confirmation, small truck, Factory today still); three smooth films move it back up; a film stuttering badly right after it starts is cut at once. Kept on the device (localStorage oms:fmPerf). (3) Factory today (tablet and laptop, 768 px and up, in place of the Today card; a phone keeps Today): one line of moving stations showing ONLY what happened today -- orders, oil in, filled, packed, printed, dispatched, and for admin retail sale, returned, present. Each station is a button: a small window says what it counts, today vs yesterday, and today's entries (newest 8). Present opens the present-today list. Stations pause when scrolled off screen. (4) The dispatch truck in detail: ribbed cargo box, brand band, roof lights, cab glass, mirror, grille, headlight beam, rims, a road with lane marks; the carton has print and a barcode label. The company name is written in full: M A Products INDIA. No new Firestore reads, writes or listeners; rules and indexes unchanged. ROUND 106 (2026-11-26). (9) App opens instantly and without internet: the service worker in OneSignalSDKWorker.js (same file as push -- a page gets one worker) keeps the app page and its fixed-version libraries; normal opens get the saved copy at once and refresh it quietly, the Update button (?_v=) always goes to the internet, the version check (Range) is never intercepted, Firebase traffic is never touched; kill switch: a meta named oms-sw with content off placed right under the app-build meta. The page registers that worker only if no worker exists for its folder. (10) Old records (admin): Orders tab chip "🗄 Old records" reads one older month of orders / expenses / returns on request (not live), filter, Excel; party profile "🗄 Old orders" reads every order of that party. Read-only, single-field queries (no new index). Rules unchanged. ROUND 105 (2026-11-25). "bar bar refresh": every re-listen (internet back, or back to the app after 2+ min) reset today's attendance, so everyone except admin saw the whole screen swap to "Checking your attendance…" and back -- it looked like a reload. The same person re-listening now keeps their data until the fresh snapshot lands (a different person still starts clean). Network blips under 4 s are ignored entirely (no toasts, no re-listen; Firestore reconnects itself); a real outage still shows No connection / Back online and re-listens. ROUND 104 (2026-11-25). Smoothness. Tab changes cross-fade (old screen stays painted under the new one fading in -- no dark frame; a data refresh landing mid-switch waits for it). Data arriving (orders, expenses, anything) no longer moves the screen: the item at the top of the view stays in place even when something is inserted above it (anchor by layout offset, tiles laid out for real for that one frame so content-visibility placeholders cannot shift it), every scroll box keeps its place (sidebar, detail pane, tables, bottom bar), the condensed top bar stays condensed with no bounce, a list that was briefly short does not ratchet you to the top, a focused field keeps focus and cursor, and a refresh waits (max ~1.2s) while a finger is on the screen / a flick is gliding. A reload (new build, push tap) lands back on the same tab and place (sessionStorage, same person, 30 min). Tapping a push with the app open focuses it instead of reloading (OneSignal click: origin/focus). Tasks / check-in / back-to-Home fade too. ROUND 103 (2026-11-25). Merge / duplicate orders (admin): a party with 2+ open orders (New..Ready to Dispatch) gets a banner on Orders and a "Possible duplicate" tag on its tiles, "Same items" in red when the lines are identical. The merge window ticks the orders to join; the OLDEST keeps its number and date, lines add up, cancelled source lines are dropped, stock never moves (a New + accepted mix must accept first), scanned cartons move to the kept order, In packing / Ready to Dispatch go back to In packing, notes are joined, the journey shows "Merged #..". One transaction re-checks booked / dispatched / stock state. "Delete this one" uses the same delete flow (deleteOrderFlow). "Not a duplicate" stops the flag. Rules unchanged. ROUND 102 (2026-11-25). The dispatch film: the order tile lifts out and grows, folds into a carton (flaps, tape, party label), a big truck drives in, the carton drops in, the shutter rolls down, the truck drives off with "On its way!". ~4s, never blocks taps; Light = small truck, Off = nothing. ROUND 101 (2026-11-25). Place and transport show on every order tile for every role (were only for stage-movers, so a manager without that permission never saw them). Order delete is findable: the fold button reads "⋯ More N", Delete is a red "🗑 Delete order"; on a booked or dispatched order admin sees it greyed and a tap explains what to undo first (the delete rules are unchanged). ROUND 100 (2026-11-25). Compact order tiles: place / transport / date on one line, value and Details on one line, a thin stage rail without its label, tighter item rows and padding. Same buttons and hooks. ROUND 99 (2026-11-25). Order tiles: items in three columns -- Item | Status (green ✔ or red short-by) | Qty, with a small header. Laptop sidebar rows tighter (20px icons). Windows: Save / Cancel stick to the bottom only when the window is really long (watchModalLength adds .is-long), flush with the bottom edge (no white strip); short windows such as Record filling show their buttons in place again. ROUND 98 (2026-11-25). Daily Work entries are cards (what / figure / who-when / Book) instead of 6-column tables that ran together on a phone; the ID card sits centred under the sheet's X; one colour per order stage everywhere (badge, strip, rail, headings, chips, Home tiles); thicker frosted bottom bar; the app's own two-tone icons replace emoji in the bottom bar, sidebar, More, top bar, Quick Actions and stage tiles (Domino = MRP printer); order tiles list items as rows with the quantity on the right; Today card deltas are small tags; Customers is a slim list that opens a party profile (stats, last order, top item, 6-month bars; money only for admin); Save/Cancel ride the bottom edge of long windows; new welcome/login screen. No rules or index change. ROUND 97 (2026-11-24). Also: carton labels can be REPRINTED (labels window has New / Reprint; a Reprint button on every printed batch in the Cartons tab; "Print this label again" on a scanned box) -- a reprint uses no new number, is logged as kind:reprint and is not counted as new labels; Scan a carton / Carton labels left the Stock tab (they live in the Cartons tab). Round 97 main: Owner picked 1, 2, 6, 7, 8, 9: (1) the stage rail on order tiles is bigger, ticks in done steps, a filled line and a pulsing current dot; (2) an Order journey (who did what, when) inside Details and the two-pane detail -- acceptedAt/By, rejectedAt/By, readyAt/By, dispatchedBy are recorded from now on, only on admin/manager writes so the rules are unchanged; (6) party avatars are coloured coins with two initials; (7) a truck drives across the screen on dispatch; (8) empty screens get a floating picture; (9) search marks what was typed in Customers, stock lists and the Cartons tab. ROUND 96b (2026-11-24). (1) Shine in every theme, in its own colours (Green green-gold, Indigo blue, Sand amber, Maroon rose, dark versions silver): drifting light, top-bar sweep, glints on Today/count tiles and big buttons, glowing Quick Action icons, light over the greeting with dust, urgent-bell ring, login logo, and the save burst -- transform/opacity only. Light keeps only the top-bar sweep and a small burst. (2) Several loose boxes per item: pieces already in loose boxes are counted, the tick list offers only what is left, the header says Loose box no. N, the loose column shows pieces boxed/left. ROUND 96 (2026-11-24). "Loose wle me Carton Scanner me Multiple Items aa skte h na ... Sometimes Bade cartons bna diye jaate h loose items ke": a LOOSE box label can now carry any number of items, each with its own pieces (carton.items[] {key,label,pcs}; itemKey = the first, itemLabel = all of them, pcs = the total, so older screens still read it). The cartons window shows a tick list with pieces when Loose box is chosen, pre-ticked with the items whose loose pieces are not yet boxed; the counter treats one mixed box as covering every item in it; lookup, Cartons tab, Excel and goods-return scanning read every item in the box. Full cartons unchanged; old boxes unchanged; no rules or index change. PREVIOUSLY, ROUND 95 (2026-11-24). BEAUTY ROUND, owner's choices: Black + Gold, Full animations with a switch, everyone may pick it, polish every theme. (1) Carton scanner: the camera is the big primary button, typing (and a scanner gun) the small row under it. (2) Every theme: Inter font, a stage-colour strip on every order tile, a sliding pill under the chosen bottom-bar tab, a tap ripple, empty screens on a plate, a soft press on buttons, the username on the profile card readable. (3) New theme family "lux": Royal Black & Gold (dark) and Ivory & Gold (light) -- serif gold-foil headings, drifting gold light behind the page, black lacquer top bar with a sweeping light, gold hairline glass cards, a glint across the figures and tiles, gold foil buttons, glowing gold nav pill with a hop, gold edge windows, gold dust on the greeting, a gold burst on every saved entry, a light across the login logo, a heartbeat on the stock bell. (4) Profile > Preferences > Animations: Full / Light / Off (this device; "reduce motion" phones start at Light); looping effects pause when the app is in the background. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 94 (2026-11-24). DESIGN ROUND, owner picked 1,2,3,4,5,6,8,9,11,12: (1) Clients on a phone are one compact row each; (2) Today labels 11px; (3) small buttons 40px tall on a phone; (4) one date format -- "24 Nov 2026", "24 Nov", "24 Nov 03:21 PM" (fmtDayMonth); (5) quantities in words -- "1 case + 4 pc" instead of "1c 4pc", "Stock after:" instead of "Updated Qty:"; (6) ONE stock bell in the top bar instead of up to three, opening one panel; (8) Daily Work jump chips with what is still to book; (9) the order window shows the picked item's free Ready stock and what is left after this order; (11) Profile > Bottom bar: pick the four tabs beside Home (this device); (12) from 1100px wide the Orders screen is two panes -- list and the chosen order in full. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 93 (2026-11-24). "client search krne ke baad us client ke ya kisi ke bhi ... kaam nhi krte": a search redraws only the list, and the ⋯ (more actions) buttons on the redrawn cards/rows were never wired -- that only happened on a full render. Every search box (Clients; Stock raw/filled/ready) now re-wires them, and re-labels the phone's stacked rows. ALSO: Users A to Z; Clients A to Z with parties added today on top for that day (byNameAZ). firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 92 (2026-11-24). Owner's list, checked on phone, tablet and laptop. (1) Today numbers were shrunk as if every figure were nine characters long; the size now follows each figure's own length (--nchars, markNumberLengths). (2) Order Edit stays until the order is dispatched -- a booked order too: the window says so, and saving un-books it with a message (book it again after changing the bill). (3) Users on a phone: one horizontal row per person. (4) Order tiles inside a Home stage window were three-across in a 520px window; one full-width tile per row now. (5) Editing an order line: the boxes and buttons ran off a phone and hid Save; boxes with names on one row, buttons under. An order line typed but not saved is asked about on Save changes, and Cancel/✕/Back with unsaved changes asks before closing. (6) Daily Work rows: buttons sit at the end of the last line instead of a line of their own. (7) Orders show MRP (discount %) → final value (orderValueHtml). (8) Home: Retail and Samples are one icon that opens a two-choice window; admin gets a Carton scan icon. A Cartons tab (admin only, under More): scan, new labels, every scanned box with search, labels printed, Excel export (SheetJS from the CDN, CSV if it cannot load). (9) Carton lookup shows party, transport, the box and every item -- no money. (10) Mark Ready to Dispatch always opens the Cartons & loose boxes window first (Skip or Done); a label can be scanned as a full carton or a loose box; the dispatch window fills Total cases from the boxes scanned. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 91 (2026-11-24). "Jo reh gya vo b kr do" -- the four things Round 90 left open. (1) PHONE TABLES: every cell allowed a break after any character, so 5-6 column tables were squeezed until names, headers, amounts and times broke mid-word ("Moham|mad", "03:4|7"), and some tables still hung past their card. Words are now never broken; a table that does not fit its card on a phone becomes stacked rows (first cell on top, the rest labelled with their column name, buttons at the end) -- fitTablesIn(); a table that fits stays a table, so laptop/tablet are unchanged. Big figures shrink to their tile instead of breaking; the bottom bar shares its width (at 360px with the largest text "Home" sat half off the left edge); the screen name under OMS stays on one line. (2) HINDI/URDU: ~130 headings, buttons and lines were written straight into the page, not through t(). translateTextNodesIn() checks every piece of text that lands on the page against the dictionary (typed content and chat are never touched), lines with a number or name inside use templates (I18N_PATTERNS), 112 new entries per language, Permission Manager and notification settings included; month/day names follow the language (uiDateLocale; the PDF stays English, its font has no Hindi/Urdu). (3) Ready to Dispatch, its undo and Undo Dispatch write only the fields they change (saveOrderStageFields) -- a field another device had just written is no longer wiped on a slow connection. (4) Short stock counts products, not rows (one item short in Filled and Ready was "2"); and a part fill/pack no longer closes the stock task while the item is still short. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 90 (2026-11-24). THE FULL TEST PASS -- "Complete har Nazarye se testing krlo ab. Ik point b nahi chorna h." No new feature; every fix below was found by a test. ORDERS: (1) the Round 89 booked lock also blocked Undo Ready to Dispatch, Undo Dispatch and carton scanning on a booked order, and orders are usually booked before they are packed -- the lock now covers only Edit, Delete and Undo Ready; (2) a sales phone tried to write the automatic status change it is not allowed to write (canWriteOrderStatus; a permitted device finishes it); (3) an LR number typed in the dispatch window without a photo was thrown away; (4) an order edit window left open while another device deleted, dispatched or changed the same order used to bring it back / pull it back to In packing / leave the reserved stock different from the order -- it is refused now and the freshest copy is the one saved; (5) the packing entry advanced the order before the tasks, leaving its packaging step "pending". ENTRIES: (6) editing or deleting a filling/packing/purchase entry could push oil or Filled stock below zero (stockShortfallSince) -- refused with the reason; (7) a rejected date in the edit window left the stock reverted on that device and the stock log switched off until reload; (8) an empty quantity box saved as 0 (edit window and Adjust); (9) changing the pieces of a filling entry did not change the oil used; (10) fractions of a piece are refused in bulk edit, Adjust, retail and order lines; (11) bulk edit with nothing changed wrote zero-quantity log rows and rounded the oil; (12) the same stale-window check for entries. ALSO: a product whose name differs only by capitals/spaces is a duplicate; Domino has a typo ceiling; a tap on a window that is closing no longer saves twice; attendance cannot be marked for a future day or a day this device has not loaded; admin loads attendance back to the oldest salary month it can still pay, staff at least 7 weeks; Daily Work ignores a future date. BARCODES: label bars are exactly 2 printer dots wide at 203 dpi; the camera reader runs its own frame loop (the library helper never decoded a frame) at full HD; closing any window releases the camera; admin can free a label for reuse. LOOK: typed text in fields was unreadable in the dark themes (no text colour was ever set), a white month box in dark themes, the sticky date heading sat 14px low, the maroon alert colours, Urdu numbers, and the Domino table is 3 columns instead of 6 on a phone. firestore.rules and firestore.indexes.json UNCHANGED since Round 89. PREVIOUSLY, ROUND 89 (2026-11-23). UNDO UNTIL BOOKED, CARTON BARCODES, GOODS RETURN, STOCK COUNT, SMALLER DOWNLOADS. (1) "Har Ek Action ko Undoable rkho jb tk vo Daily me ja k book nahi hojata": own entries can be taken back from Home until booked (was 5 minutes), a manager can undo his own entries, a salary marked paid can be unmarked, a Domino entry can be taken back the same day, a sales order can be deleted by its creator while it is still only an order; and the other way round, a booked order/attendance day/return/count can no longer be unwound until the booking is undone (BOOKED_LOCK_MSG). (2) Carton barcodes: admin prints Code 128 labels, 2 x 1.5 in, one per page, numbers reserved by a transaction so none repeats; admin/manager/packing scan cartons onto an order at Ready to Dispatch (scanner gun, typing or camera -- BarcodeDetector, else ZXing from the CDN), a carton already on another order is refused; admin scans any carton and gets the whole bill. (3) Goods return against an order (or without one): good pieces back to Ready stock, damaged recorded, credit value after party discount, cartons can be scanned in, undo until booked, in Daily Work. (4) Stock count: count any pool, the DIFFERENCE is applied so entries made during the count survive; staff counts go to admin for approval; undo until booked; in Daily Work. (5) Downloads: chat 60 days (screen and download now the same; was 7 shown, all downloaded), retail/samples 60 days (was 180), a staff phone\'s own attendance from the 1st of last month (was all history; admin keeps >= 60 days for weekly payroll). The chat and staff-attendance windows need firestore.indexes.json and fall back to the old queries until it is deployed. firestore.rules CHANGED. PREVIOUSLY, ROUND 88 (2026-11-23). TABLET, KEYBOARD, USAGE. (1) "Tablet pr jb b m kholta hu to beech me phone bana ajata h": the decorative phone mock was dropped only at <=520px wide or <=760px tall and the laptop layout starts at 900px, so every tablet in portrait (521-899px wide, taller than 760) drew a 412px phone in the middle. Below 900px the app is now always full-bleed. And the nav/layout decision now comes from the same media query the CSS uses (isDesktopLayout), plus orientationchange/late rechecks, because on some Android tablets innerWidth lags a rotation -- that left the phone nav inside the laptop layout until the next rotation. (2) "search krte hn to keyboard k niche ghus jata hai": the viewport asks Android to shrink the page for the keyboard (interactive-widget=resizes-content); for browsers that still overlay (iPhone) --kb takes the covered height off the app; the bottom bar steps aside while typing; and a focused field is scrolled to the top of what is visible so the suggestion list under it fits. (3) Usage: a return to the app re-made all ~30 listeners every time (each billed at least one read); now only after 2+ minutes in the background. Domino is downloaded only by posts that can open or record it. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 87 (2026-10-21). FIREBASE COST. Owner: "4-5 users me bhi Firebase m payment mang rha h ... koi b chiz be wja to nhi h". The payment prompt itself is the Blaze plan that Cloud Functions require (seven callables: create/delete user, reset password, force logout, clear notifications, clear lockout, reset data) -- not usage. Two real wastes fixed: (1) the heartbeat wrote every MINUTE even with the app in the background or a tab left open overnight (~1,440 writes a day per device, each read again by every admin device); it now beats every 5 minutes and only while the app is on screen, once immediately on coming back, and the online window is 10 minutes; (2) Domino loaded the latest 500 entries on every phone on every cold open; it now loads from the 1st of last month (cap 500 kept), and the monthly report says plainly when an older month is partial. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 86 (2026-10-20). Owner: "employees k home page pe details nahi do. Sirf Tab me dedo. jese admin ko h." The My salary card is gone from an employee's Home; their pay is on their own Salary tab only (beside Attendance), the same as admin's is on his. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 85 (2026-10-20). THE SALARY PORTAL -- the owner's confirmed plan, plus all five of the suggestions. Round 84 removed the running-cycle table from admin; the owner meant RENAME it, so it is back as "To be paid as of now", net of the advance it would cut. Admin: four figures (to pay now, to be paid as of now, advance to recover, paid this month), the owed table, the running table, advances as a dated running ledger per person, Not on payroll, and a month-by-month payment history -- and every name opens that person's sheet (khata). Employees: their own Salary tab beside Attendance, which is the SAME sheet for themselves -- figures, days of leave month by month, advances, payments -- and their device holds no one else's salary (Round 82 rules). The five suggestions: (1) a most-to-cut-per-salary on each advance, which needs EVERY ADVANCE TO KNOW ITS OWN RECOVERY -- payments now store advanceCuts {advanceId: amount}; older ones are allocated oldest-first, the way they were taken; (2) paid leave per month, monthly cycles only, in halves, paid as days worked; (3) a working day already past with NO mark is counted, listed, and warned about before Mark paid -- it is not leave and is not paid; (4) salary payments and advances are entries in Daily Work, bookable, counted, in Book all and in the backlog, and a booked advance cannot be edited until unbooked; (5) a printable salary slip per payment. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 84 (2026-10-20). HALF DAY, and the admin's Salary tab no longer shows "Earned so far". Owner: "Admin ko Earned so far, this cycle ye q dikh rha h ye to Employee ko dikhna chahiye na" -- the running cycle's figure is the employee's own number and stays on their card; the admin's middle figure is now the advance still to recover. And "Half day attendence ka b option do. Salary m b": a third mark, type 'halfday', stored on the same one-record-per-person-per-day document as present and absent, so every rule about a mark (one per day, final once made, admin-only to change) applies to it unchanged. Two questions, answered once: attendanceIsWorking (a half day opens the app, allows entries, counts as present today) and attendanceDayValue (present 1, half day 0.5). Eleven places asked `type === 'present'`; each would have treated a half day as an ABSENCE -- locked the person out, put it on the monthly summary's absent list and paid nothing. Salary: a half day is 0.5 of a day for both bases; the monthly summary shows 4.5 present and lists the half days on their own line. Marked by admin or by whoever holds "mark others" (the team card has a third button); never self-marked. firestore.rules UNCHANGED -- the attendance rules never constrained the type. PREVIOUSLY, ROUND 83 (2026-10-20). SALARY ADVANCES, and the new-user role default. Owner: "Kisi b Employee ko Advance dene ka b Option rkho. (Date editable)", with his two answers: cut in FULL from the next salary marked paid (the rest from the one after if that salary is smaller), and shown to the employee in their own card. The ledger is two sums, never a stored balance: given = the salaryAdvances documents, recovered = advanceDeducted on the payrollRuns records; nothing holds a running figure two devices could overwrite. The cut is decided at the moment of Mark paid, min(outstanding, that salary), and recorded beside the gross as advanceDeducted and netPaid; every screen shows the same cut BEFORE that by allocating the outstanding to owed cycles oldest first. The date (and amount and note) is editable only while none of that advance has been cut yet -- cuts are taken oldest-first, so "untouched" is exact, and changing an advance that has already come out of a paid salary would rewrite money already handed over. salaryAdvances in firestore.rules: admin writes, the person it is about may read. ALSO: the Add user form selected NOTHING in its Role list, and ROLES is admin-first, so every new person started out as an Admin -- one careless Create made them one. It starts on a placeholder now, and both the create and edit paths refuse a missing or unknown role (the edit path used to save the Round 28 placeholder as an empty role). PREVIOUSLY, ROUND 82 (2026-10-20). THE SALARY TAB, and two fixes to the payroll form. Owner: "Salary ka Tab bana do ... Kiska kya amount ho gya or kitna dena h. Also Employees ki Unka Kitna payment h aj ki Date me" -- plus "Not on Payroll pr click kre to aage q Puch rha h salary" and "Admins ko Not on Payroll Hi rkho. Owner ke devices hn vo saare." ADMIN gets a Salary tab (forced in beside Attendance, and deliberately NOT in the Permission Manager checklist, so the company's pay can never be handed to another post): To pay now (closed cycles not marked paid -- the same rows as the Home alert, drawn by ONE function now), Earned so far this cycle, Not on payroll with a Set salary button, and Recently paid. "So far" is not a new formula: it is payrollLineFor over the whole running cycle, so future working days sit in a fixed salary's divisor exactly as they will at the end and the figure never jumps when the cycle closes; the current weekly cycle starts the day AFTER the last closed one, so on a Saturday nothing is counted twice. EVERYONE ELSE gets a My salary card on Home, and firestore.rules lets them read their OWN payrollSettings and payrollRuns documents (resource.data.username == request.auth.uid -- the form a where('username','==',me) query can be proven against) and nobody else's: their device never receives another salary. Writing stays admin's. THE FORM: "Not on payroll" now hides the basis and the amount; the Admin role replaces the whole block with one sentence, live as the Role select changes, and the reader and the writer both force an admin to none; and a cycle with no amount is REFUSED instead of silently saving as "not on payroll" -- the old behaviour made an employee vanish from the Salary screen with no message. firestore.rules: two read rules widened to own-documents-only. PREVIOUSLY, ROUND 81 (2026-10-20). DATE OF JOINING AND LEAVING, and the name tag that refused "Imran Shaikh". The owner: "back date me koi naya employee ki attendance b mang rha h". Measured first: the app had no idea WHEN anybody worked here, so every person was on every day's roster -- the Attendance screen showed a new joiner unmarked on every past day, Mark-for-someone offered him for any date, and the Monthly summary, which counts anything that is not present as ABSENT, listed fourteen absences for a man who joined on the 15th. Eleven places each wrote their own `S.users.filter(u=>u.role!=='admin')`, and the bug was the same missing condition in every one; they all ask attendanceRosterUsers(dateKey) now. joinedOn / leftOn (inclusive) live on the user doc, both optional, so every existing record is employed on every date and nothing changed by itself. A mark that already exists outside the dates is NOT deleted and NOT hidden: the Attendance screen shows it with a warning and neither the summary nor the salary counts it. markAttendanceForUser and recordPresent refuse a day outside the dates (clear stays allowed). Salary: a non-employed working day stays in a fixed salary's divisor, which is what makes a mid-cycle joiner or leaver pro rata. Past the leaving date every screen is a lock card -- the owner's choice; the Auth account itself can only be removed by Delete, and the card says so. No leaving date on your own account or on the literal "admin" account. A temporary employee's name tag is now made from the name (temp1, temp2 for a Hindi or Urdu name) instead of refusing one nobody had been told the rules for. Also: "days present" from Round 80 was never translated. firestore.rules UNCHANGED.
 /* ===================== ROUND 109 -- PROBLEM CATCHER =====================
    "vo jo problem wla jo tha usko b plan krko problem pkdne m kam aayega".
    Each device keeps its OWN list of what went wrong (localStorage, last 100,
@@ -5193,6 +5237,8 @@ function applyRolePermissionsToROLES(){
       const at = ROLES[role].tabs.indexOf('salary'); // under More -- the bottom bar keeps its five
       ROLES[role].tabs.splice(at === -1 ? ROLES[role].tabs.length : at + 1, 0, 'cartons');
     }
+    // ROUND 113 -- Document Verification: admin only, not in the Permission Manager.
+    if(role==='admin' && !ROLES[role].tabs.includes('verify')) ROLES[role].tabs.push('verify');
     // ROUND 85 -- "Employees ko b Salary ka Tab do Attendance ke sath".
     // Everybody else gets it beside their own Attendance tab. It shows them
     // their own sheet only (renderSalary), and their device holds no one
@@ -5399,6 +5445,7 @@ const TAB_LABEL = {
   stock:'Stock', expenses:'Expenses', log:'Data Log', domino:'Domino Printing', dailywork:'Daily Work',
   salary:'Salary', // ROUND 82
   cartons:'Cartons', // ROUND 92
+  verify:'Document Verification', // ROUND 113
 };
 
 // ============ ROUND 98 (3) -- THE APP'S OWN ICONS ============
@@ -5409,6 +5456,7 @@ const TAB_LABEL = {
 // (currentColor), so every theme -- green, gold, silver -- colours them.
 // Domino is the MRP printing machine: a print head stamping ₹ on a label.
 const OI = {
+  shield:'<path class="d" d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8z"/><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8z"/><path d="M11.5 16.2l3.2 3.2 6-6.4"/>', // ROUND 113
   // ROUND 111 -- icons that replace the emoji the app used to print (EMOJI_ICON)
   tick:'<path d="M7 16.5l6 6L25 10" style="stroke-width:3"/>',
   check:'<circle class="d" cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="11"/><path d="M11 16.4l3.4 3.4 6.8-7.2"/>',
@@ -5476,12 +5524,12 @@ const OI = {
 };
 function oi(k, cls){ const p = OI[k]; return p ? `<svg class="oi${cls ? ' ' + cls : ''}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${p}</svg>` : ''; }
 const TAB_ICON_KEY = { home:'home', orders:'orders', customers:'clients', attendance:'attendance', users:'team', tasks:'tasks', checkin:'pin', stock:'stock',
-  expenses:'wallet', log:'log', domino:'domino', dailywork:'calendar', salary:'salary', cartons:'cartons' };
+  expenses:'wallet', log:'log', domino:'domino', dailywork:'calendar', salary:'salary', cartons:'cartons', verify:'shield' };
 const TAB_ICON = new Proxy({}, { get(_, k){ return TAB_ICON_KEY[k] ? oi(TAB_ICON_KEY[k]) : undefined; } }); // ROUND 98 -- was emoji
 const TAB_SHORT = {
   home:'Home', orders:'Orders', customers:'Clients', attendance:'Attend', users:'Team',
   tasks:'Tasks', checkin:'Attend', stock:'Stock',
-  expenses:'Expense', log:'Log', domino:'Domino', dailywork:'Daily', salary:'Salary', cartons:'Cartons',
+  expenses:'Expense', log:'Log', domino:'Domino', dailywork:'Daily', salary:'Salary', cartons:'Cartons', verify:'Verify',
 };
 // LANGUAGE SAMPLE (2026-09-03, explicit user request: "App ko Urdu & Hindi
 // language me bhi kre to kya sahi translation milega, kya procedure hai?
@@ -5565,6 +5613,135 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    // ROUND 113 -- Document Verification
+    "All types":"सभी प्रकार",
+    "Anyone who checks this document will see that it is no longer valid, with this reason.":"जो भी यह दस्तावेज़ जाँचेगा, उसे दिखेगा कि यह अब मान्य नहीं है, इस वजह के साथ।",
+    "Appointment Letter":"नियुक्ति पत्र",
+    "Authorisation Certificate":"अधिकार प्रमाण पत्र",
+    "CHECK THE ENTRY":"एंट्री जाँचें",
+    "CODE DOES NOT MATCH":"कोड मेल नहीं खाता",
+    "CORRECTED / REPLACED":"सुधारा गया / बदला गया",
+    "Came from":"कहाँ से आया",
+    "Check a document":"दस्तावेज़ जाँचें",
+    "Checked":"जाँचा गया",
+    "Checking…":"जाँच हो रही है…",
+    "Circular":"सर्कुलर",
+    "Copied":"कॉपी हो गया",
+    "Copy address":"पता कॉपी करें",
+    "Counted from the list below":"नीचे की लिस्ट से गिना",
+    "Document":"दस्तावेज़",
+    "Document Verification":"दस्तावेज़ जाँच",
+    "Document revoked":"दस्तावेज़ रद्द किया",
+    "Done":"हो गया",
+    "EXPIRED":"समय खत्म",
+    "Experience Letter":"अनुभव पत्र",
+    "Expired":"समय खत्म",
+    "Expired / not yet":"समय खत्म / अभी नहीं",
+    "File import":"फ़ाइल इम्पोर्ट",
+    "Filled from the QR text":"QR के टेक्स्ट से भर दिया",
+    "GENUINE":"असली",
+    "Import JSON file":"JSON फ़ाइल इम्पोर्ट करें",
+    "Import finished":"इम्पोर्ट पूरा",
+    "Importing":"इम्पोर्ट हो रहा है",
+    "Issued":"जारी",
+    "Issued from":"जारी तारीख से",
+    "Issued on":"जारी तारीख",
+    "Issued to":"किसे जारी",
+    "Last change":"आखिरी बदलाव",
+    "Last connection test":"आखिरी कनेक्शन टेस्ट",
+    "Last file import":"आखिरी फ़ाइल इम्पोर्ट",
+    "Last update from the office":"ऑफ़िस से आखिरी अपडेट",
+    "Letter":"पत्र",
+    "Load more":"और लोड करें",
+    "Make a new sync key? The old key stops working at once -- paste the new one into the office software.":"नई सिंक की बनाएँ? पुरानी की तुरंत बंद हो जाएगी -- नई वाली ऑफ़िस सॉफ़्टवेयर में डालें।",
+    "Make sync key":"सिंक की बनाएँ",
+    "New sync key":"नई सिंक की",
+    "Make this document valid again?":"यह दस्तावेज़ फिर से मान्य करें?",
+    "NOT FOUND":"नहीं मिला",
+    "NOT YET ACTIVE":"अभी लागू नहीं",
+    "New document":"नया दस्तावेज़",
+    "No documents yet. They appear here as soon as the office software sends them (or import a file below).":"अभी कोई दस्तावेज़ नहीं। ऑफ़िस सॉफ़्टवेयर भेजते ही यहाँ दिखेंगे (या नीचे फ़ाइल इम्पोर्ट करें)।",
+    "Not made yet":"अभी नहीं बनी",
+    "Not yet active":"अभी लागू नहीं",
+    "Nothing matches. For a Ref No. that is not in the list, type it in full and press Enter.":"कुछ नहीं मिला। जो Ref No. लिस्ट में नहीं है, उसे पूरा लिखकर Enter दबाएँ।",
+    "Nothing received yet":"अभी कुछ नहीं आया",
+    "Notice":"नोटिस",
+    "Office software":"ऑफ़िस सॉफ़्टवेयर",
+    "Office software sync":"ऑफ़िस सॉफ़्टवेयर सिंक",
+    "Only admin can do this.":"यह सिर्फ़ एडमिन कर सकता है।",
+    "Only what is shown when someone checks the document. The office software stays the master: its next change to this document replaces these.":"सिर्फ़ वही जो जाँच करने पर दिखता है। असली रिकॉर्ड ऑफ़िस सॉफ़्टवेयर का है: उसका अगला बदलाव इन्हें बदल देगा।",
+    "Open it":"खोलें",
+    "Paste this key and the address into the office software (Settings > Online verification sync). It is shown only this once -- keep it secret.":"यह की और पता ऑफ़िस सॉफ़्टवेयर में डालें (Settings > Online verification sync)। यह सिर्फ़ एक बार दिखेगी -- इसे किसी को न दें।",
+    "Please enter the Ref No. (like MAP/LTR/26-27/0005) and the 8-character code.":"Ref No. (जैसे MAP/LTR/26-27/0005) और 8 अक्षर का कोड डालें।",
+    "Please fill in the issue date":"जारी तारीख भरें",
+    "Please fill in who it was issued to":"किसे जारी हुआ, भरें",
+    "Please write the reason":"वजह लिखें",
+    "Price List":"प्राइस लिस्ट",
+    "Problem":"समस्या",
+    "Public verify page":"पब्लिक जाँच पेज",
+    "Public verify page switched on":"पब्लिक जाँच पेज चालू",
+    "Public verify page switched off":"पब्लिक जाँच पेज बंद",
+    "On":"चालू",
+    "Off":"बंद",
+    "REVOKED":"रद्द",
+    "Ref No.":"Ref No.",
+    "Register":"रजिस्टर",
+    "Replaced":"बदला गया",
+    "Replaced by":"इससे बदला गया",
+    "Revoke":"रद्द करें",
+    "Revoke undone":"रद्द करना वापस लिया",
+    "Revoked":"रद्द",
+    "Revoked / replaced":"रद्द / बदला गया",
+    "Revoked on":"रद्द तारीख",
+    "Salary Letter":"वेतन पत्र",
+    "Scheme":"स्कीम",
+    "Search Ref No. or party":"Ref No. या पार्टी खोजें",
+    "Set":"बनी हुई",
+    "Something went wrong. Please try again.":"कुछ गड़बड़ हुई। फिर से कोशिश करें।",
+    "Subject":"विषय",
+    "Sync address":"सिंक पता",
+    "Sync key":"सिंक की",
+    "Sync key for the office software":"ऑफ़िस सॉफ़्टवेयर के लिए सिंक की",
+    "Territory":"इलाका",
+    "The code does not match. The document may be FAKE or altered. Please contact the office.":"कोड मेल नहीं खाता। दस्तावेज़ नकली या बदला हुआ हो सकता है। ऑफ़िस से संपर्क करें।",
+    "The file has no documents.":"फ़ाइल में कोई दस्तावेज़ नहीं है।",
+    "The page for parties (order.maproductsindia.com/verify) comes later. When it is on, anyone with a document can check it there.":"पार्टियों वाला पेज (order.maproductsindia.com/verify) बाद में आएगा। चालू होने पर कोई भी अपना दस्तावेज़ वहाँ जाँच सकेगा।",
+    "The register of official documents. The office software sends every new or changed document here by itself; anyone will be able to check a document online.":"ऑफ़िशियल दस्तावेज़ों का रजिस्टर। ऑफ़िस सॉफ़्टवेयर हर नया या बदला दस्तावेज़ खुद यहाँ भेजता है; कोई भी दस्तावेज़ ऑनलाइन जाँच सकेगा।",
+    "The verification server is not set up yet (or could not be reached). Deploy the oms-verify folder, then try again.":"जाँच सर्वर अभी सेट नहीं हुआ (या पहुँच नहीं हुई)। oms-verify फ़ोल्डर डिप्लॉय करें, फिर कोशिश करें।",
+    "The verification server is not set up yet. Deploy the oms-verify folder (the steps are in its guide), then press Refresh.":"जाँच सर्वर अभी सेट नहीं हुआ। oms-verify फ़ोल्डर डिप्लॉय करें (तरीका उसकी गाइड में है), फिर Refresh दबाएँ।",
+    "This Ref No. is not in our register. The document may be FAKE.":"यह Ref No. हमारे रजिस्टर में नहीं है। दस्तावेज़ नकली हो सकता है।",
+    "This Ref No. is not in the register.":"यह Ref No. रजिस्टर में नहीं है।",
+    "This document is no longer valid.":"यह दस्तावेज़ अब मान्य नहीं है।",
+    "This document was corrected. A new document replaces it.":"यह दस्तावेज़ सुधारा गया। इसकी जगह नया दस्तावेज़ है।",
+    "This document was issued by M A Products INDIA.":"यह दस्तावेज़ M A Products INDIA ने जारी किया है।",
+    "This is a genuine document, but it is not valid yet.":"यह असली दस्तावेज़ है, पर अभी लागू नहीं हुआ।",
+    "This is a genuine document, but its validity has ended.":"यह असली दस्तावेज़ है, पर इसकी मियाद खत्म हो गई।",
+    "This is not an office software file (a JSON file with a \"documents\" list).":"यह ऑफ़िस सॉफ़्टवेयर की फ़ाइल नहीं है (\"documents\" लिस्ट वाली JSON फ़ाइल चाहिए)।",
+    "Undo revoke":"रद्द करना वापस लें",
+    "Valid":"मान्य",
+    "Valid for":"मान्य",
+    "more day":"दिन और",
+    "more days":"दिन और",
+    "Valid from":"मान्य कब से",
+    "Valid until":"मान्य कब तक",
+    "Valid until is before valid from":"'कब तक' की तारीख 'कब से' से पहले है",
+    "Validity ended on":"मियाद खत्म हुई",
+    "Verification Code":"जाँच कोड",
+    "Verify":"जाँच",
+    "You can paste the text of an old QR code into Ref No. -- both boxes fill themselves.":"पुराने QR का टेक्स्ट Ref No. में पेस्ट कर सकते हैं -- दोनों खाने खुद भर जाएँगे।",
+    "added":"जोड़े",
+    "changed":"बदले",
+    "e.g. Agreement ended":"जैसे: एग्रीमेंट खत्म",
+    "errors":"गलतियाँ",
+    "here in OMS":"यहीं OMS में",
+    "more not loaded yet":"और अभी लोड नहीं हुए",
+    "older (kept ours)":"पुराने (हमारा रखा)",
+    "revoked here":"यहाँ रद्द किया",
+    "to":"तक",
+    "until":"तक",
+    "updated":"अपडेट",
+    "were older than what we have -- kept ours.":"हमारे वाले से पुराने थे -- हमारा रखा।",
+    "with problems":"में समस्या",
     "Fewer Firebase reads: the app downloads only what changed, and heavy lists only when you open them.":"Firebase रीड्स कम: ऐप सिर्फ़ बदली हुई चीज़ें लेता है, और भारी लिस्ट तभी जब आप खोलें।",
     "Profile > App problems shows how many Firebase reads each phone used today.":"प्रोफ़ाइल > ऐप की समस्याएँ में दिखता है कि आज हर फ़ोन ने कितने Firebase रीड्स लिए।",
     // ROUND 112 -- Firebase reads
@@ -6875,6 +7052,135 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    // ROUND 113 -- Document Verification
+    "All types":"سب قسمیں",
+    "Anyone who checks this document will see that it is no longer valid, with this reason.":"جو بھی یہ دستاویز جانچے گا، اسے دکھے گا کہ یہ اب درست نہیں، اس وجہ کے ساتھ۔",
+    "Appointment Letter":"تقرری خط",
+    "Authorisation Certificate":"اجازت نامہ سرٹیفکیٹ",
+    "CHECK THE ENTRY":"اندراج جانچیں",
+    "CODE DOES NOT MATCH":"کوڈ میل نہیں کھاتا",
+    "CORRECTED / REPLACED":"درست کیا گیا / بدلا گیا",
+    "Came from":"کہاں سے آیا",
+    "Check a document":"دستاویز جانچیں",
+    "Checked":"جانچا گیا",
+    "Checking…":"جانچ ہو رہی ہے…",
+    "Circular":"سرکلر",
+    "Copied":"کاپی ہو گیا",
+    "Copy address":"پتہ کاپی کریں",
+    "Counted from the list below":"نیچے کی لسٹ سے گنا",
+    "Document":"دستاویز",
+    "Document Verification":"دستاویز تصدیق",
+    "Document revoked":"دستاویز منسوخ کیا",
+    "Done":"ہو گیا",
+    "EXPIRED":"مدت ختم",
+    "Experience Letter":"تجربہ خط",
+    "Expired":"مدت ختم",
+    "Expired / not yet":"مدت ختم / ابھی نہیں",
+    "File import":"فائل امپورٹ",
+    "Filled from the QR text":"QR کے ٹیکسٹ سے بھر دیا",
+    "GENUINE":"اصلی",
+    "Import JSON file":"JSON فائل امپورٹ کریں",
+    "Import finished":"امپورٹ مکمل",
+    "Importing":"امپورٹ ہو رہا ہے",
+    "Issued":"جاری",
+    "Issued from":"جاری تاریخ سے",
+    "Issued on":"جاری تاریخ",
+    "Issued to":"کسے جاری",
+    "Last change":"آخری تبدیلی",
+    "Last connection test":"آخری کنکشن ٹیسٹ",
+    "Last file import":"آخری فائل امپورٹ",
+    "Last update from the office":"آفس سے آخری اپڈیٹ",
+    "Letter":"خط",
+    "Load more":"مزید لوڈ کریں",
+    "Make a new sync key? The old key stops working at once -- paste the new one into the office software.":"نئی سنک کی بنائیں؟ پرانی کی فوراً بند ہو جائے گی -- نئی والی آفس سافٹ ویئر میں ڈالیں۔",
+    "Make sync key":"سنک کی بنائیں",
+    "New sync key":"نئی سنک کی",
+    "Make this document valid again?":"یہ دستاویز پھر سے درست کریں؟",
+    "NOT FOUND":"نہیں ملا",
+    "NOT YET ACTIVE":"ابھی لاگو نہیں",
+    "New document":"نیا دستاویز",
+    "No documents yet. They appear here as soon as the office software sends them (or import a file below).":"ابھی کوئی دستاویز نہیں۔ آفس سافٹ ویئر بھیجتے ہی یہاں دکھیں گے (یا نیچے فائل امپورٹ کریں)۔",
+    "Not made yet":"ابھی نہیں بنی",
+    "Not yet active":"ابھی لاگو نہیں",
+    "Nothing matches. For a Ref No. that is not in the list, type it in full and press Enter.":"کچھ نہیں ملا۔ جو Ref No. لسٹ میں نہیں، اسے پورا لکھ کر Enter دبائیں۔",
+    "Nothing received yet":"ابھی کچھ نہیں آیا",
+    "Notice":"نوٹس",
+    "Office software":"آفس سافٹ ویئر",
+    "Office software sync":"آفس سافٹ ویئر سنک",
+    "Only admin can do this.":"یہ صرف ایڈمن کر سکتا ہے۔",
+    "Only what is shown when someone checks the document. The office software stays the master: its next change to this document replaces these.":"صرف وہی جو جانچ کرنے پر دکھتا ہے۔ اصل ریکارڈ آفس سافٹ ویئر کا ہے: اس کی اگلی تبدیلی انہیں بدل دے گی۔",
+    "Open it":"کھولیں",
+    "Paste this key and the address into the office software (Settings > Online verification sync). It is shown only this once -- keep it secret.":"یہ کی اور پتہ آفس سافٹ ویئر میں ڈالیں (Settings > Online verification sync)۔ یہ صرف ایک بار دکھے گی -- اسے کسی کو نہ دیں۔",
+    "Please enter the Ref No. (like MAP/LTR/26-27/0005) and the 8-character code.":"Ref No. (جیسے MAP/LTR/26-27/0005) اور 8 حروف کا کوڈ ڈالیں۔",
+    "Please fill in the issue date":"جاری تاریخ بھریں",
+    "Please fill in who it was issued to":"کسے جاری ہوا، بھریں",
+    "Please write the reason":"وجہ لکھیں",
+    "Price List":"پرائس لسٹ",
+    "Problem":"مسئلہ",
+    "Public verify page":"پبلک جانچ پیج",
+    "Public verify page switched on":"پبلک جانچ پیج چالو",
+    "Public verify page switched off":"پبلک جانچ پیج بند",
+    "On":"چالو",
+    "Off":"بند",
+    "REVOKED":"منسوخ",
+    "Ref No.":"Ref No.",
+    "Register":"رجسٹر",
+    "Replaced":"بدلا گیا",
+    "Replaced by":"اس سے بدلا گیا",
+    "Revoke":"منسوخ کریں",
+    "Revoke undone":"منسوخی واپس لی",
+    "Revoked":"منسوخ",
+    "Revoked / replaced":"منسوخ / بدلا گیا",
+    "Revoked on":"منسوخی کی تاریخ",
+    "Salary Letter":"تنخواہ خط",
+    "Scheme":"اسکیم",
+    "Search Ref No. or party":"Ref No. یا پارٹی تلاش کریں",
+    "Set":"بنی ہوئی",
+    "Something went wrong. Please try again.":"کچھ گڑبڑ ہوئی۔ پھر سے کوشش کریں۔",
+    "Subject":"موضوع",
+    "Sync address":"سنک پتہ",
+    "Sync key":"سنک کی",
+    "Sync key for the office software":"آفس سافٹ ویئر کے لیے سنک کی",
+    "Territory":"علاقہ",
+    "The code does not match. The document may be FAKE or altered. Please contact the office.":"کوڈ میل نہیں کھاتا۔ دستاویز نقلی یا بدلا ہوا ہو سکتا ہے۔ آفس سے رابطہ کریں۔",
+    "The file has no documents.":"فائل میں کوئی دستاویز نہیں۔",
+    "The page for parties (order.maproductsindia.com/verify) comes later. When it is on, anyone with a document can check it there.":"پارٹیوں والا پیج (order.maproductsindia.com/verify) بعد میں آئے گا۔ چالو ہونے پر کوئی بھی اپنا دستاویز وہاں جانچ سکے گا۔",
+    "The register of official documents. The office software sends every new or changed document here by itself; anyone will be able to check a document online.":"سرکاری دستاویزات کا رجسٹر۔ آفس سافٹ ویئر ہر نیا یا بدلا دستاویز خود یہاں بھیجتا ہے؛ کوئی بھی دستاویز آن لائن جانچ سکے گا۔",
+    "The verification server is not set up yet (or could not be reached). Deploy the oms-verify folder, then try again.":"جانچ سرور ابھی سیٹ نہیں ہوا (یا رسائی نہیں ہوئی)۔ oms-verify فولڈر ڈپلائے کریں، پھر کوشش کریں۔",
+    "The verification server is not set up yet. Deploy the oms-verify folder (the steps are in its guide), then press Refresh.":"جانچ سرور ابھی سیٹ نہیں ہوا۔ oms-verify فولڈر ڈپلائے کریں (طریقہ اس کی گائیڈ میں ہے)، پھر Refresh دبائیں۔",
+    "This Ref No. is not in our register. The document may be FAKE.":"یہ Ref No. ہمارے رجسٹر میں نہیں۔ دستاویز نقلی ہو سکتا ہے۔",
+    "This Ref No. is not in the register.":"یہ Ref No. رجسٹر میں نہیں۔",
+    "This document is no longer valid.":"یہ دستاویز اب درست نہیں۔",
+    "This document was corrected. A new document replaces it.":"یہ دستاویز درست کیا گیا۔ اس کی جگہ نیا دستاویز ہے۔",
+    "This document was issued by M A Products INDIA.":"یہ دستاویز M A Products INDIA نے جاری کیا ہے۔",
+    "This is a genuine document, but it is not valid yet.":"یہ اصلی دستاویز ہے، مگر ابھی لاگو نہیں ہوا۔",
+    "This is a genuine document, but its validity has ended.":"یہ اصلی دستاویز ہے، مگر اس کی میعاد ختم ہو گئی۔",
+    "This is not an office software file (a JSON file with a \"documents\" list).":"یہ آفس سافٹ ویئر کی فائل نہیں (\"documents\" لسٹ والی JSON فائل چاہیے)۔",
+    "Undo revoke":"منسوخی واپس لیں",
+    "Valid":"درست",
+    "Valid for":"درست",
+    "more day":"دن اور",
+    "more days":"دن اور",
+    "Valid from":"درست کب سے",
+    "Valid until":"درست کب تک",
+    "Valid until is before valid from":"'کب تک' کی تاریخ 'کب سے' سے پہلے ہے",
+    "Validity ended on":"میعاد ختم ہوئی",
+    "Verification Code":"تصدیقی کوڈ",
+    "Verify":"تصدیق",
+    "You can paste the text of an old QR code into Ref No. -- both boxes fill themselves.":"پرانے QR کا ٹیکسٹ Ref No. میں پیسٹ کر سکتے ہیں -- دونوں خانے خود بھر جائیں گے۔",
+    "added":"جوڑے",
+    "changed":"بدلے",
+    "e.g. Agreement ended":"جیسے: معاہدہ ختم",
+    "errors":"غلطیاں",
+    "here in OMS":"یہیں OMS میں",
+    "more not loaded yet":"اور ابھی لوڈ نہیں ہوئے",
+    "older (kept ours)":"پرانے (ہمارا رکھا)",
+    "revoked here":"یہاں منسوخ کیا",
+    "to":"تک",
+    "until":"تک",
+    "updated":"اپڈیٹ",
+    "were older than what we have -- kept ours.":"ہمارے والے سے پرانے تھے -- ہمارا رکھا۔",
+    "with problems":"میں مسئلہ",
     "Fewer Firebase reads: the app downloads only what changed, and heavy lists only when you open them.":"Firebase ریڈز کم: ایپ صرف بدلی ہوئی چیزیں لیتی ہے، اور بھاری لسٹ تبھی جب آپ کھولیں۔",
     "Profile > App problems shows how many Firebase reads each phone used today.":"پروفائل > ایپ کے مسائل میں دکھتا ہے کہ آج ہر فون نے کتنے Firebase ریڈز لیے۔",
     // ROUND 112 -- Firebase reads
@@ -17408,6 +17714,7 @@ function renderView(){
     case 'dailywork': return renderDailyWork();
     case 'salary': return renderSalary(); // ROUND 82
     case 'cartons': return renderCartonsTab(); // ROUND 92
+    case 'verify': return renderVerifyTab(); // ROUND 113
     case 'log': return renderLog();
     default: return '';
   }
@@ -17433,6 +17740,7 @@ function bindView(){
     case 'dailywork': return bindDailyWork();
     case 'salary': return bindSalary(); // ROUND 82
     case 'cartons': return bindCartonsTab(); // ROUND 92
+    case 'verify': return bindVerifyTab(); // ROUND 113
     case 'log': return bindLog();
   }
 }
@@ -25386,6 +25694,412 @@ function markThreadRead(otherUsername){
     }
   });
 }
+/* ===== ROUND 113: DOCUMENT VERIFICATION (admin only) =========================
+   The office software issues official documents (certificates, notices,
+   letters...) with a Ref No. and an 8-letter verification code. It sends each
+   one here by itself (Cloud Function verifySync, "verify" codebase). This tab
+   is the admin's view of that register: check a document, search, revoke /
+   undo / edit, import a JSON file by hand, and the sync key for the office
+   software. The register is read once when the tab opens (not live -- no
+   reads while nobody looks), 100 at a time. Codes are never stored here:
+   only the server holds a salted hash, and only the server can say "genuine". */
+const VT_PAGE = 100;
+const VERIFY_SYNC_URL = 'https://asia-south2-oms-m-a-products-india.cloudfunctions.net/verifySync';
+const VT_REF_RE = /^[A-Z0-9]{2,8}\/[A-Z0-9]{2,8}\/\d{2}-\d{2}\/\d{3,6}$/;
+const VT_TYPES = { certificate:'Authorisation Certificate', notice:'Notice', scheme:'Scheme', price:'Price List', circular:'Circular', letter:'Letter', appointment:'Appointment Letter', experience:'Experience Letter', salary:'Salary Letter' };
+const VT_STATE = { active:'Valid', expired:'Expired', not_yet:'Not yet active', revoked:'Revoked', replaced:'Replaced' };
+const _vt = { loaded:false, loading:false, rows:[], more:false, cursor:null, error:'', setup:false, status:null,
+  q:'', fState:'all', fType:'all', from:'', to:'', check:{ ref:'', code:'', busy:false, res:null } };
+function vtNormCode(raw){
+  const s = String(raw == null ? '' : raw).toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/8/g, 'B').replace(/[^A-Z2-7]/g, '');
+  return s.length === 8 ? s.slice(0, 4) + '-' + s.slice(4) : null;
+}
+function vtNormRef(raw){
+  const s = String(raw == null ? '' : raw).trim().replace(/\s+/g, '').toUpperCase();
+  return VT_REF_RE.test(s) ? s : null;
+}
+function vtRefKey(ref){ return ref.replace(/\//g, '_'); }
+// Text from an OLD QR code ("Ref: MAP/LTR/26-27/0003 ... Verification Code: 6F7Z-V47C").
+function vtParseQrText(txt){
+  const s = String(txt || '');
+  const r = s.match(/Ref\s*:\s*(\S+)/i), c = s.match(/Code\s*:\s*([A-Z2-7O018]{4}-?[A-Z2-7O018]{4})/i);
+  // a verify link (new QR codes): ...verify?ref=..&code=..
+  let lr = null, lc = null;
+  try{ const m = s.match(/[?&]ref=([^&\s]+)/i), n = s.match(/[?&]code=([^&\s]+)/i); if(m) lr = decodeURIComponent(m[1]); if(n) lc = decodeURIComponent(n[1]); }catch(e){}
+  return { ref: r ? r[1] : lr, code: c ? c[1] : lc };
+}
+function vtState(d){
+  if(d.status === 'revoked') return 'revoked';
+  if(d.status === 'replaced') return 'replaced';
+  const today = localDateKey(Date.now());
+  if(d.valid_from && today < d.valid_from) return 'not_yet';
+  if(d.valid_until && today > d.valid_until) return 'expired';
+  return 'active';
+}
+function vtDate(s){
+  if(!s) return '';
+  try{ return new Date(s + 'T12:00:00').toLocaleDateString(uiDateLocale('en-GB'), { day:'numeric', month:'short', year:'numeric' }); }catch(e){ return s; }
+}
+function vtTypeLabel(k){ return t(VT_TYPES[k] || k || ''); }
+function vtCall(name, data){ return Promise.resolve().then(()=>fsFunctions.httpsCallable(name)(data || {})).then(r=>r && r.data); } // a throw becomes a normal error message
+function vtErrText(err){
+  const code = String((err && err.code) || ''), msg = String((err && err.message) || err || '');
+  if(/not-found|NOT_FOUND|internal|unavailable|Failed to fetch/i.test(code + ' ' + msg) && !/failed-precondition/.test(code)) return t('The verification server is not set up yet (or could not be reached). Deploy the oms-verify folder, then try again.');
+  if(/permission/i.test(code)) return t('Only admin can do this.');
+  return msg.replace(/^.*?:\s*/, '') || t('Something went wrong. Please try again.');
+}
+function loadVerifyTab(force){
+  if(_vt.loading || (_vt.loaded && !force)) return;
+  _vt.loading = true; _vt.error = ''; _vt.setup = false;
+  const q = fsDb.collection('verifyDocs').orderBy('updated_at', 'desc').limit(VT_PAGE);
+  Promise.all([ q.get(), fsDb.collection('verifyMeta').doc('status').get().catch(()=>null) ]).then(([qs, ms])=>{
+    _vt.rows = qs.docs.map(d=>Object.assign({}, d.data(), { _id:d.id }));
+    _vt.more = qs.docs.length >= VT_PAGE;
+    _vt.cursor = qs.docs.length ? qs.docs[qs.docs.length - 1].data().updated_at : null; // pages follow the list, not rows opened by Ref
+    _vt.status = ms && ms.exists ? ms.data() : null;
+  }).catch(err=>{
+    if(/permission/i.test(String(err && (err.code || err.message)))) _vt.setup = true;
+    else _vt.error = (err && err.message) || String(err);
+  }).finally(()=>{ _vt.loading = false; _vt.loaded = true; if(S.view === 'verify') render(); });
+}
+function loadMoreVerify(){
+  if(_vt.cursor == null || _vt.loading) return;
+  _vt.loading = true; render();
+  fsDb.collection('verifyDocs').where('updated_at', '<', _vt.cursor).orderBy('updated_at', 'desc').limit(VT_PAGE).get().then(qs=>{
+    const have = new Set(_vt.rows.map(r=>r._id));
+    qs.docs.forEach(d=>{ if(!have.has(d.id)) _vt.rows.push(Object.assign({}, d.data(), { _id:d.id })); });
+    _vt.rows.sort((a,b)=>(b.updated_at||0)-(a.updated_at||0));
+    _vt.more = qs.docs.length >= VT_PAGE;
+    if(qs.docs.length) _vt.cursor = qs.docs[qs.docs.length - 1].data().updated_at;
+  }).catch(err=>{ _vt.error = (err && err.message) || String(err); })
+    .finally(()=>{ _vt.loading = false; if(S.view === 'verify') render(); });
+}
+// One document by its Ref, even if it is not in the loaded pages.
+function vtFetchRef(ref){
+  const have = _vt.rows.find(r=>r.ref === ref);
+  if(have) return Promise.resolve(have);
+  return fsDb.collection('verifyDocs').doc(vtRefKey(ref)).get().then(s=>{
+    if(!s.exists) return null;
+    const row = Object.assign({}, s.data(), { _id:s.id });
+    _vt.rows.push(row); _vt.rows.sort((a,b)=>(b.updated_at||0)-(a.updated_at||0));
+    return row;
+  });
+}
+function vtPutRow(doc){
+  if(!doc || !doc.ref) return;
+  const i = _vt.rows.findIndex(r=>r.ref === doc.ref);
+  const row = Object.assign({}, i >= 0 ? _vt.rows[i] : {}, doc, { _id: vtRefKey(doc.ref) });
+  if(i >= 0) _vt.rows[i] = row; else _vt.rows.unshift(row);
+}
+
+// ---- the result of a check (the public page will draw the same card) ----
+function verifyResultHtml(r){
+  if(!r) return '';
+  const d = r.doc || {};
+  const k = {
+    genuine:  { cls:'ok',   ico:'check', title:'GENUINE', msg:'This document was issued by M A Products INDIA.' },
+    expired:  { cls:'warn', ico:'clock', title:'EXPIRED', msg:'This is a genuine document, but its validity has ended.' },
+    not_yet:  { cls:'warn', ico:'clock', title:'NOT YET ACTIVE', msg:'This is a genuine document, but it is not valid yet.' },
+    revoked:  { cls:'bad',  ico:'stop',  title:'REVOKED', msg:'This document is no longer valid.' },
+    replaced: { cls:'rep',  ico:'edit',  title:'CORRECTED / REPLACED', msg:'This document was corrected. A new document replaces it.' },
+    mismatch: { cls:'bad',  ico:'warn',  title:'CODE DOES NOT MATCH', msg:'The code does not match. The document may be FAKE or altered. Please contact the office.' },
+    not_found:{ cls:'bad',  ico:'warn',  title:'NOT FOUND', msg:'This Ref No. is not in our register. The document may be FAKE.' },
+    bad_input:{ cls:'warn', ico:'help',  title:'CHECK THE ENTRY', msg:'Please enter the Ref No. (like MAP/LTR/26-27/0005) and the 8-character code.' },
+  }[r.result] || { cls:'warn', ico:'help', title:String(r.result || ''), msg:'' };
+  const row = (label, val)=> val ? `<div class="vr-row"><span>${esc(t(label))}</span><b>${esc(val)}</b></div>` : '';
+  const showDetails = ['genuine','expired','not_yet','revoked','replaced'].includes(r.result);
+  const validity = d.valid_from || d.valid_until ? `${vtDate(d.valid_from) || '…'} – ${vtDate(d.valid_until) || '…'}` : '';
+  let extra = '';
+  if(r.result === 'genuine' && typeof r.daysLeft === 'number') extra = `<div class="vr-days">${esc(t('Valid for'))} <b class="num">${r.daysLeft}</b> ${esc(t(r.daysLeft === 1 ? 'more day' : 'more days'))}</div>`;
+  if(r.result === 'expired' && d.valid_until) extra = `<div class="vr-days">${esc(t('Validity ended on'))} <b>${esc(vtDate(d.valid_until))}</b></div>`;
+  if(r.result === 'not_yet' && d.valid_from) extra = `<div class="vr-days">${esc(t('Valid from'))} <b>${esc(vtDate(d.valid_from))}</b></div>`;
+  if(r.result === 'revoked') extra = `<div class="vr-days">${esc(t('Revoked on'))} <b>${esc(vtDate(d.revoked_on))}</b>${d.revoke_reason ? `<div class="vr-reason">${esc(t('Reason'))}: ${esc(d.revoke_reason)}</div>` : ''}</div>`;
+  if(r.result === 'replaced' && d.replaced_by) extra = `<div class="vr-days">${esc(t('New document'))}: <b class="mono">${esc(d.replaced_by)}</b> <button type="button" class="btn btn-sm btn-outline" data-vt-open="${esc(d.replaced_by)}">${esc(t('Open it'))}</button></div>`;
+  return `<div class="vr-card vr-${k.cls}" role="status">
+    <div class="vr-head">${oi(k.ico)}<div><div class="vr-title">${esc(t(k.title))}</div><div class="vr-msg">${esc(t(k.msg))}</div></div></div>
+    ${extra}
+    ${showDetails ? `<div class="vr-grid">
+      ${row('Document', vtTypeLabel(d.doc_type))}${row('Ref No.', d.ref)}${row('Issued on', vtDate(d.issue_date))}${row('Issued to', d.party_name)}
+      ${row('Role', d.role_label)}${row('Territory', d.territory)}${row('Products', d.products)}${row('Valid', validity)}
+    </div>` : (r.ref ? `<div class="vr-grid">${row('Ref No.', r.ref)}</div>` : '')}
+    <div class="vr-foot">${esc(t('Checked'))} ${esc(fmtDate(r.checkedAt || Date.now()))}</div>
+  </div>`;
+}
+
+function renderVerifyTab(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return `<div class="card"><div class="empty">${esc(t('Only admin can open this.'))}</div></div>`;
+  if(!_vt.loaded && !_vt.loading) setTimeout(()=>loadVerifyTab(), 0);
+  const rows = _vt.rows, st = _vt.status || {};
+  const counts = { active:0, expired:0, not_yet:0, revoked:0, replaced:0 };
+  rows.forEach(r=>{ counts[vtState(r)]++; });
+  const c = _vt.check;
+  const sel = (id, cur, opts)=>`<select id="${id}" style="flex:0 0 auto;width:auto;">${opts.map(([v, l])=>`<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const lastSync = st.lastSync;
+  return `
+  <div class="card">
+    <h2 class="vt-h">${oi('shield')} ${esc(t('Document Verification'))}</h2>
+    <p class="desc">${esc(t('The register of official documents. The office software sends every new or changed document here by itself; anyone will be able to check a document online.'))}</p>
+    ${_vt.setup ? `<div class="alert-banner">${esc(t('The verification server is not set up yet. Deploy the oms-verify folder (the steps are in its guide), then press Refresh.'))}</div>` : ''}
+    ${_vt.error ? `<div class="alert-banner">${esc(_vt.error)}</div>` : ''}
+    <div class="today-grid cols-3 vt-counts">
+      <div class="today-cell"><div class="n num">${counts.active}</div><div class="l">${esc(t('Valid'))}</div></div>
+      <div class="today-cell"><div class="n num">${counts.expired + counts.not_yet}</div><div class="l">${esc(t('Expired / not yet'))}</div></div>
+      <div class="today-cell"><div class="n num">${counts.revoked + counts.replaced}</div><div class="l">${esc(t('Revoked / replaced'))}</div></div>
+    </div>
+    <div class="note" style="margin-top:6px;">${esc(t('Counted from the list below'))}${_vt.more ? ' · ' + esc(t('more not loaded yet')) : ''}${_vt.loading ? ' · ' + esc(t('Loading…')) : ''}</div>
+  </div>
+
+  <div class="card">
+    <h3>${oi('search')} ${esc(t('Check a document'))}</h3>
+    <form id="vtCheckForm" class="vt-check" autocomplete="off">
+      <div class="field"><label for="vtRef">${esc(t('Ref No.'))}</label><input id="vtRef" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="MAP/LTR/26-27/0005" value="${esc(c.ref)}"></div>
+      <div class="field"><label for="vtCode">${esc(t('Verification Code'))}</label><input id="vtCode" type="text" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX" value="${esc(c.code)}"></div>
+      <button type="submit" class="btn btn-primary" id="vtCheckBtn"${c.busy ? ' disabled' : ''}>${c.busy ? esc(t('Checking…')) : esc(t('Check'))}</button>
+    </form>
+    <p class="note" style="margin-top:6px;">${esc(t('You can paste the text of an old QR code into Ref No. -- both boxes fill themselves.'))}</p>
+    <div id="vtResult">${verifyResultHtml(c.res)}</div>
+  </div>
+
+  <div class="card">
+    <div class="vt-bar">
+      <h3 style="margin:0;">${oi('folder')} ${esc(t('Register'))}</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="vtRefresh">${esc(t('Refresh'))}</button>
+    </div>
+    <div class="vt-filters">
+      <input id="vtSearch" type="text" enterkeyhint="search" autocomplete="off" placeholder="${esc(t('Search Ref No. or party'))}" value="${esc(_vt.q)}">
+      ${sel('vtFState', _vt.fState, [['all', t('All')], ...Object.keys(VT_STATE).map(k=>[k, t(VT_STATE[k])])])}
+      ${sel('vtFType', _vt.fType, [['all', t('All types')], ...Object.keys(VT_TYPES).map(k=>[k, t(VT_TYPES[k])])])}
+      <div class="field vt-date"><label for="vtFrom">${esc(t('Issued from'))}</label><input id="vtFrom" type="date" value="${esc(_vt.from)}"></div>
+      <div class="field vt-date"><label for="vtTo">${esc(t('to'))}</label><input id="vtTo" type="date" value="${esc(_vt.to)}"></div>
+    </div>
+    ${!_vt.loaded || (_vt.loading && !rows.length) ? `<div class="empty">${esc(t('Loading…'))}</div>`
+      : !rows.length ? `<div class="empty">${esc(t('No documents yet. They appear here as soon as the office software sends them (or import a file below).'))}</div>`
+      : `<div class="vt-list" id="vtList">${rows.map(r=>{
+          const s = vtState(r);
+          const hay = [r.ref, r.party_name, r.title, r.role_label, r.territory].join(' ').toLowerCase();
+          return `<button type="button" class="vt-row" data-vt-ref="${esc(r.ref)}" data-vt-hay="${esc(hay)}" data-vt-state="${s}" data-vt-type="${esc(r.doc_type || '')}" data-vt-issued="${esc(r.issue_date || '')}">
+            <div class="vt-row-top"><b class="mono">${esc(r.ref)}</b><span class="vt-chip vt-${s}">${esc(t(VT_STATE[s]))}</span></div>
+            <div class="vt-row-name">${esc(r.party_name || '')}</div>
+            <div class="note">${esc(vtTypeLabel(r.doc_type))} · ${esc(t('Issued'))} ${esc(vtDate(r.issue_date))}${r.valid_until ? ' · ' + esc(t('until')) + ' ' + esc(vtDate(r.valid_until)) : ''}${r.revoked_in === 'oms' && s === 'revoked' ? ' · ' + esc(t('revoked here')) : ''}</div>
+          </button>`; }).join('')}</div>
+        <div class="empty" id="vtNoMatch" style="display:none;">${esc(t('Nothing matches. For a Ref No. that is not in the list, type it in full and press Enter.'))}</div>
+        ${_vt.more ? `<button type="button" class="btn btn-outline btn-sm" id="vtMore" style="margin-top:10px;"${_vt.loading ? ' disabled' : ''}>${esc(t('Load more'))}</button>` : ''}`}
+  </div>
+
+  <div class="card">
+    <h3>${oi('signal')} ${esc(t('Office software sync'))}</h3>
+    <div class="vt-kv">
+      <div><span>${esc(t('Sync key'))}</span><b>${st.syncKeySet ? esc(t('Set')) + ' · ' + esc(fmtDate(st.syncKeyAt)) : esc(t('Not made yet'))}</b></div>
+      <div><span>${esc(t('Last update from the office'))}</span><b>${lastSync ? `${esc(fmtAgo(lastSync.at))} · +${lastSync.added} ${esc(t('new'))}, ${lastSync.updated} ${esc(t('changed'))}${lastSync.skipped ? `, ${lastSync.skipped} ${esc(t('older (kept ours)'))}` : ''}${lastSync.errors ? `, <span class="vt-err">${lastSync.errors} ${esc(t('with problems'))}</span>` : ''}` : esc(t('Nothing received yet'))}</b></div>
+      ${lastSync && lastSync.firstError ? `<div><span>${esc(t('Problem'))}</span><b class="vt-err">${esc(lastSync.firstError)}</b></div>` : ''}
+      ${st.lastPing ? `<div><span>${esc(t('Last connection test'))}</span><b>${esc(fmtAgo(st.lastPing))}</b></div>` : ''}
+      ${st.lastImport ? `<div><span>${esc(t('Last file import'))}</span><b>${esc(fmtAgo(st.lastImport.at))} · +${st.lastImport.added} ${esc(t('new'))}, ${st.lastImport.updated} ${esc(t('changed'))}</b></div>` : ''}
+      <div><span>${esc(t('Sync address'))}</span><b class="mono vt-url">${esc(VERIFY_SYNC_URL)}</b></div>
+    </div>
+    <div class="row-actions" style="flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" id="vtNewKey">${oi('key')} ${esc(t(st.syncKeySet ? 'New sync key' : 'Make sync key'))}</button>
+      <button type="button" class="btn btn-outline btn-sm" id="vtCopyUrl">${esc(t('Copy address'))}</button>
+      <button type="button" class="btn btn-outline btn-sm" id="vtImport">${oi('doc')} ${esc(t('Import JSON file'))}</button>
+      <input type="file" id="vtFile" accept=".json,application/json" style="display:none">
+    </div>
+    <div class="vt-public">
+      <label class="vt-switch"><input type="checkbox" id="vtPublic"${st.publicEnabled ? ' checked' : ''}> <span>${esc(t('Public verify page'))}: <b>${esc(t(st.publicEnabled ? 'On' : 'Off'))}</b></span></label>
+      <div class="note">${esc(t('The page for parties (order.maproductsindia.com/verify) comes later. When it is on, anyone with a document can check it there.'))}</div>
+    </div>
+  </div>`;
+}
+
+function vtApplyFilter(){
+  const list = document.getElementById('vtList'); if(!list) return;
+  const q = _vt.q.trim().toLowerCase();
+  let shown = 0;
+  list.querySelectorAll('.vt-row').forEach(b=>{
+    const okQ = !q || b.dataset.vtHay.includes(q);
+    const okS = _vt.fState === 'all' || b.dataset.vtState === _vt.fState;
+    const okT = _vt.fType === 'all' || b.dataset.vtType === _vt.fType;
+    const iss = b.dataset.vtIssued || '';
+    const okD = (!_vt.from || iss >= _vt.from) && (!_vt.to || iss <= _vt.to);
+    const on = okQ && okS && okT && okD;
+    b.style.display = on ? '' : 'none'; if(on) shown++;
+  });
+  const nm = document.getElementById('vtNoMatch'); if(nm) nm.style.display = shown ? 'none' : '';
+}
+async function vtRunCheck(){
+  const c = _vt.check;
+  if(c.busy) return;
+  const ref = vtNormRef(c.ref), code = vtNormCode(c.code);
+  if(!ref || !code){ c.res = { result:'bad_input', ref:ref, checkedAt:Date.now() }; render(); return; }
+  c.busy = true; render();
+  try{ c.res = await vtCall('verifyCheck', { ref, code }); }
+  catch(err){ c.res = null; showAlert(vtErrText(err)); }
+  finally{ c.busy = false; render(); }
+}
+function bindVerifyTab(){
+  const $ = id=>document.getElementById(id);
+  const c = _vt.check;
+  const refIn = $('vtRef'), codeIn = $('vtCode');
+  if(refIn){
+    refIn.addEventListener('input', ()=>{ c.ref = refIn.value; });
+    refIn.addEventListener('paste', e=>{
+      const txt = (e.clipboardData || window.clipboardData).getData('text');
+      if(!/Ref\s*:|Code\s*:|[?&]ref=/i.test(txt)) return;
+      const p = vtParseQrText(txt);
+      if(!p.ref && !p.code) return;
+      e.preventDefault();
+      if(p.ref){ c.ref = p.ref; refIn.value = p.ref; }
+      if(p.code){ c.code = p.code; codeIn.value = p.code; }
+      showToast(t('Filled from the QR text'));
+    });
+  }
+  if(codeIn) codeIn.addEventListener('input', ()=>{ c.code = codeIn.value; });
+  const form = $('vtCheckForm'); if(form) form.addEventListener('submit', e=>{ e.preventDefault(); c.ref = refIn.value; c.code = codeIn.value; vtRunCheck(); });
+  document.querySelectorAll('[data-vt-open]').forEach(b=>b.addEventListener('click', ()=>openVerifyDocModal(b.dataset.vtOpen)));
+  const rf = $('vtRefresh'); if(rf) rf.addEventListener('click', ()=>loadVerifyTab(true));
+  const mo = $('vtMore'); if(mo) mo.addEventListener('click', loadMoreVerify);
+  const se = $('vtSearch');
+  if(se){
+    se.addEventListener('input', ()=>{ _vt.q = se.value; vtApplyFilter(); });
+    se.addEventListener('keydown', e=>{
+      if(e.key !== 'Enter') return;
+      e.preventDefault();
+      const ref = vtNormRef(se.value);
+      if(!ref) return;
+      vtFetchRef(ref).then(row=>{ if(row){ render(); openVerifyDocModal(ref); } else showToast(t('This Ref No. is not in the register.'), true); })
+        .catch(err=>showAlert(vtErrText(err)));
+    });
+  }
+  [['vtFState','fState'],['vtFType','fType'],['vtFrom','from'],['vtTo','to']].forEach(([id, key])=>{ const el = $(id); if(el) el.addEventListener('change', ()=>{ _vt[key] = el.value; vtApplyFilter(); }); });
+  vtApplyFilter();
+  document.querySelectorAll('.vt-row[data-vt-ref]').forEach(b=>b.addEventListener('click', ()=>openVerifyDocModal(b.dataset.vtRef)));
+  const nk = $('vtNewKey'); if(nk) nk.addEventListener('click', vtNewKeyFlow);
+  const cu = $('vtCopyUrl'); if(cu) cu.addEventListener('click', ()=>vtCopy(VERIFY_SYNC_URL));
+  const im = $('vtImport'), fi = $('vtFile');
+  if(im && fi){ im.addEventListener('click', ()=>fi.click()); fi.addEventListener('change', ()=>{ const f = fi.files && fi.files[0]; fi.value = ''; if(f) vtImportFile(f); }); }
+  const pub = $('vtPublic');
+  if(pub) pub.addEventListener('change', ()=>{
+    const on = pub.checked;
+    vtCall('verifySetPublic', { enabled:on }).then(r=>{ _vt.status = Object.assign({}, _vt.status, { publicEnabled: !!(r && r.publicEnabled) }); render(); showToast(t(on ? 'Public verify page switched on' : 'Public verify page switched off')); })
+      .catch(err=>{ pub.checked = !on; showAlert(vtErrText(err)); });
+  });
+}
+function vtCopy(txt){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>showToast(t('Copied')), ()=>showAlert(txt)); return; } }catch(e){}
+  showAlert(txt);
+}
+function vtNewKeyFlow(){
+  const had = !!(_vt.status && _vt.status.syncKeySet);
+  const go = ()=>vtCall('verifyNewSyncKey').then(r=>{
+    _vt.status = Object.assign({}, _vt.status, { syncKeySet:true, syncKeyAt:r.at, saltSet:true });
+    render();
+    showModal(`<h3>${oi('key')} ${esc(t('Sync key for the office software'))}</h3>
+      <p class="desc">${esc(t('Paste this key and the address into the office software (Settings > Online verification sync). It is shown only this once -- keep it secret.'))}</p>
+      <div class="vt-keybox"><span>${esc(t('Sync key'))}</span><code class="mono" id="vtKeyTxt" data-no-i18n>${esc(r.key)}</code><button type="button" class="btn btn-sm btn-outline" id="vtKeyCopy">${esc(t('Copy'))}</button></div>
+      <div class="vt-keybox"><span>${esc(t('Sync address'))}</span><code class="mono" data-no-i18n>${esc(VERIFY_SYNC_URL)}</code><button type="button" class="btn btn-sm btn-outline" id="vtUrlCopy">${esc(t('Copy'))}</button></div>
+      <div class="modal-actions"><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Done'))}</button></div>`, 'vt-key-modal');
+    const kc = document.getElementById('vtKeyCopy'); if(kc) kc.addEventListener('click', ()=>vtCopy(r.key));
+    const uc = document.getElementById('vtUrlCopy'); if(uc) uc.addEventListener('click', ()=>vtCopy(VERIFY_SYNC_URL));
+  }).catch(err=>showAlert(vtErrText(err)));
+  if(had) showConfirm(t('Make a new sync key? The old key stops working at once -- paste the new one into the office software.'), go);
+  else go();
+}
+async function vtImportFile(file){
+  let docs;
+  try{
+    const j = JSON.parse(await file.text());
+    docs = Array.isArray(j) ? j : (j && Array.isArray(j.documents) ? j.documents : null);
+  }catch(e){ docs = null; }
+  if(!docs){ showAlert(t('This is not an office software file (a JSON file with a "documents" list).')); return; }
+  if(!docs.length){ showAlert(t('The file has no documents.')); return; }
+  const sum = { added:0, updated:0, skipped:0, errors:[] };
+  showToast(t('Importing') + ' ' + docs.length + '…');
+  try{
+    for(let i = 0; i < docs.length; i += 200){
+      const r = await vtCall('verifyImport', { documents: docs.slice(i, i + 200) });
+      sum.added += r.added || 0; sum.updated += r.updated || 0; sum.skipped += r.skipped || 0;
+      (r.errors || []).forEach(e=>sum.errors.push(Object.assign({}, e, { index: typeof e.index === 'number' ? e.index + i : e.index })));
+    }
+  }catch(err){ showAlert(vtErrText(err)); return; }
+  _vt.status = Object.assign({}, _vt.status, { lastImport:{ at:Date.now(), added:sum.added, updated:sum.updated, skipped:sum.skipped, errors:sum.errors.length } });
+  showModal(`<h3>${oi('doc')} ${esc(t('Import finished'))}</h3>
+    <div class="today-grid cols-3"><div class="today-cell"><div class="n num">${sum.added}</div><div class="l">${esc(t('added'))}</div></div>
+      <div class="today-cell"><div class="n num">${sum.updated}</div><div class="l">${esc(t('updated'))}</div></div>
+      <div class="today-cell"><div class="n num${sum.errors.length ? ' vt-err' : ''}">${sum.errors.length}</div><div class="l">${esc(t('errors'))}</div></div></div>
+    ${sum.skipped ? `<p class="note">${sum.skipped} ${esc(t('were older than what we have -- kept ours.'))}</p>` : ''}
+    ${sum.errors.length ? `<div class="vt-errlist">${sum.errors.slice(0, 50).map(e=>`<div><b class="mono">${esc(e.ref || ('#' + ((e.index || 0) + 1)))}</b> -- ${esc(e.error)}</div>`).join('')}${sum.errors.length > 50 ? `<div class="note">+${sum.errors.length - 50} ${esc(t('more'))}</div>` : ''}</div>` : ''}
+    <div class="modal-actions"><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Done'))}</button></div>`);
+  loadVerifyTab(true);
+}
+
+// ---- one document ----
+function openVerifyDocModal(ref){
+  ref = vtNormRef(ref) || ref;
+  const row = _vt.rows.find(r=>r.ref === ref);
+  if(!row){ vtFetchRef(ref).then(r=>{ if(r){ render(); openVerifyDocModal(ref); } else showToast(t('This Ref No. is not in the register.'), true); }).catch(err=>showAlert(vtErrText(err))); return; }
+  const s = vtState(row);
+  const kv = (label, val)=> val ? `<div><span>${esc(t(label))}</span><b>${esc(val)}</b></div>` : '';
+  const validity = row.valid_from || row.valid_until ? `${vtDate(row.valid_from) || '…'} – ${vtDate(row.valid_until) || '…'}` : '';
+  const src = { office:'Office software', 'oms-import':'File import' }[row.source] || row.source || '';
+  showModal(`<h3 class="vt-mh"><span class="mono">${esc(row.ref)}</span> <span class="vt-chip vt-${s}">${esc(t(VT_STATE[s]))}</span></h3>
+    <p class="desc">${esc(row.title || '')}</p>
+    <div class="vt-kv">
+      ${kv('Document', vtTypeLabel(row.doc_type))}${kv('Issued to', row.party_name)}${kv('Role', row.role_label)}${kv('Territory', row.territory)}${kv('Products', row.products)}
+      ${kv('Issued on', vtDate(row.issue_date))}${kv('Valid', validity)}${kv('Language', { en:'English', hi:'हिन्दी', ur:'اردو' }[row.lang] || '')}
+      ${s === 'revoked' ? kv('Revoked on', vtDate(row.revoked_on)) + kv('Reason', row.revoke_reason) + (row.revoked_in === 'oms' ? kv('Revoked', t('here in OMS')) : '') : ''}
+      ${row.replaced_by ? `<div><span>${esc(t('Replaced by'))}</span><b><button type="button" class="vt-link mono" data-vt-open="${esc(row.replaced_by)}">${esc(row.replaced_by)}</button></b></div>` : ''}
+      ${kv('Last change', row.updated_at ? fmtDate(row.updated_at) : '')}${kv('Came from', t(src))}
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button>
+      <button type="button" class="btn btn-outline" id="vtEdit">${oi('edit')} ${esc(t('Edit'))}</button>
+      ${row.status === 'revoked'
+        ? `<button type="button" class="btn btn-primary" id="vtUnrevoke">${esc(t('Undo revoke'))}</button>`
+        : `<button type="button" class="btn btn-danger" id="vtRevoke">${oi('stop')} ${esc(t('Revoke'))}</button>`}
+    </div>`, 'vt-doc-modal');
+  document.querySelectorAll('#modalOverlay [data-vt-open]').forEach(b=>b.addEventListener('click', ()=>openVerifyDocModal(b.dataset.vtOpen)));
+  const ed = document.getElementById('vtEdit'); if(ed) ed.addEventListener('click', ()=>openVerifyEditModal(row.ref));
+  const rv = document.getElementById('vtRevoke'); if(rv) rv.addEventListener('click', ()=>openVerifyRevokeModal(row.ref));
+  const ur = document.getElementById('vtUnrevoke');
+  if(ur) ur.addEventListener('click', ()=>showConfirm(t('Make this document valid again?'), ()=>vtAdminAction(row.ref, 'unrevoke', {}, t('Revoke undone'))));
+}
+function vtAdminAction(ref, action, extra, okMsg){
+  return vtCall('verifyAdminUpdate', Object.assign({ ref, action }, extra)).then(r=>{
+    if(r && r.doc) vtPutRow(r.doc);
+    closeModal(); render(); showToast(okMsg);
+    setTimeout(()=>openVerifyDocModal(ref), 350);
+  }).catch(err=>showAlert(vtErrText(err)));
+}
+function openVerifyRevokeModal(ref){
+  showModal(`<h3>${oi('stop')} ${esc(t('Revoke'))} <span class="mono">${esc(ref)}</span></h3>
+    <p class="desc">${esc(t('Anyone who checks this document will see that it is no longer valid, with this reason.'))}</p>
+    <div class="field"><label for="vtReason">${esc(t('Reason'))}</label><textarea id="vtReason" rows="3" maxlength="300" placeholder="${esc(t('e.g. Agreement ended'))}"></textarea></div>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-danger" id="vtRevokeGo">${esc(t('Revoke'))}</button></div>`);
+  const go = document.getElementById('vtRevokeGo');
+  go.addEventListener('click', ()=>{
+    const reason = (document.getElementById('vtReason').value || '').trim();
+    if(!reason){ showToast(t('Please write the reason'), true); return; }
+    go.disabled = true;
+    vtAdminAction(ref, 'revoke', { reason }, t('Document revoked')).finally(()=>{ go.disabled = false; });
+  });
+}
+function openVerifyEditModal(ref){
+  const row = _vt.rows.find(r=>r.ref === ref); if(!row) return;
+  const f = (id, label, val, type)=>`<div class="field"><label for="${id}">${esc(t(label))}</label><input id="${id}" type="${type || 'text'}" value="${esc(val || '')}"></div>`;
+  showModal(`<h3>${oi('edit')} ${esc(t('Edit'))} <span class="mono">${esc(ref)}</span></h3>
+    <p class="desc">${esc(t('Only what is shown when someone checks the document. The office software stays the master: its next change to this document replaces these.'))}</p>
+    ${f('vteTitle', 'Subject', row.title)}${f('vteParty', 'Issued to', row.party_name)}${f('vteRole', 'Role', row.role_label)}${f('vteTerr', 'Territory', row.territory)}${f('vteProd', 'Products', row.products)}
+    <div class="vt-form-row">${f('vteIssue', 'Issued on', row.issue_date, 'date')}${f('vteFrom', 'Valid from', row.valid_from, 'date')}${f('vteUntil', 'Valid until', row.valid_until, 'date')}</div>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-primary" id="vteSave">${esc(t('Save'))}</button></div>`);
+  document.getElementById('vteSave').addEventListener('click', e=>{
+    const v = id=>document.getElementById(id).value.trim();
+    const fields = { title:v('vteTitle'), party_name:v('vteParty'), role_label:v('vteRole'), territory:v('vteTerr'), products:v('vteProd'), issue_date:v('vteIssue'), valid_from:v('vteFrom'), valid_until:v('vteUntil') };
+    if(!fields.party_name){ showToast(t('Please fill in who it was issued to'), true); return; }
+    if(!fields.issue_date){ showToast(t('Please fill in the issue date'), true); return; }
+    if(fields.valid_from && fields.valid_until && fields.valid_until < fields.valid_from){ showToast(t('Valid until is before valid from'), true); return; }
+    e.target.disabled = true;
+    vtAdminAction(ref, 'edit', { fields }, t('Saved')).finally(()=>{ e.target.disabled = false; });
+  });
+}
+
 /* ===== ROUND 92: THE CARTONS TAB (admin) ==================================
    "Carton scan, new label, uski puri list visible bhi or Exportable in xls
    bhi uska alg se hi ik tab bana do only admin k liye." Read once when the
