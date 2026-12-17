@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-17-firestore-preview165">
+<meta name="app-build" content="2026-12-17-firestore-preview166">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2583,6 +2583,46 @@
   .mc-shared{ font-size:.8125rem !important; }
   .fm-opt.is-off span{ opacity:.38; cursor:not-allowed; text-decoration:line-through; }
   .fm-hint{ display:block; margin-top:6px; color:var(--ink-soft); font-size:.75rem; }
+  .prp-done{ color:var(--success) !important; } .prp-done b{ color:var(--ink); }
+  /* ROUND 141 -- TV change cards: compact, glassy, a neon edge in the colour of what happened */
+  .tvn-box{ position:fixed; top:1.4vh; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:.6vh; width:min(40vw, 760px); pointer-events:none; font-size:clamp(14px, 1.15vw, 34px); font-family:inherit; }
+  .tvn{ --c:#4DA3FF; position:relative; overflow:hidden; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8em; padding:.6em .9em .7em .7em; border-radius:1em;
+    background:linear-gradient(120deg, color-mix(in srgb, var(--c) 22%, rgba(8,14,12,.92)), rgba(8,14,12,.9) 55%); color:#EEF6F1;
+    border:1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 .5em 2.2em rgba(0,0,0,.45), 0 0 1.6em color-mix(in srgb, var(--c) 35%, transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); animation:tvnIn .55s cubic-bezier(.2,1.2,.3,1) both; }
+  html.tv-light .tvn{ background:linear-gradient(120deg, color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.95)), rgba(255,255,255,.93) 55%); color:#14231A; box-shadow:0 .5em 2em rgba(20,35,26,.18), 0 0 1.2em color-mix(in srgb, var(--c) 25%, transparent); }
+  .tvn::before{ content:''; position:absolute; inset:0; background:linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--c) 30%, transparent) 50%, transparent 70%); transform:translateX(-100%); animation:tvnSweep 1.4s .25s ease-out both; pointer-events:none; }
+  .tvn.out{ animation:tvnOut .45s ease-in both; }
+  .tvn-ic{ width:2.3em; height:2.3em; border-radius:.75em; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--c) 22%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 1em color-mix(in srgb, var(--c) 40%, transparent); color:var(--c); }
+  .tvn-ic .oi{ width:1.3em; height:1.3em; }
+  .tvn-tx{ display:flex; flex-direction:column; min-width:0; line-height:1.2; }
+  .tvn-h{ font-size:.66em; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--c); }
+  .tvn-tx b{ font-size:1.12em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tvn-tx small{ font-size:.8em; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tvn-at{ font-size:.72em; opacity:.65; font-variant-numeric:tabular-nums; align-self:start; }
+  .tvn-bar{ position:absolute; left:0; bottom:0; height:2px; width:100%; background:linear-gradient(90deg, var(--c), transparent); transform-origin:left; animation:tvnBar 9s linear both; text-decoration:none; }
+  .tvn-new{ --c:#4DA3FF; } .tvn-acc{ --c:#2DD4BF; } .tvn-pack{ --c:#22B8A7; } .tvn-ready{ --c:#A78BFA; } .tvn-disp{ --c:#3DDC84; }
+  .tvn-hold{ --c:#94A3B8; } .tvn-rej{ --c:#FF6B6B; } .tvn-plan{ --c:#FFC233; } .tvn-fill{ --c:#38BDF8; } .tvn-packd{ --c:#818CF8; } .tvn-oil{ --c:#F5B83D; }
+  @keyframes tvnIn{ from{ opacity:0; transform:translateY(-120%) scale(.96); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
+  @keyframes tvnOut{ to{ opacity:0; transform:translateY(-40%) scale(.97); filter:blur(4px); } }
+  @keyframes tvnSweep{ to{ transform:translateX(100%); } }
+  @keyframes tvnBar{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+  .tv .tv-snd{ min-width:2.6em; display:inline-flex; align-items:center; justify-content:center; } .tv .tv-snd .oi{ width:1.3em; height:1.3em; } .tv .tv-snd.off{ opacity:.5; position:relative; } .tv .tv-snd.off::after{ content:''; position:absolute; left:22%; right:22%; top:50%; height:2px; background:currentColor; transform:rotate(-40deg); }
+  html.tv-needs-tap .tv-snd{ animation:tvNew 1.2s ease-in-out infinite; box-shadow:0 0 0 2px var(--tv-acc); }
+  /* ROUND 141 -- step-by-step carousels: Today up, Tomorrow / Later sideways */
+  .tv-cv{ flex:1; min-height:0; overflow:hidden; position:relative; }
+  .tv-cty{ display:flex; flex-direction:column; gap:.6em; will-change:transform; }
+  .tv-cv.moving[data-dir="y"]{ -webkit-mask-image:linear-gradient(180deg, #000 0, #000 92%, transparent); mask-image:linear-gradient(180deg, #000 0, #000 92%, transparent); }
+  .tv-ctx{ display:flex; flex-direction:row; gap:1.2em; height:100%; align-items:flex-start; will-change:transform; }
+  .tv-ctx > .tv-tile, .tv-ctx > .tv-none{ flex:0 0 100%; box-sizing:border-box; min-width:0; }
+  .tv-c-ahead{ gap:.5em; }
+  .tv-hsec{ display:flex; flex-direction:column; gap:.4em; min-height:0; flex:1 1 0; }
+  .tv-hsec.empty{ flex:0 0 auto; }
+  .tv-dots{ display:flex; justify-content:center; align-items:center; gap:.4em; min-height:.6em; flex:0 0 auto; }
+  .tv-dots:empty{ min-height:0; }
+  .tv-dots i{ width:.5em; height:.5em; border-radius:9px; background:var(--tv-line); transition:width .35s, background .35s; }
+  .tv-dots i.on{ width:1.5em; background:var(--tv-acc); box-shadow:0 0 .6em color-mix(in srgb, var(--tv-acc) 50%, transparent); }
+  .tv-dots span{ font-size:.75em; color:var(--tv-soft); font-variant-numeric:tabular-nums; }
   /* ROUND 129 -- Production plan */
   .prp-head h2{ display:flex; align-items:center; gap:8px; } .prp-head h2 .oi{ width:1.4em; height:1.4em; }
   .prp-cap{ display:flex; align-items:center; gap:6px; font-size:.8125rem; color:var(--ink-soft); margin-top:6px; } .prp-cap .oi{ width:1.15em; height:1.15em; flex:0 0 auto; }
@@ -4693,7 +4733,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-17-firestore-preview165"; // ROUND 134 (2026-12-17). TV: running "Made today" line at the bottom (filled / packed / oil bought, item by item); the production plan on the TV is always today's; bigger text. // ROUND 133 (2026-12-17). "Factory TV" is now a team in the Role list (made once by the admin device, view-only: Orders, Customers, Stock); anyone in it opens the TV screen, marks no attendance, is off the roster/payroll, gets no push; the TV also shows who is present. // ROUND 132 (2026-12-17). TV screen rebuilt: every open order as a tile in its day column (Today+Late / next working day / Later) with items, cases, ready/short, transport and planned/expected day; 7 KPIs; production plan + shortages on the side; light/dark theme (button or T key); long columns scroll by themselves. // ROUND 131 (2026-12-17). Planned dispatch day shown under the estimated one on each order. // ROUND 130 (2026-12-16). Estimated dispatch day on every open order (plan looks 21 working days ahead; admin phone saves etaDay for the customer tracking page); factory TV screen (login marked "TV screen", or admin preview from Plan); Nigrani tab for admin (big stock changes, odd-hour entries, attendance away from the factory, order/entry deletes and edits, big expenses). // ROUND 129 (2026-12-14). Production plan (new Plan tab + Home card): fill / pack lists by priority (dispatch plan, accepted orders, new orders, low stock), split by the teams' 7-day average, oil to buy; teams see their own lane. No extra reads. // ROUND 126 (2026-12-08). Dispatch line shows party + city only and opens a list of the day's orders for everyone; Processed orders sorted and grouped by dispatch date. // ROUND 125 (2026-12-08). Mark present: one location search at a time (button busy through redraws), a second arrival for one's own fresh mark is quiet (no red "already marked"); older-attendance fetch counted once in the read meter. // ROUND 124 (2026-12-07). Admin attendance: only the last 14 days (or this month) stay live; older days fetched once a day and kept on the phone (~1,000 fewer reads a day). // ROUND 123 (2026-12-07). Dispatch plan (admin sets order.dispatchOn) + running "Today's dispatch" line on Home and Orders for everyone; party names shown to every role. // ROUND 122 (2026-12-04). Tablets (touch, short side >= 600px) switch screens without View Transitions (they stuttered); logo and photo in the top bar decode in the same frame. // ROUND 121 (2026-12-04). New version = full-screen update window (app blurred behind), cannot be skipped; checks every 10 min and on return; only forward; pending offline changes sent first. // ROUND 120 (2026-12-04). Away mode pauses after 2 h (was 10 min: a resume after >30 min is billed as a full reload). Read meter follows the 30-minute resume rule; counts fresh loads and this device's writes. // ROUND 119 (2026-12-03). No sideways swipe on small screens / big text: buttons and badges wrap below 420px, the page never scrolls sideways, no accidental pinch-zoom (maximum-scale=1). // ROUND 118 (2026-12-03). Expenses listener: this month (+7 days) by default, the full 90 days only once Expenses / Daily Work / the opening-balance window / the monthly report needs them; a balance is never seeded from the short list. // ROUND 117 (2026-12-03). Away mode: hidden 10 min -> stop listening, listen afresh when seen again (PC / office software window). Read meter per device (activeSessions.rd.<deviceId>). // ROUND 116 (2026-12-03). Tab switch: no more blank (white) first frame -- the new screen no longer fades in from opacity 0 (View Transitions still cross-fade); tiles enter faint, not invisible; the tapped tab lights up at once. // ROUND 115 (2026-12-02). Stock tasks: no more re-saving the needed-qty text on every stock change, phones listen to OPEN tasks only, one fixed document per task (no duplicates from two admin phones). // ROUND 114 (2026-12-02). Verify tab: "Scan QR on the document" -- the camera reads the QR (old text or the new verify link), fills Ref + code and checks. startCameraScan got a QR mode. // ROUND 113 (2026-12-02). Document Verification tab (admin only): check a document, register (read once, 100 a page), revoke / undo / edit, JSON import, sync key for the office software. Server: oms-verify folder (codebase "verify"). // ROUND 112 (2026-12-02). Fewer Firebase reads: read meter (rides in the heartbeat; admin > App problems > Firebase reads), admin hears everyone's online status only on Attendance / that tab, stock movement log + tracking logs loaded when their window opens, coming back within 30 min restarts the connection instead of re-listening to everything. // ROUND 111 (2026-12-02). Emoji -> app icons everywhere (iconizeEmojiIn), Hindi/Urdu fonts (Noto Sans Devanagari / Noto Nastaliq Urdu), tile grows into its window and back (tileMorph), What's new window after an update. // ROUND 110 (2026-11-30). Films: every work film is full screen like the dispatch truck -- the screen frosts over, the scene is big (up to 640 px, fitted to the height) and stands in its own place drawn behind it (factory hall with windows, light, lamps, racks, drums and a pallet; the oil yard with sky, tanks and fence; the office with blinds, plant, calendar, clock and shelves; the shop with bottle shelves and a bunting banner). A film now CATCHES taps: a tap anywhere (or Esc) ends it at once, a small card says what was saved, and the tap never reaches the screen underneath (the truck film too). The scan card stays small so the scanner keeps working; a tap on it closes it. Slow phones: no blur, still room. No Firestore change. ROUND 109 (2026-11-30). (1) Hold an order (admin / manager), at any stage before dispatch: status On hold, its reserved stock goes back to Ready stock (one guarded transaction with the order), no tasks / auto-advance / edit / scan / merge / dispatch while held; Unhold reserves the stock again and returns it to its stage (In packing / Ready to Dispatch only if every line is covered, otherwise Processing with the short items named); both in the journey and the stock log; Orders chip and section "On hold". (2) Problem Catcher: every device keeps its own list of red messages (with their label), app errors, data errors, page reopened by the phone / after a crash, freezes, slow screens and internet drops (localStorage, 100 / 7 days); Profile > App problems shows it, Copy for WhatsApp, Send to admin = one chat message of type problem (no rules change); admin sees From staff. (3) Tab switch on tablets: the top bar and side / bottom bar no longer fade, only the page body fades (no slide); slow devices switch at once. ROUND 108 (2026-11-27). Scan feedback: every carton scan (camera, scanner gun, typed number; cartons on an order, carton lookup, goods return) gives a short high beep + vibration + green flash when added, an amber tone/flash when already on this order, two low buzzes + double vibration + red flash when refused. Sound made on the phone (Web Audio), Profile > Preferences > Scan sound On/Off (this device). The camera's red line sweeps gently. No Firestore change. ROUND 107 (2026-11-26). Work films, Factory today, the detailed dispatch truck. (1) A short frosted-glass film after the work is saved, only on the device of the person who did it: filling (machine fills the bottle), packing (label, mono carton, case), Ready to Dispatch (the items go into one big carton, taped), purchase (tanker into the tank), Domino print, carton scan (small card at the bottom), accept (slip stamped ACCEPTED), merge, retail sale (cash drawer), goods return, own attendance (punch card), salary paid. Never blocks a tap; Animations Light = the old confirmation, Off = nothing. A film replaces the green Saved window only when the full film plays. (2) Slow phones: every film counts its frames; two poor films in a row move the phone to a plain film (no blur), two more to no film (old confirmation, small truck, Factory today still); three smooth films move it back up; a film stuttering badly right after it starts is cut at once. Kept on the device (localStorage oms:fmPerf). (3) Factory today (tablet and laptop, 768 px and up, in place of the Today card; a phone keeps Today): one line of moving stations showing ONLY what happened today -- orders, oil in, filled, packed, printed, dispatched, and for admin retail sale, returned, present. Each station is a button: a small window says what it counts, today vs yesterday, and today's entries (newest 8). Present opens the present-today list. Stations pause when scrolled off screen. (4) The dispatch truck in detail: ribbed cargo box, brand band, roof lights, cab glass, mirror, grille, headlight beam, rims, a road with lane marks; the carton has print and a barcode label. The company name is written in full: M A Products INDIA. No new Firestore reads, writes or listeners; rules and indexes unchanged. ROUND 106 (2026-11-26). (9) App opens instantly and without internet: the service worker in OneSignalSDKWorker.js (same file as push -- a page gets one worker) keeps the app page and its fixed-version libraries; normal opens get the saved copy at once and refresh it quietly, the Update button (?_v=) always goes to the internet, the version check (Range) is never intercepted, Firebase traffic is never touched; kill switch: a meta named oms-sw with content off placed right under the app-build meta. The page registers that worker only if no worker exists for its folder. (10) Old records (admin): Orders tab chip "🗄 Old records" reads one older month of orders / expenses / returns on request (not live), filter, Excel; party profile "🗄 Old orders" reads every order of that party. Read-only, single-field queries (no new index). Rules unchanged. ROUND 105 (2026-11-25). "bar bar refresh": every re-listen (internet back, or back to the app after 2+ min) reset today's attendance, so everyone except admin saw the whole screen swap to "Checking your attendance…" and back -- it looked like a reload. The same person re-listening now keeps their data until the fresh snapshot lands (a different person still starts clean). Network blips under 4 s are ignored entirely (no toasts, no re-listen; Firestore reconnects itself); a real outage still shows No connection / Back online and re-listens. ROUND 104 (2026-11-25). Smoothness. Tab changes cross-fade (old screen stays painted under the new one fading in -- no dark frame; a data refresh landing mid-switch waits for it). Data arriving (orders, expenses, anything) no longer moves the screen: the item at the top of the view stays in place even when something is inserted above it (anchor by layout offset, tiles laid out for real for that one frame so content-visibility placeholders cannot shift it), every scroll box keeps its place (sidebar, detail pane, tables, bottom bar), the condensed top bar stays condensed with no bounce, a list that was briefly short does not ratchet you to the top, a focused field keeps focus and cursor, and a refresh waits (max ~1.2s) while a finger is on the screen / a flick is gliding. A reload (new build, push tap) lands back on the same tab and place (sessionStorage, same person, 30 min). Tapping a push with the app open focuses it instead of reloading (OneSignal click: origin/focus). Tasks / check-in / back-to-Home fade too. ROUND 103 (2026-11-25). Merge / duplicate orders (admin): a party with 2+ open orders (New..Ready to Dispatch) gets a banner on Orders and a "Possible duplicate" tag on its tiles, "Same items" in red when the lines are identical. The merge window ticks the orders to join; the OLDEST keeps its number and date, lines add up, cancelled source lines are dropped, stock never moves (a New + accepted mix must accept first), scanned cartons move to the kept order, In packing / Ready to Dispatch go back to In packing, notes are joined, the journey shows "Merged #..". One transaction re-checks booked / dispatched / stock state. "Delete this one" uses the same delete flow (deleteOrderFlow). "Not a duplicate" stops the flag. Rules unchanged. ROUND 102 (2026-11-25). The dispatch film: the order tile lifts out and grows, folds into a carton (flaps, tape, party label), a big truck drives in, the carton drops in, the shutter rolls down, the truck drives off with "On its way!". ~4s, never blocks taps; Light = small truck, Off = nothing. ROUND 101 (2026-11-25). Place and transport show on every order tile for every role (were only for stage-movers, so a manager without that permission never saw them). Order delete is findable: the fold button reads "⋯ More N", Delete is a red "🗑 Delete order"; on a booked or dispatched order admin sees it greyed and a tap explains what to undo first (the delete rules are unchanged). ROUND 100 (2026-11-25). Compact order tiles: place / transport / date on one line, value and Details on one line, a thin stage rail without its label, tighter item rows and padding. Same buttons and hooks. ROUND 99 (2026-11-25). Order tiles: items in three columns -- Item | Status (green ✔ or red short-by) | Qty, with a small header. Laptop sidebar rows tighter (20px icons). Windows: Save / Cancel stick to the bottom only when the window is really long (watchModalLength adds .is-long), flush with the bottom edge (no white strip); short windows such as Record filling show their buttons in place again. ROUND 98 (2026-11-25). Daily Work entries are cards (what / figure / who-when / Book) instead of 6-column tables that ran together on a phone; the ID card sits centred under the sheet's X; one colour per order stage everywhere (badge, strip, rail, headings, chips, Home tiles); thicker frosted bottom bar; the app's own two-tone icons replace emoji in the bottom bar, sidebar, More, top bar, Quick Actions and stage tiles (Domino = MRP printer); order tiles list items as rows with the quantity on the right; Today card deltas are small tags; Customers is a slim list that opens a party profile (stats, last order, top item, 6-month bars; money only for admin); Save/Cancel ride the bottom edge of long windows; new welcome/login screen. No rules or index change. ROUND 97 (2026-11-24). Also: carton labels can be REPRINTED (labels window has New / Reprint; a Reprint button on every printed batch in the Cartons tab; "Print this label again" on a scanned box) -- a reprint uses no new number, is logged as kind:reprint and is not counted as new labels; Scan a carton / Carton labels left the Stock tab (they live in the Cartons tab). Round 97 main: Owner picked 1, 2, 6, 7, 8, 9: (1) the stage rail on order tiles is bigger, ticks in done steps, a filled line and a pulsing current dot; (2) an Order journey (who did what, when) inside Details and the two-pane detail -- acceptedAt/By, rejectedAt/By, readyAt/By, dispatchedBy are recorded from now on, only on admin/manager writes so the rules are unchanged; (6) party avatars are coloured coins with two initials; (7) a truck drives across the screen on dispatch; (8) empty screens get a floating picture; (9) search marks what was typed in Customers, stock lists and the Cartons tab. ROUND 96b (2026-11-24). (1) Shine in every theme, in its own colours (Green green-gold, Indigo blue, Sand amber, Maroon rose, dark versions silver): drifting light, top-bar sweep, glints on Today/count tiles and big buttons, glowing Quick Action icons, light over the greeting with dust, urgent-bell ring, login logo, and the save burst -- transform/opacity only. Light keeps only the top-bar sweep and a small burst. (2) Several loose boxes per item: pieces already in loose boxes are counted, the tick list offers only what is left, the header says Loose box no. N, the loose column shows pieces boxed/left. ROUND 96 (2026-11-24). "Loose wle me Carton Scanner me Multiple Items aa skte h na ... Sometimes Bade cartons bna diye jaate h loose items ke": a LOOSE box label can now carry any number of items, each with its own pieces (carton.items[] {key,label,pcs}; itemKey = the first, itemLabel = all of them, pcs = the total, so older screens still read it). The cartons window shows a tick list with pieces when Loose box is chosen, pre-ticked with the items whose loose pieces are not yet boxed; the counter treats one mixed box as covering every item in it; lookup, Cartons tab, Excel and goods-return scanning read every item in the box. Full cartons unchanged; old boxes unchanged; no rules or index change. PREVIOUSLY, ROUND 95 (2026-11-24). BEAUTY ROUND, owner's choices: Black + Gold, Full animations with a switch, everyone may pick it, polish every theme. (1) Carton scanner: the camera is the big primary button, typing (and a scanner gun) the small row under it. (2) Every theme: Inter font, a stage-colour strip on every order tile, a sliding pill under the chosen bottom-bar tab, a tap ripple, empty screens on a plate, a soft press on buttons, the username on the profile card readable. (3) New theme family "lux": Royal Black & Gold (dark) and Ivory & Gold (light) -- serif gold-foil headings, drifting gold light behind the page, black lacquer top bar with a sweeping light, gold hairline glass cards, a glint across the figures and tiles, gold foil buttons, glowing gold nav pill with a hop, gold edge windows, gold dust on the greeting, a gold burst on every saved entry, a light across the login logo, a heartbeat on the stock bell. (4) Profile > Preferences > Animations: Full / Light / Off (this device; "reduce motion" phones start at Light); looping effects pause when the app is in the background. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 94 (2026-11-24). DESIGN ROUND, owner picked 1,2,3,4,5,6,8,9,11,12: (1) Clients on a phone are one compact row each; (2) Today labels 11px; (3) small buttons 40px tall on a phone; (4) one date format -- "24 Nov 2026", "24 Nov", "24 Nov 03:21 PM" (fmtDayMonth); (5) quantities in words -- "1 case + 4 pc" instead of "1c 4pc", "Stock after:" instead of "Updated Qty:"; (6) ONE stock bell in the top bar instead of up to three, opening one panel; (8) Daily Work jump chips with what is still to book; (9) the order window shows the picked item's free Ready stock and what is left after this order; (11) Profile > Bottom bar: pick the four tabs beside Home (this device); (12) from 1100px wide the Orders screen is two panes -- list and the chosen order in full. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 93 (2026-11-24). "client search krne ke baad us client ke ya kisi ke bhi ... kaam nhi krte": a search redraws only the list, and the ⋯ (more actions) buttons on the redrawn cards/rows were never wired -- that only happened on a full render. Every search box (Clients; Stock raw/filled/ready) now re-wires them, and re-labels the phone's stacked rows. ALSO: Users A to Z; Clients A to Z with parties added today on top for that day (byNameAZ). firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 92 (2026-11-24). Owner's list, checked on phone, tablet and laptop. (1) Today numbers were shrunk as if every figure were nine characters long; the size now follows each figure's own length (--nchars, markNumberLengths). (2) Order Edit stays until the order is dispatched -- a booked order too: the window says so, and saving un-books it with a message (book it again after changing the bill). (3) Users on a phone: one horizontal row per person. (4) Order tiles inside a Home stage window were three-across in a 520px window; one full-width tile per row now. (5) Editing an order line: the boxes and buttons ran off a phone and hid Save; boxes with names on one row, buttons under. An order line typed but not saved is asked about on Save changes, and Cancel/✕/Back with unsaved changes asks before closing. (6) Daily Work rows: buttons sit at the end of the last line instead of a line of their own. (7) Orders show MRP (discount %) → final value (orderValueHtml). (8) Home: Retail and Samples are one icon that opens a two-choice window; admin gets a Carton scan icon. A Cartons tab (admin only, under More): scan, new labels, every scanned box with search, labels printed, Excel export (SheetJS from the CDN, CSV if it cannot load). (9) Carton lookup shows party, transport, the box and every item -- no money. (10) Mark Ready to Dispatch always opens the Cartons & loose boxes window first (Skip or Done); a label can be scanned as a full carton or a loose box; the dispatch window fills Total cases from the boxes scanned. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 91 (2026-11-24). "Jo reh gya vo b kr do" -- the four things Round 90 left open. (1) PHONE TABLES: every cell allowed a break after any character, so 5-6 column tables were squeezed until names, headers, amounts and times broke mid-word ("Moham|mad", "03:4|7"), and some tables still hung past their card. Words are now never broken; a table that does not fit its card on a phone becomes stacked rows (first cell on top, the rest labelled with their column name, buttons at the end) -- fitTablesIn(); a table that fits stays a table, so laptop/tablet are unchanged. Big figures shrink to their tile instead of breaking; the bottom bar shares its width (at 360px with the largest text "Home" sat half off the left edge); the screen name under OMS stays on one line. (2) HINDI/URDU: ~130 headings, buttons and lines were written straight into the page, not through t(). translateTextNodesIn() checks every piece of text that lands on the page against the dictionary (typed content and chat are never touched), lines with a number or name inside use templates (I18N_PATTERNS), 112 new entries per language, Permission Manager and notification settings included; month/day names follow the language (uiDateLocale; the PDF stays English, its font has no Hindi/Urdu). (3) Ready to Dispatch, its undo and Undo Dispatch write only the fields they change (saveOrderStageFields) -- a field another device had just written is no longer wiped on a slow connection. (4) Short stock counts products, not rows (one item short in Filled and Ready was "2"); and a part fill/pack no longer closes the stock task while the item is still short. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 90 (2026-11-24). THE FULL TEST PASS -- "Complete har Nazarye se testing krlo ab. Ik point b nahi chorna h." No new feature; every fix below was found by a test. ORDERS: (1) the Round 89 booked lock also blocked Undo Ready to Dispatch, Undo Dispatch and carton scanning on a booked order, and orders are usually booked before they are packed -- the lock now covers only Edit, Delete and Undo Ready; (2) a sales phone tried to write the automatic status change it is not allowed to write (canWriteOrderStatus; a permitted device finishes it); (3) an LR number typed in the dispatch window without a photo was thrown away; (4) an order edit window left open while another device deleted, dispatched or changed the same order used to bring it back / pull it back to In packing / leave the reserved stock different from the order -- it is refused now and the freshest copy is the one saved; (5) the packing entry advanced the order before the tasks, leaving its packaging step "pending". ENTRIES: (6) editing or deleting a filling/packing/purchase entry could push oil or Filled stock below zero (stockShortfallSince) -- refused with the reason; (7) a rejected date in the edit window left the stock reverted on that device and the stock log switched off until reload; (8) an empty quantity box saved as 0 (edit window and Adjust); (9) changing the pieces of a filling entry did not change the oil used; (10) fractions of a piece are refused in bulk edit, Adjust, retail and order lines; (11) bulk edit with nothing changed wrote zero-quantity log rows and rounded the oil; (12) the same stale-window check for entries. ALSO: a product whose name differs only by capitals/spaces is a duplicate; Domino has a typo ceiling; a tap on a window that is closing no longer saves twice; attendance cannot be marked for a future day or a day this device has not loaded; admin loads attendance back to the oldest salary month it can still pay, staff at least 7 weeks; Daily Work ignores a future date. BARCODES: label bars are exactly 2 printer dots wide at 203 dpi; the camera reader runs its own frame loop (the library helper never decoded a frame) at full HD; closing any window releases the camera; admin can free a label for reuse. LOOK: typed text in fields was unreadable in the dark themes (no text colour was ever set), a white month box in dark themes, the sticky date heading sat 14px low, the maroon alert colours, Urdu numbers, and the Domino table is 3 columns instead of 6 on a phone. firestore.rules and firestore.indexes.json UNCHANGED since Round 89. PREVIOUSLY, ROUND 89 (2026-11-23). UNDO UNTIL BOOKED, CARTON BARCODES, GOODS RETURN, STOCK COUNT, SMALLER DOWNLOADS. (1) "Har Ek Action ko Undoable rkho jb tk vo Daily me ja k book nahi hojata": own entries can be taken back from Home until booked (was 5 minutes), a manager can undo his own entries, a salary marked paid can be unmarked, a Domino entry can be taken back the same day, a sales order can be deleted by its creator while it is still only an order; and the other way round, a booked order/attendance day/return/count can no longer be unwound until the booking is undone (BOOKED_LOCK_MSG). (2) Carton barcodes: admin prints Code 128 labels, 2 x 1.5 in, one per page, numbers reserved by a transaction so none repeats; admin/manager/packing scan cartons onto an order at Ready to Dispatch (scanner gun, typing or camera -- BarcodeDetector, else ZXing from the CDN), a carton already on another order is refused; admin scans any carton and gets the whole bill. (3) Goods return against an order (or without one): good pieces back to Ready stock, damaged recorded, credit value after party discount, cartons can be scanned in, undo until booked, in Daily Work. (4) Stock count: count any pool, the DIFFERENCE is applied so entries made during the count survive; staff counts go to admin for approval; undo until booked; in Daily Work. (5) Downloads: chat 60 days (screen and download now the same; was 7 shown, all downloaded), retail/samples 60 days (was 180), a staff phone\'s own attendance from the 1st of last month (was all history; admin keeps >= 60 days for weekly payroll). The chat and staff-attendance windows need firestore.indexes.json and fall back to the old queries until it is deployed. firestore.rules CHANGED. PREVIOUSLY, ROUND 88 (2026-11-23). TABLET, KEYBOARD, USAGE. (1) "Tablet pr jb b m kholta hu to beech me phone bana ajata h": the decorative phone mock was dropped only at <=520px wide or <=760px tall and the laptop layout starts at 900px, so every tablet in portrait (521-899px wide, taller than 760) drew a 412px phone in the middle. Below 900px the app is now always full-bleed. And the nav/layout decision now comes from the same media query the CSS uses (isDesktopLayout), plus orientationchange/late rechecks, because on some Android tablets innerWidth lags a rotation -- that left the phone nav inside the laptop layout until the next rotation. (2) "search krte hn to keyboard k niche ghus jata hai": the viewport asks Android to shrink the page for the keyboard (interactive-widget=resizes-content); for browsers that still overlay (iPhone) --kb takes the covered height off the app; the bottom bar steps aside while typing; and a focused field is scrolled to the top of what is visible so the suggestion list under it fits. (3) Usage: a return to the app re-made all ~30 listeners every time (each billed at least one read); now only after 2+ minutes in the background. Domino is downloaded only by posts that can open or record it. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 87 (2026-10-21). FIREBASE COST. Owner: "4-5 users me bhi Firebase m payment mang rha h ... koi b chiz be wja to nhi h". The payment prompt itself is the Blaze plan that Cloud Functions require (seven callables: create/delete user, reset password, force logout, clear notifications, clear lockout, reset data) -- not usage. Two real wastes fixed: (1) the heartbeat wrote every MINUTE even with the app in the background or a tab left open overnight (~1,440 writes a day per device, each read again by every admin device); it now beats every 5 minutes and only while the app is on screen, once immediately on coming back, and the online window is 10 minutes; (2) Domino loaded the latest 500 entries on every phone on every cold open; it now loads from the 1st of last month (cap 500 kept), and the monthly report says plainly when an older month is partial. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 86 (2026-10-20). Owner: "employees k home page pe details nahi do. Sirf Tab me dedo. jese admin ko h." The My salary card is gone from an employee's Home; their pay is on their own Salary tab only (beside Attendance), the same as admin's is on his. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 85 (2026-10-20). THE SALARY PORTAL -- the owner's confirmed plan, plus all five of the suggestions. Round 84 removed the running-cycle table from admin; the owner meant RENAME it, so it is back as "To be paid as of now", net of the advance it would cut. Admin: four figures (to pay now, to be paid as of now, advance to recover, paid this month), the owed table, the running table, advances as a dated running ledger per person, Not on payroll, and a month-by-month payment history -- and every name opens that person's sheet (khata). Employees: their own Salary tab beside Attendance, which is the SAME sheet for themselves -- figures, days of leave month by month, advances, payments -- and their device holds no one else's salary (Round 82 rules). The five suggestions: (1) a most-to-cut-per-salary on each advance, which needs EVERY ADVANCE TO KNOW ITS OWN RECOVERY -- payments now store advanceCuts {advanceId: amount}; older ones are allocated oldest-first, the way they were taken; (2) paid leave per month, monthly cycles only, in halves, paid as days worked; (3) a working day already past with NO mark is counted, listed, and warned about before Mark paid -- it is not leave and is not paid; (4) salary payments and advances are entries in Daily Work, bookable, counted, in Book all and in the backlog, and a booked advance cannot be edited until unbooked; (5) a printable salary slip per payment. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 84 (2026-10-20). HALF DAY, and the admin's Salary tab no longer shows "Earned so far". Owner: "Admin ko Earned so far, this cycle ye q dikh rha h ye to Employee ko dikhna chahiye na" -- the running cycle's figure is the employee's own number and stays on their card; the admin's middle figure is now the advance still to recover. And "Half day attendence ka b option do. Salary m b": a third mark, type 'halfday', stored on the same one-record-per-person-per-day document as present and absent, so every rule about a mark (one per day, final once made, admin-only to change) applies to it unchanged. Two questions, answered once: attendanceIsWorking (a half day opens the app, allows entries, counts as present today) and attendanceDayValue (present 1, half day 0.5). Eleven places asked `type === 'present'`; each would have treated a half day as an ABSENCE -- locked the person out, put it on the monthly summary's absent list and paid nothing. Salary: a half day is 0.5 of a day for both bases; the monthly summary shows 4.5 present and lists the half days on their own line. Marked by admin or by whoever holds "mark others" (the team card has a third button); never self-marked. firestore.rules UNCHANGED -- the attendance rules never constrained the type. PREVIOUSLY, ROUND 83 (2026-10-20). SALARY ADVANCES, and the new-user role default. Owner: "Kisi b Employee ko Advance dene ka b Option rkho. (Date editable)", with his two answers: cut in FULL from the next salary marked paid (the rest from the one after if that salary is smaller), and shown to the employee in their own card. The ledger is two sums, never a stored balance: given = the salaryAdvances documents, recovered = advanceDeducted on the payrollRuns records; nothing holds a running figure two devices could overwrite. The cut is decided at the moment of Mark paid, min(outstanding, that salary), and recorded beside the gross as advanceDeducted and netPaid; every screen shows the same cut BEFORE that by allocating the outstanding to owed cycles oldest first. The date (and amount and note) is editable only while none of that advance has been cut yet -- cuts are taken oldest-first, so "untouched" is exact, and changing an advance that has already come out of a paid salary would rewrite money already handed over. salaryAdvances in firestore.rules: admin writes, the person it is about may read. ALSO: the Add user form selected NOTHING in its Role list, and ROLES is admin-first, so every new person started out as an Admin -- one careless Create made them one. It starts on a placeholder now, and both the create and edit paths refuse a missing or unknown role (the edit path used to save the Round 28 placeholder as an empty role). PREVIOUSLY, ROUND 82 (2026-10-20). THE SALARY TAB, and two fixes to the payroll form. Owner: "Salary ka Tab bana do ... Kiska kya amount ho gya or kitna dena h. Also Employees ki Unka Kitna payment h aj ki Date me" -- plus "Not on Payroll pr click kre to aage q Puch rha h salary" and "Admins ko Not on Payroll Hi rkho. Owner ke devices hn vo saare." ADMIN gets a Salary tab (forced in beside Attendance, and deliberately NOT in the Permission Manager checklist, so the company's pay can never be handed to another post): To pay now (closed cycles not marked paid -- the same rows as the Home alert, drawn by ONE function now), Earned so far this cycle, Not on payroll with a Set salary button, and Recently paid. "So far" is not a new formula: it is payrollLineFor over the whole running cycle, so future working days sit in a fixed salary's divisor exactly as they will at the end and the figure never jumps when the cycle closes; the current weekly cycle starts the day AFTER the last closed one, so on a Saturday nothing is counted twice. EVERYONE ELSE gets a My salary card on Home, and firestore.rules lets them read their OWN payrollSettings and payrollRuns documents (resource.data.username == request.auth.uid -- the form a where('username','==',me) query can be proven against) and nobody else's: their device never receives another salary. Writing stays admin's. THE FORM: "Not on payroll" now hides the basis and the amount; the Admin role replaces the whole block with one sentence, live as the Role select changes, and the reader and the writer both force an admin to none; and a cycle with no amount is REFUSED instead of silently saving as "not on payroll" -- the old behaviour made an employee vanish from the Salary screen with no message. firestore.rules: two read rules widened to own-documents-only. PREVIOUSLY, ROUND 81 (2026-10-20). DATE OF JOINING AND LEAVING, and the name tag that refused "Imran Shaikh". The owner: "back date me koi naya employee ki attendance b mang rha h". Measured first: the app had no idea WHEN anybody worked here, so every person was on every day's roster -- the Attendance screen showed a new joiner unmarked on every past day, Mark-for-someone offered him for any date, and the Monthly summary, which counts anything that is not present as ABSENT, listed fourteen absences for a man who joined on the 15th. Eleven places each wrote their own `S.users.filter(u=>u.role!=='admin')`, and the bug was the same missing condition in every one; they all ask attendanceRosterUsers(dateKey) now. joinedOn / leftOn (inclusive) live on the user doc, both optional, so every existing record is employed on every date and nothing changed by itself. A mark that already exists outside the dates is NOT deleted and NOT hidden: the Attendance screen shows it with a warning and neither the summary nor the salary counts it. markAttendanceForUser and recordPresent refuse a day outside the dates (clear stays allowed). Salary: a non-employed working day stays in a fixed salary's divisor, which is what makes a mid-cycle joiner or leaver pro rata. Past the leaving date every screen is a lock card -- the owner's choice; the Auth account itself can only be removed by Delete, and the card says so. No leaving date on your own account or on the literal "admin" account. A temporary employee's name tag is now made from the name (temp1, temp2 for a Hindi or Urdu name) instead of refusing one nobody had been told the rules for. Also: "days present" from Round 80 was never translated. firestore.rules UNCHANGED.
+const APP_BUILD = "2026-12-17-firestore-preview166"; // ROUND 134 (2026-12-17). TV: running "Made today" line at the bottom (filled / packed / oil bought, item by item); the production plan on the TV is always today's; bigger text. // ROUND 133 (2026-12-17). "Factory TV" is now a team in the Role list (made once by the admin device, view-only: Orders, Customers, Stock); anyone in it opens the TV screen, marks no attendance, is off the roster/payroll, gets no push; the TV also shows who is present. // ROUND 132 (2026-12-17). TV screen rebuilt: every open order as a tile in its day column (Today+Late / next working day / Later) with items, cases, ready/short, transport and planned/expected day; 7 KPIs; production plan + shortages on the side; light/dark theme (button or T key); long columns scroll by themselves. // ROUND 131 (2026-12-17). Planned dispatch day shown under the estimated one on each order. // ROUND 130 (2026-12-16). Estimated dispatch day on every open order (plan looks 21 working days ahead; admin phone saves etaDay for the customer tracking page); factory TV screen (login marked "TV screen", or admin preview from Plan); Nigrani tab for admin (big stock changes, odd-hour entries, attendance away from the factory, order/entry deletes and edits, big expenses). // ROUND 129 (2026-12-14). Production plan (new Plan tab + Home card): fill / pack lists by priority (dispatch plan, accepted orders, new orders, low stock), split by the teams' 7-day average, oil to buy; teams see their own lane. No extra reads. // ROUND 126 (2026-12-08). Dispatch line shows party + city only and opens a list of the day's orders for everyone; Processed orders sorted and grouped by dispatch date. // ROUND 125 (2026-12-08). Mark present: one location search at a time (button busy through redraws), a second arrival for one's own fresh mark is quiet (no red "already marked"); older-attendance fetch counted once in the read meter. // ROUND 124 (2026-12-07). Admin attendance: only the last 14 days (or this month) stay live; older days fetched once a day and kept on the phone (~1,000 fewer reads a day). // ROUND 123 (2026-12-07). Dispatch plan (admin sets order.dispatchOn) + running "Today's dispatch" line on Home and Orders for everyone; party names shown to every role. // ROUND 122 (2026-12-04). Tablets (touch, short side >= 600px) switch screens without View Transitions (they stuttered); logo and photo in the top bar decode in the same frame. // ROUND 121 (2026-12-04). New version = full-screen update window (app blurred behind), cannot be skipped; checks every 10 min and on return; only forward; pending offline changes sent first. // ROUND 120 (2026-12-04). Away mode pauses after 2 h (was 10 min: a resume after >30 min is billed as a full reload). Read meter follows the 30-minute resume rule; counts fresh loads and this device's writes. // ROUND 119 (2026-12-03). No sideways swipe on small screens / big text: buttons and badges wrap below 420px, the page never scrolls sideways, no accidental pinch-zoom (maximum-scale=1). // ROUND 118 (2026-12-03). Expenses listener: this month (+7 days) by default, the full 90 days only once Expenses / Daily Work / the opening-balance window / the monthly report needs them; a balance is never seeded from the short list. // ROUND 117 (2026-12-03). Away mode: hidden 10 min -> stop listening, listen afresh when seen again (PC / office software window). Read meter per device (activeSessions.rd.<deviceId>). // ROUND 116 (2026-12-03). Tab switch: no more blank (white) first frame -- the new screen no longer fades in from opacity 0 (View Transitions still cross-fade); tiles enter faint, not invisible; the tapped tab lights up at once. // ROUND 115 (2026-12-02). Stock tasks: no more re-saving the needed-qty text on every stock change, phones listen to OPEN tasks only, one fixed document per task (no duplicates from two admin phones). // ROUND 114 (2026-12-02). Verify tab: "Scan QR on the document" -- the camera reads the QR (old text or the new verify link), fills Ref + code and checks. startCameraScan got a QR mode. // ROUND 113 (2026-12-02). Document Verification tab (admin only): check a document, register (read once, 100 a page), revoke / undo / edit, JSON import, sync key for the office software. Server: oms-verify folder (codebase "verify"). // ROUND 112 (2026-12-02). Fewer Firebase reads: read meter (rides in the heartbeat; admin > App problems > Firebase reads), admin hears everyone's online status only on Attendance / that tab, stock movement log + tracking logs loaded when their window opens, coming back within 30 min restarts the connection instead of re-listening to everything. // ROUND 111 (2026-12-02). Emoji -> app icons everywhere (iconizeEmojiIn), Hindi/Urdu fonts (Noto Sans Devanagari / Noto Nastaliq Urdu), tile grows into its window and back (tileMorph), What's new window after an update. // ROUND 110 (2026-11-30). Films: every work film is full screen like the dispatch truck -- the screen frosts over, the scene is big (up to 640 px, fitted to the height) and stands in its own place drawn behind it (factory hall with windows, light, lamps, racks, drums and a pallet; the oil yard with sky, tanks and fence; the office with blinds, plant, calendar, clock and shelves; the shop with bottle shelves and a bunting banner). A film now CATCHES taps: a tap anywhere (or Esc) ends it at once, a small card says what was saved, and the tap never reaches the screen underneath (the truck film too). The scan card stays small so the scanner keeps working; a tap on it closes it. Slow phones: no blur, still room. No Firestore change. ROUND 109 (2026-11-30). (1) Hold an order (admin / manager), at any stage before dispatch: status On hold, its reserved stock goes back to Ready stock (one guarded transaction with the order), no tasks / auto-advance / edit / scan / merge / dispatch while held; Unhold reserves the stock again and returns it to its stage (In packing / Ready to Dispatch only if every line is covered, otherwise Processing with the short items named); both in the journey and the stock log; Orders chip and section "On hold". (2) Problem Catcher: every device keeps its own list of red messages (with their label), app errors, data errors, page reopened by the phone / after a crash, freezes, slow screens and internet drops (localStorage, 100 / 7 days); Profile > App problems shows it, Copy for WhatsApp, Send to admin = one chat message of type problem (no rules change); admin sees From staff. (3) Tab switch on tablets: the top bar and side / bottom bar no longer fade, only the page body fades (no slide); slow devices switch at once. ROUND 108 (2026-11-27). Scan feedback: every carton scan (camera, scanner gun, typed number; cartons on an order, carton lookup, goods return) gives a short high beep + vibration + green flash when added, an amber tone/flash when already on this order, two low buzzes + double vibration + red flash when refused. Sound made on the phone (Web Audio), Profile > Preferences > Scan sound On/Off (this device). The camera's red line sweeps gently. No Firestore change. ROUND 107 (2026-11-26). Work films, Factory today, the detailed dispatch truck. (1) A short frosted-glass film after the work is saved, only on the device of the person who did it: filling (machine fills the bottle), packing (label, mono carton, case), Ready to Dispatch (the items go into one big carton, taped), purchase (tanker into the tank), Domino print, carton scan (small card at the bottom), accept (slip stamped ACCEPTED), merge, retail sale (cash drawer), goods return, own attendance (punch card), salary paid. Never blocks a tap; Animations Light = the old confirmation, Off = nothing. A film replaces the green Saved window only when the full film plays. (2) Slow phones: every film counts its frames; two poor films in a row move the phone to a plain film (no blur), two more to no film (old confirmation, small truck, Factory today still); three smooth films move it back up; a film stuttering badly right after it starts is cut at once. Kept on the device (localStorage oms:fmPerf). (3) Factory today (tablet and laptop, 768 px and up, in place of the Today card; a phone keeps Today): one line of moving stations showing ONLY what happened today -- orders, oil in, filled, packed, printed, dispatched, and for admin retail sale, returned, present. Each station is a button: a small window says what it counts, today vs yesterday, and today's entries (newest 8). Present opens the present-today list. Stations pause when scrolled off screen. (4) The dispatch truck in detail: ribbed cargo box, brand band, roof lights, cab glass, mirror, grille, headlight beam, rims, a road with lane marks; the carton has print and a barcode label. The company name is written in full: M A Products INDIA. No new Firestore reads, writes or listeners; rules and indexes unchanged. ROUND 106 (2026-11-26). (9) App opens instantly and without internet: the service worker in OneSignalSDKWorker.js (same file as push -- a page gets one worker) keeps the app page and its fixed-version libraries; normal opens get the saved copy at once and refresh it quietly, the Update button (?_v=) always goes to the internet, the version check (Range) is never intercepted, Firebase traffic is never touched; kill switch: a meta named oms-sw with content off placed right under the app-build meta. The page registers that worker only if no worker exists for its folder. (10) Old records (admin): Orders tab chip "🗄 Old records" reads one older month of orders / expenses / returns on request (not live), filter, Excel; party profile "🗄 Old orders" reads every order of that party. Read-only, single-field queries (no new index). Rules unchanged. ROUND 105 (2026-11-25). "bar bar refresh": every re-listen (internet back, or back to the app after 2+ min) reset today's attendance, so everyone except admin saw the whole screen swap to "Checking your attendance…" and back -- it looked like a reload. The same person re-listening now keeps their data until the fresh snapshot lands (a different person still starts clean). Network blips under 4 s are ignored entirely (no toasts, no re-listen; Firestore reconnects itself); a real outage still shows No connection / Back online and re-listens. ROUND 104 (2026-11-25). Smoothness. Tab changes cross-fade (old screen stays painted under the new one fading in -- no dark frame; a data refresh landing mid-switch waits for it). Data arriving (orders, expenses, anything) no longer moves the screen: the item at the top of the view stays in place even when something is inserted above it (anchor by layout offset, tiles laid out for real for that one frame so content-visibility placeholders cannot shift it), every scroll box keeps its place (sidebar, detail pane, tables, bottom bar), the condensed top bar stays condensed with no bounce, a list that was briefly short does not ratchet you to the top, a focused field keeps focus and cursor, and a refresh waits (max ~1.2s) while a finger is on the screen / a flick is gliding. A reload (new build, push tap) lands back on the same tab and place (sessionStorage, same person, 30 min). Tapping a push with the app open focuses it instead of reloading (OneSignal click: origin/focus). Tasks / check-in / back-to-Home fade too. ROUND 103 (2026-11-25). Merge / duplicate orders (admin): a party with 2+ open orders (New..Ready to Dispatch) gets a banner on Orders and a "Possible duplicate" tag on its tiles, "Same items" in red when the lines are identical. The merge window ticks the orders to join; the OLDEST keeps its number and date, lines add up, cancelled source lines are dropped, stock never moves (a New + accepted mix must accept first), scanned cartons move to the kept order, In packing / Ready to Dispatch go back to In packing, notes are joined, the journey shows "Merged #..". One transaction re-checks booked / dispatched / stock state. "Delete this one" uses the same delete flow (deleteOrderFlow). "Not a duplicate" stops the flag. Rules unchanged. ROUND 102 (2026-11-25). The dispatch film: the order tile lifts out and grows, folds into a carton (flaps, tape, party label), a big truck drives in, the carton drops in, the shutter rolls down, the truck drives off with "On its way!". ~4s, never blocks taps; Light = small truck, Off = nothing. ROUND 101 (2026-11-25). Place and transport show on every order tile for every role (were only for stage-movers, so a manager without that permission never saw them). Order delete is findable: the fold button reads "⋯ More N", Delete is a red "🗑 Delete order"; on a booked or dispatched order admin sees it greyed and a tap explains what to undo first (the delete rules are unchanged). ROUND 100 (2026-11-25). Compact order tiles: place / transport / date on one line, value and Details on one line, a thin stage rail without its label, tighter item rows and padding. Same buttons and hooks. ROUND 99 (2026-11-25). Order tiles: items in three columns -- Item | Status (green ✔ or red short-by) | Qty, with a small header. Laptop sidebar rows tighter (20px icons). Windows: Save / Cancel stick to the bottom only when the window is really long (watchModalLength adds .is-long), flush with the bottom edge (no white strip); short windows such as Record filling show their buttons in place again. ROUND 98 (2026-11-25). Daily Work entries are cards (what / figure / who-when / Book) instead of 6-column tables that ran together on a phone; the ID card sits centred under the sheet's X; one colour per order stage everywhere (badge, strip, rail, headings, chips, Home tiles); thicker frosted bottom bar; the app's own two-tone icons replace emoji in the bottom bar, sidebar, More, top bar, Quick Actions and stage tiles (Domino = MRP printer); order tiles list items as rows with the quantity on the right; Today card deltas are small tags; Customers is a slim list that opens a party profile (stats, last order, top item, 6-month bars; money only for admin); Save/Cancel ride the bottom edge of long windows; new welcome/login screen. No rules or index change. ROUND 97 (2026-11-24). Also: carton labels can be REPRINTED (labels window has New / Reprint; a Reprint button on every printed batch in the Cartons tab; "Print this label again" on a scanned box) -- a reprint uses no new number, is logged as kind:reprint and is not counted as new labels; Scan a carton / Carton labels left the Stock tab (they live in the Cartons tab). Round 97 main: Owner picked 1, 2, 6, 7, 8, 9: (1) the stage rail on order tiles is bigger, ticks in done steps, a filled line and a pulsing current dot; (2) an Order journey (who did what, when) inside Details and the two-pane detail -- acceptedAt/By, rejectedAt/By, readyAt/By, dispatchedBy are recorded from now on, only on admin/manager writes so the rules are unchanged; (6) party avatars are coloured coins with two initials; (7) a truck drives across the screen on dispatch; (8) empty screens get a floating picture; (9) search marks what was typed in Customers, stock lists and the Cartons tab. ROUND 96b (2026-11-24). (1) Shine in every theme, in its own colours (Green green-gold, Indigo blue, Sand amber, Maroon rose, dark versions silver): drifting light, top-bar sweep, glints on Today/count tiles and big buttons, glowing Quick Action icons, light over the greeting with dust, urgent-bell ring, login logo, and the save burst -- transform/opacity only. Light keeps only the top-bar sweep and a small burst. (2) Several loose boxes per item: pieces already in loose boxes are counted, the tick list offers only what is left, the header says Loose box no. N, the loose column shows pieces boxed/left. ROUND 96 (2026-11-24). "Loose wle me Carton Scanner me Multiple Items aa skte h na ... Sometimes Bade cartons bna diye jaate h loose items ke": a LOOSE box label can now carry any number of items, each with its own pieces (carton.items[] {key,label,pcs}; itemKey = the first, itemLabel = all of them, pcs = the total, so older screens still read it). The cartons window shows a tick list with pieces when Loose box is chosen, pre-ticked with the items whose loose pieces are not yet boxed; the counter treats one mixed box as covering every item in it; lookup, Cartons tab, Excel and goods-return scanning read every item in the box. Full cartons unchanged; old boxes unchanged; no rules or index change. PREVIOUSLY, ROUND 95 (2026-11-24). BEAUTY ROUND, owner's choices: Black + Gold, Full animations with a switch, everyone may pick it, polish every theme. (1) Carton scanner: the camera is the big primary button, typing (and a scanner gun) the small row under it. (2) Every theme: Inter font, a stage-colour strip on every order tile, a sliding pill under the chosen bottom-bar tab, a tap ripple, empty screens on a plate, a soft press on buttons, the username on the profile card readable. (3) New theme family "lux": Royal Black & Gold (dark) and Ivory & Gold (light) -- serif gold-foil headings, drifting gold light behind the page, black lacquer top bar with a sweeping light, gold hairline glass cards, a glint across the figures and tiles, gold foil buttons, glowing gold nav pill with a hop, gold edge windows, gold dust on the greeting, a gold burst on every saved entry, a light across the login logo, a heartbeat on the stock bell. (4) Profile > Preferences > Animations: Full / Light / Off (this device; "reduce motion" phones start at Light); looping effects pause when the app is in the background. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 94 (2026-11-24). DESIGN ROUND, owner picked 1,2,3,4,5,6,8,9,11,12: (1) Clients on a phone are one compact row each; (2) Today labels 11px; (3) small buttons 40px tall on a phone; (4) one date format -- "24 Nov 2026", "24 Nov", "24 Nov 03:21 PM" (fmtDayMonth); (5) quantities in words -- "1 case + 4 pc" instead of "1c 4pc", "Stock after:" instead of "Updated Qty:"; (6) ONE stock bell in the top bar instead of up to three, opening one panel; (8) Daily Work jump chips with what is still to book; (9) the order window shows the picked item's free Ready stock and what is left after this order; (11) Profile > Bottom bar: pick the four tabs beside Home (this device); (12) from 1100px wide the Orders screen is two panes -- list and the chosen order in full. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 93 (2026-11-24). "client search krne ke baad us client ke ya kisi ke bhi ... kaam nhi krte": a search redraws only the list, and the ⋯ (more actions) buttons on the redrawn cards/rows were never wired -- that only happened on a full render. Every search box (Clients; Stock raw/filled/ready) now re-wires them, and re-labels the phone's stacked rows. ALSO: Users A to Z; Clients A to Z with parties added today on top for that day (byNameAZ). firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 92 (2026-11-24). Owner's list, checked on phone, tablet and laptop. (1) Today numbers were shrunk as if every figure were nine characters long; the size now follows each figure's own length (--nchars, markNumberLengths). (2) Order Edit stays until the order is dispatched -- a booked order too: the window says so, and saving un-books it with a message (book it again after changing the bill). (3) Users on a phone: one horizontal row per person. (4) Order tiles inside a Home stage window were three-across in a 520px window; one full-width tile per row now. (5) Editing an order line: the boxes and buttons ran off a phone and hid Save; boxes with names on one row, buttons under. An order line typed but not saved is asked about on Save changes, and Cancel/✕/Back with unsaved changes asks before closing. (6) Daily Work rows: buttons sit at the end of the last line instead of a line of their own. (7) Orders show MRP (discount %) → final value (orderValueHtml). (8) Home: Retail and Samples are one icon that opens a two-choice window; admin gets a Carton scan icon. A Cartons tab (admin only, under More): scan, new labels, every scanned box with search, labels printed, Excel export (SheetJS from the CDN, CSV if it cannot load). (9) Carton lookup shows party, transport, the box and every item -- no money. (10) Mark Ready to Dispatch always opens the Cartons & loose boxes window first (Skip or Done); a label can be scanned as a full carton or a loose box; the dispatch window fills Total cases from the boxes scanned. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 91 (2026-11-24). "Jo reh gya vo b kr do" -- the four things Round 90 left open. (1) PHONE TABLES: every cell allowed a break after any character, so 5-6 column tables were squeezed until names, headers, amounts and times broke mid-word ("Moham|mad", "03:4|7"), and some tables still hung past their card. Words are now never broken; a table that does not fit its card on a phone becomes stacked rows (first cell on top, the rest labelled with their column name, buttons at the end) -- fitTablesIn(); a table that fits stays a table, so laptop/tablet are unchanged. Big figures shrink to their tile instead of breaking; the bottom bar shares its width (at 360px with the largest text "Home" sat half off the left edge); the screen name under OMS stays on one line. (2) HINDI/URDU: ~130 headings, buttons and lines were written straight into the page, not through t(). translateTextNodesIn() checks every piece of text that lands on the page against the dictionary (typed content and chat are never touched), lines with a number or name inside use templates (I18N_PATTERNS), 112 new entries per language, Permission Manager and notification settings included; month/day names follow the language (uiDateLocale; the PDF stays English, its font has no Hindi/Urdu). (3) Ready to Dispatch, its undo and Undo Dispatch write only the fields they change (saveOrderStageFields) -- a field another device had just written is no longer wiped on a slow connection. (4) Short stock counts products, not rows (one item short in Filled and Ready was "2"); and a part fill/pack no longer closes the stock task while the item is still short. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 90 (2026-11-24). THE FULL TEST PASS -- "Complete har Nazarye se testing krlo ab. Ik point b nahi chorna h." No new feature; every fix below was found by a test. ORDERS: (1) the Round 89 booked lock also blocked Undo Ready to Dispatch, Undo Dispatch and carton scanning on a booked order, and orders are usually booked before they are packed -- the lock now covers only Edit, Delete and Undo Ready; (2) a sales phone tried to write the automatic status change it is not allowed to write (canWriteOrderStatus; a permitted device finishes it); (3) an LR number typed in the dispatch window without a photo was thrown away; (4) an order edit window left open while another device deleted, dispatched or changed the same order used to bring it back / pull it back to In packing / leave the reserved stock different from the order -- it is refused now and the freshest copy is the one saved; (5) the packing entry advanced the order before the tasks, leaving its packaging step "pending". ENTRIES: (6) editing or deleting a filling/packing/purchase entry could push oil or Filled stock below zero (stockShortfallSince) -- refused with the reason; (7) a rejected date in the edit window left the stock reverted on that device and the stock log switched off until reload; (8) an empty quantity box saved as 0 (edit window and Adjust); (9) changing the pieces of a filling entry did not change the oil used; (10) fractions of a piece are refused in bulk edit, Adjust, retail and order lines; (11) bulk edit with nothing changed wrote zero-quantity log rows and rounded the oil; (12) the same stale-window check for entries. ALSO: a product whose name differs only by capitals/spaces is a duplicate; Domino has a typo ceiling; a tap on a window that is closing no longer saves twice; attendance cannot be marked for a future day or a day this device has not loaded; admin loads attendance back to the oldest salary month it can still pay, staff at least 7 weeks; Daily Work ignores a future date. BARCODES: label bars are exactly 2 printer dots wide at 203 dpi; the camera reader runs its own frame loop (the library helper never decoded a frame) at full HD; closing any window releases the camera; admin can free a label for reuse. LOOK: typed text in fields was unreadable in the dark themes (no text colour was ever set), a white month box in dark themes, the sticky date heading sat 14px low, the maroon alert colours, Urdu numbers, and the Domino table is 3 columns instead of 6 on a phone. firestore.rules and firestore.indexes.json UNCHANGED since Round 89. PREVIOUSLY, ROUND 89 (2026-11-23). UNDO UNTIL BOOKED, CARTON BARCODES, GOODS RETURN, STOCK COUNT, SMALLER DOWNLOADS. (1) "Har Ek Action ko Undoable rkho jb tk vo Daily me ja k book nahi hojata": own entries can be taken back from Home until booked (was 5 minutes), a manager can undo his own entries, a salary marked paid can be unmarked, a Domino entry can be taken back the same day, a sales order can be deleted by its creator while it is still only an order; and the other way round, a booked order/attendance day/return/count can no longer be unwound until the booking is undone (BOOKED_LOCK_MSG). (2) Carton barcodes: admin prints Code 128 labels, 2 x 1.5 in, one per page, numbers reserved by a transaction so none repeats; admin/manager/packing scan cartons onto an order at Ready to Dispatch (scanner gun, typing or camera -- BarcodeDetector, else ZXing from the CDN), a carton already on another order is refused; admin scans any carton and gets the whole bill. (3) Goods return against an order (or without one): good pieces back to Ready stock, damaged recorded, credit value after party discount, cartons can be scanned in, undo until booked, in Daily Work. (4) Stock count: count any pool, the DIFFERENCE is applied so entries made during the count survive; staff counts go to admin for approval; undo until booked; in Daily Work. (5) Downloads: chat 60 days (screen and download now the same; was 7 shown, all downloaded), retail/samples 60 days (was 180), a staff phone\'s own attendance from the 1st of last month (was all history; admin keeps >= 60 days for weekly payroll). The chat and staff-attendance windows need firestore.indexes.json and fall back to the old queries until it is deployed. firestore.rules CHANGED. PREVIOUSLY, ROUND 88 (2026-11-23). TABLET, KEYBOARD, USAGE. (1) "Tablet pr jb b m kholta hu to beech me phone bana ajata h": the decorative phone mock was dropped only at <=520px wide or <=760px tall and the laptop layout starts at 900px, so every tablet in portrait (521-899px wide, taller than 760) drew a 412px phone in the middle. Below 900px the app is now always full-bleed. And the nav/layout decision now comes from the same media query the CSS uses (isDesktopLayout), plus orientationchange/late rechecks, because on some Android tablets innerWidth lags a rotation -- that left the phone nav inside the laptop layout until the next rotation. (2) "search krte hn to keyboard k niche ghus jata hai": the viewport asks Android to shrink the page for the keyboard (interactive-widget=resizes-content); for browsers that still overlay (iPhone) --kb takes the covered height off the app; the bottom bar steps aside while typing; and a focused field is scrolled to the top of what is visible so the suggestion list under it fits. (3) Usage: a return to the app re-made all ~30 listeners every time (each billed at least one read); now only after 2+ minutes in the background. Domino is downloaded only by posts that can open or record it. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 87 (2026-10-21). FIREBASE COST. Owner: "4-5 users me bhi Firebase m payment mang rha h ... koi b chiz be wja to nhi h". The payment prompt itself is the Blaze plan that Cloud Functions require (seven callables: create/delete user, reset password, force logout, clear notifications, clear lockout, reset data) -- not usage. Two real wastes fixed: (1) the heartbeat wrote every MINUTE even with the app in the background or a tab left open overnight (~1,440 writes a day per device, each read again by every admin device); it now beats every 5 minutes and only while the app is on screen, once immediately on coming back, and the online window is 10 minutes; (2) Domino loaded the latest 500 entries on every phone on every cold open; it now loads from the 1st of last month (cap 500 kept), and the monthly report says plainly when an older month is partial. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 86 (2026-10-20). Owner: "employees k home page pe details nahi do. Sirf Tab me dedo. jese admin ko h." The My salary card is gone from an employee's Home; their pay is on their own Salary tab only (beside Attendance), the same as admin's is on his. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 85 (2026-10-20). THE SALARY PORTAL -- the owner's confirmed plan, plus all five of the suggestions. Round 84 removed the running-cycle table from admin; the owner meant RENAME it, so it is back as "To be paid as of now", net of the advance it would cut. Admin: four figures (to pay now, to be paid as of now, advance to recover, paid this month), the owed table, the running table, advances as a dated running ledger per person, Not on payroll, and a month-by-month payment history -- and every name opens that person's sheet (khata). Employees: their own Salary tab beside Attendance, which is the SAME sheet for themselves -- figures, days of leave month by month, advances, payments -- and their device holds no one else's salary (Round 82 rules). The five suggestions: (1) a most-to-cut-per-salary on each advance, which needs EVERY ADVANCE TO KNOW ITS OWN RECOVERY -- payments now store advanceCuts {advanceId: amount}; older ones are allocated oldest-first, the way they were taken; (2) paid leave per month, monthly cycles only, in halves, paid as days worked; (3) a working day already past with NO mark is counted, listed, and warned about before Mark paid -- it is not leave and is not paid; (4) salary payments and advances are entries in Daily Work, bookable, counted, in Book all and in the backlog, and a booked advance cannot be edited until unbooked; (5) a printable salary slip per payment. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 84 (2026-10-20). HALF DAY, and the admin's Salary tab no longer shows "Earned so far". Owner: "Admin ko Earned so far, this cycle ye q dikh rha h ye to Employee ko dikhna chahiye na" -- the running cycle's figure is the employee's own number and stays on their card; the admin's middle figure is now the advance still to recover. And "Half day attendence ka b option do. Salary m b": a third mark, type 'halfday', stored on the same one-record-per-person-per-day document as present and absent, so every rule about a mark (one per day, final once made, admin-only to change) applies to it unchanged. Two questions, answered once: attendanceIsWorking (a half day opens the app, allows entries, counts as present today) and attendanceDayValue (present 1, half day 0.5). Eleven places asked `type === 'present'`; each would have treated a half day as an ABSENCE -- locked the person out, put it on the monthly summary's absent list and paid nothing. Salary: a half day is 0.5 of a day for both bases; the monthly summary shows 4.5 present and lists the half days on their own line. Marked by admin or by whoever holds "mark others" (the team card has a third button); never self-marked. firestore.rules UNCHANGED -- the attendance rules never constrained the type. PREVIOUSLY, ROUND 83 (2026-10-20). SALARY ADVANCES, and the new-user role default. Owner: "Kisi b Employee ko Advance dene ka b Option rkho. (Date editable)", with his two answers: cut in FULL from the next salary marked paid (the rest from the one after if that salary is smaller), and shown to the employee in their own card. The ledger is two sums, never a stored balance: given = the salaryAdvances documents, recovered = advanceDeducted on the payrollRuns records; nothing holds a running figure two devices could overwrite. The cut is decided at the moment of Mark paid, min(outstanding, that salary), and recorded beside the gross as advanceDeducted and netPaid; every screen shows the same cut BEFORE that by allocating the outstanding to owed cycles oldest first. The date (and amount and note) is editable only while none of that advance has been cut yet -- cuts are taken oldest-first, so "untouched" is exact, and changing an advance that has already come out of a paid salary would rewrite money already handed over. salaryAdvances in firestore.rules: admin writes, the person it is about may read. ALSO: the Add user form selected NOTHING in its Role list, and ROLES is admin-first, so every new person started out as an Admin -- one careless Create made them one. It starts on a placeholder now, and both the create and edit paths refuse a missing or unknown role (the edit path used to save the Round 28 placeholder as an empty role). PREVIOUSLY, ROUND 82 (2026-10-20). THE SALARY TAB, and two fixes to the payroll form. Owner: "Salary ka Tab bana do ... Kiska kya amount ho gya or kitna dena h. Also Employees ki Unka Kitna payment h aj ki Date me" -- plus "Not on Payroll pr click kre to aage q Puch rha h salary" and "Admins ko Not on Payroll Hi rkho. Owner ke devices hn vo saare." ADMIN gets a Salary tab (forced in beside Attendance, and deliberately NOT in the Permission Manager checklist, so the company's pay can never be handed to another post): To pay now (closed cycles not marked paid -- the same rows as the Home alert, drawn by ONE function now), Earned so far this cycle, Not on payroll with a Set salary button, and Recently paid. "So far" is not a new formula: it is payrollLineFor over the whole running cycle, so future working days sit in a fixed salary's divisor exactly as they will at the end and the figure never jumps when the cycle closes; the current weekly cycle starts the day AFTER the last closed one, so on a Saturday nothing is counted twice. EVERYONE ELSE gets a My salary card on Home, and firestore.rules lets them read their OWN payrollSettings and payrollRuns documents (resource.data.username == request.auth.uid -- the form a where('username','==',me) query can be proven against) and nobody else's: their device never receives another salary. Writing stays admin's. THE FORM: "Not on payroll" now hides the basis and the amount; the Admin role replaces the whole block with one sentence, live as the Role select changes, and the reader and the writer both force an admin to none; and a cycle with no amount is REFUSED instead of silently saving as "not on payroll" -- the old behaviour made an employee vanish from the Salary screen with no message. firestore.rules: two read rules widened to own-documents-only. PREVIOUSLY, ROUND 81 (2026-10-20). DATE OF JOINING AND LEAVING, and the name tag that refused "Imran Shaikh". The owner: "back date me koi naya employee ki attendance b mang rha h". Measured first: the app had no idea WHEN anybody worked here, so every person was on every day's roster -- the Attendance screen showed a new joiner unmarked on every past day, Mark-for-someone offered him for any date, and the Monthly summary, which counts anything that is not present as ABSENT, listed fourteen absences for a man who joined on the 15th. Eleven places each wrote their own `S.users.filter(u=>u.role!=='admin')`, and the bug was the same missing condition in every one; they all ask attendanceRosterUsers(dateKey) now. joinedOn / leftOn (inclusive) live on the user doc, both optional, so every existing record is employed on every date and nothing changed by itself. A mark that already exists outside the dates is NOT deleted and NOT hidden: the Attendance screen shows it with a warning and neither the summary nor the salary counts it. markAttendanceForUser and recordPresent refuse a day outside the dates (clear stays allowed). Salary: a non-employed working day stays in a fixed salary's divisor, which is what makes a mid-cycle joiner or leaver pro rata. Past the leaving date every screen is a lock card -- the owner's choice; the Auth account itself can only be removed by Delete, and the card says so. No leaving date on your own account or on the literal "admin" account. A temporary employee's name tag is now made from the name (temp1, temp2 for a Hindi or Urdu name) instead of refusing one nobody had been told the rules for. Also: "days present" from Round 80 was never translated. firestore.rules UNCHANGED.
 /* ===================== ROUND 109 -- PROBLEM CATCHER =====================
    "vo jo problem wla jo tha usko b plan krko problem pkdne m kam aayega".
    Each device keeps its OWN list of what went wrong (localStorage, last 100,
@@ -5995,6 +6035,20 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Sound on / off": "आवाज़ चालू / बंद",
+    "New order": "नया ऑर्डर",
+    "Order accepted": "ऑर्डर मंज़ूर",
+    "In packing": "पैकिंग में",
+    "Ready to dispatch": "डिस्पैच के लिए तैयार",
+    "Dispatched": "डिस्पैच हुआ",
+    "On hold": "रुका हुआ",
+    "Rejected": "रद्द",
+    "Dispatch planned": "डिस्पैच तय",
+    "Oil came": "तेल आया",
+    "Filled": "भरा गया",
+    "Packed": "पैक हुआ",
+    "after oil is bought": "तेल आने के बाद",
+    "Today so far": "आज अब तक",
     "Which product goes on which machine": "कौन सा प्रोडक्ट किस मशीन पर",
     "Tick the machines a product can be filled on. Nothing ticked = by hand (Manual) only.": "जिस मशीन पर प्रोडक्ट भर सकता है, उस पर टिक करें। कुछ टिक नहीं = सिर्फ़ हाथ से (मैनुअल)।",
     "Manual only": "सिर्फ़ मैनुअल",
@@ -7713,6 +7767,20 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Sound on / off": "آواز چالو / بند",
+    "New order": "نیا آرڈر",
+    "Order accepted": "آرڈر منظور",
+    "In packing": "پیکنگ میں",
+    "Ready to dispatch": "ڈسپیچ کے لیے تیار",
+    "Dispatched": "ڈسپیچ ہوا",
+    "On hold": "رکا ہوا",
+    "Rejected": "رد",
+    "Dispatch planned": "ڈسپیچ طے",
+    "Oil came": "تیل آیا",
+    "Filled": "بھرا گیا",
+    "Packed": "پیک ہوا",
+    "after oil is bought": "تیل آنے کے بعد",
+    "Today so far": "آج اب تک",
     "Which product goes on which machine": "کون سا پروڈکٹ کس مشین پر",
     "Tick the machines a product can be filled on. Nothing ticked = by hand (Manual) only.": "جس مشین پر پروڈکٹ بھر سکتا ہے، اس پر ٹک کریں۔ کچھ ٹک نہیں = صرف ہاتھ سے (مینوئل)۔",
     "Manual only": "صرف مینوئل",
@@ -9945,6 +10013,10 @@ function hasLeftBy(u, dateKey){
    their own `S.users.filter(u=>u.role!=='admin')`, and the bug the owner
    reported was the same missing condition in every one of them. Adding it
    eleven times would have been the twelfth copy of the roster. */
+// ROUND 141 -- "TV screen ko attendance list m q dikha rhe ho, htao usko": a TV login is never staff -- not in attendance,
+// payroll, task assignment or any staff list.
+function isTvAccount(u){ return !!u && (u.role === 'factory_tv' || !!u.tvScreen); }
+function isStaffUser(u){ return !!u && u.role !== 'admin' && !isTvAccount(u); }
 function attendanceRosterUsers(dateKey){
   return (S.users || []).filter(u=>u && u.role !== 'admin' && !u.tvScreen && u.role !== 'factory_tv' && isEmployedOn(u, dateKey)); // ROUND 130/133 -- a TV login is not staff
 }
@@ -13258,11 +13330,25 @@ function attOldMaybeRefresh(){
   if(S.view !== 'attendance' && S.view !== 'salary') return;
   if(!attOldReady() || Date.now() - (_attOld.at || 0) > ATT_OLD_REFRESH_MS) attOldEnsure(true);
 }
+// ROUND 141 -- which set of listeners this login gets. 'tv' for a TV login (by its role / flag, on the session copy OR the live record).
+// Used by attachRoleGatedListeners AND by the rolePermissions check below: they used to ask different questions, so a TV login
+// re-attached its listeners on every permissions snapshot (owner's reads screen: TV SCREEN 12,621 reads, 346 fresh loads).
+function listenerRole(){
+  const u = S.currentUser; if(!u) return null;
+  return (u.tvScreen || u.role === 'factory_tv' || isTvUser(u)) ? 'tv' : u.role;
+}
+let _lastListenerRole = null;
 function attachRoleGatedListeners(){
   detachRoleGatedListeners();
   // ROUND 132 -- a TV login never gets the admin-only lists (payroll, salary advances, booking marks):
   // it shows none of them, and when its role says Admin the rules refuse them (TV problem report)
-  const role = S.currentUser && (S.currentUser.tvScreen || S.currentUser.role === 'factory_tv' || isTvUser(S.currentUser)) ? 'tv' : (S.currentUser && S.currentUser.role);
+  const role = listenerRole(); _lastListenerRole = role;
+  if(role && role !== 'tv'){ let was = false; try{ was = localStorage.getItem('oms:tvDevice') === '1'; }catch(e){} if(was){ tvDeviceMark(false); setTimeout(()=>attachFirestoreListeners({ relisten:true }), 0); } } // ROUND 141 -- a person signs in on what was a TV
+  if(role === 'tv'){ // ROUND 141 -- a TV starts light from now on (the first time: drop the extras right away)
+    let was = false; try{ was = localStorage.getItem('oms:tvDevice') === '1'; }catch(e){}
+    tvDeviceMark(true);
+    if(!was && !attachRoleGatedListeners._tvSwap){ attachRoleGatedListeners._tvSwap = true; setTimeout(()=>{ try{ attachFirestoreListeners({ relisten:true }); }finally{ attachRoleGatedListeners._tvSwap = false; } }, 0); }
+  }
   const DAY_MS = 24*60*60*1000;
   const now = Date.now();
   const before = fsUnsubscribers.length;
@@ -13455,6 +13541,16 @@ function attachRoleGatedListeners(){
   _roleGatedUnsubs = fsUnsubscribers.slice(before);
 }
 let _listenersUser = null; // ROUND 105 -- whose data the current listeners are filling in
+// ROUND 141 -- "Soch smj k isko reads do, be wja ki nahi". A TV shows orders, stock, the work log, the plan and who is present.
+// It never shows chat, clients, order notes, tasks, transports, notification settings or batch numbers -- so a TV device does not
+// download them. The device remembers it is a TV (the login is only known a moment after the listeners start).
+function tvDeviceMark(on){ try{ if(on) localStorage.setItem('oms:tvDevice', '1'); else localStorage.removeItem('oms:tvDevice'); }catch(e){} }
+function tvLiteListening(){
+  let dev = false; try{ dev = localStorage.getItem('oms:tvDevice') === '1'; }catch(e){}
+  if(S.currentUser) return listenerRole() === 'tv';
+  return dev;
+}
+const TV_SKIP = { orderNotes:[], customers:[], transports:[], tasks:[], stockTasks:[], notificationPrefs:{}, batchReferences:{} };
 function attachFirestoreListeners(opts){
   _fsPaused = false; // ROUND 117 -- listening again, whoever asked
   try{ _fsmBaseline = null; fsmStampActive(); _fsmBaseline = Object.assign({}, fsmSeen()); }catch(e){} // ROUND 120
@@ -13489,7 +13585,9 @@ function attachFirestoreListeners(opts){
   // ROUND 36 -- admin-only order notes, readable by everyone. Windowed to the
   // same 60 days as the orders query above: a note's `at` is its last-edited
   // time, so a note on any order still visible on screen is still in range.
-  fsBindCollection('orderNotes', db.collection('orderNotes').where('at','>=', now-60*DAY_MS).orderBy('at'), (a,b)=>a.at-b.at);
+  const _tvLite = tvLiteListening(); // ROUND 141
+  if(_tvLite){ Object.keys(TV_SKIP).forEach(k=>{ if(S[k] == null || (Array.isArray(TV_SKIP[k]) && !Array.isArray(S[k]))) S[k] = Array.isArray(TV_SKIP[k]) ? [] : {}; fsLoaded[k] = true; }); }
+  if(!_tvLite) fsBindCollection('orderNotes', db.collection('orderNotes').where('at','>=', now-60*DAY_MS).orderBy('at'), (a,b)=>a.at-b.at);
   // ROUND 56: attendance moved to attachRoleGatedListeners, where it can be
   // scoped to the signed-in person unless they are admin. See that function.
   // ROUND 13 (2026-08-31, explicit user request: "30 Days ke Expenses rkho,
@@ -13532,7 +13630,7 @@ function attachFirestoreListeners(opts){
   // why this can no longer be one plain fsBindCollection call (that single
   // unfiltered query started silently failing for every non-admin role
   // the moment Round 16 scoped chatMessages' read rule per-document).
-  attachChatMessagesListeners();
+  if(!_tvLite) attachChatMessagesListeners(); // ROUND 141 -- a TV has no chat
   // ROUND 70: retailSales / trackingViewLogs / siteVisitLogs /
   // stockMovementLog all moved into attachRoleGatedListeners. Every one of
   // them was downloaded onto all 400 shop-floor phones for screens only some
@@ -13541,9 +13639,9 @@ function attachFirestoreListeners(opts){
 
   // Small/low-churn reference + working-set collections — always loaded,
   // same as today.
-  fsBindCollection('customers', db.collection('customers'), null);
+  if(!_tvLite) fsBindCollection('customers', db.collection('customers'), null); // ROUND 141 -- the TV uses the city / transport saved on the order
   fsBindCollection('catalogItems', db.collection('catalogItems'), null, null, ()=>{ rebuildCatalogFlat(); scheduleRender(); });
-  fsBindCollection('transports', db.collection('transports'), null, d=>d.name);
+  if(!_tvLite) fsBindCollection('transports', db.collection('transports'), null, d=>d.name);
   // ROUND 70: these two were the last collections with NO bound of any kind
   // -- every task ever created, downloaded in full on every login, forever.
   // Nothing in Firestore is ever deleted (see the file-header note), so at a
@@ -13559,12 +13657,15 @@ function attachFirestoreListeners(opts){
   // need a composite index deployed by hand, and a missing one is a listener
   // that fails outright for everybody.
   const TASK_WINDOW_MS = 120*DAY_MS;
-  fsBindCollection('tasks', db.collection('tasks').where('createdAt','>=', now-TASK_WINDOW_MS), null);
+  if(!_tvLite) fsBindCollection('tasks', db.collection('tasks').where('createdAt','>=', now-TASK_WINDOW_MS), null);
   // ROUND 115 -- only OPEN stock tasks: nothing in the app looks at closed ones, and
   // 120 days of them were downloaded on every phone at every fresh start.
-  fsBindCollection('stockTasks', db.collection('stockTasks').where('status','==','open'), null, null, ()=>{ scheduleStockTaskAutoSync(); scheduleRender(); }); // ROUND 31
+  if(!_tvLite) fsBindCollection('stockTasks', db.collection('stockTasks').where('status','==','open'), null, null, ()=>{ scheduleStockTaskAutoSync(); scheduleRender(); }); // ROUND 31
   fsBindCollection('customRoles', db.collection('customRoles'), null, null, ()=>{ rebuildRolesRegistry(); scheduleRender(); });
-  fsBindCollection('users', db.collection('users'), null, null, ()=>{ rebuildRolesRegistry(); checkSessionStillValid(); scheduleRender(); });
+  fsBindCollection('users', db.collection('users'), null, null, ()=>{ rebuildRolesRegistry(); checkSessionStillValid();
+    // ROUND 141 -- the live record decides: a login moved to (or out of) the Factory TV team swaps its listeners once
+    try{ if(S.currentUser && _lastListenerRole !== null && listenerRole() !== _lastListenerRole){ const wasTv = _lastListenerRole === 'tv'; attachRoleGatedListeners(); if(wasTv !== (listenerRole() === 'tv')){ tvDeviceMark(listenerRole() === 'tv'); attachFirestoreListeners({ relisten:true }); } } }catch(e){ console.error('r141 role', e); }
+    scheduleRender(); });
 
   fsBindDoc('stock','current', data=>{
     S.rawMaterial = data.rawMaterial || {};
@@ -13588,7 +13689,7 @@ function attachFirestoreListeners(opts){
     bumpStockBaselineGen(); // ROUND 35 -- this snapshot replaced both maps; any optimistic delta from before it is gone and must not be "undone"
     scheduleStockTaskAutoSync(); // ROUND 31 -- somebody else's filling/packing landed; re-evaluate every open task
   });
-  fsBindDoc('notificationPrefs','current', data=>{ S.notificationPrefs = data || {}; });
+  if(!_tvLite) fsBindDoc('notificationPrefs','current', data=>{ S.notificationPrefs = data || {}; });
   // Round 14 (user request): admin-configurable time windows -- one for
   // self-marking attendance (Attendance section), one for general Daily
   // Work entries (Daily Work section). Both live in the same singleton
@@ -13606,7 +13707,7 @@ function attachFirestoreListeners(opts){
     // detachRoleGatedListeners tears down the expenses listeners too, and
     // churning those on every unrelated permission edit would be worse than
     // the problem it fixes.
-    const role = S.currentUser && S.currentUser.role;
+    const role = listenerRole(); // ROUND 141 -- the same question attachRoleGatedListeners asks
     if(role && _lastListenerSignature !== null
        && listenerSignature(role) !== _lastListenerSignature){
       attachRoleGatedListeners();
@@ -13617,7 +13718,7 @@ function attachFirestoreListeners(opts){
   // S.dailyRecordMarks -- see the attendanceBooks comment), yet every device
   // downloaded the whole collection on every open. No longer subscribed.
   S.dailyRecordMarks = {};
-  fsBindStaticCollection('batchReferences', obj=>{
+  if(!_tvLite) fsBindStaticCollection('batchReferences', obj=>{
     // fsSetStaticSubKey wraps a bare number as {value:number} on write —
     // unwrap it the same way on read so S.batchReferences[cat] stays a
     // plain number everywhere else in the app, unchanged from today.
@@ -22566,20 +22667,23 @@ function ppHoursLeftToday(pr){
   return Math.max(0, (pr.planShiftEnd - h - lunchLeft) / ppRestFactor(pr));
 }
 let _ppRateMemo = { key:null, val:null };
+// ROUND 141 -- "har machine / har item ki filling ka data dekhte raho, uske hisab se speed thik karte raho; koi item 7 din tak
+// nahi bhara gaya to last saved speed se chalo". Speeds are worked out per ITEM first, then per size, then overall -- for the team
+// (manual), for packing and for each machine separately -- and the admin's phone saves them (planLearned), so an item not filled
+// this week still plans at its last known speed.
 function ppAutoRates(){
   const pr = planRules();
   const key = [S.activityLog, pr.planCapDays, pr.planShiftStart, CATALOG_FLAT.length];
   if(_ppRateMemo.val && key.every((v, i)=>v === _ppRateMemo.key[i])) return _ppRateMemo.val;
-  const since = Date.now() - pr.planCapDays * 864e5, out = {};
-  ['filling','packaging'].forEach(kind=>{
-    const byDay = {};
-    (S.activityLog || []).forEach(e=>{
-      if(!e || e.kind !== kind || !(Number(e.qty) > 0) || !(Number(e.at) >= since)) return;
-      if(kind === 'filling' && normFillMethod(e.method).startsWith('m:')) return; // ROUND 139 -- machines have their own speed
-      (byDay[localDateKey(e.at)] = byDay[localDateKey(e.at)] || []).push(e);
-    });
-    const q = {}, h = {}; let Q = 0, Hs = 0;
-    Object.entries(byDay).forEach(([dk, list])=>{
+  const since = Date.now() - pr.planCapDays * 864e5, tracks = {};
+  (S.activityLog || []).forEach(e=>{
+    if(!e || (e.kind !== 'filling' && e.kind !== 'packaging') || !(Number(e.qty) > 0) || !(Number(e.at) >= since)) return;
+    const tk = e.kind === 'packaging' ? 'pack' : (normFillMethod(e.method).startsWith('m:') ? normFillMethod(e.method) : 'fill');
+    const dk = localDateKey(e.at); const T = tracks[tk] = tracks[tk] || {}; (T[dk] = T[dk] || []).push(e);
+  });
+  const calc = byDay=>{
+    const qi = {}, hi = {}, qs = {}, hs = {}; let Q = 0, Hs = 0;
+    Object.entries(byDay || {}).forEach(([dk, list])=>{
       list.sort((a,b)=>a.at - b.at);
       let prev = ppAt(dk, pr.planShiftStart);
       list.forEach(e=>{
@@ -22587,24 +22691,62 @@ function ppAutoRates(){
         let dur = (e.at - prev) / 3600e3; prev = Math.max(prev, e.at);
         dur = Math.min(3, Math.max(5 / 60, dur)); // a gap over 3 h is a break / idle time, not work
         const k = ppSizeKey(it), n = Number(e.qty);
-        q[k] = (q[k] || 0) + n; h[k] = (h[k] || 0) + dur; Q += n; Hs += dur;
+        qi[e.key] = (qi[e.key] || 0) + n; hi[e.key] = (hi[e.key] || 0) + dur;
+        qs[k] = (qs[k] || 0) + n; hs[k] = (hs[k] || 0) + dur; Q += n; Hs += dur;
       });
     });
-    const bySize = {}; Object.keys(q).forEach(k=>{ if(h[k] >= 0.5) bySize[k] = Math.round(q[k] / h[k]); });
-    out[kind] = { bySize, all: Hs >= 1 ? Math.round(Q / Hs) : null, hours: Hs };
-  });
+    const byItem = {}, bySize = {};
+    Object.keys(qi).forEach(k=>{ if(hi[k] >= 0.5) byItem[k] = Math.round(qi[k] / hi[k]); });
+    Object.keys(qs).forEach(k=>{ if(hs[k] >= 0.5) bySize[k] = Math.round(qs[k] / hs[k]); });
+    return { byItem, bySize, all: Hs >= 1 ? Math.round(Q / Hs) : null, hours: Hs };
+  };
+  const out = { filling: calc(tracks.fill), packaging: calc(tracks.pack), mach:{} };
+  Object.keys(tracks).filter(k=>k.startsWith('m:')).forEach(k=>{ out.mach[k.slice(2)] = calc(tracks[k]); });
   _ppRateMemo = { key, val:out };
   return out;
 }
-// pieces an hour for an item: the admin's number for its size, else the size's own speed, else the team's overall speed
+function ppLearned(){ const l = (S.attendanceSettings || {}).planLearned; return (l && typeof l === 'object') ? l : {}; }
+// pieces an hour: the admin's number for the size > this week's speed for the item > its saved speed > the size this week > saved > overall
 function ppRateFor(lane, it, pr, auto){
   pr = pr || planRules(); auto = auto || ppAutoRates();
   const k = ppSizeKey(it), man = (pr.planRates[k] || {})[lane === 'fill' ? 'f' : 'p'] || 0;
   if(man > 0) return { rate:man, src:'admin' };
-  const a = auto[lane === 'fill' ? 'filling' : 'packaging'];
+  const a = auto[lane === 'fill' ? 'filling' : 'packaging'], L = ppLearned()[lane] || {};
+  if(a.byItem[it.key]) return { rate:a.byItem[it.key], src:'item' };
+  if((L.i || {})[it.key] > 0) return { rate:L.i[it.key], src:'saved' };
   if(a.bySize[k]) return { rate:a.bySize[k], src:'size' };
+  if((L.s || {})[k] > 0) return { rate:L.s[k], src:'saved' };
   if(a.all) return { rate:a.all, src:'all' };
+  if(L.a > 0) return { rate:L.a, src:'saved' };
   return { rate:null, src:'none' };
+}
+// a machine's pieces an hour for an item: the admin's "a day" number > what the machine did this week > its saved speed
+function machineRateFor(m, it, dayHours, auto){
+  if(!m || !it || !machineCanFill(m, it)) return 0;
+  const k = ppSizeKey(it); dayHours = dayHours || ppWorkHours();
+  if(m.perDay[k] > 0) return m.perDay[k] / dayHours;
+  auto = auto || ppAutoRates();
+  const a = auto.mach[m.id] || { byItem:{}, bySize:{} }, L = ((ppLearned().m || {})[m.id]) || {};
+  return a.byItem[it.key] || (L.i || {})[it.key] || a.bySize[k] || (L.s || {})[k] || 0;
+}
+// admin's phone: keep the learned speeds (only when something really changed, at most every 6 hours)
+function syncPlanLearned(){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !fsLoaded.activityLog) return false;
+  const a = ppAutoRates(), old = ppLearned(), nu = JSON.parse(JSON.stringify(old || {}));
+  const put = (dst, src)=>{ let ch = false; Object.entries(src || {}).forEach(([k, v])=>{ if(!(v > 0)) return; const o = Number(dst[k]) || 0; if(!o || Math.abs(o - v) / o > 0.05){ dst[k] = v; ch = true; } }); return ch; };
+  let ch = false;
+  [['fill', a.filling], ['pack', a.packaging]].forEach(([ln, tr])=>{ const d = nu[ln] = nu[ln] || {}; d.i = d.i || {}; d.s = d.s || {}; ch = put(d.i, tr.byItem) || ch; ch = put(d.s, tr.bySize) || ch; if(tr.all && (!d.a || Math.abs(d.a - tr.all) / d.a > 0.05)){ d.a = tr.all; ch = true; } });
+  nu.m = nu.m || {};
+  Object.entries(a.mach).forEach(([id, tr])=>{ const d = nu.m[id] = nu.m[id] || {}; d.i = d.i || {}; d.s = d.s || {}; ch = put(d.i, tr.byItem) || ch; ch = put(d.s, tr.bySize) || ch; });
+  if(!ch) return false;
+  if(old.at && Date.now() - old.at < 6 * 3600e3 && !ppLearnedHasNew(old, nu)) return false;
+  nu.at = Date.now();
+  saveMachineSettings({ planLearned: nu });
+  return true;
+}
+function ppLearnedHasNew(old, nu){ // a size / item / machine never seen before is saved straight away
+  const keys = o=>{ const r = []; ['fill','pack'].forEach(l=>{ ['i','s'].forEach(x=>Object.keys(((o || {})[l] || {})[x] || {}).forEach(k=>r.push(l + x + k))); }); Object.entries((o || {}).m || {}).forEach(([id, d])=>['i','s'].forEach(x=>Object.keys((d || {})[x] || {}).forEach(k=>r.push('m' + id + x + k)))); return new Set(r); };
+  const a = keys(old), b = keys(nu); for(const k of b) if(!a.has(k)) return true; return false;
 }
 function ppClock(ms){ return fmtAmPm(new Date(ms), true); }
 function ppHrs(h){ return h >= 10 ? Math.round(h) + ' ' + t('h') : (Math.round(h * 10) / 10) + ' ' + t('h'); }
@@ -22669,7 +22811,7 @@ function buildProductionPlan(forDay){
   // ROUND 139 -- machines: each size a machine can fill goes to the machine first (as much as its hours allow), the rest to the team.
   // "Ek time par ek hi machine": then all machines share one set of hours.
   const MC = machineCfg();
-  const mRate = (m, key)=>{ const it = findItem(key); if(!it || !machineCanFill(m, it)) return 0; const k = ppSizeKey(it); return m.perDay[k] > 0 ? m.perDay[k] / dayHours : 0; }; // ROUND 140 -- product + size
+  const mRate = (m, key)=>machineRateFor(m, findItem(key), dayHours, auto); // ROUND 140 product + size; ROUND 141 -- learned from the machine's own entries too
   const mLeft = {}; const mHours = id=>{ const mm = MC.list.find(z=>z.id === id); const k = mm && mm.shared ? '_one' : id; return mLeft[k] = mLeft[k] || Array.from({ length:H }, (x, i)=>i === 0 ? h0 : dayHours); };
   const takeFill = (qty, from, key)=>{
     const ms = MC.list.filter(m=>mRate(m, key) > 0).sort((a,b)=>mRate(b, key) - mRate(a, key));
@@ -22683,9 +22825,23 @@ function buildProductionPlan(forDay){
     if(qty > 0) parts.push([H, qty, 'manual']);
     return parts;
   };
+  // ROUND 141 -- filling on the first day cannot use oil the tank does not have; what waits for oil starts the next working day
+  const oilLeft = {}; Object.keys(S.rawMaterial || {}).forEach(c=>{ oilLeft[c] = Math.max(0, Number(S.rawMaterial[c]) || 0); });
   units.forEach(u=>{
     let lastFill = 0; u.readyIdx = 0;
-    if(u.fill > 0) takeFill(u.fill, 0, u.key).forEach(([d, c, via])=>{ lanes.fill[d].push({ u, qty:c, via }); lastFill = Math.max(lastFill, d); });
+    if(u.fill > 0){
+      const it = findItem(u.key), ml = it ? Number(it.ml) || 0 : 0, cat = it && it.rawCat;
+      const parts = [];
+      if(cat && ml > 0 && cat in oilLeft){
+        const can0 = Math.min(u.fill, Math.floor(oilLeft[cat] / ml));
+        const p0 = can0 > 0 ? takeFill(can0, 0, u.key) : [];
+        // pieces that landed beyond day 0 for lack of time still need oil, but by then it can be bought
+        p0.forEach(pt=>{ if(pt[0] === 0) oilLeft[cat] -= pt[1] * ml; parts.push(pt); });
+        const rest = u.fill - can0;
+        if(rest > 0){ u.oilWait = true; takeFill(rest, Math.min(1, H - 1), u.key).forEach(pt=>parts.push(pt.concat(['oil']))); }
+      } else takeFill(u.fill, 0, u.key).forEach(pt=>parts.push(pt));
+      parts.forEach(([d, c, via, why])=>{ lanes.fill[d].push({ u, qty:c, via, oilWait: why === 'oil' }); lastFill = Math.max(lastFill, d); });
+    }
     if(u.packNow > 0) take('pack', u.packNow, 0, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c }); u.readyIdx = Math.max(u.readyIdx, d); });
     if(u.fill > 0 && !u.fillOnly) take('pack', u.fill, lastFill, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c, afterFill:true }); u.readyIdx = Math.max(u.readyIdx, d); });
   });
@@ -22700,6 +22856,7 @@ function buildProductionPlan(forDay){
       const mm = via ? MC.list.find(z=>'m:' + z.id === via) : null; // ROUND 139 -- a machine line takes the machine's time
       r.hours = (r.hours || 0) + x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)); // ROUND 138
       if(x.afterFill) r.afterFill += x.qty;
+      if(x.oilWait) r.oilWait = true; // ROUND 141
       if(x.u.pending) r.pending = true;
       if(x.u.low) r.low = true;
       const o = x.u.o;
@@ -22715,25 +22872,40 @@ function buildProductionPlan(forDay){
   const days = [{ fill: group(lanes.fill[0], 'fill'), pack: group(lanes.pack[0], 'pack') }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill'), pack: group(later('pack'), 'pack') }];
   // ROUND 138 -- "hourly calculate krna": a time slot for each line of the first two days (the break sits at 1 pm, or mid-shift)
   const brkAt = PR.planLunchAt, brkH = PR.planBreakMin / 60, restK = ppRestFactor(PR); // ROUND 139 -- the admin's lunch time; rest minutes stretch each slot
-  const slotDay = (list, dk, isToday)=>{
+  const slotDay = (list, dk, isToday, readyAt)=>{
     const nowH = (()=>{ const n = new Date(); return n.getHours() + n.getMinutes() / 60; })();
     const tracks = {}; // ROUND 139 -- the team and the machine(s) each keep their own clock
-    list.forEach(r=>{
-      if(!(r.hours > 0)) return;
+    const place = (r, minH)=>{
       const tk = r.via ? ((MC.list.find(z=>'m:' + z.id === r.via) || {}).shared ? '_m' : r.via) : '_team';
       let T = tracks[tk];
       if(!T){ let cur = isToday ? Math.max(PR.planShiftStart, nowH) : PR.planShiftStart, brk = cur >= brkAt + brkH; if(!brk && cur > brkAt){ cur = brkAt + brkH; brk = true; } T = tracks[tk] = { cur, brk }; }
+      if(minH != null && minH > T.cur){ T.cur = minH; if(!T.brk && T.cur >= brkAt){ T.cur = Math.max(T.cur, brkAt + brkH); T.brk = true; } }
       const from = T.cur; let need = r.hours * restK, end = T.cur;
       if(!T.brk && end + need > brkAt){ need -= Math.max(0, brkAt - end); end = brkAt + brkH; T.brk = true; }
       end += need; T.cur = end;
       r.slot = { from: ppAt(dk, from), to: ppAt(dk, end) };
-    });
+    };
+    // ROUND 141 -- packing that needs today's filling waits for it; meanwhile the packers do what is already filled
+    const waiting = [];
+    list.forEach(r=>{ if(!(r.hours > 0)) return; const rh = readyAt && r.afterFill > 0 ? readyAt[r.key] : null; if(rh != null) waiting.push([r, rh]); else place(r); });
+    waiting.sort((a,b)=>a[1] - b[1]).forEach(([r, rh])=>place(r, rh));
   };
-  ['fill','pack'].forEach(l=>{ slotDay(days[0][l], day0, day0 === todayKey); slotDay(days[1][l], day1, false); });
+  ['fill','pack'].forEach(l=>{
+    [0, 1].forEach(i=>{
+      const dk = i === 0 ? day0 : day1, isT = i === 0 && day0 === todayKey;
+      let readyAt = null;
+      if(l === 'pack'){ readyAt = {}; days[i].fill.forEach(r=>{ if(r.slot){ const end = (r.slot.to - ppAt(dk, 0)) / 3600e3; readyAt[r.key] = Math.max(readyAt[r.key] || 0, end); } }); }
+      slotDay(days[i][l], dk, isT, readyAt);
+    });
+  });
+  // the lists read in time order (what to start first, on top)
+  [0, 1].forEach(i=>['fill','pack'].forEach(l=>days[i][l].sort((a,b)=>((a.slot ? a.slot.from : 9e15) - (b.slot ? b.slot.from : 9e15)) || (a.prio - b.prio))));
   // oil: what the filling in this plan needs, against what is in the tanks
   const oil = {};
   lanes.fill.forEach((list, di)=>{ const d = Math.min(di, 2); list.forEach(x=>{ if(x.u.hidden) return; const it = findItem(x.u.key); if(!it || !it.rawCat) return; const o = oil[it.rawCat] = oil[it.rawCat] || { cat:it.rawCat, need:[0,0,0], have: Number(S.rawMaterial[it.rawCat]) || 0 }; o.need[d] += x.qty * (Number(it.ml) || 0); }); });
-  const oilRows = Object.values(oil).map(o=>{ const total = o.need[0] + o.need[1] + o.need[2]; const have = Math.max(0, o.have); return Object.assign(o, { total, shortAll: Math.max(0, total - have), shortDay0: Math.max(0, o.need[0] - have) }); })
+  // ROUND 141 -- order work waiting for oil is oil needed NOW (today's filling was cut to what the tank holds)
+  const oilWaitMl = {}; units.forEach(u=>{ if(!u.oilWait || u.hidden || !(u.prio <= 3)) return; const it = findItem(u.key); if(!it || !it.rawCat) return; const sentToday = lanes.fill[0].filter(x=>x.u === u).reduce((a,x)=>a + x.qty, 0); oilWaitMl[it.rawCat] = (oilWaitMl[it.rawCat] || 0) + Math.max(0, u.fill - sentToday) * (Number(it.ml) || 0); });
+  const oilRows = Object.values(oil).map(o=>{ const total = o.need[0] + o.need[1] + o.need[2]; const have = Math.max(0, o.have); return Object.assign(o, { total, shortAll: Math.max(0, total - have), shortDay0: Math.max(0, o.need[0] - have) + Math.max(0, Math.min(oilWaitMl[o.cat] || 0, total - have)) }); })
     .sort((a,b)=>(b.shortDay0 - a.shortDay0) || (b.shortAll - a.shortAll) || a.cat.localeCompare(b.cat));
   const sum = list=>list.reduce((s,r)=>s + r.qty, 0);
   // ROUND 130 -- the working days of the plan, and when each order's goods are ready (= the day it can go out)
@@ -22762,6 +22934,7 @@ function ppQtyHtml(r){
 function ppTagsHtml(r, lane){
   const tags = [];
   if(r.via) tags.push(['mach', '⚙ ' + fillMethodLabel(r.via)]); // ROUND 139
+  if(r.oilWait && lane === 'fill') tags.push(['late', t('after oil is bought')]); // ROUND 141
   if(r.late) tags.push(['late', t('Late')]);
   else if(r.prio === 1 || r.prio === 2) tags.push([r.prio === 1 ? 'now' : 'next', t('Dispatch') + ' ' + (r.dispatchOn ? dispatchPlanDayLabel(r.dispatchOn) : '')]);
   else if(r.prio === 3) tags.push(['order', t('Order')]);
@@ -22807,6 +22980,7 @@ function renderProductionPlan(){
     <h2>${oi('factory')} ${esc(t('Production plan'))}</h2>
     <p class="desc">${esc(t(boss ? 'What to fill and pack first, so planned orders leave on time.' : (lanes[0] === 'fill' ? 'What to fill first, in this order.' : 'What to pack first, in this order.')))}</p>
     <div class="prp-cap">${oi('clock')}<span>${esc(ppCapText(plan, lanes))}</span></div>
+    ${(()=>{ const f = tvTodaySum('filling'), pk = tvTodaySum('packaging'); return (f || pk) ? `<div class="prp-cap prp-done">${oi('check')}<span>${esc(t('Today so far'))}: ${lanes.includes('fill') ? `${esc(t('filled'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}${lanes.length === 2 ? ' · ' : ''}${lanes.includes('pack') ? `${esc(t('packed'))} <b>${pk.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}</span></div>` : ''; })() /* ROUND 141 */}
     <div class="prp-actions">
       <button type="button" class="btn btn-outline btn-sm" id="ppShare">${oi('send')} ${esc(t('Send on WhatsApp'))}</button>
       ${role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" id="ppTv">${oi('chart')} ${esc(t('TV screen'))}</button>` : ''}
@@ -22891,7 +23065,7 @@ function machinesCardHtml(){
     ${cfg.list.map((m, i)=>{ const st = machineServiceState(m, cfg); return `<div class="mc-m" data-mach="${esc(m.id)}">
       <div class="mc-mh"><input type="text" class="mc-name" value="${esc(m.name)}" maxlength="40" aria-label="${esc(t('Machine name'))}">${svcBadge(st)}</div>
       <div class="mc-lbl">${esc(t('Sizes it fills, and how many in a day'))}</div>
-      <div class="mc-sz">${sizes.map(z=>{ const on = m.sizes.includes(z.key), act = machineActualPerDay(m.id, z.key);
+      <div class="mc-sz">${sizes.map(z=>{ const on = m.sizes.includes(z.key), act = machineActualPerDay(m.id, z.key) || (()=>{ const a = (ppAutoRates().mach[m.id] || {}).bySize || {}, L = (((ppLearned().m || {})[m.id]) || {}).s || {}; const v = a[z.key] || L[z.key] || 0; return v ? Math.round(v * ppWorkHours()) : 0; })();
         return `<label class="mc-s${on ? ' on' : ''}"><input type="checkbox" data-size="${esc(z.key)}"${on ? ' checked' : ''}><span>${esc(z.label)}</span><input type="number" inputmode="numeric" min="0" step="1" data-perday="${esc(z.key)}" value="${m.perDay[z.key] || ''}" placeholder="${act ? esc(String(act)) : '—'}" aria-label="${esc(z.label)} ${esc(t('per day'))}"><small>/${esc(t('day'))}</small></label>`; }).join('')}</div>
       <label class="prp-chk mc-shared"><input type="checkbox" data-shared${m.shared ? ' checked' : ''}><span>${esc(t('Runs one at a time with the other ticked machines'))}</span></label>
       <div class="mc-lbl">${esc(t('Service'))}</div>
@@ -22942,8 +23116,9 @@ function ppRateTableHtml(r){
   const auto = ppAutoRates(), sizes = ppSizes();
   if(!sizes.length) return `<div class="prp-empty">${esc(t('No items in the catalog yet.'))}</div>`;
   const cell = (k, lane)=>{
-    const a = auto[lane === 'f' ? 'filling' : 'packaging'], av = a.bySize[k] || 0, man = (r.planRates[k] || {})[lane] || 0;
-    const ph = av ? String(av) : a.all ? '~' + a.all : '—';
+    const a = auto[lane === 'f' ? 'filling' : 'packaging'], L = ppLearned()[lane === 'f' ? 'fill' : 'pack'] || {}, man = (r.planRates[k] || {})[lane] || 0;
+    const av = a.bySize[k] || (L.s || {})[k] || 0, all = a.all || L.a || 0; // ROUND 141 -- this week, else the saved speed
+    const ph = av ? String(av) : all ? '~' + all : '—';
     return `<input type="number" inputmode="numeric" min="0" step="1" data-rate="${esc(k)}" data-lane="${lane}" value="${man || ''}" placeholder="${esc(ph)}" aria-label="${esc(k)} ${esc(t(lane === 'f' ? 'Filling' : 'Packing'))}">`;
   };
   return `<div class="prp-rt" role="table">
@@ -23065,7 +23240,7 @@ function orderEtaHtml(o){
 let _etaSyncTimer = null;
 function scheduleEtaSync(){
   if(_etaSyncTimer || !S.currentUser || S.currentUser.role !== 'admin' || tvModeActive()) return;
-  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } }, 20000);
+  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } }, 20000);
 }
 function syncOrderEtas(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || typeof _fsPaused !== 'undefined' && _fsPaused) return 0;
@@ -23110,7 +23285,7 @@ function ensureTvTeam(){
 function tvModeActive(){ return !!S.currentUser && (isTvUser(S.currentUser) || _tvPreview); }
 function openTvPreview(){ _tvPreview = true; render(); try{ const el = document.documentElement; if(el.requestFullscreen) el.requestFullscreen().catch(()=>{}); }catch(e){} }
 function exitTvPreview(){
-  _tvPreview = false; document.documentElement.classList.remove('tv-mode', 'tv-light');
+  _tvPreview = false; document.documentElement.classList.remove('tv-mode', 'tv-light', 'tv-needs-tap'); tvNotesClear(); // ROUND 141
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
   lastRenderedView = null; lastRenderedHtml = null; render();
 }
@@ -23257,20 +23432,53 @@ function tvLoop(el, axis, moveS, pauseS, startAt){
 }
 // ROUND 135 -- a column taller than the screen glides upward without end (a second copy follows the first)
 const _tvFlowStart = Date.now();
-function tvBindFlows(){
-  document.querySelectorAll('[data-tv-flow]').forEach(vp=>{
-    const tr = vp.querySelector('.tv-flow-t'); if(!tr) return;
-    const g = tr.firstElementChild; if(!g) return;
-    [...tr.children].slice(1).forEach(c=>c.remove());
-    vp.classList.remove('moving'); (tr.getAnimations ? tr.getAnimations() : []).forEach(a=>a.cancel()); tr.style.animation = '';
-    if(g.offsetHeight <= vp.clientHeight + 2) return;
-    const c = g.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c);
-    const px = parseFloat(getComputedStyle(vp).fontSize) || 20; // about one line of text per second
-    const dur = Math.max(12, g.offsetHeight / (px * 1.1));
-    vp.classList.add('moving');
-    tvLoop(tr, 'Y', dur, TV_LOOP_PAUSE_S, _tvFlowStart);
+// ROUND 141 -- "Auto scrolling tabhi jab zarurat ho. Ek order dikhao, ruko, phir agla. Today wale neeche se upar, Tomorrow aur
+// Later wale right se left." Step by step: each order stays still for a few seconds, then slides; a list that fits never moves.
+const _tvCar = {}; let _tvCarTimer = null;
+const TV_DWELL = { y:5000, x:7000 }, TV_LOOP_REST = 3000;
+function tvCarOffset(tr, i, dir){ const c = tr.children[i], f = tr.children[0]; if(!c || !f) return 0; return dir === 'x' ? c.offsetLeft - f.offsetLeft : c.offsetTop - f.offsetTop; }
+function tvCarDots(vp){
+  const key = vp.dataset.tvCar, d = document.querySelector(`[data-dots="${key}"]`); if(!d) return;
+  const st = _tvCar[key]; if(!st || !vp.classList.contains('moving')){ d.innerHTML = ''; return; }
+  const cur = st.i % st.n;
+  d.innerHTML = st.n > 12 ? `<span>${cur + 1} / ${st.n}</span>` : Array.from({ length:st.n }, (x, k)=>`<i class="${k === cur ? 'on' : ''}"></i>`).join('');
+}
+function tvCarApply(vp, animate){
+  const st = _tvCar[vp.dataset.tvCar], tr = vp.firstElementChild, dir = vp.dataset.dir; if(!st || !tr) return;
+  tr.style.transition = animate ? 'transform .9s cubic-bezier(.65,0,.25,1)' : 'none';
+  const off = tvCarOffset(tr, st.i, dir);
+  tr.style.transform = dir === 'x' ? `translate3d(${-off}px,0,0)` : `translate3d(0,${-off}px,0)`;
+  tvCarDots(vp);
+}
+function tvBindCarousels(){
+  document.querySelectorAll('[data-tv-car]').forEach(vp=>{
+    const key = vp.dataset.tvCar, dir = vp.dataset.dir, tr = vp.firstElementChild; if(!tr) return;
+    tr.querySelectorAll('.tv-clone').forEach(c=>c.remove());
+    tr.style.transition = 'none'; tr.style.transform = ''; tr.style.fontSize = '';
+    const items = [...tr.children].filter(c=>c.classList.contains('tv-tile'));
+    // a sideways card shows whole: if the tallest order does not fit, its text gets a little smaller
+    if(dir === 'x' && items.length){ const h = vp.clientHeight, maxH = Math.max(...items.map(c=>c.offsetHeight)); if(h > 0 && maxH > h) tr.style.fontSize = Math.max(0.6, (h / maxH) * 0.97).toFixed(3) + 'em'; }
+    const need = items.length > 1 && (dir === 'x' || tr.scrollHeight > vp.clientHeight + 2);
+    vp.classList.toggle('moving', need);
+    if(!need){ delete _tvCar[key]; tvCarDots(vp); return; }
+    (dir === 'x' ? [items[0]] : items).forEach(c=>{ const k = c.cloneNode(true); k.classList.add('tv-clone'); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
+    const st = _tvCar[key] = _tvCar[key] || { i:0, at:Date.now() };
+    st.n = items.length; st.dir = dir; if(st.i >= st.n){ st.i = 0; st.busy = false; }
+    tvCarApply(vp, false);
+  });
+  if(!_tvCarTimer) _tvCarTimer = setInterval(tvCarTick, 400);
+}
+function tvCarTick(){
+  if(!tvModeActive()){ clearInterval(_tvCarTimer); _tvCarTimer = null; return; }
+  const now = Date.now();
+  document.querySelectorAll('[data-tv-car].moving').forEach(vp=>{
+    const st = _tvCar[vp.dataset.tvCar]; if(!st || st.busy) return;
+    if(now - st.at < TV_DWELL[st.dir] + (st.i === 0 ? TV_LOOP_REST : 0)) return;
+    st.i++; st.at = now; tvCarApply(vp, true);
+    if(st.i >= st.n){ st.busy = true; setTimeout(()=>{ st.i = 0; st.busy = false; st.at = Date.now(); const cur = document.querySelector(`[data-tv-car="${vp.dataset.tvCar}"]`); if(cur) tvCarApply(cur, false); }, 950); }
   });
 }
+function tvBindFlows(){ tvBindCarousels(); } // older name, still called on resize
 function tvHtml(){
   const now = new Date(), today = localDateKey(now.getTime()), next = ppNextWorkingDay(today);
   const orders = (S.orders || []).filter(o=>o && o.status !== 'rejected' && (o.status !== 'processed' || ((o.dispatchedAt || o.processedAt) && localDateKey(o.dispatchedAt || o.processedAt) === today)));
@@ -23306,6 +23514,7 @@ function tvHtml(){
       <div class="tv-brand"><b>M A Products INDIA</b><span>${esc(t('Factory'))} · ${esc(t('Orders and production'))}</span></div>
       <div class="tv-when"><b id="tvClock" class="num">${esc(fmtAmPm(now))}</b><span>${esc(fmtDDMMYYYY(now))}</span></div>
       <span class="tv-live" title="${esc(t('Live'))}"></span>
+      <button type="button" class="tv-btn tv-snd${tvSoundOn() ? '' : ' off'}" id="tvSound" title="${esc(t('Sound on / off'))}" aria-pressed="${tvSoundOn()}">${oi('bell')}</button>
       <button type="button" class="tv-btn" id="tvTheme" title="${esc(t('Light / dark'))}">${tvTheme() === 'light' ? '☾ ' + esc(t('Dark')) : '☀ ' + esc(t('Light'))}</button>
       ${_tvPreview ? `<button type="button" class="tv-btn" id="tvExit">${esc(t('Exit TV'))}</button>` : ''}
     </header>
@@ -23323,14 +23532,20 @@ function tvHtml(){
     <section class="tv-main">
       <div class="tv-col tv-c-today tv-c-big">
         <h2>${esc(t('Today') + (cols.late.length ? ' + ' + t('Late') : ''))} <span class="tv-cn">${lateTodayList.length}</span></h2>
-        ${flow('today', tiles(lateTodayList) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`)}
+        <div class="tv-cv" data-tv-car="today" data-dir="y"><div class="tv-ct tv-cty">${tiles(lateTodayList) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
+        <div class="tv-dots" data-dots="today"></div>
       </div>
       <div class="tv-col tv-c-big tv-c-ahead">
-        <h2>${esc(nextLabel)} <span class="tv-cn">${cols.next.length}</span> <span class="tv-h2s">·</span> ${esc(t('Later'))} <span class="tv-cn">${cols.later.length}</span></h2>
-        ${flow('ahead', `<div class="tv-sec s-next">${oi('truck')}${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''}<span class="tv-cn">${cols.next.length}</span></div>
-          <div class="tv-c-next tv-flow-g">${tiles(cols.next) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div>
+        <section class="tv-hsec${cols.next.length ? '' : ' empty'}">
+          <div class="tv-sec s-next">${oi('truck')}${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''}<span class="tv-cn">${cols.next.length}</span></div>
+          <div class="tv-cv" data-tv-car="next" data-dir="x"><div class="tv-ct tv-ctx tv-c-next">${tiles(cols.next) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
+          <div class="tv-dots" data-dots="next"></div>
+        </section>
+        <section class="tv-hsec${cols.later.length ? '' : ' empty'}">
           <div class="tv-sec s-later">${oi('calendar')}${esc(t('Later'))}<span class="tv-cn">${cols.later.length}</span></div>
-          <div class="tv-c-later tv-flow-g">${tiles(cols.later) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div>`)}
+          <div class="tv-cv" data-tv-car="later" data-dir="x"><div class="tv-ct tv-ctx tv-c-later">${tiles(cols.later) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
+          <div class="tv-dots" data-dots="later"></div>
+        </section>
       </div>
       <div class="tv-col tv-side">
         <h2>${oi('factory')} ${esc(t('Production plan'))} <em>${plan ? esc(dispatchPlanDayLabel(plan.day0)) : ''}</em></h2>
@@ -23364,7 +23579,73 @@ function tvAutoScroll(){
     });
   }, 50);
 }
+// ROUND 141 -- "TV me kuch b change ho, ting-tong awaz aaye, aur likha aaye kya naya aaya h. Compact, professional, futuristic."
+// The TV compares what it shows with what it showed a moment ago: a new order, a stage change, a planned day, a dispatch,
+// a filling / packing entry, oil coming in. Each change gets a short card at the top and one chime.
+let _tvSnap = null, _tvAC = null, _tvNoteQ = [];
+function tvSoundOn(){ try{ return localStorage.getItem('oms:tvSound') !== '0'; }catch(e){ return true; } }
+function tvToggleSound(){ try{ localStorage.setItem('oms:tvSound', tvSoundOn() ? '0' : '1'); }catch(e){} if(tvSoundOn()) tvChime(true); lastRenderedHtml = null; render(); }
+function tvAudio(){ try{ if(!_tvAC){ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null; _tvAC = new AC(); } if(_tvAC.state === 'suspended') _tvAC.resume().catch(()=>{}); return _tvAC; }catch(e){ return null; } }
+function tvChime(force){
+  if(!force && !tvSoundOn()) return;
+  const ac = tvAudio(); if(!ac) return;
+  if(ac.state !== 'running'){ document.documentElement.classList.add('tv-needs-tap'); return; }
+  const now = ac.currentTime, out = ac.createGain(); out.gain.value = 0.5; out.connect(ac.destination);
+  // ting (E6) ... tong (C6): two soft bells, each a sine with a quieter octave on top
+  [[1318.5, 0], [1046.5, 0.26]].forEach(([f, at])=>[[f, 0.55], [f * 2, 0.12], [f * 3.01, 0.05]].forEach(([fr, vol])=>{
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = fr;
+    g.gain.setValueAtTime(0.0001, now + at); g.gain.exponentialRampToValueAtTime(vol, now + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, now + at + 1.25);
+    o.connect(g); g.connect(out); o.start(now + at); o.stop(now + at + 1.3);
+  }));
+}
+// the first tap / key on the TV unlocks sound (browsers allow sound only after one)
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev, ()=>{ if(!tvModeActive()) return; const ac = tvAudio(); if(ac && ac.state === 'running') document.documentElement.classList.remove('tv-needs-tap'); }, true));
+function tvSnapshot(){
+  const o = {}; (S.orders || []).forEach(x=>{ if(x && x.id) o[x.id] = { s:x.status, d:x.dispatchOn || '', n:x.customerName || '', c:Number(x.totalCases) || 0, i:(x.items || []).filter(i=>!i.cancelled).length, city:x.customerCity || '', at:Number(x.createdAt) || 0 }; });
+  const l = {}; const today = localDateKey(Date.now()); (S.activityLog || []).forEach(e=>{ if(e && e.id && localDateKey(e.at) === today && (e.kind === 'filling' || e.kind === 'packaging' || e.kind === 'purchase')) l[e.id] = e; });
+  return { o, l, n:Object.keys(o).length };
+}
+function tvDetectChanges(){
+  if(!fsLoaded.orders || !fsLoaded.activityLog){ _tvSnap = null; return; }
+  const cur = tvSnapshot();
+  if(!_tvSnap || (_tvSnap.n > 5 && cur.n < _tvSnap.n / 2)){ _tvSnap = cur; return; } // first look, or a reload in progress: just remember
+  const prev = _tvSnap, ev = [], now = Date.now();
+  const stageEv = { processing:['acc', 'Order accepted'], ready:['pack', 'In packing'], packed:['ready', 'Ready to dispatch'], processed:['disp', 'Dispatched'], hold:['hold', 'On hold'], rejected:['rej', 'Rejected'] };
+  Object.entries(cur.o).forEach(([id, c])=>{
+    const p = prev.o[id];
+    if(!p){ if(now - c.at < 6 * 3600e3) ev.push({ k:'new', h:t('New order'), t:c.n, d:[c.i ? `${c.i} ${t(c.i === 1 ? 'item' : 'items')}` : '', c.city].filter(Boolean).join(' · ') }); return; }
+    if(p.s !== c.s && stageEv[c.s]) ev.push({ k:stageEv[c.s][0], h:t(stageEv[c.s][1]), t:c.n, d:c.s === 'processed' && c.c ? `${c.c} ${t(c.c === 1 ? 'case' : 'cases')}` : '' });
+    else if(p.d !== c.d && c.d && c.s !== 'processed') ev.push({ k:'plan', h:t('Dispatch planned'), t:c.n, d:dispatchPlanDayLabel(c.d) });
+  });
+  Object.entries(cur.l).forEach(([id, e])=>{
+    if(prev.l[id] || now - (Number(e.at) || 0) > 3600e3) return;
+    const it = findItem(e.key), cs = it ? Number(it.caseSize) || 0 : 0;
+    if(e.kind === 'purchase') ev.push({ k:'oil', h:t('Oil came'), t:e.cat || '', d:fmtMl(Number(e.ml) || 0) });
+    else ev.push({ k:e.kind === 'filling' ? 'fill' : 'packd', h:t(e.kind === 'filling' ? 'Filled' : 'Packed'), t:e.itemLabel || (it ? `${it.name} ${it.size}` : ''), d:[casesPcsText(Number(e.qty) || 0, cs), e.kind === 'filling' && normFillMethod(e.method).startsWith('m:') ? '⚙ ' + fillMethodLabel(e.method) : '', e.by || ''].filter(Boolean).join(' · ') });
+  });
+  _tvSnap = cur;
+  if(ev.length) tvNotify(ev);
+}
+const TV_NOTE_ICON = { new:'orders', acc:'check', pack:'packing', ready:'truck', disp:'truck', hold:'clock', rej:'warn', plan:'calendar', fill:'filling', packd:'packing', oil:'purchase' };
+function tvNotify(list){
+  tvChime();
+  _tvNoteQ.push(...list.slice(0, 8));
+  tvNotePump();
+}
+function tvNotePump(){
+  let box = document.getElementById('tvNotes');
+  if(!box){ box = document.createElement('div'); box.id = 'tvNotes'; box.className = 'tvn-box'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  while(box.children.length < 3 && _tvNoteQ.length){
+    const n = _tvNoteQ.shift(), el = document.createElement('div');
+    el.className = 'tvn tvn-' + n.k;
+    el.innerHTML = `<i class="tvn-ic">${oi(TV_NOTE_ICON[n.k] || 'bell')}</i><div class="tvn-tx"><span class="tvn-h">${esc(n.h)}</span><b>${esc(n.t)}</b>${n.d ? `<small>${esc(n.d)}</small>` : ''}</div><span class="tvn-at">${esc(fmtAmPm(new Date(), true))}</span><s class="tvn-bar"></s>`;
+    box.appendChild(el);
+    setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.remove(); tvNotePump(); }, 450); }, 9000);
+  }
+}
+function tvNotesClear(){ _tvNoteQ = []; const b = document.getElementById('tvNotes'); if(b) b.remove(); _tvSnap = null; }
 function renderTvMode(root){
+  tvDetectChanges(); // ROUND 141 -- before the "nothing changed" shortcut below
   document.documentElement.classList.add('tv-mode');
   document.documentElement.classList.toggle('tv-light', tvTheme() === 'light');
   const html = tvHtml();
@@ -23376,6 +23657,7 @@ function renderTvMode(root){
   document.querySelectorAll('[data-tv-scroll]').forEach((el, i)=>{ if(keep[i]) el.scrollTop = keep[i]; });
   const ex = document.getElementById('tvExit'); if(ex) ex.addEventListener('click', exitTvPreview);
   const th = document.getElementById('tvTheme'); if(th) th.addEventListener('click', tvToggleTheme);
+  const sd = document.getElementById('tvSound'); if(sd) sd.addEventListener('click', tvToggleSound); // ROUND 141
   tvKeepAwake(); tvAutoScroll(); tvBindMadeLine(); tvBindFlows();
   if(!_tvClockTimer) _tvClockTimer = setInterval(()=>{
     if(!tvModeActive()){ clearInterval(_tvClockTimer); _tvClockTimer = null; return; }
@@ -23386,6 +23668,7 @@ function renderTvMode(root){
 }
 // TV remote / keyboard: T switches light and dark
 document.addEventListener('keydown', e=>{ if(tvModeActive() && (e.key === 't' || e.key === 'T') && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) tvToggleTheme(); });
+document.addEventListener('keydown', e=>{ if(tvModeActive() && (e.key === 's' || e.key === 'S') && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) tvToggleSound(); }); // ROUND 141
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible' && tvModeActive()) tvKeepAwake(); });
 window.addEventListener('resize', ()=>{ if(tvModeActive()){ clearTimeout(window._tvRsz); window._tvRsz = setTimeout(()=>{ tvBindFlows(); tvBindMadeLine(); }, 300); } });
 
@@ -29769,7 +30052,7 @@ function openTaskModal(existingTask){
   // would carry work no person is actually holding. A temporary employee is
   // on the attendance register and the payroll, not on the task board.
   // ROUND 81 -- and nobody who has left: they can no longer use the app.
-  const assignable = S.users.filter(u=>u.role!=='admin' && userHasLogin(u) && !hasLeftBy(u, localDateKey(Date.now())));
+  const assignable = S.users.filter(u=>isStaffUser(u) && userHasLogin(u) && !hasLeftBy(u, localDateKey(Date.now())));
   const teamRoles = Object.keys(ROLES).filter(r=>r!=='admin');
   showModal(`
     <h3>${esc(t(existingTask?'Edit task':'New task'))}</h3>
@@ -31219,7 +31502,7 @@ function savePayrollSettings(username, pay){
 // A rate of zero is not on the payroll however the cycle is set: there is no
 // amount to tell the admin, so an alert would be a row of blanks.
 function payrollEmployees(){
-  return S.users.filter(u=>u && u.role!=='admin' && payCycleOf(u)!=='none' && payRateOf(u)>0);
+  return S.users.filter(u=>isStaffUser(u) && payCycleOf(u)!=='none' && payRateOf(u)>0);
 }
 // The seven days ending on each of the last `count` Saturdays, newest first.
 // setHours(12) and setDate, never arithmetic on 86,400,000 -- a day is not
@@ -31594,7 +31877,7 @@ function openAdvanceModal(existingAdv){
   // Anybody still here who is not an admin -- on the payroll or not. Somebody
   // with no salary yet can be given an advance; it is simply cut from their
   // first salary once one is set, and the form says so.
-  const people = (S.users || []).filter(u=>u && u.role !== 'admin' && !hasLeftBy(u, today))
+  const people = (S.users || []).filter(u=>isStaffUser(u) && !hasLeftBy(u, today))
     .sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   const who = editing ? (S.users || []).find(u=>u && u.username === existingAdv.username) : null;
   showModal(`
@@ -32959,7 +33242,7 @@ function openSalarySheet(username){
   bindSalaryActions(document.getElementById('modalOverlay') || document);
 }
 function advancesCardHtml(){
-  const people = (S.users || []).filter(u=>u && u.role !== 'admin')
+  const people = (S.users || []).filter(u=>isStaffUser(u))
     .map(u=>Object.assign({ u }, advanceLedgerFor(u.username)))
     .filter(r=>r.advances.length)
     .sort((a,b)=> (b.outstanding - a.outstanding) || String(a.u.name).localeCompare(String(b.u.name)));
@@ -32990,7 +33273,7 @@ function renderSalary(){
   const monthKey = todayKey.slice(0, 7);
   const due = payrollNetLines(payrollDueLines(now));
   const dueTotal = due.reduce((sum, l)=>sum + lineNet(l), 0);
-  const team = (S.users || []).filter(u=>u && u.role !== 'admin' && !hasLeftBy(u, todayKey));
+  const team = (S.users || []).filter(u=>isStaffUser(u) && !hasLeftBy(u, todayKey));
   const onPayroll = payrollEmployees().filter(u=>!hasLeftBy(u, todayKey));
   const notOn = team.filter(u=>payCycleOf(u) === 'none' || payRateOf(u) === 0)
     .sort((a,b)=>String(a.name).localeCompare(String(b.name)));
@@ -32999,7 +33282,7 @@ function renderSalary(){
   const soFar = onPayroll.map(u=>payrollSoFarWithCut(u, now)).filter(Boolean)
     .sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   const soFarTotal = soFar.reduce((sum, l)=>sum + lineNet(l), 0);
-  const advanceTotal = (S.users || []).filter(u=>u && u.role !== 'admin')
+  const advanceTotal = (S.users || []).filter(u=>isStaffUser(u))
     .reduce((sum, u)=>sum + advanceLedgerFor(u.username).outstanding, 0);
   const allRuns = payrollPaidRecordsFor(null);
   const paidThisMonth = allRuns.filter(r=>localDateKey(r.paidAt).slice(0, 7) === monthKey).reduce((s,r)=>s + runNet(r), 0);
@@ -33417,7 +33700,7 @@ function attendanceTeamCardHtml(){
   const me = S.currentUser;
   const todayKey = localDateKey(Date.now());
   const team = (S.users||[])
-    .filter(u => u && u.role !== 'admin' && u.username !== me.username && isEmployedOn(u, todayKey))
+    .filter(u => isStaffUser(u) && u.username !== me.username && isEmployedOn(u, todayKey))
     .slice()
     .sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
   const statusChip = rec => !rec
@@ -33639,7 +33922,7 @@ function computePresenceByDate(limit){
   // EXISTS for it. That is a mark made before the joining date was set (or a
   // joining date typed wrong), and hiding it would hide the evidence of the
   // mistake. It stays, flagged, and nothing counts it -- see the row below.
-  const relevantUsers = S.users.filter(u=>u && u.role!=='admin');
+  const relevantUsers = S.users.filter(u=>isStaffUser(u));
   const allDateKeys = new Set();
   S.attendance.forEach(a=>allDateKeys.add(localDateKey(a.timestamp)));
   Object.keys(S.holidays).forEach(dk=>allDateKeys.add(dk));
@@ -33765,7 +34048,7 @@ function renderAttendanceMap(){
     <h2>Active Sessions</h2>
     <p class="desc">Who's currently in the app.</p>
     ${(() => {
-      const employees = S.users.filter(u=>u.role!=='admin' || u.username===S.currentUser.username);
+      const employees = S.users.filter(u=>isStaffUser(u) || (u.username===S.currentUser.username && !isTvAccount(u)));
       const ACTIVE_WINDOW = 10*60*1000; // ROUND 87 -- heartbeat every 5 minutes while on screen (HEARTBEAT_EVERY_MS); two beats' margin before calling someone offline
       const rows = employees.map(u=>{
         // activeSessions[username] became {token, at, lastSeen} (2026-08-21,
@@ -33984,7 +34267,7 @@ function openMarkForOthersModal(prefillUsername, prefillDate){
   // field's min/max follow whoever is picked (see below), and the write
   // itself refuses a day outside their dates whatever the field allowed.
   const _oldestKey = attendanceLoadedFromKey(Date.now());
-  const employees = S.users.filter(u=>u && u.role!=='admin' && !hasLeftBy(u, _oldestKey));
+  const employees = S.users.filter(u=>isStaffUser(u) && !hasLeftBy(u, _oldestKey));
   const _datesNote = u => { const l = employmentDatesLine(u); return l ? ` — ${l}` : ''; };
   const today = localDateKey(Date.now());
   const pickedDate = prefillDate || today;
@@ -34285,7 +34568,7 @@ function renderMonthlySummary(year, month1based){
   // ROUND 81 -- everybody who was employed on at least ONE day of this month;
   // see the per-person filter on the rows below. Somebody who joined after it
   // ended, or left before it began, is not on this month's list at all.
-  const employees = S.users.filter(u=>u && u.role!=='admin');
+  const employees = S.users.filter(u=>isStaffUser(u));
   const today = localDateKey(Date.now());
   let workingDaysCount = 0;
   const dayKeys = [];
