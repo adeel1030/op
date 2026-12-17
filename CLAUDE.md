@@ -26,8 +26,9 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview179** (live since 17/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview180** (ROUND 155, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
+- **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
 
 ## 3. Code map (search these names)
@@ -79,7 +80,7 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
 node e2e.js $F            # crawler: every role, phone + desktop, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
@@ -98,5 +99,6 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview180 (ROUND 155): What's new fixed.** The list stopped at preview155, so builds 156-179 had no notes, and the window only stopped at an exact build match (most builds were not in the list), so it showed 3 old entries. Now: entries for 156-180 (en/hi/ur), each entry shows `Version NNN · DD/MM/YYYY (Ddd)`, the header shows the current version, and after an update every newer entry is shown (`wnNum`, `whatsNewSince` by build number, max 15). Profile > What's new shows the last 15. Test `r155test.js`. Firebase rules / indexes unchanged.
 - **17/12/2026 — preview179 live** (commit `c6ff7bb`): the owner's handover build (rounds up to 154). `app-build` meta fixed from preview175 to preview179. Test kit all green (TV tests with a daytime TZ). Firebase rules / indexes unchanged.
 - **17/12/2026 — handover files added to the repo:** this `CLAUDE.md`, `tools/oms-test-kit/`, and `_config.yml` (keeps them off the website).

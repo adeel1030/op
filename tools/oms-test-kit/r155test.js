@@ -1,0 +1,48 @@
+// Round 155: "What's new" -- every build since the one this phone last saw, each with its version number, in en / hi / ur
+const { openOms } = require('./harness.js');
+const SHOT = process.argv[3];
+let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,400):''));} };
+(async()=>{
+  const o = await openOms(process.argv[2], { viewport:{ width:390, height:844 } }); const ev = o.ev;
+  await o.login('m1'); await o.page.waitForTimeout(600);
+  // the list itself
+  ok('newest entry is this build', await ev(`wnNum(WHATS_NEW[0].build) === wnNum(APP_BUILD)`), await ev(`[WHATS_NEW[0].build, APP_BUILD]`));
+  ok('builds unique and newest first', await ev(`WHATS_NEW.every((e,i,a)=>i===0 || wnNum(a[i-1].build) > wnNum(e.build))`));
+  ok('meta app-build = APP_BUILD', await ev(`document.querySelector('meta[name="app-build"]').content === APP_BUILD`));
+  ok('every line has Hindi and Urdu', await ev(`(()=>{ const miss=[]; const keep=S.language; for(const l of ['hi','ur']){ S.language=l; WHATS_NEW.forEach(e=>e.items.forEach(it=>{ if(t(it.t)===it.t) miss.push(l+': '+it.t); })); } S.language=keep; return miss.length===0 || miss; })()`));
+  ok('every icon exists', await ev(`WHATS_NEW.every(e=>e.items.every(it=>!!OI[it.ico]))`));
+  // which entries a phone gets after an update
+  ok('from preview177: 180 + 179 only', await ev(`JSON.stringify(whatsNewSince('2026-12-17-firestore-preview177').map(e=>wnNum(e.build)))`) === '[180,179]');
+  ok('from preview155: every build 156..180 (none older)', await ev(`(()=>{ const l = whatsNewSince('2026-12-16-firestore-preview155').map(e=>wnNum(e.build)); return l[0]===180 && l[l.length-1]===156 && l.length===11; })()`));
+  ok('from a build not in the list (preview170): only newer ones', await ev(`whatsNewSince('2026-12-17-firestore-preview170').every(e=>wnNum(e.build) > 170)`));
+  ok('already on this build: nothing', await ev(`whatsNewSince(APP_BUILD).length === 0`));
+  // the window after an update
+  await ev(`(()=>{ localStorage.setItem('oms:seenBuild','2026-12-17-firestore-preview177'); _wnTries=0; maybeShowWhatsNew(); })()`); await o.page.waitForTimeout(700);
+  const txt = await ev(`(document.querySelector('.wn') || {}).innerText || ''`);
+  ok('window opens after the update', !!txt, txt.slice(0, 80));
+  ok('shows Version 180 and Version 179', /Version 180/i.test(txt) && /Version 179/i.test(txt), txt.slice(0, 300));
+  ok('header shows the current version', await ev(`/Version 180/i.test(document.querySelector('.wn-head').innerText)`));
+  ok('both entries tagged New, none dimmed', await ev(`document.querySelectorAll('.wn-rel').length===2 && document.querySelectorAll('.wn-rel .wn-tag').length===2 && !document.querySelector('.wn-rel.older')`));
+  ok('seen build saved', await ev(`localStorage.getItem('oms:seenBuild') === APP_BUILD`));
+  ok('window fits the phone (no sideways scroll)', await ev(`(()=>{ const m=document.querySelector('.modal'); return m && m.scrollWidth <= m.clientWidth + 1; })()`));
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/wn_update.png' });
+  await ev(`closeModal()`); await o.page.waitForTimeout(300);
+  // from Profile: the full recent history, versions on every entry
+  await ev(`openWhatsNewModal()`); await o.page.waitForTimeout(500);
+  ok('Profile: recent history with a version on every entry', await ev(`(()=>{ const r=[...document.querySelectorAll('.wn-rel')]; return r.length >= 10 && r.every(x=>/Version \\d+/i.test(x.querySelector('.wn-date').innerText)); })()`));
+  ok('Profile: only the current build is tagged New', await ev(`document.querySelectorAll('.wn-rel .wn-tag').length===1`));
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/wn_profile.png' });
+  await ev(`closeModal()`); await o.page.waitForFunction(()=>!document.getElementById('modalOverlay'), null, { timeout:5000 }).catch(()=>{});
+  // Hindi + Urdu
+  for(const l of ['hi','ur']){
+    await ev(`(()=>{ S.language='${l}'; localStorage.setItem('oms:seenBuild','2026-12-17-firestore-preview177'); _wnTries=0; maybeShowWhatsNew(); })()`); await o.page.waitForTimeout(700);
+    const tx = await ev(`(document.querySelector('.wn') || {}).innerText || ''`);
+    ok(l+': window in '+l+' with version numbers', (l==='hi' ? /[\u0900-\u097F]/ : /[\u0600-\u06FF]/).test(tx) && /180/.test(tx) && /179/.test(tx), tx.slice(0, 200));
+    if(SHOT) await o.page.screenshot({ path: SHOT + '/wn_' + l + '.png' });
+    await ev(`closeModal()`); await o.page.waitForFunction(()=>!document.getElementById('modalOverlay'), null, { timeout:5000 }).catch(()=>{});
+  }
+  ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
+  await o.b.close();
+  console.log(`RESULT ${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();
