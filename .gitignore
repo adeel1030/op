@@ -1,0 +1,3 @@
+# test outputs (screenshots) and installed packages stay local
+tools/oms-test-kit/*.png
+tools/oms-test-kit/node_modules/
