@@ -1,0 +1,21 @@
+// Round 145: TV message button inside the admin's Messages
+const { openOms } = require('./harness.js'); const fs = require('fs');
+const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SCEN = (`[\s\S]*?`);/)[1];
+const SHOT = process.argv[3];
+let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,400):''));} };
+(async()=>{ const o = await openOms(process.argv[2], { mobile:true, dpr: SHOT ? 2 : 1 }); const ev=o.ev;
+  await ev(eval(SCEN)); await ev(`__seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' })`);
+  await o.login('a1'); await o.page.waitForTimeout(400);
+  await ev(`openMessagesModal()`); await o.page.waitForTimeout(400);
+  ok('admin Messages: "TV message" button next to Announcements / Chats', await ev(`!!document.querySelector('#modalOverlay [data-tv-msg-open]')`));
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/chat_tv.png' });
+  await o.page.tap('#modalOverlay [data-tv-msg-open]'); await o.page.waitForTimeout(500);
+  ok('it opens the TV message window', await ev(`!!document.querySelector('#modalOverlay .pp-dlg[data-tool="msg"] #tmText')`));
+  await ev(`(()=>{ document.getElementById('tmText').value='Test from Messages'; document.getElementById('tmSend').click(); })()`); await o.page.waitForTimeout(600);
+  ok('sent, window closed', await ev(`tvMsgCurrent() && tvMsgCurrent().text==='Test from Messages' && !document.getElementById('modalOverlay')`));
+  await ev(`(()=>{ S.chatView='chats'; openMessagesModal(); document.getElementById('newChatBtn').click(); })()`); await o.page.waitForTimeout(300);
+  ok('the TV is not in the chat contacts', await ev(`!document.querySelector('[data-start-chat="tv1"]')`));
+  await ev(`closeModal(true)`);
+  ok('others: no TV message button', await (async()=>{ await o.login('m1'); await ev(`openMessagesModal()`); await o.page.waitForTimeout(300); return ev(`!document.querySelector('[data-tv-msg-open]')`); })());
+  ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
+  console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

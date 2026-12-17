@@ -1,0 +1,36 @@
+// Open OMS in Playwright with the fake Firebase, seed a small factory, log in as someone.
+const { chromium } = require('playwright'); const STUB = require('./fakedb.js');
+const SEED = `(()=>{
+  const n = Date.now(); const dk = localDateKey(n);
+  window.__alerts=[]; window.__toasts=[]; window.__confirms=[];
+  window.showToast = m=>{ __toasts.push(String(m)); };
+  const users = [ {id:'a1',username:'a1',name:'Adeel Khan',role:'admin'}, {id:'m1',username:'m1',name:'Rafiq Ahmed',role:'manager'},
+    {id:'p1',username:'p1',name:'Bilal Hussain',role:'packaging'}, {id:'f1',username:'f1',name:'Imran Shaikh',role:'filling'}, {id:'s1',username:'s1',name:'Sohail Khan',role:'sales'} ];
+  users.forEach(u=>__seed('users', u.id, u));
+  const cat = [
+    {key:'Olife__1L',name:'Olife',size:'1L',mrp:450,cat:'Olife',rawCat:'Olive Oil',caseSize:12},
+    {key:'Olife__500ml',name:'Olife',size:'500ml',mrp:240,cat:'Olife',rawCat:'Olive Oil',caseSize:24},
+    {key:'Castor Oil__100ml',name:'Castor Oil',size:'100ml',mrp:95,cat:'Hair Oils',rawCat:'Castor Oil',caseSize:72},
+    {key:'Castor Oil__200ml',name:'Castor Oil',size:'200ml',mrp:170,cat:'Hair Oils',rawCat:'Castor Oil',caseSize:48},
+    {key:'Almond Oil__50ml',name:'Almond Oil',size:'50ml',mrp:110,cat:'Hair Oils',rawCat:'Almond Oil',caseSize:168},
+    {key:'Mustard Oil__1L',name:'Mustard Oil',size:'1L',mrp:210,cat:'Edible',rawCat:'Mustard Oil',caseSize:12},
+  ];
+  cat.forEach(c=>__seed('catalogItems', c.key, c));
+  [{id:'c1',name:'Sharma Traders',city:'Agra',phone:'9876543210',transport:'VRL'},{id:'c2',name:'Gupta Stores',city:'Kanpur',phone:'9123456780',transport:'Om Logistics'},{id:'c3',name:'Verma & Sons',city:'Lucknow',phone:'9988776655',transport:'VRL'},{id:'c4',name:'Khan Medical',city:'Meerut',phone:'9811122233'}].forEach(c=>__seed('customers', c.id, c));
+  ['a1','m1','p1','f1','s1'].forEach(u=>__seed('attendance', u+'__'+dk, { id:u+'__'+dk, username:u, name:u, type:'present', timestamp:n-3600e3, markedAt:n-3600e3 }));
+})()`;
+async function openOms(file, opts){
+  opts = opts || {};
+  const b = opts.browser || await chromium.launch();
+  const ctx = await b.newContext({ viewport: opts.viewport || { width:390, height:844 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e=>errs.push(e.message));
+  await page.route('**/*', r=>{ const u = r.request().url(); if(u.startsWith('file:')) return r.continue(); if(/fonts\.(googleapis|gstatic)/.test(u)) return r.fulfill({ status:200, contentType:'text/css', body:'' }); return r.request().resourceType()==='script' ? r.fulfill({ contentType:'application/javascript', body:STUB }) : r.fulfill({ status:204, body:'' }); });
+  await page.addInitScript(STUB); await page.addInitScript(`window.__fmNoWatch=true;`);
+  await page.goto('file://' + require('path').resolve(file)); await page.waitForTimeout(2000);
+  await page.evaluate(SEED);
+  await page.evaluate(`localStorage.setItem('oms:seenBuild', APP_BUILD)`);
+  const ev = x=>page.evaluate(x);
+  const login = async un=>{ await ev(`(()=>{ const u = [...__db.get('users').values()].find(x=>x.username==='${un}'); S.currentUser = Object.assign({}, u); attachFirestoreListeners(); })()`); await page.waitForTimeout(900); await ev(`(()=>{ S.view='home'; render(); })()`); await page.waitForTimeout(300); };
+  return { b, ctx, page, errs, ev, login };
+}
+module.exports = { openOms, SEED };

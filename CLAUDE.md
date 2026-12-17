@@ -1,0 +1,102 @@
+# OMS staff app — handover (repo `op`, branch `firebase`)
+
+Owner: Adeel (M A Products INDIA, an oil company: filling, packing and dispatch).
+Live site: **staff.maproductsindia.com**. GitHub `adeel1030/op`, branch **`firebase`**. The live file is `index.html`.
+A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for a yes before every push.**
+
+## 1. Working with the owner
+- Reply in **Hinglish**, short. He reads on a phone.
+- Always write the company name in full: **"M A Products INDIA"**.
+- **Plan first.** For anything visual, show **screenshots** (old vs new) before he decides.
+- **Nothing may break.** Run the full test kit (section 5) on the new build and compare with the previous build.
+- **Keep Firestore reads to a minimum.** Store new settings in `attendanceSettings/current`. Every device already listens to that doc, so a new setting there costs 0 extra reads. Do not add new listeners or collection reads unless there is no other way.
+- When you deliver, send only the changed files and say "Firebase rules / indexes unchanged" (or what changed).
+- Date format everywhere: `DD/MM/YYYY (Ddd)`, e.g. `17/12/2026 (Thu)`. Time format: `hh:mm AM/PM`. Use the helpers `fmtDDMMYYYY`, `fmtAmPm`, `fmtDate`, `fmtDMY`, `fmtTime` and `dispatchPlanDayLabel`.
+- Use sub-agents sparingly.
+- Security:
+  - Never type passwords, API keys or tokens. Firebase / GitHub logins are done by the owner.
+  - Never commit `.env*`, `*.key`, `*.pem`, `serviceAccount*.json` or `.runtimeconfig.json`. If you find such a file, only tell him its name and never show what is inside.
+  - Keep his email private.
+- **Keep this file current (owner's standing rule):** after every big change, update `CLAUDE.md` in BOTH repos (`op` and `order`) in the same push: the new build id, what changed (section 7), new helpers or settings (section 3), and open ideas (section 6). The next session only knows what is written here.
+- This repo is served as the website. `_config.yml` keeps `CLAUDE.md` and `tools/` off the site (Jekyll `exclude`). Keep that file, and add any new non-site file or folder to its list.
+
+## 2. What the app is
+- `index.html` is one big file of about 2.8 MB: vanilla JS + CSS, a Firebase (Firestore) PWA.
+- Firebase project: `oms-m-a-products-india`, functions region `asia-south2`.
+- **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
+- The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
+
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview179** (live since 17/12/2026). The repo's `index.html` is now the source of truth.
+- **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
+- `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
+
+## 3. Code map (search these names)
+- **State and render:**
+  - Global state is `S`.
+  - `render()` rebuilds a view. `scheduleRender()` coalesces calls. `lastRenderedHtml` / `lastRenderedView` skip identical HTML.
+- **UI helpers:** `showModal(html, extraClass)`, `closeModal()`, `showConfirm(msg, onYes, opts)` (callback style), `showToast`, `showAlert`, `oi(name)` for icons, and `esc()`.
+- **i18n:**
+  - `t('English text')` looks the text up in the `hi` and `ur` blocks. Add new keys right after the line `"  hi: {\n"` and the line `"  ur: {\n"`. Include the newline in the search, because `"  hi: {"` alone matches twice.
+  - Do not give generic words odd translations.
+- **Settings:** `saveMachineSettings(patch)` merges into `attendanceSettings/current`. It is admin only (rules).
+  - Plan rules: `planShiftStart/End`, `planLunchAt`, `planBreakMin`, `planRestMin`, `planRates`, …. Read them through `planRules()`.
+  - Machines: `machines[]`, `machineDown`, `machineService`, `machineRun`.
+  - Other: `planLearned`, `planSnap`, `staffSkills`.
+  - TV: `tvMsg` + `tvMsgs` (the TV message) and `tvPrefs` (per-TV settings, see below).
+- **Production plan:**
+  - Main function: `buildProductionPlan(day)`.
+  - Speeds: `ppAutoRates`, `ppRateFor`, `machineRateFor`, `machineCanFill`. Learned speeds are kept in `planLearned`.
+  - Machines are New Filling (olive oils), Old Filling (other oils), Automatic (200 mL) and Pneumatic (500 mL / 1 L). Castor oil is filled by hand only.
+  - Time slots come from `slotDay`. The admin phone runs `syncOrderEtas`, `syncMachineRun`, `syncPlanLearned` and `syncPlanSnap` every 20 s (`scheduleEtaSync`).
+  - The planning tools are 6 buttons that open modals: `PP_TOOLS`, `openPlanTool(k)`, `ppToolDone()`.
+- **Factory TV mode:**
+  - Shown to a `factory_tv` / `tvScreen` login, or to the admin's preview. Main functions: `tvModeActive()`, `renderTvMode`, `tvHtml`, `tvTileHtml`.
+  - The TV uses lighter Firestore listeners: `listenerRole()` returns 'tv', with `TV_SKIP`.
+  - `renderTvMode` **patches only the changed parts** (`data-tvpart` = head / kpis / today / ahead / side / made). The clock is set by `tvSetClock()`, never inside the HTML. Putting it in the HTML once caused a full TV redraw every minute and flicker on the tablet.
+  - Order carousels:
+    - Today + Late slide bottom → top. Tomorrow and Later slide right → left.
+    - A column moves only when its orders do not fit.
+    - Functions: `tvBindCarousels`, `tvCarTick`, `tvDwell()`.
+  - Change cards and chime: `tvDetectChanges`, `tvNotify`, `tvChime`. Big / small admin message: `tvMsgPhase`, `tvMsgSync`.
+  - Control-room look: grid background and corner brackets. Plus:
+    - `tvShiftState()` (shift text in the header);
+    - `tvIsNight()` / `tvNightHtml()`: night screen from 30 min after the shift until 30 min before it, and all day on holidays. A tap wakes the full TV for 5 min. The admin preview never shows the night screen.
+    - `tvBurnShift()`: moves the picture a few pixels against burn-in.
+  - TV settings: admin opens **Users → 📺 TV settings** (`openTvPrefs`). Saved in `attendanceSettings/current.tvPrefs[uid]`: theme, language, text size, sound, change cards, night screen, and how long each order waits. On the TV, `tvApplyAdminPrefs()` applies them. Theme and sound are applied once per admin save (the TV's own buttons still work). Language always holds.
+- **CSS:** new CSS goes **right before the first `</style>`**, so it wins over earlier rules.
+- **Tablet performance:** no animated `box-shadow`, no `backdrop-filter`, no `mask-image` on moving things, and no infinite glow animations. Weak devices get `html.fm-lite`. Under 6x CPU throttle the TV runs at about 60 fps; keep it there.
+
+## 4. How a change is made (the usual loop)
+1. Back up the current file, make the change, and bump `APP_BUILD`.
+2. Run the test kit (section 5) and add a small `rNNNtest.js` for the new feature.
+3. Take screenshots (Playwright) and show them.
+4. Commit. Ask "push kar doon?". Push to `firebase` after the yes.
+
+## 5. Test kit (`tools/oms-test-kit/`)
+Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` and `__dbStats` {reads, writes, listens}).
+`harness.js` → `openOms(file, {viewport})` returns `{ page, ev, login, errs, b }`. Seeded users: `a1` admin, `m1` manager, `p1` packaging, `f1` filling, `s1` sales. The TV user is seeded per test as `tv1`.
+
+```bash
+cd tools/oms-test-kit && npm i && npx playwright install chromium
+F=../../index.html
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+node smoke.js $F          # every view renders, no errors
+node e2e.js $F            # crawler: every role, phone + desktop, clicks every button (slow)
+node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
+node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
+```
+- All of these passed on preview179.
+- `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
+- The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
+  - **After the shift (evening / night) the TV tests fail** (r131, r132tvlist, r133, r134tv, r135tv, r141tv, r141notify) because the TV shows the night screen. Run them with a daytime clock, e.g. `export TZ=Etc/GMT+9` (pick a zone where it is mid-shift now). With that, all of them passed on preview179.
+- In a Claude Code cloud session Playwright + Chromium are already installed: skip `npm i` and `npx playwright install`, just run `node <test>.js ../../index.html`.
+
+## 6. Open ideas the owner was offered (not done)
+- A "Night screen dekho" button for the admin, so he can preview the TV's night screen.
+- Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model.
+- Bigger TV text when Tomorrow and Later both have orders.
+- Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
+
+## 7. Change log (newest first; add a line for every big change)
+- **17/12/2026 — preview179 live** (commit `c6ff7bb`): the owner's handover build (rounds up to 154). `app-build` meta fixed from preview175 to preview179. Test kit all green (TV tests with a daytime TZ). Firebase rules / indexes unchanged.
+- **17/12/2026 — handover files added to the repo:** this `CLAUDE.md`, `tools/oms-test-kit/`, and `_config.yml` (keeps them off the website).

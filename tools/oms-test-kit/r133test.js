@@ -1,0 +1,25 @@
+const { openOms } = require('./harness.js');
+let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,500):''));} };
+(async()=>{ const o = await openOms(process.argv[2], { viewport:{ width:1422, height:693 } }); const ev=o.ev;
+  await o.login('a1'); await o.page.waitForTimeout(800); await ev(`render()`); await o.page.waitForTimeout(400);
+  const t1 = await ev(`({ cr: __db.get('customRoles') && __db.get('customRoles').get('factory_tv'), rp: __db.get('rolePermissions') && __db.get('rolePermissions').get('factory_tv'), inRoles: !!ROLES.factory_tv })`);
+  ok('admin device makes the Factory TV team once, view-only (orders, customers, stock)', t1.cr && t1.cr.label === 'Factory TV' && t1.rp && t1.rp.orders && t1.rp.stock_ready && !Object.keys(t1.rp).some(k=>/^entry_/.test(k)) && t1.inRoles, t1);
+  await ev(`__seed('users','tvu',{ id:'tvu', username:'tvu', name:'Hall TV', role:'sales' })`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ S.view='users'; render(); openUserModal('tvu'); })()`); await o.page.waitForTimeout(400);
+  ok('Role list offers "Factory TV", with a note', await ev(`[...document.querySelectorAll('#uRole option')].some(x=>x.value==='factory_tv' && /Factory TV/.test(x.textContent)) && !!document.getElementById('uTvNote')`));
+  await ev(`(()=>{ const s=document.getElementById('uRole'); s.value='factory_tv'; s.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('#userForm button[type=submit]').click(); })()`); await o.page.waitForTimeout(600);
+  const saved = await ev(`__db.get('users').get('tvu')`);
+  ok('saved as Factory TV (tvScreen set by the role)', saved.role === 'factory_tv' && saved.tvScreen === true, saved);
+  ok('not on the attendance roster', await ev(`!attendanceRosterUsers(localDateKey(Date.now())).some(u=>u.username==='tvu')`));
+  await ev(`(()=>{ window.__colls=new Set(); const oc=fsDb.collection.bind(fsDb); fsDb.collection=n=>{ __colls.add(n); return oc(n); }; })()`);
+  await o.login('tvu'); await o.page.waitForTimeout(700); await ev(`render()`); await o.page.waitForTimeout(400);
+  const r = await ev(`({ tv: !!document.querySelector('.tv'), gate: attendanceGate().locked, colls:[...__colls], pres: [...document.querySelectorAll('.tv-kpi .tv-kl')].map(x=>x.textContent) })`);
+  ok('Factory TV login opens the TV screen, no attendance lock', r.tv && r.gate === false, r);
+  ok('no salary / payroll lists on the TV', !['payrollRuns','payrollSettings','salaryAdvances','attendanceBooks'].some(c=>r.colls.includes(c)), r.colls);
+  ok('TV shows who is present (today\'s team attendance)', r.pres.includes('Present'), r.pres);
+  // change back to a normal role -> no longer a TV
+  await o.login('a1'); await ev(`(()=>{ openUserModal('tvu'); const s=document.getElementById('uRole'); s.value='sales'; document.querySelector('#userForm button[type=submit]').click(); })()`); await o.page.waitForTimeout(600);
+  const back = await ev(`__db.get('users').get('tvu')`);
+  ok('moving the login to another team stops it being a TV', back.role === 'sales' && !back.tvScreen, back);
+  ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
+  console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

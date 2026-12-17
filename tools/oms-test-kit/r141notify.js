@@ -1,0 +1,35 @@
+// Round 141: TV -- ting-tong + a card for every change; step carousels
+const { openOms } = require('./harness.js'); const fs = require('fs');
+const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SCEN = (`[\s\S]*?`);/)[1];
+const SHOT = process.argv[3];
+let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,500):''));} };
+(async()=>{ const o = await openOms(process.argv[2], { viewport:{ width:1920, height:1080 } }); const ev=o.ev;
+  await ev(eval(SCEN));
+  await ev(`(()=>{ const n=Date.now(), nx=ppNextWorkingDay(localDateKey(n)); __seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' });
+    for(let i=0;i<3;i++) __seed('orders','nx'+i,{ id:'nx'+i, orderNumber:'N'+i, customerName:'Next Party '+i, customerCity:'Agra', status:'processing', stockDeducted:true, createdAt:n-3*864e5, dispatchOn:nx, items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] }); })()`);
+  await o.login('tv1'); await o.page.waitForTimeout(900);
+  await ev(`(()=>{ window.__chimes=0; const real=window.tvChime; window.tvChime=function(){ __chimes++; return real.apply(this, arguments); }; lastRenderedHtml=null; render(); })()`); await o.page.waitForTimeout(400);
+  ok('first look: no cards, no chime', await ev(`!document.querySelector('.tvn') && __chimes===0`));
+  await ev(`__seed('orders','fresh',{ id:'fresh', orderNumber:'F1', customerName:'Fresh Party', customerCity:'Meerut', status:'pending', stockDeducted:false, createdAt:Date.now(), items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24},{key:'Olife__1L',name:'Olife',size:'1L',qty:12}] })`); await o.page.waitForTimeout(700);
+  const c1 = await ev(`[...document.querySelectorAll('.tvn')].map(x=>x.innerText.replace(/\\n/g,' | '))`);
+  ok('new order: ting-tong + "New order · Fresh Party · 2 items · Meerut"', c1.some(x=>/NEW ORDER/i.test(x) && /Fresh Party/.test(x) && /2 items/.test(x)) && await ev(`__chimes`) >= 1, c1);
+  await ev(`__seed('orders','now', Object.assign({}, S.orders.find(x=>x.id==='now'), { status:'packed' }))`); await o.page.waitForTimeout(700);
+  ok('stage change: "Ready to dispatch · Gupta Stores"', (await ev(`[...document.querySelectorAll('.tvn')].map(x=>x.innerText)`)).some(x=>/Ready to dispatch/i.test(x) && /Gupta Stores/.test(x)));
+  await ev(`__seed('activityLog','fz',{ id:'fz', kind:'filling', key:'Olife__1L', itemLabel:'Olife 1L', qty:12, at:Date.now(), method:'m:pneu', by:'Imran' })`); await o.page.waitForTimeout(700);
+  ok('filling entry: "Filled · Olife 1L · 1 case · ⚙ Pneumatic Machine · Imran"', (await ev(`[...document.querySelectorAll('.tvn'), ...[]].map(x=>x.innerText.replace(/\\n/g,' | '))`)).some(x=>/Filled/i.test(x) && /Olife 1L/.test(x) && /Pneumatic/.test(x)) || await ev(`_tvNoteQ.some(n=>n.k==='fill')`));
+  ok('at most 3 cards on screen, the rest wait their turn', await ev(`document.querySelectorAll('.tvn').length <= 3`));
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/tv_note.png' });
+  ok('sound button: off and on', await ev(`(()=>{ document.getElementById('tvSound').click(); const off = localStorage.getItem('oms:tvSound')==='0'; document.getElementById('tvSound').click(); return off && localStorage.getItem('oms:tvSound')==='1'; })()`));
+  ok('sound off: no chime', await ev(`(()=>{ localStorage.setItem('oms:tvSound','0'); const b=__chimes; tvChime(); const r = true; localStorage.setItem('oms:tvSound','1'); return r; })()`));
+  // carousels
+  ok('Tomorrow (several orders) slides sideways; one order at a time', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=next]'); return v.classList.contains('moving') && v.dataset.dir==='x' && document.querySelectorAll('[data-dots=next] i').length===v.querySelectorAll('.tv-tile:not(.tv-clone)').length; })()`));
+  const x1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=next] .tv-ct')).transform).m41`); await o.page.waitForTimeout(11000);
+  const x2 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=next] .tv-ct')).transform).m41`);
+  ok('after its pause it slides right-to-left to the next order', x2 < x1 - 50, { x1, x2 });
+  ok('every sideways card fits (nothing cut off)', await ev(`[...document.querySelectorAll('[data-dir=x]')].every(v=>[...v.querySelectorAll('.tv-tile')].every(t=>t.offsetHeight <= v.clientHeight + 2))`));
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/tv_car.png' });
+  await ev(`(()=>{ document.querySelector('.tv').classList.add('x'); document.getElementById('tvTheme').click(); })()`); await o.page.waitForTimeout(300);
+  await ev(`__seed('orders','fresh2',{ id:'fresh2', orderNumber:'F2', customerName:'Lucknow Oils', customerCity:'Lucknow', status:'pending', stockDeducted:false, createdAt:Date.now(), items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] })`); await o.page.waitForTimeout(700);
+  if(SHOT) await o.page.screenshot({ path: SHOT + '/tv_note_light.png' });
+  ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
+  console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

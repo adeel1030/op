@@ -1,0 +1,6 @@
+{
+  "name": "oms-test-kit",
+  "private": true,
+  "description": "Headless tests for the OMS staff app (fake Firebase, Playwright). Usage: node <test>.js ../../staff-app/index.html",
+  "dependencies": { "playwright": "^1.47.0" }
+}

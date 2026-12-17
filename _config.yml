@@ -1,0 +1,4 @@
+# GitHub Pages: keep these repo-only files off the live site (staff.maproductsindia.com).
+exclude:
+  - CLAUDE.md
+  - tools

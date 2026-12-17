@@ -1,0 +1,38 @@
+// Round 137: Planning rules (admin) -- card on the Plan tab, each rule changes the plan / estimates, saved to attendanceSettings/current
+const { openOms } = require('./harness.js'); const fs = require('fs');
+const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SCEN = (`[\s\S]*?`);/)[1];
+const SHOT = process.argv[3];
+let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,600):''));} };
+(async()=>{ const o = await openOms(process.argv[2], { dpr: SHOT ? 2 : 1 }); const ev=o.ev;
+  await ev(eval(SCEN)); await o.login('a1'); await o.page.waitForTimeout(400);
+  ok('defaults: 2 pm / 6 pm / last 7 days / 9 am-6 pm, 1 h break', await ev(`(()=>{ const r=planRules(); return r.planSwitchHour===14 && r.planSameDayHour===18 && r.planCapDays===7 && r.planShiftStart===9 && r.planShiftEnd===18 && r.planBreakMin===60 && buildProductionPlan().capF > 0; })()`));
+  await ev(`(()=>{ S.view='plan'; S.ppDay=0; render(); openPlanTool('rules'); })()`); await o.page.waitForTimeout(300);
+  ok('admin: Planning rules card on the Plan tab', await ev(`!!document.querySelector('#ppRules') && document.querySelector('#ppRules').open && !!document.getElementById('prSwitch') && !!document.getElementById('prSame')`));
+  ok('no sideways scroll (phone)', await ev(`document.documentElement.scrollWidth <= innerWidth + 1`));
+  if(SHOT) await o.page.evaluate(()=>document.getElementById('ppRules').scrollIntoView()), await o.page.screenshot({ path: SHOT + '/rules_admin.png' });
+  // change: plan switch hour -> 0 (always next day) can't pick 0; pick 8 so after 8 am it's tomorrow
+  const before = await ev(`ppPlanDay()`);
+  await ev(`(()=>{ document.getElementById('prSwitch').value='8'; document.getElementById('prSame').value='9'; document.querySelector('input[data-rate="100ml"][data-lane=f]').value='500'; document.querySelector('input[data-rate="100ml"][data-lane=p]').value='600'; document.getElementById('prPending').checked=false; document.getElementById('prLow').checked=false; document.getElementById('prSave').click(); })()`);
+  await o.page.waitForTimeout(500);
+  const saved = await ev(`(()=>{ const d = __db.get('attendanceSettings/current') || (__db.get('attendanceSettings') && __db.get('attendanceSettings').get && __db.get('attendanceSettings').get('current')); return S.attendanceSettings; })()`);
+  ok('saved to attendanceSettings (shared)', saved.planSwitchHour===8 && saved.planSameDayHour===9 && saved.planRates['100ml'].f===500 && saved.planRates['100ml'].p===600 && saved.planPending===false && saved.planLowStock===false, saved);
+  ok('written to the database doc attendanceSettings/current (merge)', await ev(`(()=>{ const d = __db.get('attendanceSettings') && __db.get('attendanceSettings').get('current'); return !!d && d.planSwitchHour===8 && d.planRates && d.planRates['100ml'].p===600; })()`), await ev(`JSON.stringify([...(__db.get('attendanceSettings')||new Map()).entries()]).slice(0,300)`));
+  const hr = new Date().getHours();
+  ok('plan day follows the new switch hour', await ev(`ppPlanDay()`) === (hr < 8 ? before : await ev(`ppNextWorkingDay(localDateKey(Date.now()))`)), { before, hr });
+  const P = await ev(`(()=>{ const p = buildProductionPlan(); const all=[...p.days[0].fill,...p.days[1].fill,...p.days[2].fill,...p.days[0].pack,...p.days[1].pack,...p.days[2].pack]; return { capF:p.capF, capP:p.capP, pend: all.some(r=>r.pending), low: all.some(r=>r.low), cap:document.querySelector('.prp-cap').textContent }; })()`);
+  ok('admin speed used for 100 ml (500 / 600 pc an hour)', await ev(`ppRateFor('fill', findItem('Castor Oil__100ml')).rate===500 && ppRateFor('pack', findItem('Castor Oil__100ml')).rate===600 && ppRateFor('fill', findItem('Castor Oil__100ml')).src==='admin'`));
+  ok('new orders left out of the lists', !P.pend, P);
+  ok('low-stock refills left out', !P.low, P);
+  ok('a left-out new order still gets an estimate', await ev(`(()=>{ const e = orderDispatchEstimate(S.orders.find(o=>o.id==='pend')); return !!e && !!e.day; })()`));
+  ok('same-day cutoff follows the rule (in-stock order at 10 am, cutoff 9 am -> next day)', await ev(`(()=>{ const d=new Date(); d.setHours(10,0,0,0); const o={ id:'x1', status:'processing', stockDeducted:true, createdAt:d.getTime(), items:[] }; S.orders.push(o); _ppMemo={key:null}; const e=orderDispatchEstimate(o); S.orders.pop(); _ppMemo={key:null}; return e.day === ppNextWorkingDay(localDateKey(Date.now())); })()`));
+  ok('saving closes the window; the Planning rules button shows "changed"', await ev(`!document.getElementById('modalOverlay') && /changed/.test(document.querySelector('[data-pp-tool=rules]').textContent)`));
+  ok('manager: no rules card', await (async()=>{ await o.login('m1'); await ev(`(()=>{ S.view='plan'; render(); })()`); await o.page.waitForTimeout(300); return ev(`!document.querySelector('#ppRules') && document.querySelectorAll('.prp-lane').length>=2`); })());
+  ok('manager follows the admin\'s rules too', await ev(`ppRateFor('fill', findItem('Castor Oil__100ml')).rate === 500`));
+  await o.login('a1'); await ev(`(()=>{ S.view='plan'; render(); openPlanTool('rules'); })()`); await o.page.waitForTimeout(300);
+  await ev(`document.getElementById('prReset').click()`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ const b=[...document.querySelectorAll('#appAlertOverlay button')].find(x=>/Yes/.test(x.textContent)); b && b.click(); })()`); await o.page.waitForTimeout(500);
+  ok('Back to default restores everything', await ev(`(()=>{ const r=planRules(); return r.planSwitchHour===14 && r.planSameDayHour===18 && r.planPending && r.planLowStock && !Object.keys(r.planRates).length && ppRateFor('fill', findItem('Castor Oil__100ml')).src!=='admin'; })()`));
+  await ev(`(()=>{ S.language='hi'; applyDocumentPrefAttrs(); render(); openPlanTool('rules'); })()`); await o.page.waitForTimeout(300);
+  ok('Hindi labels', await ev(`/प्लानिंग के नियम/.test(document.querySelector('#ppRules summary').textContent)`));
+  ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
+  console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();
