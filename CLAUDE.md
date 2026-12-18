@@ -26,7 +26,7 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview183** (ROUND 158, 18/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview184** (ROUND 159, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
 - **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
@@ -84,6 +84,14 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
     - Today + Late slide bottom → top. Tomorrow and Later slide right → left.
     - A column moves only when its orders do not fit.
     - Functions: `tvBindCarousels`, `tvCarTick`, `tvDwell()`.
+  - **ROUND 159: whole order on one card, plan from the top, new tiles.**
+    - `tvTileHtml` renders EVERY item (no 5-item cap). It also builds a 2-column list (`.tv-tbl2` / `.tv-i2`, shown for 6+ items).
+    - `tvFitTile(tile, h, w)` makes a card fit its box: as is → compact (`tv-fit1`) → 2 columns (`tv-2col`) → smaller font (floor 0.42, and 0.32 only when still too tall). Memoised in `_tvFitMemo`.
+    - `tvSizeAhead()` splits the Tomorrow / Later column by what their biggest card needs (memo `_tvAheadMemo`), with a guard so each keeps room for its biggest card.
+    - `tvBindCarousels` calls both. Each carousel stores `data-fit-at` (h x w); `tvCarTick` re-fits when a box size changes (checked every ~2 s, at most every 10 s).
+    - Layout: `.tv-body` grid (kpis + `.tv-main` on the left, `.tv-side` spans from the tiles' row to the bottom). Portrait stacks it.
+    - Plan side: `.tv-pbox.tv-pfill` (Filling, pc) and `.tv-pbox.tv-ppack` (Packing, cases + pc), each its own `[data-tv-scroll]`; rows are 2 lines (name + qty, then time / party). `.tv-pshort` strip below (oil to buy in cans, items short).
+    - Top tiles: own colour `--kc` per tile (`k-disp`, `k-late`, `k-next`, `k-new`, `k-fill`, `k-pack`, `k-pres`, deeper in light theme); `bar()` returns a battery `.tv-batt` (fills bottom → top, `full` / `low`).
   - Change cards and chime: `tvDetectChanges`, `tvNotify`, `tvChime`. Big / small admin message: `tvMsgPhase`, `tvMsgSync`.
   - Control-room look: grid background and corner brackets. Plus:
     - `tvShiftState()` (shift text in the header);
@@ -107,13 +115,13 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test r159test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
 node e2e.js $F a1 phone out.json   # crawler for one role + phone|desk, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
 node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
 ```
-- All of these passed on preview183. r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
+- All of these passed on preview184 (r132tv, r135tv and r158test were updated in ROUND 159 for the new TV layout). r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
 - `e2e.js` needs `FILE ROLE phone|desk OUT.json`.
 - `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
 - The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
@@ -123,11 +131,15 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 ## 6. Open ideas the owner was offered (not done)
 - A "Night screen dekho" button for the admin, so he can preview the TV's night screen.
 - Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model.
-- Bigger TV text when Tomorrow and Later both have orders.
 - Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
 - After ROUND 156 (not offered yet): let the admin pin an item's class (fast / slow) by hand; show the coming bulk batches on the TV.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview184 (ROUND 159): TV.**
+  - Every item of an order is on its card (no "+N more"). A long order goes compact, then 2 columns, then smaller text. Tomorrow / Later share their column by need.
+  - Production plan runs from the top tiles' row down, in two boxes: Filling (pieces) and Packing (cases + pieces), each scrolling on its own, with a shortage strip below.
+  - Top tiles: own light colour each, shorter, battery filling bottom to top.
+  - Test `r159test.js`. TV still 60 fps under 6x throttle. Firebase rules / indexes unchanged.
 - **18/12/2026 — preview183 (ROUND 158): pieces / cases, waiting for filling, raw oil in cans.**
   - Plan: Fill in pieces, Pack in cases + pieces.
   - Packing lists only what is already filled. When a filling entry is made, the plan updates at once. An urgent item shows "⏳ Waiting for filling", with no time. The others are counted in a note under Pack.
