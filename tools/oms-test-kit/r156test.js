@@ -55,8 +55,10 @@ const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); cons
   ok('a batch is one run on one day (not split)', all.filter(r=>r.k==='Castor Oil__100ml').length===1 && all.filter(r=>r.k==='Almond Oil__50ml').length===1, all);
   ok('fast before slow (Castor 100 ml on an earlier or the same day as Almond)', c100.d <= alm.d, { c100, alm });
   ok('an item an open order needs is filled only to the need (100 order + 20 low = 120), no batch', ol5.length && ol5.reduce((s,r)=>s+r.q,0)===120 && !ol5.some(r=>r.bulk), ol5);
-  const packC = [...P.p0, ...P.p1, ...P.pl].filter(r=>r.k==='Castor Oil__100ml').reduce((s,r)=>s+r.q,0);
-  ok('only what the shelf needs is packed (100), the rest of the batch stays filled', packC===100, packC);
+  const packC0 = [...P.p0, ...P.p1, ...P.pl].filter(r=>r.k==='Castor Oil__100ml').reduce((s,r)=>s+r.q,0);
+  const PF = await ev(`(()=>{ const keep = S.filledStock; S.filledStock = Object.assign({}, keep, { 'Castor Oil__100ml':387 }); try{ return ${PLAN}; } finally { S.filledStock = keep; } })()`);
+  const packC = [...PF.p0, ...PF.p1, ...PF.pl].filter(r=>r.k==='Castor Oil__100ml').reduce((s,r)=>s+r.q,0);
+  ok('only what the shelf needs is packed (100) once the batch is filled; nothing before it is filled (R158)', packC0===0 && packC===100, { packC0, packC });
   ok('packing of a batch starts once its pieces are filled (not after the whole batch), inside the shift', P.p0.filter(r=>r.k==='Castor Oil__100ml').every(r=>r.to <= 18.001 && r.from < 12), P.p0);
   ok('changeover: the batch line takes 387/50 h + 15 min', Math.abs(c100.h - (387/50 + 0.25)) < 0.01, c100);
   const teamH = P.f0.filter(r=>!r.v || r.v==='manual' || r.v==='m:new' || r.v==='m:old').reduce((s,r)=>s+r.h,0);

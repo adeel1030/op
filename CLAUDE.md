@@ -26,7 +26,7 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview182** (ROUND 157, 18/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview183** (ROUND 158, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
 - **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
@@ -44,6 +44,7 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
   - ROUND 156 plan rules: `planBulk`, `planBulkFast` / `planBulkNormal` (batch in days), `planFastDays` / `planFastOrders`, `planSlowDays` / `planSlowOrders`, `planCoverDays`, `planCrewOne`, `planMachWeek`, `planChangeMin`.
   - ROUND 157: `planApproveHour` (default 19 = 7 PM) and `planPins` (an ARRAY of `{day, rows:[{k,q,v,b,t}], off:[keys], ok:{at,by,auto}}`, kept for today and later only, at most 6 days). It is an array on purpose: `set(merge)` would merge a map and old days would never go away.
   - Machines: `machines[]`, `machineDown`, `machineService`, `machineRun`.
+  - ROUND 158: `rawCanL` = map {raw oil category: litres in one can}; 0 = not kept in cans. Missing keys fall back to `RAW_CAN_DEFAULTS` (olive 35, jasmine 20, sesame 25, neem / castor / flaxseed / kalonji 50; the rest none). Read it with `rawCanL(cat)`.
   - Other: `planLearned`, `planSnap`, `staffSkills`.
   - TV: `tvMsg` + `tvMsgs` (the TV message) and `tvPrefs` (per-TV settings, see below).
 - **Production plan:**
@@ -66,6 +67,13 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
     - UI: `ppApprovalHtml` (card on the day tabs), `openPlanEdit(day)`, `ppApproveDay(day, auto)`, `ppSavePinDay`, `ppLineOpts`.
     - `syncPlanApprove` (admin phone, 20 s loop) approves the next working day by itself once it is past `planApproveHour`.
     - The home card reminds the admin. Row tags: `prp-pin`, `prp-fresh`.
+  - **ROUND 158: quantities + waiting for filling.**
+    - Filling shows pieces only, packing shows cases + pieces (`ppQtyText(r, lane)`, `ppQtyHtml(r, lane)`). This applies on the plan, TV, work-by-person and WhatsApp.
+    - Packing lists only what is already filled. After `group()`, pack rows with `afterFill` pieces are changed:
+      - An urgent row (late / prio ≤ 2) keeps its qty, with `r.waitFill` = the pieces still to fill. Its hours and slot cover only the ready part, and it gets the tag "⏳ Waiting for filling".
+      - Any other row drops the waiting part. That part is counted in `days[i].packWait {n, q}` (the note under Pack).
+      - `totals.pack` = ready pieces only. `assignWork` gives out only the ready part.
+      - The engine (lanes, `readyIdx`, ETA) is unchanged.
   - Time slots come from `slotDay`. The admin phone runs `syncOrderEtas`, `syncMachineRun`, `syncPlanLearned` and `syncPlanSnap` every 20 s (`scheduleEtaSync`).
   - The planning tools are 6 buttons that open modals: `PP_TOOLS`, `openPlanTool(k)`, `ppToolDone()`.
 - **Factory TV mode:**
@@ -82,6 +90,7 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
     - `tvIsNight()` / `tvNightHtml()`: night screen from 30 min after the shift until 30 min before it, and all day on holidays. A tap wakes the full TV for 5 min. The admin preview never shows the night screen.
     - `tvBurnShift()`: moves the picture a few pixels against burn-in.
   - TV settings: admin opens **Users → 📺 TV settings** (`openTvPrefs`). Saved in `attendanceSettings/current.tvPrefs[uid]`: theme, language, text size, sound, change cards, night screen, and how long each order waits. On the TV, `tvApplyAdminPrefs()` applies them. Theme and sound are applied once per admin save (the TV's own buttons still work). Language always holds.
+- **Raw oil in cans (ROUND 158):** `fmtCans(ml, cat)` ("29 cans + 12.00 L"; oils with no can stay in litres) and `buyCansText(ml, cat)` (whole cans, rounded up). Stock → Raw material shows cans. The admin's **🛢 Can sizes** button opens `openCanSizesModal`, which saves `rawCanL`. The purchase modal has a Cans box (`#purCans`): cans × size fills the litres. The plan's oil card uses cans.
 - **CSS:** new CSS goes **right before the first `</style>`**, so it wins over earlier rules.
 - **Tablet performance:** no animated `box-shadow`, no `backdrop-filter`, no `mask-image` on moving things, and no infinite glow animations. Weak devices get `html.fm-lite`. Under 6x CPU throttle the TV runs at about 60 fps; keep it there.
 
@@ -98,13 +107,13 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
 node e2e.js $F a1 phone out.json   # crawler for one role + phone|desk, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
 node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
 ```
-- All of these passed on preview182 (r129, r138, r139, r155 were updated in ROUND 156 for the new plan rules: changeover minutes, crew A, current build). Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
+- All of these passed on preview183. r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
 - `e2e.js` needs `FILE ROLE phone|desk OUT.json`.
 - `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
 - The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
@@ -119,6 +128,11 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - After ROUND 156 (not offered yet): let the admin pin an item's class (fast / slow) by hand; show the coming bulk batches on the TV.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview183 (ROUND 158): pieces / cases, waiting for filling, raw oil in cans.**
+  - Plan: Fill in pieces, Pack in cases + pieces.
+  - Packing lists only what is already filled. When a filling entry is made, the plan updates at once. An urgent item shows "⏳ Waiting for filling", with no time. The others are counted in a note under Pack.
+  - Raw oil in cans: Olive 35 L, Chameli 20 L, Til 25 L, Neem / Castor / Alsi / Kalonji 50 L, the others empty. The admin edits these in Stock → Raw material → Can sizes. A purchase can be typed in cans. The oil card asks to buy whole cans.
+  - Test `r158test.js`. Firebase rules / indexes unchanged.
 - **18/12/2026 — preview182 (ROUND 157): plan edit + approval.**
   - Admin can edit a day (pieces, line, take a row off, add an item).
   - The next day's plan must be approved by 7 PM (Planning rules); if not, it goes ahead as it is (auto).

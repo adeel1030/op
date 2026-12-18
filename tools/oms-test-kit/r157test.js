@@ -100,6 +100,6 @@ const ROWS = d=>`(()=>{ const p = buildProductionPlan(); const all = []; p.days.
   // languages
   const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Approve','Approved','Edit plan','Waiting for approval','Approve by','If it is not approved by then, this plan goes ahead as it is.','Cut for an urgent new order','In the approved plan','New order, added after approval','Save and approve','Back to the automatic plan','Take off','Add an item','Plan approved',"Approval of the next day's plan"].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);
   ok('Hindi + Urdu for every new text', !tr.hi.length && !tr.ur.length, tr);
-  ok('What\'s new: preview182 on top, build + meta match', await ev(`WHATS_NEW[0].build==='preview182' && APP_BUILD.endsWith('preview182') && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
+  ok('What\'s new: current build on top, build + meta match', await ev(`APP_BUILD.endsWith(WHATS_NEW[0].build) && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
   ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
   console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

@@ -32,7 +32,7 @@ const SCEN = `(()=>{
   ok('late order first: its 72 pc packed from filled stock on day 1, tagged Late', c0p && c0p[7] === true && /Sharma Traders/.test(c0p[3]), P.d0p);
   ok('R141 oil: only 5 L of castor in the tank -> 50 x 100 ml filled today, the other 94 wait for oil', c0f && c0f[1] === 50 && P.totals[0].fill <= 150 && [...P.d1f, ...P.lf].some(r=>r[0]==='Castor Oil__100ml' && r[1]===94), { d0f:P.d0f, d1f:P.d1f });
   ok('Olife 1L (no filled stock): the time castor cannot use goes to Olife 1L (30 today, less the 15 min changeovers of ROUND 156)', P.totals[0].fill <= 150 && P.d0f.some(r=>r[0]==='Olife__1L' && r[1] >= 20 && r[1] <= 30), P.d0f);
-  ok('packing never before filling: day-1 packing within 200 and includes after-filling pieces', P.totals[0].pack <= 200 && P.d0p.some(r=>r[6] > 0), P.d0p);
+  ok('packing never before filling: day-1 packing within 200, and nothing is timed before it is filled (R158)', P.totals[0].pack <= 200 && !P.d0p.some(r=>r[6] > 0), P.d0p);
   ok('tomorrow\'s order (Verma) is planned too (after today\'s in the queue)', [...P.d0f, ...P.d1f, ...P.lf].some(r=>r[0]==='Olife__1L' && /Verma/.test(r[3])), { d0f:P.d0f, d1f:P.d1f, lf:P.lf });
   ok('new order not accepted: Olife 500ml 58 - 10 on shelf = 48, Almond 168, tagged "if accepted"', [...P.d0f,...P.d1f,...P.lf].some(r=>r[0]==='Olife__500ml' && r[4]) && [...P.d0f,...P.d1f,...P.lf].filter(r=>r[0]==='Olife__500ml').reduce((a,r)=>a+r[1],0) === 48 && [...P.d0f,...P.d1f,...P.lf].filter(r=>r[0]==='Almond Oil__50ml').reduce((a,r)=>a+r[1],0) === 168, { d1f:P.d1f, lf:P.lf });
   ok('low stock refill last: Mustard 1L up to 24 (5 on shelf -> 19)', [...P.d0f,...P.d1f,...P.lf].filter(r=>r[0]==='Mustard Oil__1L' && r[5]).reduce((a,r)=>a+r[1],0) === 19, P.lf);
