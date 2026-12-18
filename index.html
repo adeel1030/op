@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview187">
+<meta name="app-build" content="2026-12-18-firestore-preview188">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5021,6 +5021,8 @@
   .tv-mode .tvm-ic{ box-shadow:none !important; }
   html.tv-lite .tvm, html.tv-lite .tvm-card, html.tv-lite .tvm-bar{ animation:none !important; }
   html.tv-lite .tvm.shrink{ opacity:0; }
+  /* ROUND 163 -- attendance note on the plan */
+  .prp-staff{ color:var(--warning) !important; } .prp-staff b{ font-weight:800; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5114,7 +5116,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview187"; // ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
+const APP_BUILD = "2026-12-18-firestore-preview188"; // ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
+// was: ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
 // was: ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
 // was: ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
 // was: ROUND 159 (2026-12-18). TV: a whole order on one card -- every item (no 5-item cap); a card that does not fit first goes compact (tv-fit1), then its items go in 2 columns (tv-2col, 6+ items), then the text gets smaller, per card (tvFitTile, memoised); Tomorrow / Later share the column by what their orders need (tvSizeAhead). Top tiles: own light colour each, shorter, a battery (bottom to top) for dispatch / filled / packed / present. Production plan column runs from the top tiles' row to the bottom (.tv-body grid). Production plan on the TV in two boxes: Filling (blue) and Packing (orange), each scrolling on its own, shortages in a strip below.
@@ -5322,6 +5325,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview188', date:'2026-12-18', items:[
+    { ico:'team', t:"Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it." },
+    { ico:'gear', t:"A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules." },
+  ] },
   { build:'preview187', date:'2026-12-18', items:[
     { ico:'chart', t:"TV: smoother on a slow or old TV (light motion). Admin can pick Auto / Smooth / Light in Users → TV settings." },
     { ico:'chat', t:"TV: a message now shows as a card near the top. The screen behind stays clear." },
@@ -6517,6 +6524,13 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it.":"प्रोडक्शन प्लान: कोई गैरहाज़िर (या हाफ डे) हो तो आज की फिलिंग / पैकिंग का समय हाज़िर लोगों के हिसाब से बनता है, और डिस्पैच की तारीख़ भी उसी हिसाब से बदलती है।",
+    "A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules.":"जिस मशीन का ऑपरेटर गैरहाज़िर है, वह आज नहीं चलेगी; उसका काम टीम को या अगले दिन जाएगा। Planning rules में चालू / बंद करें।",
+    "here":"हाज़िर",
+    "speed":"स्पीड",
+    "Attendance today":"आज की हाज़िरी",
+    "no operator here today":"आज कोई ऑपरेटर नहीं",
+    "Today's plan follows attendance: fewer people = slower; a machine with no operator stops for the day":"आज का प्लान हाज़िरी के हिसाब से: कम लोग = धीमा काम; जिस मशीन का ऑपरेटर नहीं, वह आज बंद",
     "Auto":"ऑटो",
     "Smooth":"स्मूथ",
     "Auto: light motion on a slow or old TV, smooth on a good one.":"ऑटो: धीमे या पुराने TV पर हल्की हलचल, अच्छे TV पर स्मूथ।",
@@ -8472,6 +8486,13 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it.":"پروڈکشن پلان: کوئی غیر حاضر (یا ہاف ڈے) ہو تو آج کی فلنگ / پیکنگ کا وقت حاضر لوگوں کے حساب سے بنتا ہے، اور ڈسپیچ کی تاریخ بھی اسی حساب سے بدلتی ہے۔",
+    "A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules.":"جس مشین کا آپریٹر غیر حاضر ہے، وہ آج نہیں چلے گی؛ اس کا کام ٹیم کو یا اگلے دن جائے گا۔ Planning rules میں چالو / بند کریں۔",
+    "here":"حاضر",
+    "speed":"اسپیڈ",
+    "Attendance today":"آج کی حاضری",
+    "no operator here today":"آج کوئی آپریٹر نہیں",
+    "Today's plan follows attendance: fewer people = slower; a machine with no operator stops for the day":"آج کا پلان حاضری کے حساب سے: کم لوگ = سست کام؛ جس مشین کا آپریٹر نہیں، وہ آج بند",
     "Auto":"آٹو",
     "Smooth":"اسموتھ",
     "Auto: light motion on a slow or old TV, smooth on a good one.":"آٹو: سست یا پرانے TV پر ہلکی حرکت، اچھے TV پر اسموتھ۔",
@@ -23470,7 +23491,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -23490,6 +23511,7 @@ function planRules(){
   r.planRates = rates;
   // ROUND 156 -- bulk batches for low stock, sales classes, crews, machine days a week, changeover minutes
   r.planBulk = r.planBulk !== false; r.planCrewOne = r.planCrewOne !== false;
+  r.planStaffAdj = r.planStaffAdj !== false; // ROUND 163
   r.planFastDays = hr(r.planFastDays, 1, 0.1, 10); r.planSlowDays = hr(r.planSlowDays, 0.25, 0, 5);
   r.planFastOrders = Math.round(hr(r.planFastOrders, 4, 1, 50)); r.planSlowOrders = Math.round(hr(r.planSlowOrders, 1, 0, 20));
   r.planBulkFast = hr(r.planBulkFast, 1, 0.25, 3); r.planBulkNormal = hr(r.planBulkNormal, 0.5, 0.25, 3);
@@ -24120,6 +24142,49 @@ function ppLineOpts(key){
   const dh = ppWorkHours(), auto = ppAutoRates();
   return [{ v:'', label:t('Manual') }].concat(machineCfg().list.filter(m=>machineRateFor(m, it, dh, auto) > 0).map(m=>({ v:'m:' + m.id, label:t(m.name), shared:m.shared })));
 }
+// ROUND 163 -- "Agar koi employee absent h to planning m change": today's speed follows who is here. Absent (or leave) = 0,
+// half day = 0.5, not marked yet = here. Filling crew = staff who can fill, packing crew = who can pack. A machine whose
+// operators are all away stops for today (its work goes to the team, or the next day). Only TODAY; future days stay full.
+// Staff phones do not get everyone's attendance, so the admin's phone saves the numbers in attendanceSettings/current
+// (planStaffNow, written only when they change; every device already listens to that doc, so 0 extra reads).
+function ppStaffCalc(){
+  const today = localDateKey(Date.now());
+  const recs = [].concat(S.attendance || [], S.attendanceTeam || []).filter(a=>a && localDateKey(a.timestamp) === today);
+  if(!recs.length) return null;
+  const st = {}; recs.slice().sort((a,b)=>(a.timestamp || 0) - (b.timestamp || 0)).forEach(a=>{ st[a.username] = a.type; });
+  const staff = (S.users || []).filter(u=>isStaffUser(u) && isEmployedOn(u, today)).map(u=>({ u, sk:staffSkillsOf(u), v: st[u.username] ? attendanceDayValue(st[u.username]) : 1 }));
+  const fc = staff.filter(x=>x.sk.f), pc = staff.filter(x=>x.sk.p), sum = l=>l.reduce((a, x)=>a + x.v, 0);
+  const noOp = machineCfg().list.filter(m=>{ const ops = staff.filter(x=>x.sk.m.includes(m.id)); return ops.length > 0 && ops.every(x=>!(x.v > 0)); }).map(m=>m.id);
+  const r2 = n=>Math.round(n * 100) / 100;
+  return { day:today, fA:fc.length, fN:r2(sum(fc)), pA:pc.length, pN:r2(sum(pc)), noOp };
+}
+function ppStaffToday(){
+  const off = { on:false, fk:1, pk:1, noOp:[] };
+  if(!planRules().planStaffAdj) return off;
+  const today = localDateKey(Date.now()), u = S.currentUser;
+  const local = (u && (u.role === 'admin' || hasMarkOthersPermission(u.role))) || tvModeActive();
+  let c = local ? ppStaffCalc() : null;
+  if(!local){ const sv = (S.attendanceSettings || {}).planStaffNow; if(sv && sv.day === today) c = sv; }
+  if(!c) return off;
+  const fk = c.fA > 0 ? Math.max(0, Math.min(1, c.fN / c.fA)) : 1, pk = c.pA > 0 ? Math.max(0, Math.min(1, c.pN / c.pA)) : 1;
+  const noOp = Array.isArray(c.noOp) ? c.noOp.map(String) : [];
+  return { on: fk < 1 || pk < 1 || noOp.length > 0, fk, pk, noOp, fA:c.fA || 0, fN:c.fN || 0, pA:c.pA || 0, pN:c.pN || 0 };
+}
+function syncPlanStaff(){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !planRules().planStaffAdj) return 0;
+  const c = ppStaffCalc(); if(!c) return 0;
+  const sv = (S.attendanceSettings || {}).planStaffNow;
+  if(sv && JSON.stringify(sv) === JSON.stringify(c)) return 0;
+  saveMachineSettings({ planStaffNow: c }); return 1;
+}
+function ppStaffNoteText(sa){
+  const pct = k=>Math.round(k * 100) + '%', n = x=>String(Math.round(x * 10) / 10);
+  const bits = [];
+  if(sa.fk < 1) bits.push(`${t('Filling')}: ${n(sa.fN)}/${sa.fA} ${t('here')} → ${pct(sa.fk)} ${t('speed')}`);
+  if(sa.pk < 1) bits.push(`${t('Packing')}: ${n(sa.pN)}/${sa.pA} ${t('here')} → ${pct(sa.pk)} ${t('speed')}`);
+  sa.noOp.forEach(id=>{ const m = machineCfg().list.find(x=>x.id === id); bits.push(`${t(m ? m.name : id)}: ${t('no operator here today')}`); });
+  return bits;
+}
 function buildProductionPlan(forDay){
   const day0 = forDay || ppPlanDay(), day1 = ppNextWorkingDay(day0); // ROUND 134 -- the TV asks for today's plan
   const PR = planRules();
@@ -24149,6 +24214,8 @@ function buildProductionPlan(forDay){
   const H = PP_HORIZON, auto = ppAutoRates(), todayKey = localDateKey(Date.now());
   const dayHours = PR.planShiftEnd > PR.planShiftStart ? ppWorkHours(PR) : 8;
   const h0 = day0 === todayKey ? ppHoursLeftToday(PR) : dayHours;
+  const SA = day0 === todayKey ? ppStaffToday() : { on:false, fk:1, pk:1, noOp:[] }; // ROUND 163 -- who is here today
+  const opOff = (id, d)=>d === 0 && SA.noOp.includes(id); // ROUND 163 -- no operator here today
   const workDays = [day0]; while(workDays.length < H) workDays.push(ppNextWorkingDay(workDays[workDays.length - 1]));
   const costMemo = {};
   const cost = (lane, key)=>{ const ck = lane + '|' + key; if(ck in costMemo) return costMemo[ck]; const it = findItem(key); const r = it ? ppRateFor(lane, it, PR, auto).rate : null; return (costMemo[ck] = r ? 1 / r : 0); };
@@ -24211,7 +24278,7 @@ function buildProductionPlan(forDay){
   }
   // a day at a time (ROUND 130: up to PP_HORIZON working days, so every order gets a dispatch estimate)
   // ROUND 138 -- in HOURS: each size takes its own time (pieces / speed of that size); today only the hours still left
-  const left = { fill: Array.from({ length:H }, (x, i)=>i === 0 ? h0 : dayHours), pack: Array.from({ length:H }, (x, i)=>i === 0 ? h0 : dayHours) };
+  const left = { fill: Array.from({ length:H }, (x, i)=>i === 0 ? h0 * SA.fk : dayHours), pack: Array.from({ length:H }, (x, i)=>i === 0 ? h0 * SA.pk : dayHours) }; // ROUND 163 -- fewer people, fewer hours of work today
   const lanes = { fill: Array.from({ length:H + 1 }, ()=>[]), pack: Array.from({ length:H + 1 }, ()=>[]) };
   const take = (lane, qty, from, key)=>{
     const parts = [], c1 = cost(lane, key); let d = from;
@@ -24239,7 +24306,7 @@ function buildProductionPlan(forDay){
   // ROUND 157 -- edited / approved days: their rows keep their hours (reserved first); orders that come later fill what is left,
   // and an urgent one may take the hours of a batch row
   const pinD = workDays.map(dk=>ppPinDay(dk)), doneT = ppTodaySums('filling'), forcedB = Array(H).fill(null);
-  pinD.forEach((p, d)=>{ if(!p) return; (p.rows || []).forEach(r=>{ const id = String(r.v || '').replace(/^m:/, ''); const m = r.v && Bms.find(x=>x.id === id && !x.down); if(m && !forcedB[d]) forcedB[d] = m.id; }); });
+  pinD.forEach((p, d)=>{ if(!p) return; (p.rows || []).forEach(r=>{ const id = String(r.v || '').replace(/^m:/, ''); const m = r.v && Bms.find(x=>x.id === id && !x.down && !opOff(x.id, d)); if(m && !forcedB[d]) forcedB[d] = m.id; }); });
   const offOn = (d, key)=>!!(pinD[d] && Array.isArray(pinD[d].off) && pinD[d].off.includes(key));
   const okDay = d=>!!(pinD[d] && pinD[d].ok);
   // crew B: which machine runs which day. Already running today = it stays today. Otherwise the machine with the most
@@ -24259,11 +24326,11 @@ function buildProductionPlan(forDay){
       const cap = d === 0 ? h0 : dayHours; if(cap < 0.25) continue;
       let pick = null;
       if(forcedB[d]) pick = forcedB[d]; // ROUND 157 -- the edited / approved day says which machine
-      else if(d === 0 && day0 === todayKey && ranToday && Bms.some(m=>m.id === ranToday && !m.down)) pick = ranToday;
+      else if(d === 0 && day0 === todayKey && ranToday && Bms.some(m=>m.id === ranToday && !m.down && !opOff(m.id, 0))) pick = ranToday;
       else {
         const w = wkOf(workDays[d]); let best = null;
         Bms.forEach(m=>{
-          if(m.down) return;
+          if(m.down || opOff(m.id, d)) return;
           const used = (runs[w] || {})[m.id] || new Set(); if(!used.has(workDays[d]) && used.size >= PR.planMachWeek) return;
           const L = dem[m.id].filter(x=>x.h > 0.01); if(!L.length) return;
           const ord = L.filter(x=>!x.bulk), allH = L.reduce((s, x)=>s + x.h, 0), ordH = ord.reduce((s, x)=>s + x.h, 0);
@@ -24302,7 +24369,7 @@ function buildProductionPlan(forDay){
         if(qty <= 0) break;
         if(d < dl && bDayFor(L, d + 1, dl) >= 0) continue;
       }
-      L.a.forEach(x=>{ if(qty <= 0) return; const [c, ch] = putOn(aPool(x.m.id), d, x.r, qty, aTrk(x.m.id), key); if(c > 0){ parts.push([d, c, 'm:' + x.m.id, ch]); qty -= c; } });
+      L.a.forEach(x=>{ if(qty <= 0 || opOff(x.m.id, d)) return; const [c, ch] = putOn(aPool(x.m.id), d, x.r, qty, aTrk(x.m.id), key); if(c > 0){ parts.push([d, c, 'm:' + x.m.id, ch]); qty -= c; } });
       if(qty > 0){ const [c, ch] = putOn(left.fill, d, L.man, qty, '_team', key); if(c > 0){ parts.push([d, c, 'manual', ch]); qty -= c; } }
       if(qty > 0 && ord && d === dl && buckets.length) qty = preempt(d, key, L, qty, parts); // ROUND 157 -- only on its last possible day
     }
@@ -24315,7 +24382,7 @@ function buildProductionPlan(forDay){
     const capOn = d=>{
       const opts = [], bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
       if(L.isB && bm) opts.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
-      if(!L.isB || !bAny){ L.a.forEach(x=>opts.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id])); if(L.man > 0) opts.push([left.fill, L.man, '_team', 'manual']); }
+      if(!L.isB || !bAny){ L.a.forEach(x=>{ if(!opOff(x.m.id, d)) opts.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]); }); if(L.man > 0) opts.push([left.fill, L.man, '_team', 'manual']); }
       let best = null;
       opts.forEach(o=>{ const ch = chgSeen.has(o[2] + '|' + d + '|' + u.key) ? 0 : chgH; const c = Math.floor(Math.max(0, o[0][d] - ch) * o[1] + 1e-9); if(!best || c > best.c) best = { o, c }; });
       return best;
@@ -24344,7 +24411,7 @@ function buildProductionPlan(forDay){
       const L = lineOf(key), id = String(r.v || '').replace(/^m:/, ''), bm = Bms.find(x=>x.id === id), am = Ams.find(x=>x.id === id);
       let pool, rate, trk, via;
       if(bm && dayMach[d] === bm.id && mRate(bm, key) > 0){ pool = bLeft; rate = mRate(bm, key); trk = '_b'; via = 'm:' + bm.id; }
-      else if(am && mRate(am, key) > 0){ pool = aPool(am.id); rate = mRate(am, key); trk = aTrk(am.id); via = 'm:' + am.id; }
+      else if(am && mRate(am, key) > 0 && !opOff(am.id, d)){ pool = aPool(am.id); rate = mRate(am, key); trk = aTrk(am.id); via = 'm:' + am.id; }
       else { pool = left.fill; rate = L.man; trk = '_team'; via = 'manual'; }
       const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH; chgSeen.add(ck);
       pool[d] = (pool[d] || 0) - (rate > 0 ? q / rate : 0) - ch;
@@ -24360,7 +24427,7 @@ function buildProductionPlan(forDay){
   const preempt = (d, key, L, qty, parts)=>{
     const cands = [], bm = L.isB && dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
     if(bm) cands.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
-    L.a.forEach(x=>cands.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]));
+    L.a.forEach(x=>{ if(!opOff(x.m.id, d)) cands.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]); });
     if(L.man > 0) cands.push([left.fill, L.man, '_team', 'manual']);
     cands.forEach(([pool, rate, trk, via])=>{
       if(qty <= 0) return;
@@ -24409,7 +24476,7 @@ function buildProductionPlan(forDay){
   buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
   const cuts = [0, 1].map(d=>buckets.filter(b=>b.d === d && b.cut > 0).map(b=>({ key:b.key, q:b.cut })));
   // one row per item per day
-  const group = (list, lane)=>{
+  const group = (list, lane, d0)=>{
     const m = new Map();
     list.forEach(x=>{
       if(x.u.hidden) return;
@@ -24417,7 +24484,8 @@ function buildProductionPlan(forDay){
       if(!r){ r = { key:k, item:findItem(k), qty:0, prio:9, parties:[], pending:false, low:false, late:false, afterFill:0, dispatchOn:null, via }; m.set(gk, r); }
       r.qty += x.qty; r.prio = Math.min(r.prio, x.u.prio);
       const mm = via ? MC.list.find(z=>'m:' + z.id === via) : null; // ROUND 139 -- a machine line takes the machine's time
-      r.hours = (r.hours || 0) + x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)) + (x.chg || 0); // ROUND 138; ROUND 156 -- + changeover
+      const sk = !d0 ? 1 : lane === 'pack' ? SA.pk : (mm && (mm.shared || !crewOne)) ? 1 : SA.fk; // ROUND 163 -- fewer people today: each row takes longer
+      r.hours = (r.hours || 0) + (x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)) + (x.chg || 0)) / (sk > 0 ? sk : 1); // ROUND 138; ROUND 156 -- + changeover
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
       if(x.u.low && x.u.cls) r.cls = x.u.cls;
       if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; } // ROUND 157
@@ -24435,7 +24503,7 @@ function buildProductionPlan(forDay){
     return [...m.values()].filter(r=>r.item).sort((a,b)=>(a.prio - b.prio) || String(a.item.name + a.item.size).localeCompare(String(b.item.name + b.item.size)));
   };
   const later = lane=>[].concat(...lanes[lane].slice(2));
-  const days = [{ fill: group(lanes.fill[0], 'fill'), pack: group(lanes.pack[0], 'pack') }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill'), pack: group(later('pack'), 'pack') }];
+  const days = [{ fill: group(lanes.fill[0], 'fill', true), pack: group(lanes.pack[0], 'pack', true) }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill'), pack: group(later('pack'), 'pack') }];
   // ROUND 158 -- packing lists only what is already filled. An urgent item (late / dispatch today or the next day) stays,
   // with its waiting pieces marked and no time for them; anything else comes into the list once its filling is entered.
   days.forEach(dd=>{
@@ -24499,6 +24567,7 @@ function buildProductionPlan(forDay){
   return { day0, day1, capF, capP, days, oil: oilRows, totals: days.map(d=>({ fill: sum(d.fill), pack: d.pack.reduce((s,r)=>s + r.qty - (r.waitFill || 0), 0), packWait: d.packWait, fillH: hsumT(d.fill), machH: hsumM(d.fill), packH: hsum(d.pack) })),
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
     pins: [pinD[0] || null, pinD[1] || null], cuts, // ROUND 157
+    staff: SA, // ROUND 163
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
 }
 // who sees which lane: admin / manager everything; a filling team its filling, a packing team its packing
@@ -24575,6 +24644,7 @@ function renderProductionPlan(){
     <p class="desc">${esc(t(boss ? 'What to fill and pack first, so planned orders leave on time.' : (lanes[0] === 'fill' ? 'What to fill first, in this order.' : 'What to pack first, in this order.')))}</p>
     <div class="prp-cap">${oi('clock')}<span>${esc(ppCapText(plan, lanes))}</span></div>
     ${(()=>{ const f = tvTodaySum('filling'), pk = tvTodaySum('packaging'); return (f || pk) ? `<div class="prp-cap prp-done">${oi('check')}<span>${esc(t('Today so far'))}: ${lanes.includes('fill') ? `${esc(t('filled'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}${lanes.length === 2 ? ' · ' : ''}${lanes.includes('pack') ? `${esc(t('packed'))} <b>${pk.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}</span></div>` : ''; })() /* ROUND 141 */}
+    ${plan.staff && plan.staff.on ? `<div class="prp-cap prp-staff">${oi('team')}<span><b>${esc(t('Attendance today'))}</b> — ${ppStaffNoteText(plan.staff).map(esc).join(' · ')}</span></div>` : '' /* ROUND 163 */}
     ${machineCfg().list.filter(m=>m.down).map(m=>`<div class="prp-cap prp-mdown">${oi('warn')}<span><b>${esc(t(m.name))}</b> ${esc(t('is down'))} (${esc(t('since'))} ${esc(fmtAmPm(new Date(m.down.at), true))}) — ${esc(t('its work is with the team'))}</span></div>`).join('') /* ROUND 142 */}
     <div class="prp-actions">
       <button type="button" class="btn btn-outline btn-sm" id="ppShare">${oi('send')} ${esc(t('Send on WhatsApp'))}</button>
@@ -24836,6 +24906,7 @@ function ppBulkRulesHtml(r){
     </div>
     <div class="prp-rcap prp-bulk"><span>${esc(t('Machines and crews'))}</span>
       <label class="prp-chk"><input type="checkbox" id="prCrewOne"${r.planCrewOne ? ' checked' : ''}><span>${esc(t('Manual, New Filling and Old Filling: one at a time (same people)'))}</span></label>
+      <label class="prp-chk"><input type="checkbox" id="prStaffAdj"${r.planStaffAdj ? ' checked' : ''}><span>${esc(t('Today\'s plan follows attendance: fewer people = slower; a machine with no operator stops for the day'))}</span></label>
       <div class="prp-tl">${esc(t('Automatic / Pneumatic (own people): one machine a day, the whole day'))}</div>
       <div class="prp-shift prp-wrap"><span>${esc(t('each at most'))}</span>${sel('prMachWeek', [1, 2, 3, 4, 5, 6], r.planMachWeek)}<span>${esc(t('days a week'))}</span></div>
       <div class="prp-tl">${esc(t('Changeover between items'))}</div>
@@ -24862,7 +24933,7 @@ function bindPlanRules(){
     box.querySelectorAll('input[data-rate]').forEach(inp=>{ const k = inp.dataset.rate; rates[k] = rates[k] || { f:0, p:0 }; rates[k][inp.dataset.lane] = Math.max(0, Math.round(Number(inp.value) || 0)); });
     sv.disabled = true;
     const ok = await savePlanRules({ planSwitchHour:Number(v('prSwitch').value), planSameDayHour:Number(v('prSame').value), planCapDays:Number(v('prDays').value), planShiftStart:st, planShiftEnd:en, planBreakMin:Number(v('prBreak').value), planLunchAt:Number(v('prLunchAt').value), planRestMin:Number(v('prRest').value), planRates:rates, planPending:v('prPending').checked, planLowStock:v('prLow').checked,
-      planBulk:v('prBulk').checked, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChangeMin:Number(v('prChange').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
+      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChangeMin:Number(v('prChange').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
     showToast(t(ok ? 'Rules saved' : 'Saved on this device'));
     ppToolDone();
   });
@@ -24967,7 +25038,7 @@ function orderEtaHtml(o){
 let _etaSyncTimer = null;
 function scheduleEtaSync(){
   if(_etaSyncTimer || !S.currentUser || S.currentUser.role !== 'admin' || tvModeActive()) return;
-  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
+  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanStaff(); }catch(e){ console.error('plan staff', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
 }
 function syncOrderEtas(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || typeof _fsPaused !== 'undefined' && _fsPaused) return 0;

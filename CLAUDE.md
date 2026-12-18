@@ -26,7 +26,7 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview187** (ROUND 162, 18/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview188** (ROUND 163, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
 - **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
@@ -74,6 +74,11 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
       - Any other row drops the waiting part. That part is counted in `days[i].packWait {n, q}` (the note under Pack).
       - `totals.pack` = ready pieces only. `assignWork` gives out only the ready part.
       - The engine (lanes, `readyIdx`, ETA) is unchanged.
+  - **ROUND 163: today's plan follows attendance** (setting `planStaffAdj`, default on; Planning rules → Machines and crews).
+    - `ppStaffCalc()`: from today's attendance (absent / leave = 0, half day = 0.5, not marked = here). Filling crew = staff whose skills have `f`, packing crew = `p`. `noOp` = machines whose operators (`sk.m`) are all away. No attendance marked yet = no change.
+    - `ppStaffToday()`: admin / managers (mark-others permission) / TV compute it themselves; other phones (no team attendance) read `attendanceSettings/current.planStaffNow` (only when its `day` is today). `syncPlanStaff()` (admin 20 s loop) writes `planStaffNow` only when it changes.
+    - In `buildProductionPlan`, ONLY day 0 when it is today: `left.fill[0] = h0 * fk`, `left.pack[0] = h0 * pk`; `opOff(id, 0)` keeps a no-operator machine out (B day pick, A machines in `takeFill` / `placeBulk` / `preempt` / pins). `group(..., d0)` divides day-0 row hours by the factor, so slots stretch and the speed shown drops (B machines and, without `planCrewOne`, A machines keep their speed). Tomorrow and later stay full. ETAs follow (admin `syncOrderEtas`).
+    - Plan returns `staff`; the plan card shows the `.prp-staff` note (`ppStaffNoteText`).
   - Time slots come from `slotDay`. The admin phone runs `syncOrderEtas`, `syncMachineRun`, `syncPlanLearned` and `syncPlanSnap` every 20 s (`scheduleEtaSync`).
   - The planning tools are 6 buttons that open modals: `PP_TOOLS`, `openPlanTool(k)`, `ppToolDone()`.
 - **Factory TV mode:**
@@ -126,13 +131,13 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test r159test r160test r161test r162test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test r159test r160test r161test r162test r163test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
 node e2e.js $F a1 phone out.json   # crawler for one role + phone|desk, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
 node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
 ```
-- All of these passed on preview187 (r162test added in ROUND 162). On preview186 (r154 and r160 were updated in ROUND 161 for `dev` / the build; `r130test` can flake once on its "order deleted" check, on preview185 too — re-run it) (r132tv, r135tv and r158test were updated in ROUND 159 for the new TV layout; r155, r158 and r159 in ROUND 160 so they find their own What's new entry, not `WHATS_NEW[0]`). r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
+- All of these passed on preview188 (r163test added in ROUND 163). On preview187 (r162test added in ROUND 162; r143 and r154 updated for the TV message card and `anim`). On preview186 (r154 and r160 were updated in ROUND 161 for `dev` / the build; `r130test` can flake once on its "order deleted" check, on preview185 too — re-run it) (r132tv, r135tv and r158test were updated in ROUND 159 for the new TV layout; r155, r158 and r159 in ROUND 160 so they find their own What's new entry, not `WHATS_NEW[0]`). r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
 - `e2e.js` needs `FILE ROLE phone|desk OUT.json`.
 - `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
 - The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
@@ -143,9 +148,15 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - A "Night screen dekho" button for the admin, so he can preview the TV's night screen.
 - Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model. (ROUND 160: the owner's Android TV showed a white screen; the boot guard now shows its browser version. If it is older than Chrome 64, updating Android System WebView / Chrome or using TV Bro is the fix.)
 - Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
+- After ROUND 163 (not offered yet): leave marked in advance could cut future days too; show the attendance note on the TV plan box.
 - After ROUND 156 (not offered yet): let the admin pin an item's class (fast / slow) by hand; show the coming bulk batches on the TV.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview188 (ROUND 163): plan follows attendance.**
+  - When someone is absent (half day = half), today's filling / packing time is cut to who is here; rows take longer, the rest moves to the next days, dispatch dates follow.
+  - A machine whose operator is absent stops for today (its work goes to the team or the next day).
+  - Note on the plan card ("Attendance today — Filling 2.5/4 here → 63% speed …"). Switch in Planning rules (on by default). Only today; not marked yet = no change.
+  - Test `r163test.js`. Firebase rules / indexes unchanged (`planStaffAdj`, `planStaffNow` in `attendanceSettings/current`, 0 extra reads; the admin's phone writes `planStaffNow` only when attendance changes).
 - **18/12/2026 — preview187 (ROUND 162): TV smoother, message card, header.**
   - The owner's TV moved in jerks. Now a slow / old TV gets light motion (no sliding, step changes, no endless glows). Admin: Users → TV settings → Animations (Auto / Smooth / Light).
   - The big message was full screen and stuttered: now a card near the top, text once, screen behind clear.
