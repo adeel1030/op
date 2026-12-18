@@ -112,6 +112,6 @@ const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); cons
   // languages
   const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Bulk batch','Fast seller','Slow seller','Normal seller','whole day','not running','This week','Changeover between items','Sales of the last 30 days','Machines and crews','days a week','Low stock: bulk batches'].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);
   ok('Hindi + Urdu for every new text', !tr.hi.length && !tr.ur.length, tr);
-  ok('What\'s new has preview181 with 3 lines', await ev(`WHATS_NEW[0].build==='preview181' && WHATS_NEW[0].items.length===3 && APP_BUILD.endsWith('preview181') && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
+  ok('What\'s new has preview181 with 3 lines', await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build==='preview181'); return !!e && e.items.length===3 && document.querySelector('meta[name=app-build]').content===APP_BUILD; })()`));
   ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
   console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview181">
+<meta name="app-build" content="2026-12-18-firestore-preview182">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4877,6 +4877,23 @@
   .prp-st-h{ font-size:.625rem; font-weight:800; text-transform:uppercase; line-height:1.2; color:var(--ink-soft); position:sticky; top:0; background:var(--surface); }
   .prp-st-h span, .prp-st-r > span{ text-align:right; } .prp-st-h span:first-child{ text-align:left; } .prp-st-r > span.prp-tag{ text-align:center; justify-self:end; }
   .prp-st-r{ border-top:1px solid var(--border); } .prp-st-r b small{ color:var(--ink-soft); font-weight:600; } .prp-st-r span small{ display:block; color:var(--ink-soft); font-size:.6875rem; }
+  /* ROUND 157 -- approval card, plan edit window */
+  .prp-appr{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between; padding:12px 14px; border-left:4px solid var(--border); }
+  .prp-appr.wait{ border-left-color:var(--warning); background:color-mix(in srgb, var(--warning) 8%, var(--surface)); } .prp-appr.ok{ border-left-color:var(--success, #1E8E3E); } .prp-appr.ed{ border-left-color:var(--primary); }
+  .prp-apt{ display:flex; flex-direction:column; gap:3px; flex:1 1 220px; min-width:0; } .prp-apt small{ color:var(--ink-soft); font-size:.75rem; line-height:1.4; } .prp-apt .prp-cut{ color:color-mix(in srgb, var(--warning) 75%, var(--ink)); display:flex; gap:4px; align-items:flex-start; } .prp-apt .prp-cut .oi{ width:1.1em; height:1.1em; flex:0 0 auto; }
+  .prp-apb{ display:flex; gap:8px; flex-wrap:wrap; } .prp-apb .btn{ width:auto; }
+  .prp-pin{ background:color-mix(in srgb, var(--success, #1E8E3E) 13%, transparent); color:color-mix(in srgb, var(--success, #1E8E3E) 80%, var(--ink)); }
+  .prp-fresh{ background:color-mix(in srgb, #E8710A 15%, transparent); color:#B45309; }
+  .prp-home-b .wait{ color:color-mix(in srgb, var(--warning) 75%, var(--ink)); font-weight:700; }
+  .pe-box h3{ display:flex; align-items:center; gap:8px; margin:0 0 4px; } .pe-rows{ display:flex; flex-direction:column; gap:8px; margin:10px 0; max-height:52vh; overflow:auto; }
+  .pe-r{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:12px; }
+  .pe-r .pe-n{ flex:1 1 100%; display:flex; flex-direction:column; } .pe-r .pe-n small{ color:var(--ink-soft); font-weight:500; }
+  .pe-box input[type=number]{ flex:0 0 6.5em; width:6.5em; box-sizing:border-box; border:1.5px solid var(--border); border-radius:12px; padding:10px; background:var(--surface); font:inherit; font-size:1rem; color:var(--ink); }
+  .pe-box input[type=number]:focus{ outline:none; border-color:var(--primary); }
+  .pe-r select, .pe-r .idd-wrap{ flex:1 1 8em; width:auto; min-width:0; }
+  .pe-r .pe-off{ flex:0 0 auto; display:flex; align-items:center; gap:6px; font-size:.8125rem; font-weight:600; color:var(--ink-soft); } .pe-r .pe-off input{ width:18px; height:18px; margin:0; }
+  .pe-r.off{ opacity:.5; } .pe-r.off .pe-n b{ text-decoration:line-through; }
+  .pe-add{ display:flex; flex-direction:column; gap:6px; } .pe-add #peItem, .pe-add .pe-r > .idd-wrap:first-child{ flex:1 1 100%; } .pe-box .wt-acts{ display:flex; gap:8px; flex-wrap:wrap; } .pe-box .wt-acts .btn{ width:auto; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -4939,7 +4956,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview181"; // ROUND 156 (2026-12-18). Production plan: low stock with no order in one batch (half / full day by 30-day sales: pieces AND orders, one big order capped), fast sellers first; crew A (Manual / New / Old) one line at a time; Automatic / Pneumatic one machine a day, max 2 days a week each; 15 min changeover; new settings in Planning rules.
+const APP_BUILD = "2026-12-18-firestore-preview182"; // ROUND 157 (2026-12-18). Plan edit (pieces / line / take off / add) and approval of the next day's plan by planApproveHour (default 7 PM; not approved = goes ahead as it is, auto). Approved / edited days keep their rows (planPins); new orders fill the time left by dispatch date, an urgent one may cut a batch.
+// was: ROUND 156 (2026-12-18). Production plan: low stock with no order in one batch (half / full day by 30-day sales: pieces AND orders, one big order capped), fast sellers first; crew A (Manual / New / Old) one line at a time; Automatic / Pneumatic one machine a day, max 2 days a week each; 15 min changeover; new settings in Planning rules.
 // was: ROUND 155 (2026-12-18). What's new: every build since preview155 listed (rounds 131-155, Hindi + Urdu), each entry shows its version number, and after an update the window lists EVERYTHING newer than the build the phone last saw (it used to stop at an exact match, so it showed 3 old entries). // ROUND 134 (2026-12-17). TV: running "Made today" line at the bottom (filled / packed / oil bought, item by item); the production plan on the TV is always today's; bigger text. // ROUND 133 (2026-12-17). "Factory TV" is now a team in the Role list (made once by the admin device, view-only: Orders, Customers, Stock); anyone in it opens the TV screen, marks no attendance, is off the roster/payroll, gets no push; the TV also shows who is present. // ROUND 132 (2026-12-17). TV screen rebuilt: every open order as a tile in its day column (Today+Late / next working day / Later) with items, cases, ready/short, transport and planned/expected day; 7 KPIs; production plan + shortages on the side; light/dark theme (button or T key); long columns scroll by themselves. // ROUND 131 (2026-12-17). Planned dispatch day shown under the estimated one on each order. // ROUND 130 (2026-12-16). Estimated dispatch day on every open order (plan looks 21 working days ahead; admin phone saves etaDay for the customer tracking page); factory TV screen (login marked "TV screen", or admin preview from Plan); Nigrani tab for admin (big stock changes, odd-hour entries, attendance away from the factory, order/entry deletes and edits, big expenses). // ROUND 129 (2026-12-14). Production plan (new Plan tab + Home card): fill / pack lists by priority (dispatch plan, accepted orders, new orders, low stock), split by the teams' 7-day average, oil to buy; teams see their own lane. No extra reads. // ROUND 126 (2026-12-08). Dispatch line shows party + city only and opens a list of the day's orders for everyone; Processed orders sorted and grouped by dispatch date. // ROUND 125 (2026-12-08). Mark present: one location search at a time (button busy through redraws), a second arrival for one's own fresh mark is quiet (no red "already marked"); older-attendance fetch counted once in the read meter. // ROUND 124 (2026-12-07). Admin attendance: only the last 14 days (or this month) stay live; older days fetched once a day and kept on the phone (~1,000 fewer reads a day). // ROUND 123 (2026-12-07). Dispatch plan (admin sets order.dispatchOn) + running "Today's dispatch" line on Home and Orders for everyone; party names shown to every role. // ROUND 122 (2026-12-04). Tablets (touch, short side >= 600px) switch screens without View Transitions (they stuttered); logo and photo in the top bar decode in the same frame. // ROUND 121 (2026-12-04). New version = full-screen update window (app blurred behind), cannot be skipped; checks every 10 min and on return; only forward; pending offline changes sent first. // ROUND 120 (2026-12-04). Away mode pauses after 2 h (was 10 min: a resume after >30 min is billed as a full reload). Read meter follows the 30-minute resume rule; counts fresh loads and this device's writes. // ROUND 119 (2026-12-03). No sideways swipe on small screens / big text: buttons and badges wrap below 420px, the page never scrolls sideways, no accidental pinch-zoom (maximum-scale=1). // ROUND 118 (2026-12-03). Expenses listener: this month (+7 days) by default, the full 90 days only once Expenses / Daily Work / the opening-balance window / the monthly report needs them; a balance is never seeded from the short list. // ROUND 117 (2026-12-03). Away mode: hidden 10 min -> stop listening, listen afresh when seen again (PC / office software window). Read meter per device (activeSessions.rd.<deviceId>). // ROUND 116 (2026-12-03). Tab switch: no more blank (white) first frame -- the new screen no longer fades in from opacity 0 (View Transitions still cross-fade); tiles enter faint, not invisible; the tapped tab lights up at once. // ROUND 115 (2026-12-02). Stock tasks: no more re-saving the needed-qty text on every stock change, phones listen to OPEN tasks only, one fixed document per task (no duplicates from two admin phones). // ROUND 114 (2026-12-02). Verify tab: "Scan QR on the document" -- the camera reads the QR (old text or the new verify link), fills Ref + code and checks. startCameraScan got a QR mode. // ROUND 113 (2026-12-02). Document Verification tab (admin only): check a document, register (read once, 100 a page), revoke / undo / edit, JSON import, sync key for the office software. Server: oms-verify folder (codebase "verify"). // ROUND 112 (2026-12-02). Fewer Firebase reads: read meter (rides in the heartbeat; admin > App problems > Firebase reads), admin hears everyone's online status only on Attendance / that tab, stock movement log + tracking logs loaded when their window opens, coming back within 30 min restarts the connection instead of re-listening to everything. // ROUND 111 (2026-12-02). Emoji -> app icons everywhere (iconizeEmojiIn), Hindi/Urdu fonts (Noto Sans Devanagari / Noto Nastaliq Urdu), tile grows into its window and back (tileMorph), What's new window after an update. // ROUND 110 (2026-11-30). Films: every work film is full screen like the dispatch truck -- the screen frosts over, the scene is big (up to 640 px, fitted to the height) and stands in its own place drawn behind it (factory hall with windows, light, lamps, racks, drums and a pallet; the oil yard with sky, tanks and fence; the office with blinds, plant, calendar, clock and shelves; the shop with bottle shelves and a bunting banner). A film now CATCHES taps: a tap anywhere (or Esc) ends it at once, a small card says what was saved, and the tap never reaches the screen underneath (the truck film too). The scan card stays small so the scanner keeps working; a tap on it closes it. Slow phones: no blur, still room. No Firestore change. ROUND 109 (2026-11-30). (1) Hold an order (admin / manager), at any stage before dispatch: status On hold, its reserved stock goes back to Ready stock (one guarded transaction with the order), no tasks / auto-advance / edit / scan / merge / dispatch while held; Unhold reserves the stock again and returns it to its stage (In packing / Ready to Dispatch only if every line is covered, otherwise Processing with the short items named); both in the journey and the stock log; Orders chip and section "On hold". (2) Problem Catcher: every device keeps its own list of red messages (with their label), app errors, data errors, page reopened by the phone / after a crash, freezes, slow screens and internet drops (localStorage, 100 / 7 days); Profile > App problems shows it, Copy for WhatsApp, Send to admin = one chat message of type problem (no rules change); admin sees From staff. (3) Tab switch on tablets: the top bar and side / bottom bar no longer fade, only the page body fades (no slide); slow devices switch at once. ROUND 108 (2026-11-27). Scan feedback: every carton scan (camera, scanner gun, typed number; cartons on an order, carton lookup, goods return) gives a short high beep + vibration + green flash when added, an amber tone/flash when already on this order, two low buzzes + double vibration + red flash when refused. Sound made on the phone (Web Audio), Profile > Preferences > Scan sound On/Off (this device). The camera's red line sweeps gently. No Firestore change. ROUND 107 (2026-11-26). Work films, Factory today, the detailed dispatch truck. (1) A short frosted-glass film after the work is saved, only on the device of the person who did it: filling (machine fills the bottle), packing (label, mono carton, case), Ready to Dispatch (the items go into one big carton, taped), purchase (tanker into the tank), Domino print, carton scan (small card at the bottom), accept (slip stamped ACCEPTED), merge, retail sale (cash drawer), goods return, own attendance (punch card), salary paid. Never blocks a tap; Animations Light = the old confirmation, Off = nothing. A film replaces the green Saved window only when the full film plays. (2) Slow phones: every film counts its frames; two poor films in a row move the phone to a plain film (no blur), two more to no film (old confirmation, small truck, Factory today still); three smooth films move it back up; a film stuttering badly right after it starts is cut at once. Kept on the device (localStorage oms:fmPerf). (3) Factory today (tablet and laptop, 768 px and up, in place of the Today card; a phone keeps Today): one line of moving stations showing ONLY what happened today -- orders, oil in, filled, packed, printed, dispatched, and for admin retail sale, returned, present. Each station is a button: a small window says what it counts, today vs yesterday, and today's entries (newest 8). Present opens the present-today list. Stations pause when scrolled off screen. (4) The dispatch truck in detail: ribbed cargo box, brand band, roof lights, cab glass, mirror, grille, headlight beam, rims, a road with lane marks; the carton has print and a barcode label. The company name is written in full: M A Products INDIA. No new Firestore reads, writes or listeners; rules and indexes unchanged. ROUND 106 (2026-11-26). (9) App opens instantly and without internet: the service worker in OneSignalSDKWorker.js (same file as push -- a page gets one worker) keeps the app page and its fixed-version libraries; normal opens get the saved copy at once and refresh it quietly, the Update button (?_v=) always goes to the internet, the version check (Range) is never intercepted, Firebase traffic is never touched; kill switch: a meta named oms-sw with content off placed right under the app-build meta. The page registers that worker only if no worker exists for its folder. (10) Old records (admin): Orders tab chip "🗄 Old records" reads one older month of orders / expenses / returns on request (not live), filter, Excel; party profile "🗄 Old orders" reads every order of that party. Read-only, single-field queries (no new index). Rules unchanged. ROUND 105 (2026-11-25). "bar bar refresh": every re-listen (internet back, or back to the app after 2+ min) reset today's attendance, so everyone except admin saw the whole screen swap to "Checking your attendance…" and back -- it looked like a reload. The same person re-listening now keeps their data until the fresh snapshot lands (a different person still starts clean). Network blips under 4 s are ignored entirely (no toasts, no re-listen; Firestore reconnects itself); a real outage still shows No connection / Back online and re-listens. ROUND 104 (2026-11-25). Smoothness. Tab changes cross-fade (old screen stays painted under the new one fading in -- no dark frame; a data refresh landing mid-switch waits for it). Data arriving (orders, expenses, anything) no longer moves the screen: the item at the top of the view stays in place even when something is inserted above it (anchor by layout offset, tiles laid out for real for that one frame so content-visibility placeholders cannot shift it), every scroll box keeps its place (sidebar, detail pane, tables, bottom bar), the condensed top bar stays condensed with no bounce, a list that was briefly short does not ratchet you to the top, a focused field keeps focus and cursor, and a refresh waits (max ~1.2s) while a finger is on the screen / a flick is gliding. A reload (new build, push tap) lands back on the same tab and place (sessionStorage, same person, 30 min). Tapping a push with the app open focuses it instead of reloading (OneSignal click: origin/focus). Tasks / check-in / back-to-Home fade too. ROUND 103 (2026-11-25). Merge / duplicate orders (admin): a party with 2+ open orders (New..Ready to Dispatch) gets a banner on Orders and a "Possible duplicate" tag on its tiles, "Same items" in red when the lines are identical. The merge window ticks the orders to join; the OLDEST keeps its number and date, lines add up, cancelled source lines are dropped, stock never moves (a New + accepted mix must accept first), scanned cartons move to the kept order, In packing / Ready to Dispatch go back to In packing, notes are joined, the journey shows "Merged #..". One transaction re-checks booked / dispatched / stock state. "Delete this one" uses the same delete flow (deleteOrderFlow). "Not a duplicate" stops the flag. Rules unchanged. ROUND 102 (2026-11-25). The dispatch film: the order tile lifts out and grows, folds into a carton (flaps, tape, party label), a big truck drives in, the carton drops in, the shutter rolls down, the truck drives off with "On its way!". ~4s, never blocks taps; Light = small truck, Off = nothing. ROUND 101 (2026-11-25). Place and transport show on every order tile for every role (were only for stage-movers, so a manager without that permission never saw them). Order delete is findable: the fold button reads "⋯ More N", Delete is a red "🗑 Delete order"; on a booked or dispatched order admin sees it greyed and a tap explains what to undo first (the delete rules are unchanged). ROUND 100 (2026-11-25). Compact order tiles: place / transport / date on one line, value and Details on one line, a thin stage rail without its label, tighter item rows and padding. Same buttons and hooks. ROUND 99 (2026-11-25). Order tiles: items in three columns -- Item | Status (green ✔ or red short-by) | Qty, with a small header. Laptop sidebar rows tighter (20px icons). Windows: Save / Cancel stick to the bottom only when the window is really long (watchModalLength adds .is-long), flush with the bottom edge (no white strip); short windows such as Record filling show their buttons in place again. ROUND 98 (2026-11-25). Daily Work entries are cards (what / figure / who-when / Book) instead of 6-column tables that ran together on a phone; the ID card sits centred under the sheet's X; one colour per order stage everywhere (badge, strip, rail, headings, chips, Home tiles); thicker frosted bottom bar; the app's own two-tone icons replace emoji in the bottom bar, sidebar, More, top bar, Quick Actions and stage tiles (Domino = MRP printer); order tiles list items as rows with the quantity on the right; Today card deltas are small tags; Customers is a slim list that opens a party profile (stats, last order, top item, 6-month bars; money only for admin); Save/Cancel ride the bottom edge of long windows; new welcome/login screen. No rules or index change. ROUND 97 (2026-11-24). Also: carton labels can be REPRINTED (labels window has New / Reprint; a Reprint button on every printed batch in the Cartons tab; "Print this label again" on a scanned box) -- a reprint uses no new number, is logged as kind:reprint and is not counted as new labels; Scan a carton / Carton labels left the Stock tab (they live in the Cartons tab). Round 97 main: Owner picked 1, 2, 6, 7, 8, 9: (1) the stage rail on order tiles is bigger, ticks in done steps, a filled line and a pulsing current dot; (2) an Order journey (who did what, when) inside Details and the two-pane detail -- acceptedAt/By, rejectedAt/By, readyAt/By, dispatchedBy are recorded from now on, only on admin/manager writes so the rules are unchanged; (6) party avatars are coloured coins with two initials; (7) a truck drives across the screen on dispatch; (8) empty screens get a floating picture; (9) search marks what was typed in Customers, stock lists and the Cartons tab. ROUND 96b (2026-11-24). (1) Shine in every theme, in its own colours (Green green-gold, Indigo blue, Sand amber, Maroon rose, dark versions silver): drifting light, top-bar sweep, glints on Today/count tiles and big buttons, glowing Quick Action icons, light over the greeting with dust, urgent-bell ring, login logo, and the save burst -- transform/opacity only. Light keeps only the top-bar sweep and a small burst. (2) Several loose boxes per item: pieces already in loose boxes are counted, the tick list offers only what is left, the header says Loose box no. N, the loose column shows pieces boxed/left. ROUND 96 (2026-11-24). "Loose wle me Carton Scanner me Multiple Items aa skte h na ... Sometimes Bade cartons bna diye jaate h loose items ke": a LOOSE box label can now carry any number of items, each with its own pieces (carton.items[] {key,label,pcs}; itemKey = the first, itemLabel = all of them, pcs = the total, so older screens still read it). The cartons window shows a tick list with pieces when Loose box is chosen, pre-ticked with the items whose loose pieces are not yet boxed; the counter treats one mixed box as covering every item in it; lookup, Cartons tab, Excel and goods-return scanning read every item in the box. Full cartons unchanged; old boxes unchanged; no rules or index change. PREVIOUSLY, ROUND 95 (2026-11-24). BEAUTY ROUND, owner's choices: Black + Gold, Full animations with a switch, everyone may pick it, polish every theme. (1) Carton scanner: the camera is the big primary button, typing (and a scanner gun) the small row under it. (2) Every theme: Inter font, a stage-colour strip on every order tile, a sliding pill under the chosen bottom-bar tab, a tap ripple, empty screens on a plate, a soft press on buttons, the username on the profile card readable. (3) New theme family "lux": Royal Black & Gold (dark) and Ivory & Gold (light) -- serif gold-foil headings, drifting gold light behind the page, black lacquer top bar with a sweeping light, gold hairline glass cards, a glint across the figures and tiles, gold foil buttons, glowing gold nav pill with a hop, gold edge windows, gold dust on the greeting, a gold burst on every saved entry, a light across the login logo, a heartbeat on the stock bell. (4) Profile > Preferences > Animations: Full / Light / Off (this device; "reduce motion" phones start at Light); looping effects pause when the app is in the background. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 94 (2026-11-24). DESIGN ROUND, owner picked 1,2,3,4,5,6,8,9,11,12: (1) Clients on a phone are one compact row each; (2) Today labels 11px; (3) small buttons 40px tall on a phone; (4) one date format -- "24 Nov 2026", "24 Nov", "24 Nov 03:21 PM" (fmtDayMonth); (5) quantities in words -- "1 case + 4 pc" instead of "1c 4pc", "Stock after:" instead of "Updated Qty:"; (6) ONE stock bell in the top bar instead of up to three, opening one panel; (8) Daily Work jump chips with what is still to book; (9) the order window shows the picked item's free Ready stock and what is left after this order; (11) Profile > Bottom bar: pick the four tabs beside Home (this device); (12) from 1100px wide the Orders screen is two panes -- list and the chosen order in full. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 93 (2026-11-24). "client search krne ke baad us client ke ya kisi ke bhi ... kaam nhi krte": a search redraws only the list, and the ⋯ (more actions) buttons on the redrawn cards/rows were never wired -- that only happened on a full render. Every search box (Clients; Stock raw/filled/ready) now re-wires them, and re-labels the phone's stacked rows. ALSO: Users A to Z; Clients A to Z with parties added today on top for that day (byNameAZ). firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 92 (2026-11-24). Owner's list, checked on phone, tablet and laptop. (1) Today numbers were shrunk as if every figure were nine characters long; the size now follows each figure's own length (--nchars, markNumberLengths). (2) Order Edit stays until the order is dispatched -- a booked order too: the window says so, and saving un-books it with a message (book it again after changing the bill). (3) Users on a phone: one horizontal row per person. (4) Order tiles inside a Home stage window were three-across in a 520px window; one full-width tile per row now. (5) Editing an order line: the boxes and buttons ran off a phone and hid Save; boxes with names on one row, buttons under. An order line typed but not saved is asked about on Save changes, and Cancel/✕/Back with unsaved changes asks before closing. (6) Daily Work rows: buttons sit at the end of the last line instead of a line of their own. (7) Orders show MRP (discount %) → final value (orderValueHtml). (8) Home: Retail and Samples are one icon that opens a two-choice window; admin gets a Carton scan icon. A Cartons tab (admin only, under More): scan, new labels, every scanned box with search, labels printed, Excel export (SheetJS from the CDN, CSV if it cannot load). (9) Carton lookup shows party, transport, the box and every item -- no money. (10) Mark Ready to Dispatch always opens the Cartons & loose boxes window first (Skip or Done); a label can be scanned as a full carton or a loose box; the dispatch window fills Total cases from the boxes scanned. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 91 (2026-11-24). "Jo reh gya vo b kr do" -- the four things Round 90 left open. (1) PHONE TABLES: every cell allowed a break after any character, so 5-6 column tables were squeezed until names, headers, amounts and times broke mid-word ("Moham|mad", "03:4|7"), and some tables still hung past their card. Words are now never broken; a table that does not fit its card on a phone becomes stacked rows (first cell on top, the rest labelled with their column name, buttons at the end) -- fitTablesIn(); a table that fits stays a table, so laptop/tablet are unchanged. Big figures shrink to their tile instead of breaking; the bottom bar shares its width (at 360px with the largest text "Home" sat half off the left edge); the screen name under OMS stays on one line. (2) HINDI/URDU: ~130 headings, buttons and lines were written straight into the page, not through t(). translateTextNodesIn() checks every piece of text that lands on the page against the dictionary (typed content and chat are never touched), lines with a number or name inside use templates (I18N_PATTERNS), 112 new entries per language, Permission Manager and notification settings included; month/day names follow the language (uiDateLocale; the PDF stays English, its font has no Hindi/Urdu). (3) Ready to Dispatch, its undo and Undo Dispatch write only the fields they change (saveOrderStageFields) -- a field another device had just written is no longer wiped on a slow connection. (4) Short stock counts products, not rows (one item short in Filled and Ready was "2"); and a part fill/pack no longer closes the stock task while the item is still short. firestore.rules and firestore.indexes.json UNCHANGED. PREVIOUSLY, ROUND 90 (2026-11-24). THE FULL TEST PASS -- "Complete har Nazarye se testing krlo ab. Ik point b nahi chorna h." No new feature; every fix below was found by a test. ORDERS: (1) the Round 89 booked lock also blocked Undo Ready to Dispatch, Undo Dispatch and carton scanning on a booked order, and orders are usually booked before they are packed -- the lock now covers only Edit, Delete and Undo Ready; (2) a sales phone tried to write the automatic status change it is not allowed to write (canWriteOrderStatus; a permitted device finishes it); (3) an LR number typed in the dispatch window without a photo was thrown away; (4) an order edit window left open while another device deleted, dispatched or changed the same order used to bring it back / pull it back to In packing / leave the reserved stock different from the order -- it is refused now and the freshest copy is the one saved; (5) the packing entry advanced the order before the tasks, leaving its packaging step "pending". ENTRIES: (6) editing or deleting a filling/packing/purchase entry could push oil or Filled stock below zero (stockShortfallSince) -- refused with the reason; (7) a rejected date in the edit window left the stock reverted on that device and the stock log switched off until reload; (8) an empty quantity box saved as 0 (edit window and Adjust); (9) changing the pieces of a filling entry did not change the oil used; (10) fractions of a piece are refused in bulk edit, Adjust, retail and order lines; (11) bulk edit with nothing changed wrote zero-quantity log rows and rounded the oil; (12) the same stale-window check for entries. ALSO: a product whose name differs only by capitals/spaces is a duplicate; Domino has a typo ceiling; a tap on a window that is closing no longer saves twice; attendance cannot be marked for a future day or a day this device has not loaded; admin loads attendance back to the oldest salary month it can still pay, staff at least 7 weeks; Daily Work ignores a future date. BARCODES: label bars are exactly 2 printer dots wide at 203 dpi; the camera reader runs its own frame loop (the library helper never decoded a frame) at full HD; closing any window releases the camera; admin can free a label for reuse. LOOK: typed text in fields was unreadable in the dark themes (no text colour was ever set), a white month box in dark themes, the sticky date heading sat 14px low, the maroon alert colours, Urdu numbers, and the Domino table is 3 columns instead of 6 on a phone. firestore.rules and firestore.indexes.json UNCHANGED since Round 89. PREVIOUSLY, ROUND 89 (2026-11-23). UNDO UNTIL BOOKED, CARTON BARCODES, GOODS RETURN, STOCK COUNT, SMALLER DOWNLOADS. (1) "Har Ek Action ko Undoable rkho jb tk vo Daily me ja k book nahi hojata": own entries can be taken back from Home until booked (was 5 minutes), a manager can undo his own entries, a salary marked paid can be unmarked, a Domino entry can be taken back the same day, a sales order can be deleted by its creator while it is still only an order; and the other way round, a booked order/attendance day/return/count can no longer be unwound until the booking is undone (BOOKED_LOCK_MSG). (2) Carton barcodes: admin prints Code 128 labels, 2 x 1.5 in, one per page, numbers reserved by a transaction so none repeats; admin/manager/packing scan cartons onto an order at Ready to Dispatch (scanner gun, typing or camera -- BarcodeDetector, else ZXing from the CDN), a carton already on another order is refused; admin scans any carton and gets the whole bill. (3) Goods return against an order (or without one): good pieces back to Ready stock, damaged recorded, credit value after party discount, cartons can be scanned in, undo until booked, in Daily Work. (4) Stock count: count any pool, the DIFFERENCE is applied so entries made during the count survive; staff counts go to admin for approval; undo until booked; in Daily Work. (5) Downloads: chat 60 days (screen and download now the same; was 7 shown, all downloaded), retail/samples 60 days (was 180), a staff phone\'s own attendance from the 1st of last month (was all history; admin keeps >= 60 days for weekly payroll). The chat and staff-attendance windows need firestore.indexes.json and fall back to the old queries until it is deployed. firestore.rules CHANGED. PREVIOUSLY, ROUND 88 (2026-11-23). TABLET, KEYBOARD, USAGE. (1) "Tablet pr jb b m kholta hu to beech me phone bana ajata h": the decorative phone mock was dropped only at <=520px wide or <=760px tall and the laptop layout starts at 900px, so every tablet in portrait (521-899px wide, taller than 760) drew a 412px phone in the middle. Below 900px the app is now always full-bleed. And the nav/layout decision now comes from the same media query the CSS uses (isDesktopLayout), plus orientationchange/late rechecks, because on some Android tablets innerWidth lags a rotation -- that left the phone nav inside the laptop layout until the next rotation. (2) "search krte hn to keyboard k niche ghus jata hai": the viewport asks Android to shrink the page for the keyboard (interactive-widget=resizes-content); for browsers that still overlay (iPhone) --kb takes the covered height off the app; the bottom bar steps aside while typing; and a focused field is scrolled to the top of what is visible so the suggestion list under it fits. (3) Usage: a return to the app re-made all ~30 listeners every time (each billed at least one read); now only after 2+ minutes in the background. Domino is downloaded only by posts that can open or record it. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 87 (2026-10-21). FIREBASE COST. Owner: "4-5 users me bhi Firebase m payment mang rha h ... koi b chiz be wja to nhi h". The payment prompt itself is the Blaze plan that Cloud Functions require (seven callables: create/delete user, reset password, force logout, clear notifications, clear lockout, reset data) -- not usage. Two real wastes fixed: (1) the heartbeat wrote every MINUTE even with the app in the background or a tab left open overnight (~1,440 writes a day per device, each read again by every admin device); it now beats every 5 minutes and only while the app is on screen, once immediately on coming back, and the online window is 10 minutes; (2) Domino loaded the latest 500 entries on every phone on every cold open; it now loads from the 1st of last month (cap 500 kept), and the monthly report says plainly when an older month is partial. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 86 (2026-10-20). Owner: "employees k home page pe details nahi do. Sirf Tab me dedo. jese admin ko h." The My salary card is gone from an employee's Home; their pay is on their own Salary tab only (beside Attendance), the same as admin's is on his. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 85 (2026-10-20). THE SALARY PORTAL -- the owner's confirmed plan, plus all five of the suggestions. Round 84 removed the running-cycle table from admin; the owner meant RENAME it, so it is back as "To be paid as of now", net of the advance it would cut. Admin: four figures (to pay now, to be paid as of now, advance to recover, paid this month), the owed table, the running table, advances as a dated running ledger per person, Not on payroll, and a month-by-month payment history -- and every name opens that person's sheet (khata). Employees: their own Salary tab beside Attendance, which is the SAME sheet for themselves -- figures, days of leave month by month, advances, payments -- and their device holds no one else's salary (Round 82 rules). The five suggestions: (1) a most-to-cut-per-salary on each advance, which needs EVERY ADVANCE TO KNOW ITS OWN RECOVERY -- payments now store advanceCuts {advanceId: amount}; older ones are allocated oldest-first, the way they were taken; (2) paid leave per month, monthly cycles only, in halves, paid as days worked; (3) a working day already past with NO mark is counted, listed, and warned about before Mark paid -- it is not leave and is not paid; (4) salary payments and advances are entries in Daily Work, bookable, counted, in Book all and in the backlog, and a booked advance cannot be edited until unbooked; (5) a printable salary slip per payment. firestore.rules UNCHANGED. PREVIOUSLY, ROUND 84 (2026-10-20). HALF DAY, and the admin's Salary tab no longer shows "Earned so far". Owner: "Admin ko Earned so far, this cycle ye q dikh rha h ye to Employee ko dikhna chahiye na" -- the running cycle's figure is the employee's own number and stays on their card; the admin's middle figure is now the advance still to recover. And "Half day attendence ka b option do. Salary m b": a third mark, type 'halfday', stored on the same one-record-per-person-per-day document as present and absent, so every rule about a mark (one per day, final once made, admin-only to change) applies to it unchanged. Two questions, answered once: attendanceIsWorking (a half day opens the app, allows entries, counts as present today) and attendanceDayValue (present 1, half day 0.5). Eleven places asked `type === 'present'`; each would have treated a half day as an ABSENCE -- locked the person out, put it on the monthly summary's absent list and paid nothing. Salary: a half day is 0.5 of a day for both bases; the monthly summary shows 4.5 present and lists the half days on their own line. Marked by admin or by whoever holds "mark others" (the team card has a third button); never self-marked. firestore.rules UNCHANGED -- the attendance rules never constrained the type. PREVIOUSLY, ROUND 83 (2026-10-20). SALARY ADVANCES, and the new-user role default. Owner: "Kisi b Employee ko Advance dene ka b Option rkho. (Date editable)", with his two answers: cut in FULL from the next salary marked paid (the rest from the one after if that salary is smaller), and shown to the employee in their own card. The ledger is two sums, never a stored balance: given = the salaryAdvances documents, recovered = advanceDeducted on the payrollRuns records; nothing holds a running figure two devices could overwrite. The cut is decided at the moment of Mark paid, min(outstanding, that salary), and recorded beside the gross as advanceDeducted and netPaid; every screen shows the same cut BEFORE that by allocating the outstanding to owed cycles oldest first. The date (and amount and note) is editable only while none of that advance has been cut yet -- cuts are taken oldest-first, so "untouched" is exact, and changing an advance that has already come out of a paid salary would rewrite money already handed over. salaryAdvances in firestore.rules: admin writes, the person it is about may read. ALSO: the Add user form selected NOTHING in its Role list, and ROLES is admin-first, so every new person started out as an Admin -- one careless Create made them one. It starts on a placeholder now, and both the create and edit paths refuse a missing or unknown role (the edit path used to save the Round 28 placeholder as an empty role). PREVIOUSLY, ROUND 82 (2026-10-20). THE SALARY TAB, and two fixes to the payroll form. Owner: "Salary ka Tab bana do ... Kiska kya amount ho gya or kitna dena h. Also Employees ki Unka Kitna payment h aj ki Date me" -- plus "Not on Payroll pr click kre to aage q Puch rha h salary" and "Admins ko Not on Payroll Hi rkho. Owner ke devices hn vo saare." ADMIN gets a Salary tab (forced in beside Attendance, and deliberately NOT in the Permission Manager checklist, so the company's pay can never be handed to another post): To pay now (closed cycles not marked paid -- the same rows as the Home alert, drawn by ONE function now), Earned so far this cycle, Not on payroll with a Set salary button, and Recently paid. "So far" is not a new formula: it is payrollLineFor over the whole running cycle, so future working days sit in a fixed salary's divisor exactly as they will at the end and the figure never jumps when the cycle closes; the current weekly cycle starts the day AFTER the last closed one, so on a Saturday nothing is counted twice. EVERYONE ELSE gets a My salary card on Home, and firestore.rules lets them read their OWN payrollSettings and payrollRuns documents (resource.data.username == request.auth.uid -- the form a where('username','==',me) query can be proven against) and nobody else's: their device never receives another salary. Writing stays admin's. THE FORM: "Not on payroll" now hides the basis and the amount; the Admin role replaces the whole block with one sentence, live as the Role select changes, and the reader and the writer both force an admin to none; and a cycle with no amount is REFUSED instead of silently saving as "not on payroll" -- the old behaviour made an employee vanish from the Salary screen with no message. firestore.rules: two read rules widened to own-documents-only. PREVIOUSLY, ROUND 81 (2026-10-20). DATE OF JOINING AND LEAVING, and the name tag that refused "Imran Shaikh". The owner: "back date me koi naya employee ki attendance b mang rha h". Measured first: the app had no idea WHEN anybody worked here, so every person was on every day's roster -- the Attendance screen showed a new joiner unmarked on every past day, Mark-for-someone offered him for any date, and the Monthly summary, which counts anything that is not present as ABSENT, listed fourteen absences for a man who joined on the 15th. Eleven places each wrote their own `S.users.filter(u=>u.role!=='admin')`, and the bug was the same missing condition in every one; they all ask attendanceRosterUsers(dateKey) now. joinedOn / leftOn (inclusive) live on the user doc, both optional, so every existing record is employed on every date and nothing changed by itself. A mark that already exists outside the dates is NOT deleted and NOT hidden: the Attendance screen shows it with a warning and neither the summary nor the salary counts it. markAttendanceForUser and recordPresent refuse a day outside the dates (clear stays allowed). Salary: a non-employed working day stays in a fixed salary's divisor, which is what makes a mid-cycle joiner or leaver pro rata. Past the leaving date every screen is a lock card -- the owner's choice; the Auth account itself can only be removed by Delete, and the card says so. No leaving date on your own account or on the literal "admin" account. A temporary employee's name tag is now made from the name (temp1, temp2 for a Hindi or Urdu name) instead of refusing one nobody had been told the rules for. Also: "days present" from Round 80 was never translated. firestore.rules UNCHANGED.
 /* ===================== ROUND 109 -- PROBLEM CATCHER =====================
    "vo jo problem wla jo tha usko b plan krko problem pkdne m kam aayega".
@@ -5142,6 +5160,10 @@ function sendProblemReport(){
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
   // ROUND 155 -- every build since preview155 (rounds 131-155)
+  { build:'preview182', date:'2026-12-18', items:[
+    { ico:'check', t:"Admin: edit the plan (pieces, line, take a row off, add an item) and approve the next day's plan. If it is not approved by 7 PM (set in Planning rules), it goes ahead as it is." },
+    { ico:'orders', t:"After approval the plan stays fixed: new orders go in by their dispatch date, in the time that is left; an urgent one may take a batch's time, and the plan shows it." },
+  ] },
   { build:'preview181', date:'2026-12-18', items:[
     { ico:'factory', t:"Production plan: an item only low stock asks for is now filled in one batch (half day, or a full day for fast sellers), and items that sell more are filled first." },
     { ico:'gear', t:"Automatic and Pneumatic: one machine a day, the whole day, at most 2 days a week each. 15 min changeover between items." },
@@ -6295,6 +6317,31 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Approve":"अप्रूव करें",
+    "Approved":"अप्रूव हो गया",
+    "Edit plan":"प्लान बदलें",
+    "Not approved by the time set, so it went ahead as it was":"तय समय तक अप्रूव नहीं हुआ, इसलिए यही प्लान आगे चला",
+    "New orders are added by their dispatch date, in the time that is left; an urgent one may take a batch's time.":"नए ऑर्डर अपनी डिस्पैच तारीख के हिसाब से बचे समय में जुड़ते हैं; जल्दी वाला ऑर्डर बैच का समय ले सकता है.",
+    "Waiting for approval":"अप्रूवल बाकी है",
+    "Approve by":"अप्रूव करने का समय",
+    "If it is not approved by then, this plan goes ahead as it is.":"तब तक अप्रूव नहीं हुआ तो यही प्लान आगे चलेगा.",
+    "Edited by the admin":"एडमिन ने बदला है",
+    "Cut for an urgent new order":"जल्दी वाले नए ऑर्डर के लिए कम किया",
+    "Change the pieces or the line, or take a row off. Rows you keep stay in the plan as they are.":"पीस या लाइन बदलें, या कोई लाइन हटाएँ. जो लाइनें रखेंगे, वे प्लान में वैसी ही रहेंगी.",
+    "Take off":"हटाएँ",
+    "Add an item":"आइटम जोड़ें",
+    "Automatic and Pneumatic: only one of them on a day.":"ऑटोमैटिक और न्यूमैटिक: एक दिन में इनमें से एक ही.",
+    "Save and approve":"सेव करके अप्रूव करें",
+    "Back to the automatic plan":"अपने आप वाला प्लान वापस",
+    "Plan approved":"प्लान अप्रूव हो गया",
+    "Remove your changes and the approval for this day? The plan is worked out by itself again.":"इस दिन के बदलाव और अप्रूवल हटाएँ? प्लान फिर से अपने आप बनेगा.",
+    "Approve this plan? The teams will work by it.":"यह प्लान अप्रूव करें? टीमें इसी के हिसाब से काम करेंगी.",
+    "Approve the plan for":"प्लान अप्रूव करें:",
+    "Approval of the next day's plan":"अगले दिन के प्लान का अप्रूवल",
+    "In the approved plan":"अप्रूव्ड प्लान में",
+    "New order, added after approval":"नया ऑर्डर, अप्रूवल के बाद जुड़ा",
+    "Admin: edit the plan (pieces, line, take a row off, add an item) and approve the next day's plan. If it is not approved by 7 PM (set in Planning rules), it goes ahead as it is.":"एडमिन: प्लान बदलें (पीस, लाइन, कोई लाइन हटाएँ, आइटम जोड़ें) और अगले दिन का प्लान अप्रूव करें. शाम 7 बजे तक (प्लानिंग रूल्स में बदल सकते हैं) अप्रूव नहीं हुआ तो यही प्लान आगे चलेगा.",
+    "After approval the plan stays fixed: new orders go in by their dispatch date, in the time that is left; an urgent one may take a batch's time, and the plan shows it.":"अप्रूवल के बाद प्लान तय रहता है: नए ऑर्डर अपनी डिस्पैच तारीख के हिसाब से बचे समय में जुड़ते हैं; जल्दी वाला ऑर्डर बैच का समय ले सकता है, और प्लान में दिखता है.",
     "Bulk batch":"बल्क बैच",
     "full day":"पूरा दिन",
     "quarter day":"चौथाई दिन",
@@ -8195,6 +8242,31 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Approve":"منظور کریں",
+    "Approved":"منظور ہو گیا",
+    "Edit plan":"پلان بدلیں",
+    "Not approved by the time set, so it went ahead as it was":"مقررہ وقت تک منظور نہیں ہوا، اس لیے یہی پلان آگے چلا",
+    "New orders are added by their dispatch date, in the time that is left; an urgent one may take a batch's time.":"نئے آرڈر اپنی ڈسپیچ تاریخ کے حساب سے بچے وقت میں جڑتے ہیں؛ جلدی والا آرڈر بیچ کا وقت لے سکتا ہے۔",
+    "Waiting for approval":"منظوری باقی ہے",
+    "Approve by":"منظوری کا وقت",
+    "If it is not approved by then, this plan goes ahead as it is.":"تب تک منظور نہیں ہوا تو یہی پلان آگے چلے گا۔",
+    "Edited by the admin":"ایڈمن نے بدلا ہے",
+    "Cut for an urgent new order":"جلدی والے نئے آرڈر کے لیے کم کیا",
+    "Change the pieces or the line, or take a row off. Rows you keep stay in the plan as they are.":"پیس یا لائن بدلیں، یا کوئی لائن ہٹائیں۔ جو لائنیں رکھیں گے، وہ پلان میں ویسی ہی رہیں گی۔",
+    "Take off":"ہٹائیں",
+    "Add an item":"آئٹم جوڑیں",
+    "Automatic and Pneumatic: only one of them on a day.":"آٹومیٹک اور نیومیٹک: ایک دن میں ان میں سے ایک ہی۔",
+    "Save and approve":"محفوظ کر کے منظور کریں",
+    "Back to the automatic plan":"خودکار پلان واپس",
+    "Plan approved":"پلان منظور ہو گیا",
+    "Remove your changes and the approval for this day? The plan is worked out by itself again.":"اس دن کی تبدیلیاں اور منظوری ہٹائیں؟ پلان پھر سے خود بنے گا۔",
+    "Approve this plan? The teams will work by it.":"یہ پلان منظور کریں؟ ٹیمیں اسی کے حساب سے کام کریں گی۔",
+    "Approve the plan for":"پلان منظور کریں:",
+    "Approval of the next day's plan":"اگلے دن کے پلان کی منظوری",
+    "In the approved plan":"منظور شدہ پلان میں",
+    "New order, added after approval":"نیا آرڈر، منظوری کے بعد جڑا",
+    "Admin: edit the plan (pieces, line, take a row off, add an item) and approve the next day's plan. If it is not approved by 7 PM (set in Planning rules), it goes ahead as it is.":"ایڈمن: پلان بدلیں (پیس، لائن، کوئی لائن ہٹائیں، آئٹم جوڑیں) اور اگلے دن کا پلان منظور کریں۔ شام 7 بجے تک (پلاننگ رولز میں بدل سکتے ہیں) منظور نہیں ہوا تو یہی پلان آگے چلے گا۔",
+    "After approval the plan stays fixed: new orders go in by their dispatch date, in the time that is left; an urgent one may take a batch's time, and the plan shows it.":"منظوری کے بعد پلان طے رہتا ہے: نئے آرڈر اپنی ڈسپیچ تاریخ کے حساب سے بچے وقت میں جڑتے ہیں؛ جلدی والا آرڈر بیچ کا وقت لے سکتا ہے، اور پلان میں دکھتا ہے۔",
     "Bulk batch":"بلک بیچ",
     "full day":"پورا دن",
     "quarter day":"چوتھائی دن",
@@ -23115,7 +23187,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15 }; // ROUND 156
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -23139,6 +23211,7 @@ function planRules(){
   r.planFastOrders = Math.round(hr(r.planFastOrders, 4, 1, 50)); r.planSlowOrders = Math.round(hr(r.planSlowOrders, 1, 0, 20));
   r.planBulkFast = hr(r.planBulkFast, 1, 0.25, 3); r.planBulkNormal = hr(r.planBulkNormal, 0.5, 0.25, 3);
   r.planCoverDays = hr(r.planCoverDays, 60, 7, 180); r.planMachWeek = Math.round(hr(r.planMachWeek, 2, 1, 7)); r.planChangeMin = hr(r.planChangeMin, 15, 0, 120);
+  r.planApproveHour = hr(r.planApproveHour, 19, 0, 23.5); // ROUND 157
   return r;
 }
 function savePlanRules(patch){
@@ -23719,6 +23792,51 @@ function ppSalesList(){
     return { key:k, it, qty:s.qty, n:s.n, maxQ:s.maxQ, eff:s.eff, monthDays, cls:ppClassOf(s, monthDays, PR) };
   }).filter(Boolean).sort((a,b)=>({ fast:0, normal:1, slow:2 })[a.cls] - ({ fast:0, normal:1, slow:2 })[b.cls] || (b.eff - a.eff));
 }
+// ROUND 157 -- "Planning ki edit krne ka option. Tomorrow's planning Admin se 7 bj shaam (editable) approved krwa lena, approval ni kia
+// to wahi aage de dena. New order ate ho as per plan and planned dispatch date usko plan m dal dena."
+// A day the admin edited or approved keeps its fill rows (attendanceSettings/current.planPins -- an ARRAY, so a save replaces it
+// whole; no new reads). Each row: k item, q pieces, v line ('' = by hand), b 1 = batch / low stock (may give way to an urgent order),
+// t pieces of it already filled when it was saved (only for a row saved on its own day).
+function ppPinsAll(){ const a = (S.attendanceSettings || {}).planPins; return Array.isArray(a) ? a.filter(p=>p && p.day) : []; }
+function ppPinDay(day){ return ppPinsAll().find(p=>p.day === day) || null; }
+function ppSavePinDay(day, obj){
+  const today = localDateKey(Date.now());
+  const list = ppPinsAll().filter(p=>p.day !== day && p.day >= today);
+  if(obj) list.push(Object.assign({ day }, obj));
+  list.sort((a, b)=>a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
+  return saveMachineSettings({ planPins: list.slice(-6) });
+}
+function ppApproveTarget(){ return ppNextWorkingDay(localDateKey(Date.now())); }
+// the plan's fill rows for a date: from the plan on screen when it shows that date, else a plan that starts on it
+function ppPlanRowsForDay(day){
+  let plan = buildProductionPlan(), i = plan.workDays.indexOf(day);
+  if(i < 0 || i > 1){ plan = buildProductionPlan(day); i = 0; }
+  return { plan, rows: plan.days[i].fill, i };
+}
+function ppRowPin(r, day){
+  const done = day === localDateKey(Date.now()) ? (ppTodaySums('filling')[r.key] || 0) : 0;
+  return { k:r.key, q:r.qty, v:r.via || '', b:(r.bulk || r.extra || (r.low && !r.parties.length) || r.pinB) ? 1 : 0, t:done };
+}
+function ppApproveDay(day, auto){
+  const { rows } = ppPlanRowsForDay(day), old = ppPinDay(day) || {};
+  return ppSavePinDay(day, { rows: rows.map(r=>ppRowPin(r, day)), off: old.off || [], ok:{ at:Date.now(), by: auto ? 'Auto' : (S.currentUser.name || 'Admin'), auto: !!auto } });
+}
+// admin's phone: at the approval time, tomorrow's plan goes ahead as it is if nobody approved it
+function syncPlanApprove(){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !fsLoaded.orders || !fsLoaded.activityLog || !fsLoaded.stock) return false;
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+  if(h < planRules().planApproveHour) return false;
+  const tg = ppApproveTarget(), p = ppPinDay(tg);
+  if(p && p.ok) return false;
+  ppApproveDay(tg, true);
+  return true;
+}
+// lines an item can go on: by hand, or a machine that can fill it
+function ppLineOpts(key){
+  const it = findItem(key); if(!it) return [];
+  const dh = ppWorkHours(), auto = ppAutoRates();
+  return [{ v:'', label:t('Manual') }].concat(machineCfg().list.filter(m=>machineRateFor(m, it, dh, auto) > 0).map(m=>({ v:'m:' + m.id, label:t(m.name), shared:m.shared })));
+}
 function buildProductionPlan(forDay){
   const day0 = forDay || ppPlanDay(), day1 = ppNextWorkingDay(day0); // ROUND 134 -- the TV asks for today's plan
   const PR = planRules();
@@ -23835,6 +23953,12 @@ function buildProductionPlan(forDay){
   const mLeft = {};
   const aPool = id=>crewOne ? left.fill : (mLeft[id] = mLeft[id] || Array.from({ length:H }, (x, i)=>i === 0 ? h0 : dayHours));
   const aTrk = id=>crewOne ? '_team' : id;
+  // ROUND 157 -- edited / approved days: their rows keep their hours (reserved first); orders that come later fill what is left,
+  // and an urgent one may take the hours of a batch row
+  const pinD = workDays.map(dk=>ppPinDay(dk)), doneT = ppTodaySums('filling'), forcedB = Array(H).fill(null);
+  pinD.forEach((p, d)=>{ if(!p) return; (p.rows || []).forEach(r=>{ const id = String(r.v || '').replace(/^m:/, ''); const m = r.v && Bms.find(x=>x.id === id && !x.down); if(m && !forcedB[d]) forcedB[d] = m.id; }); });
+  const offOn = (d, key)=>!!(pinD[d] && Array.isArray(pinD[d].off) && pinD[d].off.includes(key));
+  const okDay = d=>!!(pinD[d] && pinD[d].ok);
   // crew B: which machine runs which day. Already running today = it stays today. Otherwise the machine with the most
   // urgent order work; with no urgent work it runs only for half a day of work or more; at most planMachWeek days a week each.
   const dayMach = Array(H).fill(null), bLeft = Array(H).fill(0);
@@ -23851,7 +23975,8 @@ function buildProductionPlan(forDay){
     for(let d = 0; d < H; d++){
       const cap = d === 0 ? h0 : dayHours; if(cap < 0.25) continue;
       let pick = null;
-      if(d === 0 && day0 === todayKey && ranToday && Bms.some(m=>m.id === ranToday && !m.down)) pick = ranToday;
+      if(forcedB[d]) pick = forcedB[d]; // ROUND 157 -- the edited / approved day says which machine
+      else if(d === 0 && day0 === todayKey && ranToday && Bms.some(m=>m.id === ranToday && !m.down)) pick = ranToday;
       else {
         const w = wkOf(workDays[d]); let best = null;
         Bms.forEach(m=>{
@@ -23860,7 +23985,7 @@ function buildProductionPlan(forDay){
           const L = dem[m.id].filter(x=>x.h > 0.01); if(!L.length) return;
           const ord = L.filter(x=>!x.bulk), allH = L.reduce((s, x)=>s + x.h, 0), ordH = ord.reduce((s, x)=>s + x.h, 0);
           const urgent = ord.some(x=>x.dl <= d), minDl = ord.length ? Math.min(...ord.map(x=>x.dl)) : 99;
-          if(!urgent && allH < cap * 0.5) return; // not worth one of the week's runs yet
+          if(!urgent && (okDay(d) || allH < cap * 0.5)) return; // not worth one of the week's runs yet (an approved day only for urgent orders)
           const sc = [urgent ? 1 : 0, -minDl, ordH, allH];
           if(!best || cmp(sc, best.sc) > 0) best = { id:m.id, sc };
         });
@@ -23884,9 +24009,10 @@ function buildProductionPlan(forDay){
   const bDayFor = (L, a, b)=>{ for(let d = a; d <= Math.min(b, H - 1); d++) if(dayMach[d] && L.b.some(x=>x.m.id === dayMach[d])) return d; return -1; };
   // ROUND 139 / 156 -- a B item goes on its machine's days (and waits for the next one if it comes in time); otherwise crew A:
   // its fastest machine first, then by hand
-  const takeFill = (qty, from, key, dl)=>{
+  const takeFill = (qty, from, key, dl, ord)=>{
     const L = lineOf(key), parts = []; dl = dl == null ? H : dl;
     for(let d = from; qty > 0 && d < H; d++){
+      if(offOn(d, key) || (!ord && okDay(d))) continue; // ROUND 157 -- the admin took it off that day; an approved day takes no new low-stock work
       if(L.isB){
         const bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
         if(bm){ const [c, ch] = putOn(bLeft, d, bm.r, qty, '_b', key); if(c > 0){ parts.push([d, c, 'm:' + bm.m.id, ch]); qty -= c; } }
@@ -23895,6 +24021,7 @@ function buildProductionPlan(forDay){
       }
       L.a.forEach(x=>{ if(qty <= 0) return; const [c, ch] = putOn(aPool(x.m.id), d, x.r, qty, aTrk(x.m.id), key); if(c > 0){ parts.push([d, c, 'm:' + x.m.id, ch]); qty -= c; } });
       if(qty > 0){ const [c, ch] = putOn(left.fill, d, L.man, qty, '_team', key); if(c > 0){ parts.push([d, c, 'manual', ch]); qty -= c; } }
+      if(qty > 0 && ord && d === dl && buckets.length) qty = preempt(d, key, L, qty, parts); // ROUND 157 -- only on its last possible day
     }
     if(qty > 0) parts.push([H, qty, 'manual', 0]);
     return parts;
@@ -23912,6 +24039,7 @@ function buildProductionPlan(forDay){
     };
     let alt = null;
     for(let d = from; d < H; d++){
+      if(offOn(d, u.key) || okDay(d)) continue; // ROUND 157
       const b = capOn(d); if(!b || b.c <= 0) continue;
       if(b.c >= u.fill){ const [c, ch] = putOn(b.o[0], d, b.o[1], u.fill, b.o[2], u.key); return [[d, c, b.o[3], ch]]; }
       if(!alt && b.c >= half) alt = { d, b };
@@ -23920,30 +24048,83 @@ function buildProductionPlan(forDay){
     u.fill = u.need; u.bulk = false; u.batch = 0; u.packAfter = Math.min(u.packAfter, u.need);
     return u.need > 0 ? takeFill(u.need, from, u.key, H) : [];
   };
+  // ROUND 157 -- reserve the hours of every kept row (less what was filled of it since it was saved)
+  const buckets = [], doneLeft = {};
+  pinD.forEach((p, d)=>{
+    if(!p) return;
+    const isT = workDays[d] === todayKey;
+    (p.rows || []).forEach(r=>{
+      const key = r.k; if(!findItem(key)) return;
+      let q = Math.max(0, Math.round(Number(r.q) || 0));
+      if(isT){ if(!(key in doneLeft)) doneLeft[key] = Math.max(0, (doneT[key] || 0) - (Number(r.t) || 0)); const tk = Math.min(q, doneLeft[key]); q -= tk; doneLeft[key] -= tk; }
+      if(q <= 0) return;
+      const L = lineOf(key), id = String(r.v || '').replace(/^m:/, ''), bm = Bms.find(x=>x.id === id), am = Ams.find(x=>x.id === id);
+      let pool, rate, trk, via;
+      if(bm && dayMach[d] === bm.id && mRate(bm, key) > 0){ pool = bLeft; rate = mRate(bm, key); trk = '_b'; via = 'm:' + bm.id; }
+      else if(am && mRate(am, key) > 0){ pool = aPool(am.id); rate = mRate(am, key); trk = aTrk(am.id); via = 'm:' + am.id; }
+      else { pool = left.fill; rate = L.man; trk = '_team'; via = 'manual'; }
+      const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH; chgSeen.add(ck);
+      pool[d] = (pool[d] || 0) - (rate > 0 ? q / rate : 0) - ch;
+      buckets.push({ d, key, rem:q, via, pool, rate, ch, b: !!r.b, cut:0 });
+    });
+  });
+  const usePins = (key, qty)=>{
+    const parts = [];
+    buckets.filter(b=>b.key === key && b.rem > 0).sort((a, b)=>a.d - b.d).forEach(b=>{ if(qty <= 0) return; const c = Math.min(b.rem, qty); b.rem -= c; qty -= c; parts.push([b.d, c, b.via, b.ch, 'pin']); b.ch = 0; });
+    return [parts, qty];
+  };
+  // an urgent order that does not fit an approved day takes the hours of its batch / low-stock rows (on the same line)
+  const preempt = (d, key, L, qty, parts)=>{
+    const cands = [], bm = L.isB && dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
+    if(bm) cands.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
+    L.a.forEach(x=>cands.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]));
+    if(L.man > 0) cands.push([left.fill, L.man, '_team', 'manual']);
+    cands.forEach(([pool, rate, trk, via])=>{
+      if(qty <= 0) return;
+      buckets.filter(b=>b.d === d && b.b && b.rem > 0 && b.pool === pool && b.key !== key && b.rate > 0).forEach(b=>{
+        const needH = qty / rate + (chgSeen.has(trk + '|' + d + '|' + key) ? 0 : chgH) - pool[d];
+        if(needH <= 1e-9) return;
+        const fq = Math.min(b.rem, Math.ceil(needH * b.rate - 1e-9)); if(!(fq > 0)) return;
+        b.rem -= fq; b.cut += fq; pool[d] += fq / b.rate;
+      });
+      const [c, ch] = putOn(pool, d, rate, qty, trk, key); if(c > 0){ parts.push([d, c, via, ch, 'new']); qty -= c; }
+    });
+    return qty;
+  };
   // ROUND 141 -- filling on the first day cannot use oil the tank does not have; what waits for oil starts the next working day
   const oilLeft = {}; Object.keys(S.rawMaterial || {}).forEach(c=>{ oilLeft[c] = Math.max(0, Number(S.rawMaterial[c]) || 0); });
   units.forEach(u=>{
     let lastFill = 0; u.readyIdx = 0;
     if(u.fill > 0){
-      const it = findItem(u.key), ml = it ? Number(it.ml) || 0 : 0, cat = it && it.rawCat, dl = dlOf(u);
+      const it = findItem(u.key), ml = it ? Number(it.ml) || 0 : 0, cat = it && it.rawCat, dl = dlOf(u), ord = !u.low;
       const parts = [];
-      if(u.bulk){
-        const oilOk = !(cat && ml > 0 && cat in oilLeft) || oilLeft[cat] >= u.fill * ml; // a batch waits a day for oil rather than run short
-        placeBulk(u, oilOk ? 0 : Math.min(1, H - 1)).forEach(pt=>{ if(pt[0] === 0 && cat && cat in oilLeft) oilLeft[cat] -= pt[1] * ml; parts.push(pt); });
-      } else if(cat && ml > 0 && cat in oilLeft){
-        const can0 = Math.min(u.fill, Math.floor(oilLeft[cat] / ml));
-        const p0 = can0 > 0 ? takeFill(can0, 0, u.key, dl) : [];
-        // pieces that landed beyond day 0 for lack of time still need oil, but by then it can be bought
-        p0.forEach(pt=>{ if(pt[0] === 0) oilLeft[cat] -= pt[1] * ml; parts.push(pt); });
-        const rest = u.fill - can0;
-        if(rest > 0){ u.oilWait = true; takeFill(rest, Math.min(1, H - 1), u.key, dl).forEach(pt=>parts.push(pt.concat(['oil']))); }
-      } else takeFill(u.fill, 0, u.key, dl).forEach(pt=>parts.push(pt));
-      parts.forEach(([d, c, via, chg, why])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil' }); lastFill = Math.max(lastFill, d); });
+      // ROUND 157 -- kept rows first: low stock with kept rows fills what the admin kept (at least what the shelf needs)
+      if(u.low){ const ps = buckets.filter(b=>b.key === u.key && b.rem > 0).reduce((s, b)=>s + b.rem, 0); if(ps > 0){ u.fill = Math.max(u.need != null ? u.need : 0, ps); u.bulk = false; u.batch = 0; if(u.packAfter != null) u.packAfter = Math.min(u.packAfter, u.fill); } }
+      const [pp, rest] = buckets.length ? usePins(u.key, u.fill) : [[], u.fill];
+      pp.forEach(pt=>parts.push(pt));
+      if(rest > 0){
+        if(u.bulk){
+          const oilOk = !(cat && ml > 0 && cat in oilLeft) || oilLeft[cat] >= u.fill * ml; // a batch waits a day for oil rather than run short
+          placeBulk(u, oilOk ? 0 : Math.min(1, H - 1)).forEach(pt=>{ if(pt[0] === 0 && cat && cat in oilLeft) oilLeft[cat] -= pt[1] * ml; parts.push(pt); });
+        } else if(cat && ml > 0 && cat in oilLeft){
+          const can0 = Math.min(rest, Math.floor(oilLeft[cat] / ml));
+          const p0 = can0 > 0 ? takeFill(can0, 0, u.key, dl, ord) : [];
+          // pieces that landed beyond day 0 for lack of time still need oil, but by then it can be bought
+          p0.forEach(pt=>{ if(pt[0] === 0) oilLeft[cat] -= pt[1] * ml; parts.push(pt); });
+          const rest2 = rest - can0;
+          if(rest2 > 0){ u.oilWait = true; takeFill(rest2, Math.min(1, H - 1), u.key, dl, ord).forEach(pt=>parts.push([pt[0], pt[1], pt[2], pt[3], 'oil'])); }
+        } else takeFill(rest, 0, u.key, dl, ord).forEach(pt=>parts.push(pt));
+      }
+      const after = d=>!!(u.o && pinD[d] && pinD[d].ok && (Number(u.o.createdAt) || 0) > (Number(pinD[d].ok.at) || 0));
+      parts.forEach(([d, c, via, chg, why])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil', pin: why === 'pin', fresh: why !== 'pin' && d < H && after(d) }); lastFill = Math.max(lastFill, d); });
     }
     if(u.packNow > 0) take('pack', u.packNow, 0, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c }); u.readyIdx = Math.max(u.readyIdx, d); });
     const pa = u.fillOnly ? 0 : (u.packAfter != null ? Math.min(u.packAfter, u.fill) : u.fill); // ROUND 156 -- a batch packs only what the shelf needs
     if(u.fill > 0 && pa > 0) take('pack', pa, lastFill, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c, afterFill:true }); u.readyIdx = Math.max(u.readyIdx, d); });
   });
+  // ROUND 157 -- kept rows nobody needs now (the admin added them, or the batch goes on) stay in the plan as they are
+  buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
+  const cuts = [0, 1].map(d=>buckets.filter(b=>b.d === d && b.cut > 0).map(b=>({ key:b.key, q:b.cut })));
   // one row per item per day
   const group = (list, lane)=>{
     const m = new Map();
@@ -23956,6 +24137,7 @@ function buildProductionPlan(forDay){
       r.hours = (r.hours || 0) + x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)) + (x.chg || 0); // ROUND 138; ROUND 156 -- + changeover
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
       if(x.u.low && x.u.cls) r.cls = x.u.cls;
+      if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; } // ROUND 157
       if(x.afterFill) r.afterFill += x.qty;
       if(x.oilWait) r.oilWait = true; // ROUND 141
       if(x.u.pending) r.pending = true;
@@ -24018,6 +24200,7 @@ function buildProductionPlan(forDay){
   const hsumT = list=>hsum(list.filter(r=>!r.via)), hsumM = list=>hsum(list.filter(r=>r.via)); // ROUND 139 -- team hours / machine hours
   return { day0, day1, capF, capP, days, oil: oilRows, totals: days.map(d=>({ fill: sum(d.fill), pack: sum(d.pack), fillH: hsumT(d.fill), machH: hsumM(d.fill), packH: hsum(d.pack) })),
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
+    pins: [pinD[0] || null, pinD[1] || null], cuts, // ROUND 157
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
 }
 // who sees which lane: admin / manager everything; a filling team its filling, a packing team its packing
@@ -24043,6 +24226,8 @@ function ppTagsHtml(r, lane){
   if(r.low) tags.push(['low', t('Low stock')]);
   if(lane === 'fill' && r.bulk) tags.push(['bulk', t('Bulk batch') + ' · ' + (r.batch >= 1 ? (r.batch === 1 ? t('full day') : r.batch + ' ' + t('days')) : (r.batch === 0.5 ? t('half day') : Math.round(r.batch * 10) / 10 + ' ' + t('day')))]); // ROUND 156
   if(lane === 'fill' && r.low && r.cls) tags.push(['cls-' + r.cls, t(r.cls === 'fast' ? 'Fast seller' : r.cls === 'slow' ? 'Slow seller' : 'Normal seller')]);
+  if(lane === 'fill' && r.pinned) tags.push(['pin', '✓ ' + t('In the approved plan')]); // ROUND 157
+  if(lane === 'fill' && r.fresh) tags.push(['fresh', t('New order, added after approval')]);
   if(lane === 'pack' && r.afterFill > 0) tags.push(['after', r.afterFill === r.qty ? t('after filling') : `${r.afterFill} ${t('pc')} ${t('after filling')}`]);
   return tags.map(([c, x])=>`<span class="prp-tag prp-${c}">${esc(x)}</span>`).join('');
 }
@@ -24094,6 +24279,7 @@ function renderProductionPlan(){
   <div class="prp-days" role="tablist">
     ${[0,1,2].map(i=>`<button type="button" role="tab" class="prp-day${i === d ? ' on' : ''}" data-pp-day="${i}" aria-selected="${i === d}"><b>${esc(ppDayName(i, plan))}</b><span>${count(i).toLocaleString('en-IN')} ${esc(t('pc'))}</span></button>`).join('')}
   </div>
+  ${d < 2 ? ppApprovalHtml(plan, d) : ''}
   ${lanes.includes('fill') ? `<div class="card prp-lane">
     <h3>${oi('filling')} ${esc(t('Fill'))} <span class="prp-sum">${plan.totals[d].fill.toLocaleString('en-IN')} ${esc(t('pc'))}${d < 2 && plan.totals[d].fillH ? ` · ${esc(ppHrs(plan.totals[d].fillH))} / ${esc(ppHrs(plan.hoursAvail[d]))}` : ''}${d < 2 && plan.totals[d].machH ? ` · ⚙ ${esc(ppHrs(plan.totals[d].machH))}` : ''}</span></h3>
     ${ppBDayHtml(plan, d)}
@@ -24122,6 +24308,74 @@ function ppBDayHtml(plan, d){
   if(d < 2){ const id = plan.dayMach[d]; main = id ? `<b>${esc(nm(id))}</b>: ${esc(t('whole day'))}` : `${esc(plan.bWeek.map(m=>t(m.name)).join(' / '))}: <b>${esc(t('not running'))}</b>`; }
   else { const nx = []; for(let i = 2; i < Math.min(plan.dayMach.length, 12) && nx.length < 4; i++) if(plan.dayMach[i]) nx.push(`${esc(dispatchPlanDayLabel(plan.workDays[i]))}: ${esc(nm(plan.dayMach[i]))}`); main = nx.length ? `${esc(t('Next runs'))}: ${nx.join(' · ')}` : esc(t('No run needed in the next days')); }
   return `<div class="prp-bday">${oi('gear')}<span><span>${main}</span><small>${esc(t('This week'))}: ${wk}</small></span></div>`;
+}
+// ROUND 157 -- approval card on a day tab: waiting (approve by ...) / approved (by whom, when) / edited; admin can edit and approve
+function ppApprovalHtml(plan, d){
+  const dk = plan.workDays[d], p = ppPinDay(dk), PR = planRules(), admin = S.currentUser && S.currentUser.role === 'admin', tg = ppApproveTarget();
+  const cuts = (plan.cuts && plan.cuts[d]) || [];
+  const btns = admin ? `<div class="prp-apb"><button type="button" class="btn btn-outline btn-sm" data-pp-edit="${esc(dk)}">${oi('edit')} ${esc(t('Edit plan'))}</button>${!(p && p.ok) && dk === tg ? `<button type="button" class="btn btn-primary btn-sm" data-pp-ok="${esc(dk)}">${oi('check')} ${esc(t('Approve'))}</button>` : ''}</div>` : '';
+  let body = '', cls = '';
+  if(p && p.ok){ cls = 'ok'; body = `<b>✓ ${esc(t('Approved'))}</b><small>${esc(p.ok.auto ? t('Not approved by the time set, so it went ahead as it was') : (t('by') + ' ' + (p.ok.by || '')))} · ${esc(fmtDDMMYYYY(new Date(p.ok.at)))} ${esc(fmtAmPm(new Date(p.ok.at), true))}</small><small>${esc(t('New orders are added by their dispatch date, in the time that is left; an urgent one may take a batch\'s time.'))}</small>`; }
+  else if(dk === tg){ cls = 'wait'; body = `<b>${esc(t('Waiting for approval'))}</b><small>${esc(t('Approve by'))} ${esc(ppHourLabel(PR.planApproveHour))}. ${esc(t('If it is not approved by then, this plan goes ahead as it is.'))}</small>`; }
+  else if(p){ cls = 'ed'; body = `<b>${esc(t('Edited by the admin'))}</b>`; }
+  else if(!admin) return '';
+  if(cuts.length) body += `<small class="prp-cut">${oi('warn')} ${esc(t('Cut for an urgent new order'))}: ${cuts.map(c=>{ const it = findItem(c.key); return esc((it ? it.name + ' ' + it.size : c.key) + ' ' + c.q.toLocaleString('en-IN') + ' ' + t('pc')); }).join(', ')}</small>`;
+  return `<div class="card prp-appr ${cls}">${body ? `<div class="prp-apt">${body}</div>` : ''}${btns}</div>`;
+}
+// the admin's edit window for one day: pieces and line per row, take a row off, add an item; save, or save and approve
+function openPlanEdit(dk){
+  const { rows } = ppPlanRowsForDay(dk), p = ppPinDay(dk), tg = ppApproveTarget();
+  const lineSel = (key, cur)=>`<select data-pe-line>${ppLineOpts(key).map(o=>`<option value="${esc(o.v)}"${o.v === (cur || '') ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+  const items = CATALOG_FLAT.slice().sort((a, b)=>String(a.name + a.size).localeCompare(String(b.name + b.size)));
+  showModal(`<div class="pe-box">
+    <h3>${oi('edit')} ${esc(t('Edit plan'))} — ${esc(dispatchPlanDayLabel(dk))}</h3>
+    <p class="desc">${esc(t('Change the pieces or the line, or take a row off. Rows you keep stay in the plan as they are.'))}</p>
+    <div class="pe-rows">${rows.length ? rows.map((r, i)=>`<div class="pe-r" data-pe-i="${i}" data-key="${esc(r.key)}">
+      <div class="pe-n"><b>${esc(r.item.name)} <small>${esc(r.item.size)}</small></b>${r.parties.length ? `<small>${esc(r.parties.slice(0, 2).join(', '))}</small>` : ''}</div>
+      <input type="number" min="0" step="1" inputmode="numeric" data-pe-q value="${r.qty}" aria-label="${esc(t('pc'))}">
+      ${lineSel(r.key, r.via)}
+      <label class="pe-off"><input type="checkbox" data-pe-off><span>${esc(t('Take off'))}</span></label>
+    </div>`).join('') : `<div class="prp-empty">${esc(t('Nothing to fill.'))}</div>`}</div>
+    <div class="pe-add"><b>${esc(t('Add an item'))}</b>
+      <div class="pe-r"><select id="peItem"><option value="">—</option>${items.map(it=>`<option value="${esc(it.key)}">${esc(it.name + ' ' + it.size)}</option>`).join('')}</select>
+      <input type="number" min="0" step="1" inputmode="numeric" id="peQty" placeholder="${esc(t('pc'))}"><select id="peLine"><option value="">${esc(t('Manual'))}</option></select></div>
+    </div>
+    <p class="note">${esc(t('Automatic and Pneumatic: only one of them on a day.'))}</p>
+    <div class="wt-acts">
+      <button type="button" class="btn btn-outline btn-sm" id="peSave">${esc(t('Save'))}</button>
+      ${!(p && p.ok) && dk === tg ? `<button type="button" class="btn btn-primary btn-sm" id="peOk">${oi('check')} ${esc(t('Save and approve'))}</button>` : ''}
+      ${p ? `<button type="button" class="btn btn-outline btn-sm" id="peUndo">${esc(t('Back to the automatic plan'))}</button>` : ''}
+    </div>
+  </div>`, 'pe-modal');
+  const box = document.querySelector('.pe-box'); if(!box) return;
+  const itSel = box.querySelector('#peItem'), lnSel = box.querySelector('#peLine');
+  itSel.addEventListener('change', ()=>{ lnSel.innerHTML = ppLineOpts(itSel.value).map(o=>`<option value="${esc(o.v)}">${esc(o.label)}</option>`).join('') || `<option value="">${esc(t('Manual'))}</option>`; });
+  box.querySelectorAll('[data-pe-off]').forEach(c=>c.addEventListener('change', ()=>c.closest('.pe-r').classList.toggle('off', c.checked)));
+  const collect = ()=>{
+    const today = localDateKey(Date.now()), done = dk === today ? ppTodaySums('filling') : {};
+    const out = [], off = [];
+    box.querySelectorAll('.pe-rows .pe-r').forEach(el=>{
+      const r = rows[Number(el.dataset.peI)]; if(!r) return;
+      const q = Math.max(0, Math.round(Number(el.querySelector('[data-pe-q]').value) || 0)), v = el.querySelector('[data-pe-line]').value || '';
+      if(el.querySelector('[data-pe-off]').checked || q === 0){ if(!off.includes(r.key)) off.push(r.key); return; }
+      const pin = ppRowPin(r, dk); pin.q = q; pin.v = v; pin.t = done[r.key] || 0; out.push(pin);
+    });
+    const ak = itSel.value, aq = Math.max(0, Math.round(Number(box.querySelector('#peQty').value) || 0));
+    if(ak && aq > 0) out.push({ k:ak, q:aq, v:lnSel.value || '', b:1, t:done[ak] || 0 });
+    const bIds = new Set(out.map(r=>r.v).filter(v=>{ const m = machineCfg().list.find(x=>'m:' + x.id === v); return m && m.shared; }));
+    if(bIds.size > 1){ showAlert(t('Automatic and Pneumatic: only one of them on a day.')); return null; }
+    return { rows: out, off: off.filter(k=>!out.some(r=>r.k === k)) };
+  };
+  const save = async approve=>{
+    const c = collect(); if(!c) return;
+    const obj = { rows:c.rows, off:c.off };
+    if(approve || (p && p.ok)) obj.ok = { at:Date.now(), by:S.currentUser.name || 'Admin', auto:false };
+    const ok = await ppSavePinDay(dk, obj);
+    closeModal(); showToast(t(ok ? (approve ? 'Plan approved' : 'Saved') : 'Saved on this device')); render();
+  };
+  box.querySelector('#peSave').addEventListener('click', ()=>save(false));
+  const okb = box.querySelector('#peOk'); if(okb) okb.addEventListener('click', ()=>save(true));
+  const ub = box.querySelector('#peUndo'); if(ub) ub.addEventListener('click', ()=>showConfirm(t('Remove your changes and the approval for this day? The plan is worked out by itself again.'), async ()=>{ const ok = await ppSavePinDay(dk, null); closeModal(); showToast(t(ok ? 'Saved' : 'Saved on this device')); render(); }, { danger:false }));
 }
 function ppRulesHtml(){
   const r = planRules();
@@ -24269,6 +24523,10 @@ function ppBulkRulesHtml(r){
       <div class="prp-shift prp-wrap">${sel('prCover', [15, 30, 45, 60, 90, 120], r.planCoverDays)}<span>${esc(t('days of sales'))}</span></div>
       <small>${esc(t('One very big order counts at most 3 times the item\'s usual order, so it does not make the item a fast seller.'))}</small>
     </div>
+    <div class="prp-rcap prp-bulk"><span>${esc(t('Approval of the next day\'s plan'))}</span>
+      <div class="prp-shift prp-wrap"><span>${esc(t('Approve by'))}</span>${(()=>{ const o = []; for(let h = 12; h <= 23.5; h += 0.5) o.push(`<option value="${h}"${Math.abs(h - r.planApproveHour) < 0.01 ? ' selected' : ''}>${esc(ppHourLabel(h))}</option>`); return `<select id="prApprove">${o.join('')}</select>`; })()}</div>
+      <small>${esc(t('If it is not approved by then, this plan goes ahead as it is.'))}</small>
+    </div>
     <div class="prp-rcap prp-bulk"><span>${esc(t('Machines and crews'))}</span>
       <label class="prp-chk"><input type="checkbox" id="prCrewOne"${r.planCrewOne ? ' checked' : ''}><span>${esc(t('Manual, New Filling and Old Filling: one at a time (same people)'))}</span></label>
       <div class="prp-tl">${esc(t('Automatic / Pneumatic (own people): one machine a day, the whole day'))}</div>
@@ -24297,7 +24555,7 @@ function bindPlanRules(){
     box.querySelectorAll('input[data-rate]').forEach(inp=>{ const k = inp.dataset.rate; rates[k] = rates[k] || { f:0, p:0 }; rates[k][inp.dataset.lane] = Math.max(0, Math.round(Number(inp.value) || 0)); });
     sv.disabled = true;
     const ok = await savePlanRules({ planSwitchHour:Number(v('prSwitch').value), planSameDayHour:Number(v('prSame').value), planCapDays:Number(v('prDays').value), planShiftStart:st, planShiftEnd:en, planBreakMin:Number(v('prBreak').value), planLunchAt:Number(v('prLunchAt').value), planRestMin:Number(v('prRest').value), planRates:rates, planPending:v('prPending').checked, planLowStock:v('prLow').checked,
-      planBulk:v('prBulk').checked, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChangeMin:Number(v('prChange').value) }); // ROUND 156
+      planBulk:v('prBulk').checked, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChangeMin:Number(v('prChange').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
     showToast(t(ok ? 'Rules saved' : 'Saved on this device'));
     ppToolDone();
   });
@@ -24328,6 +24586,8 @@ function bindProductionPlan(){
   bindWorkCards(); // ROUND 142
   bindTvMsgCard(); // ROUND 143
   document.querySelectorAll('#root [data-pp-tool]').forEach(b=>b.addEventListener('click', ()=>openPlanTool(b.dataset.ppTool))); // ROUND 144
+  document.querySelectorAll('#root [data-pp-edit]').forEach(b=>b.addEventListener('click', ()=>openPlanEdit(b.dataset.ppEdit))); // ROUND 157
+  document.querySelectorAll('#root [data-pp-ok]').forEach(b=>b.addEventListener('click', ()=>{ const dk = b.dataset.ppOk; showConfirm(t('Approve this plan? The teams will work by it.'), async ()=>{ const ok = await ppApproveDay(dk, false); showToast(t(ok ? 'Plan approved' : 'Saved on this device')); render(); }, { danger:false }); }));
   if(sh) sh.addEventListener('click', ()=>{ const plan = buildProductionPlan(); window.open('https://wa.me/?text=' + encodeURIComponent(ppShareText(plan, ppLanesFor(S.currentUser.role))), '_blank'); });
 }
 // Home: one line about the plan day, tap opens the plan
@@ -24340,6 +24600,7 @@ function planHomeCardHtml(){
   if(lanes.includes('fill')) bits.push(`<span>${oi('filling')}${esc(t('Fill'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}</span>`);
   if(lanes.includes('pack')) bits.push(`<span>${oi('packing')}${esc(t('Pack'))} <b>${p.toLocaleString('en-IN')}</b> ${esc(t('pc'))}</span>`);
   if(lanes.length === 2 && oilBad) bits.push(`<span class="bad">${oi('warn')}${oilBad} ${esc(t(oilBad === 1 ? 'oil short' : 'oils short'))}</span>`);
+  if(S.currentUser.role === 'admin'){ const tp = ppPinDay(ppApproveTarget()); if(!(tp && tp.ok)) bits.push(`<span class="wait">${oi('clock')}${esc(t('Approve the plan for'))} ${esc(dispatchPlanDayLabel(ppApproveTarget()))} · ${esc(ppHourLabel(planRules().planApproveHour))}</span>`); } // ROUND 157
   return `<button type="button" class="card prp-home" data-open-plan="1">
     <span class="prp-home-h">${oi('factory')}<b>${esc(t('Production plan'))}</b><em>${esc(ppDayName(0, plan))}</em><span class="prp-home-go" aria-hidden="true">›</span></span>
     <span class="prp-home-b">${bits.join('')}</span>
@@ -24399,7 +24660,7 @@ function orderEtaHtml(o){
 let _etaSyncTimer = null;
 function scheduleEtaSync(){
   if(_etaSyncTimer || !S.currentUser || S.currentUser.role !== 'admin' || tvModeActive()) return;
-  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } }, 20000);
+  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
 }
 function syncOrderEtas(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || typeof _fsPaused !== 'undefined' && _fsPaused) return 0;
