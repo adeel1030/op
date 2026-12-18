@@ -16,7 +16,8 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   // TV
   await ev(`(()=>{ window.__chimes=0; const r=window.tvMsgChime; window.tvMsgChime=function(){ __chimes++; return r.apply(this, arguments); }; localStorage.removeItem('oms:tvMsgStart'); openTvPreview(); })()`); await o.page.waitForTimeout(900);
   ok('TV: big message in the middle, From Adeel Khan', await ev(`(()=>{ const el=document.getElementById('tvMsgBig'); return !!el && /Gupta Stores/.test(el.innerText) && /Adeel Khan/.test(el.innerText); })()`));
-  ok('it runs (moving text) and chimed once', await ev(`document.querySelector('#tvMsgBig .tvm-track').getAnimations().length > 0 && __chimes===1`));
+  // ROUND 162: on the TV the message is a still card (text once, no ticker), so check the card + full text instead of a moving track
+  ok('it shows (card with the full text) and chimed once', await ev(`(()=>{ const c = document.querySelector('#tvMsgBig .tvm-card'), f = document.querySelector('#tvMsgBig .tvm-full'); return !!c && c.offsetHeight > 0 && !!f && f.offsetHeight > 0 && f.textContent.trim().length > 0 && __chimes===1; })()`));
   await o.page.setViewportSize({ width:1920, height:1080 }).catch(()=>{});
   if(SHOT){ await o.page.waitForTimeout(600); await o.page.screenshot({ path: SHOT + '/tvmsg_big.png' }); }
   // 3 minutes later (pretend: move the start back)

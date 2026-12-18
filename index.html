@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview186">
+<meta name="app-build" content="2026-12-18-firestore-preview187">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5001,6 +5001,26 @@
   html.no-cmix .tv .tv-kpi .tv-kl{ color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bbody{ border-color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bcap{ background:var(--kc); } html.no-cmix .tv .tv-batt em{ color:var(--kc); }
   html.no-cmix .tv .tv-kpi.k-disp{ background:rgba(61,220,132,.15); border-color:rgba(61,220,132,.55); } html.no-cmix .tv .tv-kpi.k-late{ background:rgba(255,138,143,.15); border-color:rgba(255,138,143,.55); } html.no-cmix .tv .tv-kpi.k-next{ background:rgba(127,178,255,.15); border-color:rgba(127,178,255,.55); } html.no-cmix .tv .tv-kpi.k-new{ background:rgba(195,161,255,.15); border-color:rgba(195,161,255,.55); } html.no-cmix .tv .tv-kpi.k-fill{ background:rgba(92,200,255,.15); border-color:rgba(92,200,255,.55); } html.no-cmix .tv .tv-kpi.k-pack{ background:rgba(255,180,94,.15); border-color:rgba(255,180,94,.55); } html.no-cmix .tv .tv-kpi.k-pres{ background:rgba(79,227,201,.15); border-color:rgba(79,227,201,.55); }
   html.no-cmix .tv.tv-light .tv-kpi.k-disp{ background:rgba(30,158,87,.1); border-color:rgba(30,158,87,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-late{ background:rgba(210,58,58,.1); border-color:rgba(210,58,58,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-next{ background:rgba(42,111,214,.1); border-color:rgba(42,111,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-new{ background:rgba(123,79,214,.1); border-color:rgba(123,79,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-fill{ background:rgba(27,143,203,.1); border-color:rgba(27,143,203,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pack{ background:rgba(217,130,28,.1); border-color:rgba(217,130,28,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pres{ background:rgba(20,163,139,.1); border-color:rgba(20,163,139,.45); }
+  /* ROUND 162 -- TV header: the time and its two buttons sit at the top right on every browser (old ones have no margin-inline-start; the no-fgap margin also took its place) */
+  .tv .tv-top > .tv-when{ margin-left:auto; } html[dir="rtl"] .tv .tv-top > .tv-when{ margin-left:0; margin-right:auto; }
+  html.no-fgap .tv .tv-top > .tv-when{ margin-left:auto; } html.no-fgap[dir="rtl"] .tv .tv-top > .tv-when{ margin-left:0; margin-right:auto; }
+  /* ROUND 162 -- "TV me Animations bohot ruk ruk k chal rhi h": light motion (html.tv-lite) for a weak / old TV, or when the admin picks it.
+     Nothing glows or pulses for ever, no blur, the plan boxes step a row at a time, the Made-today line steps an item at a time, cards change without sliding. */
+  html.tv-lite .tv-live, html.tv-lite .tv-live::after, html.tv-lite .tv-star, html.tv-lite .tv-new, html.tv-lite .tvm-card, html.tv-lite .tvm-card::before, html.tv-lite .tvn::before, html.tv-lite .tv-made-track, html.tv-lite.tv-needs-tap .tv-snd{ animation:none !important; }
+  html.tv-lite .tvn{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; animation:tvmIn .3s ease-out both !important; }
+  html.tv-lite .tvn.out{ animation:none !important; opacity:0; }
+  html.tv-lite .tvn-bar{ display:none; }
+  html.tv-lite .tv-made-track, html.tv-lite .tv-ct, html.tv-lite .tv-scroll{ will-change:auto; }
+  html.tv-lite .tv-bbody i, html.tv-lite .tv-dots i{ transition:none; }
+  /* ROUND 162 -- "Message full screen pr dikh rha h acha ni lg rha, vo b bohot ruk raha h": the message is a card near the top, the screen behind
+     stays clear (no dark layer), the text shows once (no sliding line above the same text), no glow / blur. Then it goes to the small pill as before. */
+  .tv-mode .tvm{ background:transparent !important; align-items:flex-start; padding-top:15vh; box-sizing:border-box; }
+  .tv-mode .tvm-card{ width:62vw; max-width:62vw; padding:.9em 1.3em 1.1em; box-shadow:0 .8em 2.4em rgba(0,0,0,.35) !important; }
+  .tv-mode .tvm-v{ display:none; }
+  .tv-mode .tvm-full{ margin-top:.45em; padding-top:0; border-top:0; font-size:2.6em; line-height:1.25; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+  .tv-mode .tvm-ic{ box-shadow:none !important; }
+  html.tv-lite .tvm, html.tv-lite .tvm-card, html.tv-lite .tvm-bar{ animation:none !important; }
+  html.tv-lite .tvm.shrink{ opacity:0; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5094,7 +5114,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview186"; // ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
+const APP_BUILD = "2026-12-18-firestore-preview187"; // ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
+// was: ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
 // was: ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
 // was: ROUND 159 (2026-12-18). TV: a whole order on one card -- every item (no 5-item cap); a card that does not fit first goes compact (tv-fit1), then its items go in 2 columns (tv-2col, 6+ items), then the text gets smaller, per card (tvFitTile, memoised); Tomorrow / Later share the column by what their orders need (tvSizeAhead). Top tiles: own light colour each, shorter, a battery (bottom to top) for dispatch / filled / packed / present. Production plan column runs from the top tiles' row to the bottom (.tv-body grid). Production plan on the TV in two boxes: Filling (blue) and Packing (orange), each scrolling on its own, shortages in a strip below.
 // was: ROUND 158 (2026-12-18). Plan: filling in pieces, packing in cases + pieces; packing lists only what is already filled (an urgent item shows "Waiting for filling", no time; the rest comes in once it is filled). Raw oil in cans (rawCanL in attendanceSettings/current: olive 35 L, jasmine 20 L, sesame 25 L, neem / castor / flaxseed / kalonji 50 L, others empty); admin edits can sizes in Stock > Raw material, purchase can be entered in cans; the plan's oil card counts cans and buys whole cans.
@@ -5301,6 +5322,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview187', date:'2026-12-18', items:[
+    { ico:'chart', t:"TV: smoother on a slow or old TV (light motion). Admin can pick Auto / Smooth / Light in Users → TV settings." },
+    { ico:'chat', t:"TV: a message now shows as a card near the top. The screen behind stays clear." },
+    { ico:'clock', t:"TV: time and the two buttons stay at the top right." },
+  ] },
   { build:'preview186', date:'2026-12-18', items:[
     { ico:'check', t:"TV: works on older Android TV browsers too (full screen, spaces between words, colours)." },
     { ico:'team', t:"One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings." },
@@ -6491,6 +6517,12 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Auto":"ऑटो",
+    "Smooth":"स्मूथ",
+    "Auto: light motion on a slow or old TV, smooth on a good one.":"ऑटो: धीमे या पुराने TV पर हल्की हलचल, अच्छे TV पर स्मूथ।",
+    "TV: smoother on a slow or old TV (light motion). Admin can pick Auto / Smooth / Light in Users → TV settings.":"TV: धीमे या पुराने TV पर अब ज़्यादा सहज (हल्की हलचल)। एडमिन Users → TV settings में Auto / Smooth / Light चुन सकते हैं।",
+    "TV: a message now shows as a card near the top. The screen behind stays clear.":"TV: मैसेज अब ऊपर एक कार्ड में दिखता है। पीछे की स्क्रीन साफ़ रहती है।",
+    "TV: time and the two buttons stay at the top right.":"TV: समय और दोनों बटन ऊपर दाईं ओर रहते हैं।",
     "TV: works on older Android TV browsers too (full screen, spaces between words, colours).":"TV: पुराने Android TV ब्राउज़र पर भी ठीक चलता है (पूरी स्क्रीन, शब्दों के बीच जगह, रंग)।",
     "One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings.":"एक TV लॉगिन अब एक साथ 3 स्क्रीन पर खुल सकता है। एडमिन Users → TV settings में संख्या बदल सकते हैं।",
     "Screens on this login at once":"इस लॉगिन पर एक साथ कितनी स्क्रीन",
@@ -8440,6 +8472,12 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Auto":"آٹو",
+    "Smooth":"اسموتھ",
+    "Auto: light motion on a slow or old TV, smooth on a good one.":"آٹو: سست یا پرانے TV پر ہلکی حرکت، اچھے TV پر اسموتھ۔",
+    "TV: smoother on a slow or old TV (light motion). Admin can pick Auto / Smooth / Light in Users → TV settings.":"TV: سست یا پرانے TV پر اب زیادہ ہموار (ہلکی حرکت)۔ ایڈمن Users → TV settings میں Auto / Smooth / Light چن سکتے ہیں۔",
+    "TV: a message now shows as a card near the top. The screen behind stays clear.":"TV: میسج اب اوپر ایک کارڈ میں دکھتا ہے۔ پیچھے کی اسکرین صاف رہتی ہے۔",
+    "TV: time and the two buttons stay at the top right.":"TV: وقت اور دونوں بٹن اوپر دائیں طرف رہتے ہیں۔",
     "TV: works on older Android TV browsers too (full screen, spaces between words, colours).":"TV: پرانے Android TV براؤزر پر بھی ٹھیک چلتا ہے (پوری اسکرین، لفظوں کے بیچ جگہ، رنگ)۔",
     "One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings.":"ایک TV لاگ ان اب ایک ساتھ 3 اسکرین پر کھل سکتا ہے۔ ایڈمن Users → TV settings میں تعداد بدل سکتے ہیں۔",
     "Screens on this login at once":"اس لاگ ان پر ایک ساتھ کتنی اسکرین",
@@ -25109,6 +25147,7 @@ function tvMadeLineHtml(){
 }
 function tvBindMadeLine(){
   const tr = document.querySelector('.tv-made-track'); if(!tr) return;
+  if(document.documentElement.classList.contains('tv-lite')){ (tr.getAnimations ? tr.getAnimations() : []).forEach(a=>a.cancel()); tr.style.animation = 'none'; return; } // ROUND 162: light = one item at a time (tvCarTick)
   const vp = tr.parentElement;
   tr.querySelectorAll('.tv-made-g').forEach(g=>{ g.style.minWidth = vp.clientWidth + 'px'; });
   const half = tr.scrollWidth / 2, dur = Math.max(14, half / 70);
@@ -25140,7 +25179,7 @@ function tvCarDots(vp){
 }
 function tvCarApply(vp, animate){
   const st = _tvCar[vp.dataset.tvCar], tr = vp.firstElementChild, dir = vp.dataset.dir; if(!st || !tr) return;
-  tr.style.transition = animate ? 'transform .9s cubic-bezier(.65,0,.25,1)' : 'none';
+  tr.style.transition = animate && !document.documentElement.classList.contains('tv-lite') ? 'transform .9s cubic-bezier(.65,0,.25,1)' : 'none'; // ROUND 162 -- light motion: the next card just appears
   const off = tvCarOffset(tr, st.i, dir);
   tr.style.transform = dir === 'x' ? `translate3d(${-off}px,0,0)` : `translate3d(0,${-off}px,0)`;
   tvCarDots(vp);
@@ -25225,10 +25264,14 @@ function tvBindCarousels(){
   });
   if(!_tvCarTimer) _tvCarTimer = setInterval(tvCarTick, 400);
 }
-let _tvFitTick = 0, _tvRefitAt = 0;
+let _tvFitTick = 0, _tvRefitAt = 0, _tvMadeStepAt = 0;
 function tvCarTick(){
   if(!tvModeActive()){ clearInterval(_tvCarTimer); _tvCarTimer = null; return; }
   const now = Date.now();
+  // ROUND 162 -- light motion: the Made-today line shows the next item every 5 s (no endless sliding)
+  if(document.documentElement.classList.contains('tv-lite') && now - _tvMadeStepAt > 5000){ _tvMadeStepAt = now;
+    const tr = document.querySelector('.tv-made-track'), v = tr && tr.parentElement;
+    if(tr && v && tr.scrollWidth / 2 > v.clientWidth + 4) [].forEach.call(tr.children, g=>{ const a = g.firstElementChild; if(!a || !a.classList.contains('tv-mi')) return; const b = a.nextElementSibling; g.appendChild(a); if(b && b.classList.contains('tv-msep')) g.appendChild(b); }); }
   // ROUND 159 -- a box whose size changed after its cards were fitted (fonts loaded, a part above re-drawn): fit again. Checked every ~2 s, at most every 10 s
   if(++_tvFitTick % 5 === 0 && now - _tvRefitAt > 10000){ const vps = document.querySelectorAll('[data-tv-car]');
     for(const vp of vps){ if(vp.dataset.fitAt && vp.dataset.fitAt !== vp.clientHeight + 'x' + vp.clientWidth){ _tvRefitAt = now; tvBindCarousels(); return; } } }
@@ -25341,6 +25384,12 @@ function tvAutoScroll(){
       const max = el.scrollHeight - el.clientHeight; if(max <= 4){ el.scrollTop = 0; return; }
       let s = state.get(el); if(!s){ s = { wait: 60 }; state.set(el, s); }
       if(s.wait > 0){ s.wait--; return; }
+      if(document.documentElement.classList.contains('tv-lite')){ // ROUND 162 -- light motion: one row every 4 s, no 1-pixel creep
+        s.wait = 80; if(el.scrollTop >= max - 1){ el.scrollTop = 0; return; }
+        const kids = el.children, base = kids[0] ? kids[0].offsetTop : 0; let nx = max;
+        for(let i = 0; i < kids.length; i++){ const y = kids[i].offsetTop - base; if(y > el.scrollTop + 2){ nx = Math.min(max, y); break; } }
+        el.scrollTop = nx; return;
+      }
       if(el.scrollTop >= max - 1){ s.wait = 60; setTimeout(()=>{ el.scrollTop = 0; }, 2500); return; }
       el.scrollTop = Math.min(max, el.scrollTop + 1);
     });
@@ -25534,7 +25583,7 @@ const TV_DEV_DEFAULT = 3, TV_DEV_OPTS = [1, 2, 3, 4, 5];
 function tvPrefsOf(id){ const p = ((S.attendanceSettings || {}).tvPrefs || {})[id]; return p && typeof p === 'object' ? p : null; }
 const TV_DWELL_Y = [3, 5, 8, 10, 15], TV_DWELL_X = [5, 7, 10, 15, 20];
 const TV_SIZES = [{ code:'n', label:'Normal' }, { code:'l', label:'Big' }, { code:'xl', label:'Bigger' }];
-function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true, dev:TV_DEV_DEFAULT }; }
+function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true, dev:TV_DEV_DEFAULT, anim:'auto' }; }
 // ROUND 160 -- "TV users k liye 3 Users ik sath (ik ID) use ho skte h. Admin ko dedo no of Devices edit krne ka option":
 // a TV login may be open on several screens at once (tvPrefs[uid].dev, default 3). Every other login stays one device (ROUND 18).
 // The session doc keeps toks = {token: at}; the newest `dev` tokens (and none from before a Force logout, fl) are valid.
@@ -25554,7 +25603,7 @@ function openTvPrefs(id){
   const p = Object.assign(tvPrefDefaults(), { lang: LANG_OPTIONS.some(o=>o.code === u.language) ? u.language : 'en' }, tvPrefsOf(u.id) || {});
   const v = { theme: p.theme === 'light' ? 'light' : 'dark', lang: LANG_OPTIONS.some(o=>o.code === p.lang) ? p.lang : 'en', snd: p.snd !== false, size: TV_SIZES.some(z=>z.code === p.size) ? p.size : 'n',
     dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false,
-    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT };
+    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT, anim: p.anim === 'full' || p.anim === 'lite' ? p.anim : 'auto' };
   const seg = (key, list)=>`<div class="tvp-seg" role="group" data-tvp="${key}">${list.map(o=>`<button type="button" class="btn btn-sm ${String(o.code) === String(v[key]) ? 'btn-primary' : 'btn-outline'}" data-v="${o.code}" aria-pressed="${String(o.code) === String(v[key])}">${o.label}</button>`).join('')}</div>`;
   const onOff = key=>seg(key, [{ code:"1", label:esc(t("On")) }, { code:"0", label:esc(t("Off")) }]);
   const row = (label, hint, inner)=>`<div class="tvp-row"><b>${esc(t(label))}</b>${hint ? `<span class="tvp-hint">${esc(t(hint))}</span>` : ''}${inner}</div>`;
@@ -25570,6 +25619,7 @@ function openTvPrefs(id){
     ${row('Night screen', 'From 30 min after the shift until 30 min before it: only the clock and tomorrow\'s plan.', onOff('night'))}
     ${row('Each Today order stays for', '', seg('dy', TV_DWELL_Y.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
     ${row('Each Tomorrow / Later order stays for', '', seg('dx', TV_DWELL_X.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
+    ${row('Animations', 'Auto: light motion on a slow or old TV, smooth on a good one.', seg('anim', [{ code:'auto', label:esc(t('Auto')) }, { code:'full', label:esc(t('Smooth')) }, { code:'lite', label:esc(t('Light')) }]))}
     ${row('Screens on this login at once', 'How many TVs can stay signed in with this one ID. One more signs out the oldest.', seg('dev', TV_DEV_OPTS.map(n=>({ code:n, label:String(n) }))))}
     ${p.at ? `<p class="note">${esc(t('Last changed'))}: ${esc(fmtDate(p.at))} ${esc(fmtTime(p.at))}${p.by ? ' · ' + esc(p.by) : ''}</p>` : ''}
     <div class="modal-actions">
@@ -25584,7 +25634,7 @@ function openTvPrefs(id){
   document.getElementById('tvpSave').addEventListener('click', async e=>{
     e.currentTarget.disabled = true;
     const all = Object.assign({}, (S.attendanceSettings || {}).tvPrefs || {});
-    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx), dev:Number(v.dev),
+    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx), dev:Number(v.dev), anim:v.anim,
       at:Date.now(), by:(S.currentUser && (S.currentUser.name || S.currentUser.username)) || '' };
     const ok = await saveMachineSettings({ tvPrefs:all });
     closeModal(); render();
@@ -25608,8 +25658,16 @@ function tvApplyAdminPrefs(){
     if(typeof p.snd === 'boolean' && p.snd !== tvSoundOn()){ try{ localStorage.setItem('oms:tvSound', p.snd ? '1' : '0'); }catch(e){} lastRenderedHtml = null; }
   }
 }
+// ROUND 162 -- light motion on a weak / old TV (old browser, a device the app found slow, or 2 GB memory or less); the admin can force Smooth or Light
+function tvLiteMode(){
+  const p = tvMyPrefs() || {}; if(p.anim === 'full') return false; if(p.anim === 'lite') return true;
+  const h = document.documentElement; return h.classList.contains('no-fgap') || h.classList.contains('fm-lite') || !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+}
 function renderTvMode(root){
   tvApplyAdminPrefs(); // ROUND 154
+  const _wasLite = document.documentElement.classList.contains('tv-lite'), _isLite = tvLiteMode();
+  document.documentElement.classList.toggle('tv-lite', _isLite); // ROUND 162
+  if(_wasLite !== _isLite) setTimeout(tvBindMadeLine, 0);
   tvDetectChanges(); // ROUND 141 -- before the "nothing changed" shortcut below
   try{ tvMsgSync(); }catch(e){ console.error('tv msg', e); } // ROUND 143
   document.documentElement.classList.add('tv-mode');
