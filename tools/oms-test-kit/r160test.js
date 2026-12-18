@@ -34,8 +34,8 @@ async function bare(initJs, html){ // the page as a fresh device opens it (no lo
     ok('message shows the first error (for a photo to support)', /Unexpected token|SyntaxError|@\d+/.test(r.txt), r.txt.slice(-300)); await o.b.close(); }
   // build + what's new
   { const o = await openOms(FILE, { viewport:{ width:1280, height:800 } });
-    const r = await o.ev(`(()=>{ const w = WHATS_NEW[0]; const k = w.items[0].t; return { b: APP_BUILD, meta: document.querySelector('meta[name=app-build]').content, w: w.build, hi: !!(I18N.hi && I18N.hi[k]), ur: !!(I18N.ur && I18N.ur[k]) }; })()`).catch(e=>({ err:e.message }));
-    ok('build preview185, meta matches, What\'s new on top with Hindi + Urdu', /preview185$/.test(r.b) && r.meta === r.b && r.w === 'preview185' && r.hi && r.ur, r);
+    const r = await o.ev(`(()=>{ const w = WHATS_NEW[0], e = WHATS_NEW.find(x=>x.build==='preview185'), k = e ? e.items[0].t : ''; return { b: APP_BUILD, meta: document.querySelector('meta[name=app-build]').content, w: w.build, hi185: !!(I18N.hi && I18N.hi[k]), ur185: !!(I18N.ur && I18N.ur[k]) }; })()`).catch(e=>({ err:e.message }));
+    ok('preview185 in What\'s new with Hindi + Urdu, current build on top, meta matches', r.meta === r.b && r.b.endsWith(r.w) && r.hi185 && r.ur185, r);
     ok('no page errors', !o.errs.length, o.errs); await o.b.close(); }
   console.log(`RESULT ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

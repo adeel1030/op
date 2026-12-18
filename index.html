@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview185">
+<meta name="app-build" content="2026-12-18-firestore-preview186">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1892,8 +1892,8 @@
   .scan-video.scan-bad .scan-line{ background:#EF4444; box-shadow:0 0 12px #EF4444; }
   .scan-video.scan-warn .scan-line{ background:#F5A524; box-shadow:0 0 10px #F5A524; }
   .scan-box{ position:relative; }
-  .scan-video::after, .scan-box::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; }
-  .scan-box::after{ border-radius:11px; inset:-3px; }
+  .scan-video::after, .scan-box::after{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; border-radius:inherit; pointer-events:none; opacity:0; }
+  .scan-box::after{ border-radius:11px; top:-3px;right:-3px;bottom:-3px;left:-3px;inset:-3px; }
   .scan-video.scan-good::after{ box-shadow:inset 0 0 0 5px #22C55E, inset 0 0 70px rgba(34,197,94,.6); animation: scanFlash .75s ease-out forwards; }
   .scan-video.scan-warn::after{ box-shadow:inset 0 0 0 5px #F5A524, inset 0 0 70px rgba(245,165,36,.55); animation: scanFlash .75s ease-out forwards; }
   .scan-video.scan-bad::after{ box-shadow:inset 0 0 0 5px #EF4444, inset 0 0 70px rgba(239,68,68,.6); animation: scanFlash .9s ease-out forwards; }
@@ -2383,7 +2383,7 @@
   html.tv-mode #root{ padding:0 !important; }
   .tv{ --tv-bg:radial-gradient(ellipse at 20% 0%, #1E3B2A 0%, #0F1A14 60%); --tv-ink:#F3F5EF; --tv-soft:rgba(243,245,239,.68); --tv-card:rgba(255,255,255,.065); --tv-card2:rgba(255,255,255,.1); --tv-line:rgba(255,255,255,.12); --tv-ok:#3DDC84; --tv-bad:#FF8A8F; --tv-badbg:rgba(229,72,77,.2); --tv-warn:#FFC764; --tv-blue:#8CB8FF; --tv-acc:#7FF0AE; }
   .tv.tv-light{ --tv-bg:linear-gradient(180deg, #F7F8F3 0%, #E9EDE4 100%); --tv-ink:#17251C; --tv-soft:rgba(23,37,28,.62); --tv-card:#FFFFFF; --tv-card2:#F4F6F1; --tv-line:rgba(23,37,28,.12); --tv-ok:#1E8E4E; --tv-bad:#C62828; --tv-badbg:rgba(198,40,40,.1); --tv-warn:#B26A00; --tv-blue:#1F5FAE; --tv-acc:#1E6B3E; }
-  .tv{ position:fixed; inset:0; display:flex; flex-direction:column; gap:1vh; padding:1.4vh 1.2vw; color:var(--tv-ink); font-size:clamp(14px, 1.2vw, 36px); background:var(--tv-bg); }
+  .tv{ position:fixed; top:0;right:0;bottom:0;left:0;inset:0; display:flex; flex-direction:column; gap:1vh; padding:1.4vh 1.2vw; color:var(--tv-ink); font-size:1.2vw;font-size:clamp(14px, 1.2vw, 36px); background:var(--tv-bg); }
   .tv .oi{ width:1.15em; height:1.15em; flex:0 0 auto; }
   .tv-top{ display:flex; align-items:center; gap:1vw; }
   .tv-logo{ width:3em; height:3em; border-radius:.6em; background:#fff; padding:.2em; object-fit:contain; box-shadow:0 0 0 1px var(--tv-line); }
@@ -2508,7 +2508,7 @@
   .tv-eta{ display:flex; align-items:flex-start; gap:.4em; margin-top:.4em; color:var(--tv-blue); font-size:.9em; } .tv-eta .oi{ width:1.2em; height:1.2em; flex:0 0 auto; margin-top:.1em; }
   .tv-eta-l{ display:flex; flex-direction:column; } .tv-eta-p{ color:var(--tv-soft); } .tv-eta-p b{ color:var(--tv-ink); } .tv-eta-p.past b{ color:var(--tv-bad); }
   .tv-eta.late{ color:var(--tv-bad); }
-  @media (max-aspect-ratio: 4/3){ .tv-main{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-auto-rows:minmax(0, 1fr); } .tv-side{ grid-column:1 / -1; } .tv-kpis{ grid-auto-flow:row; grid-template-columns:repeat(4, minmax(0,1fr)); } .tv{ font-size:clamp(13px, 2.2vw, 30px); } }
+  @media (max-aspect-ratio: 4/3){ .tv-main{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-auto-rows:minmax(0, 1fr); } .tv-side{ grid-column:1 / -1; } .tv-kpis{ grid-auto-flow:row; grid-template-columns:repeat(4, minmax(0,1fr)); } .tv{ font-size:2.2vw;font-size:clamp(13px, 2.2vw, 30px); } }
   /* ROUND 137 -- Planning rules (admin) */
   .prp-rules summary{ display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none; font-size:1rem; } .prp-rules summary::-webkit-details-marker{ display:none; }
   .prp-rules summary .oi{ width:1.3em; height:1.3em; } .prp-rules summary::after{ content:'▾'; margin-inline-start:auto; color:var(--ink-soft); transition:transform .2s; } .prp-rules[open] summary::after{ transform:rotate(180deg); }
@@ -2543,7 +2543,7 @@
   .tv-slot{ display:inline-flex !important; align-items:center; gap:.3em; color:var(--tv-acc) !important; font-weight:700; } .tv-slot .oi{ width:1em; height:1em; }
   /* ROUND 139 -- filling method + machines */
   .fm-pick{ display:flex; flex-wrap:wrap; gap:8px; }
-  .fm-opt{ display:inline-flex; position:relative; } .fm-opt input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+  .fm-opt{ display:inline-flex; position:relative; } .fm-opt input{ position:absolute; top:0;right:0;bottom:0;left:0;inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
   .fm-opt span{ display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; border:1.5px solid var(--border); background:var(--surface); font-weight:700; font-size:.875rem; cursor:pointer; }
   .fm-opt span .oi{ width:1.1em; height:1.1em; }
   .fm-opt input:checked + span{ border-color:var(--primary); background:color-mix(in srgb, var(--primary) 12%, var(--surface)); color:var(--primary); }
@@ -2585,13 +2585,13 @@
   .fm-hint{ display:block; margin-top:6px; color:var(--ink-soft); font-size:.75rem; }
   .prp-done{ color:var(--success) !important; } .prp-done b{ color:var(--ink); }
   /* ROUND 141 -- TV change cards: compact, glassy, a neon edge in the colour of what happened */
-  .tvn-box{ position:fixed; top:1.4vh; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:.6vh; width:min(40vw, 760px); pointer-events:none; font-size:clamp(14px, 1.15vw, 34px); font-family:inherit; }
+  .tvn-box{ position:fixed; top:1.4vh; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:.6vh; width:min(40vw, 760px); pointer-events:none; font-size:1.15vw;font-size:clamp(14px, 1.15vw, 34px); font-family:inherit; }
   .tvn{ --c:#4DA3FF; position:relative; overflow:hidden; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8em; padding:.6em .9em .7em .7em; border-radius:1em;
     background:linear-gradient(120deg, color-mix(in srgb, var(--c) 22%, rgba(8,14,12,.92)), rgba(8,14,12,.9) 55%); color:#EEF6F1;
     border:1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 .5em 2.2em rgba(0,0,0,.45), 0 0 1.6em color-mix(in srgb, var(--c) 35%, transparent);
     -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); animation:tvnIn .55s cubic-bezier(.2,1.2,.3,1) both; }
   html.tv-light .tvn{ background:linear-gradient(120deg, color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.95)), rgba(255,255,255,.93) 55%); color:#14231A; box-shadow:0 .5em 2em rgba(20,35,26,.18), 0 0 1.2em color-mix(in srgb, var(--c) 25%, transparent); }
-  .tvn::before{ content:''; position:absolute; inset:0; background:linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--c) 30%, transparent) 50%, transparent 70%); transform:translateX(-100%); animation:tvnSweep 1.4s .25s ease-out both; pointer-events:none; }
+  .tvn::before{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; background:linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--c) 30%, transparent) 50%, transparent 70%); transform:translateX(-100%); animation:tvnSweep 1.4s .25s ease-out both; pointer-events:none; }
   .tvn.out{ animation:tvnOut .45s ease-in both; }
   .tvn-ic{ width:2.3em; height:2.3em; border-radius:.75em; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--c) 22%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 1em color-mix(in srgb, var(--c) 40%, transparent); color:var(--c); }
   .tvn-ic .oi{ width:1.3em; height:1.3em; }
@@ -2649,7 +2649,7 @@
   .sk-row{ border:1.5px solid var(--border); border-radius:12px; padding:10px; margin-top:8px; display:flex; flex-direction:column; gap:8px; }
   .sk-h{ display:flex; align-items:baseline; gap:8px; } .sk-h small{ color:var(--ink-soft); font-size:.75rem; }
   .sk-main{ display:flex; flex-wrap:wrap; gap:6px; }
-  .sk-tg, .sk-chip{ display:inline-flex; position:relative; } .sk-tg input, .sk-chip input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+  .sk-tg, .sk-chip{ display:inline-flex; position:relative; } .sk-tg input, .sk-chip input{ position:absolute; top:0;right:0;bottom:0;left:0;inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
   .sk-tg span{ display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1.5px solid var(--border); font-weight:700; font-size:.8125rem; cursor:pointer; } .sk-tg span .oi{ width:1.1em; height:1.1em; }
   .sk-tg input:checked + span{ border-color:var(--primary); background:color-mix(in srgb, var(--primary) 12%, var(--surface)); color:var(--primary); }
   .sk-sub{ display:flex; flex-direction:column; gap:4px; font-size:.75rem; color:var(--ink-soft); font-weight:700; } .sk-sub[hidden]{ display:none; }
@@ -2658,11 +2658,11 @@
   .sk-chip input:checked + span{ text-decoration:none; opacity:1; color:var(--ink); border-color:color-mix(in srgb, var(--primary) 45%, var(--border)); background:color-mix(in srgb, var(--primary) 7%, var(--surface)); }
   .sk-tg input:focus-visible + span, .sk-chip input:focus-visible + span{ outline:2px solid var(--primary); outline-offset:2px; }
   /* ROUND 143 -- admin's message on the TV */
-  .tvm{ position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at center, rgba(0,0,0,.35), rgba(0,0,0,.72)); font-size:clamp(14px, 1.2vw, 36px); animation:tvmIn .7s cubic-bezier(.2,1.1,.3,1) both; }
+  .tvm{ position:fixed; top:0;right:0;bottom:0;left:0;inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at center, rgba(0,0,0,.35), rgba(0,0,0,.72)); font-size:1.2vw;font-size:clamp(14px, 1.2vw, 36px); animation:tvmIn .7s cubic-bezier(.2,1.1,.3,1) both; }
   .tvm-card{ --c:#FFB020; position:relative; overflow:hidden; width:min(86vw, 1700px); border-radius:1.4em; padding:1.2em 1.6em 1.6em; color:#FFF7E6;
     background:linear-gradient(135deg, rgba(40,26,4,.94), rgba(12,16,14,.94) 60%); border:2px solid color-mix(in srgb, var(--c) 70%, transparent);
     box-shadow:0 0 0 1px rgba(255,255,255,.05) inset, 0 2em 5em rgba(0,0,0,.6), 0 0 4em color-mix(in srgb, var(--c) 45%, transparent); animation:tvmGlow 2.4s ease-in-out infinite; }
-  .tvm-card::before{ content:''; position:absolute; inset:0; background:linear-gradient(100deg, transparent 35%, rgba(255,190,60,.18) 50%, transparent 65%); animation:tvnSweep 3s ease-in-out infinite; pointer-events:none; }
+  .tvm-card::before{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; background:linear-gradient(100deg, transparent 35%, rgba(255,190,60,.18) 50%, transparent 65%); animation:tvnSweep 3s ease-in-out infinite; pointer-events:none; }
   .tvm-top{ display:flex; align-items:center; gap:.7em; }
   .tvm-ic{ width:2.6em; height:2.6em; border-radius:.8em; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--c) 25%, transparent); color:var(--c); box-shadow:0 0 1.2em color-mix(in srgb, var(--c) 50%, transparent); animation:tvNew 1.2s ease-in-out infinite; } .tvm-ic .oi{ width:1.5em; height:1.5em; }
   .tvm-k{ font-size:1.05em; font-weight:900; letter-spacing:.22em; text-transform:uppercase; color:var(--c); }
@@ -2758,7 +2758,7 @@
   .dp-quick{ display:flex; gap:8px; margin:10px 0; } .dp-quick .btn{ flex:1 1 0; min-height:46px; }
   .order-tile.dt-flash{ box-shadow:0 0 0 3px var(--primary) !important; transition:box-shadow .3s; }
   /* ROUND 121 -- the update window: whole app blurred behind, one big button */
-  .update-gate{ position:fixed; inset:0; z-index:2147483000; display:flex; align-items:center; justify-content:center; padding:24px;
+  .update-gate{ position:fixed; top:0;right:0;bottom:0;left:0;inset:0; z-index:2147483000; display:flex; align-items:center; justify-content:center; padding:24px;
     background:rgba(10,20,15,.42); -webkit-backdrop-filter:blur(10px) saturate(.9); backdrop-filter:blur(10px) saturate(.9); animation:ugIn .25s ease both; }
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .update-gate{ background:rgba(10,20,15,.78); } }
   html.update-gated #root{ filter:blur(3px); pointer-events:none; user-select:none; }
@@ -2798,7 +2798,7 @@
     -webkit-tap-highlight-color:transparent;
   }
   .modal-overlay{
-    position:absolute;inset:0;background:rgba(10,16,32,0.5);display:flex;align-items:flex-end;justify-content:center;
+    position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,16,32,0.5);display:flex;align-items:flex-end;justify-content:center;
     z-index:100;animation:overlayFadeIn .15s ease;
   }
   @keyframes overlayFadeIn{from{opacity:0;}to{opacity:1;}}
@@ -2822,7 +2822,7 @@
   .app-toast{transform:translateX(-50%);animation:toastSlideUp .25s cubic-bezier(.2,.8,.3,1) forwards;}
   @keyframes toastSlideUp{from{transform:translateX(-50%) translateY(10px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
   .app-alert-overlay{
-    position:absolute;inset:0;background:rgba(10,16,32,0.6);display:flex;align-items:center;justify-content:center;
+    position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,16,32,0.6);display:flex;align-items:center;justify-content:center;
     z-index:500;padding:20px;
   }
   .app-alert-box{
@@ -2836,7 +2836,7 @@
      pointer-events:none on the overlay -- unlike showAlert's app-alert-
      overlay, this needs no acknowledgement and must never block a tap on
      whatever's underneath while it's auto-dismissing. */
-  .success-dialog-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:550;padding:20px;pointer-events:none;}
+  .success-dialog-overlay{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:flex;align-items:center;justify-content:center;z-index:550;padding:20px;pointer-events:none;}
   .success-dialog-box{
     background:linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);color:#fff;
     border-radius:18px;padding:24px 28px;max-width:280px;width:100%;text-align:center;
@@ -3367,7 +3367,7 @@
   .btn-primary:hover:not(:disabled){ filter: brightness(1.06); }
 
   /* tap ripple (see installRipple) */
-  .ripple-host{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
+  .ripple-host{ position:absolute; top:0;right:0;bottom:0;left:0;inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
   .ripple{ position:absolute; border-radius:50%; background: currentColor; opacity:.22; transform: scale(0); animation: rippleGo .6s cubic-bezier(.2,.7,.3,1) forwards; }
   @keyframes rippleGo{ to{ transform: scale(1); opacity:0; } }
 
@@ -3417,7 +3417,7 @@
      page itself is not lifted), moving only by a few pixels (cheap). The
      fine pinstripe of the dark version lives in this layer too, not on the
      tall scrolling page. */
-  html.lux #root::before{ content:''; position:fixed; inset:-5%; pointer-events:none; z-index:-1;
+  html.lux #root::before{ content:''; position:fixed; top:-5%;right:-5%;bottom:-5%;left:-5%;inset:-5%; pointer-events:none; z-index:-1;
     background:
       radial-gradient(38% 28% at 18% 22%, rgba(212,175,55,0.13), transparent 70%),
       radial-gradient(34% 26% at 82% 68%, rgba(255,205,110,0.09), transparent 70%),
@@ -3440,7 +3440,7 @@
   @keyframes luxSweep{ 0%, 55%{ transform: translateX(-110%); } 85%, 100%{ transform: translateX(260%); } }
   html.lux .topbar-left b{ background: var(--lux-foil); background-size: 220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; font-family: var(--font-display); letter-spacing:.04em; }
   html.lux .topbar .bell, html.lux .topbar .avatar-btn{ border-color: rgba(212,175,55,0.55); background: rgba(212,175,55,0.08); }
-  html.lux.motion-full .topbar .bell-urgent::after{ content:''; position:absolute; inset:-2px; border-radius:50%; pointer-events:none;
+  html.lux.motion-full .topbar .bell-urgent::after{ content:''; position:absolute; top:-2px;right:-2px;bottom:-2px;left:-2px;inset:-2px; border-radius:50%; pointer-events:none;
     border:2px solid rgba(240,122,106,0.55); opacity:0; animation: luxBeat 2.6s ease-out infinite; }
   @keyframes luxBeat{ 0%, 70%{ transform: scale(1); opacity:0; } 76%{ opacity:1; } 100%{ transform: scale(1.45); opacity:0; } }
 
@@ -3459,7 +3459,7 @@
   html.lux.motion-full .stat-card-v2:nth-child(2n)::after{ animation-delay: 1.1s; }
   html.lux.motion-full .stat-card-v2:nth-child(3n)::after{ animation-delay: 2.3s; }
   html.lux .qa-tile .icon-badge{ position:relative; box-shadow: 0 0 0 1px rgba(212,175,55,0.25); }
-  html.lux.motion-full .qa-tile .icon-badge::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  html.lux.motion-full .qa-tile .icon-badge::after{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; border-radius:inherit; pointer-events:none;
     box-shadow: 0 0 0 1px rgba(247,231,166,0.7), 0 0 16px rgba(212,175,55,0.45); opacity:0; animation: luxBadgeGlow 5s ease-in-out infinite; }
   html.lux.motion-full .qa-tile:nth-child(2n) .icon-badge::after{ animation-delay: 1.2s; }
   html.lux.motion-full .qa-tile:nth-child(3n) .icon-badge::after{ animation-delay: 2.4s; }
@@ -3504,7 +3504,7 @@
 
   /* home greeting: drifting gold dust */
   .lux-dust{ display:none; }
-  html.lux.motion-full .lux-dust{ display:block; position:absolute; inset:-10px -6px; pointer-events:none; overflow:visible; }
+  html.lux.motion-full .lux-dust{ display:block; position:absolute; top:-10px;right:-6px;bottom:-10px;left:-6px;inset:-10px -6px; pointer-events:none; overflow:visible; }
   html.lux .home-greet{ position:relative; }
   .lux-dust i{ position:absolute; width:4px; height:4px; border-radius:50%; background: radial-gradient(circle, #FFF6D0 0%, #E3C565 45%, rgba(212,175,55,0) 70%);
     box-shadow: 0 0 6px rgba(255,220,130,0.9); opacity:0; animation: luxTwinkle 3.6s ease-in-out infinite; }
@@ -3554,7 +3554,7 @@
   html.theme-maroon-dark{ --shine-rgb:240,232,240; --glow-rgb:226,118,148; }
 
   /* soft coloured light drifting behind the page */
-  html:not(.lux) #root::before{ content:''; position:fixed; inset:-5%; pointer-events:none; z-index:-1;
+  html:not(.lux) #root::before{ content:''; position:fixed; top:-5%;right:-5%;bottom:-5%;left:-5%;inset:-5%; pointer-events:none; z-index:-1;
     background:
       radial-gradient(38% 26% at 16% 18%, rgba(var(--glow-rgb),0.10), transparent 70%),
       radial-gradient(34% 26% at 84% 70%, rgba(var(--shine-rgb),0.14), transparent 70%); }
@@ -3579,7 +3579,7 @@
 
   /* the Quick Action icons glow in turn */
   html:not(.lux) .qa-tile .icon-badge{ position:relative; }
-  html.motion-full:not(.lux) .qa-tile .icon-badge::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  html.motion-full:not(.lux) .qa-tile .icon-badge::after{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; border-radius:inherit; pointer-events:none;
     box-shadow: 0 0 0 1.5px rgba(var(--glow-rgb),0.55), 0 0 16px rgba(var(--glow-rgb),0.45); opacity:0; animation: luxBadgeGlow 5s ease-in-out infinite; }
   html.motion-full:not(.lux) .qa-tile:nth-child(2n) .icon-badge::after{ animation-delay: 1.2s; }
   html.motion-full:not(.lux) .qa-tile:nth-child(3n) .icon-badge::after{ animation-delay: 2.4s; }
@@ -3594,11 +3594,11 @@
   html:not(.lux) .home-greet b, html:not(.lux) .login-brand-name{ position:relative; display:inline-block; overflow:hidden; vertical-align:top; max-width:100%; }
   html.motion-full:not(.lux) .home-greet b::after, html.motion-full:not(.lux) .login-brand-name::after{ content:''; position:absolute; top:0; bottom:0; left:0; width:38%; pointer-events:none;
     background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent); transform: translateX(-140%) skewX(-16deg); animation: luxGlint 6.5s ease-in-out 0.8s infinite; }
-  html.motion-full:not(.lux) .lux-dust{ display:block; position:absolute; inset:-10px -6px; pointer-events:none; overflow:visible; }
+  html.motion-full:not(.lux) .lux-dust{ display:block; position:absolute; top:-10px;right:-6px;bottom:-10px;left:-6px;inset:-10px -6px; pointer-events:none; overflow:visible; }
   html:not(.lux) .lux-dust i{ background: radial-gradient(circle, #FFFFFF 0%, rgba(var(--glow-rgb),0.95) 45%, rgba(var(--glow-rgb),0) 70%); box-shadow: 0 0 6px rgba(var(--glow-rgb),0.75); }
 
   /* urgent bell: a ring that grows and fades */
-  html.motion-full:not(.lux) .topbar .bell-urgent::after{ content:''; position:absolute; inset:-2px; border-radius:50%; pointer-events:none;
+  html.motion-full:not(.lux) .topbar .bell-urgent::after{ content:''; position:absolute; top:-2px;right:-2px;bottom:-2px;left:-2px;inset:-2px; border-radius:50%; pointer-events:none;
     border:2px solid rgba(255,150,130,0.65); opacity:0; animation: luxBeat 2.6s ease-out infinite; }
 
   /* login logo: a light runs across */
@@ -3621,7 +3621,7 @@
   .ot-step.done i::after{ content:'✓'; color:#fff; font-size:9px; font-weight:900; line-height:1; font-style:normal; }
   .ot-step.done::before, .ot-step.now::before{ background: linear-gradient(90deg, var(--success), var(--primary)); }
   .ot-step.now i{ width:17px; height:17px; margin-top:-1px; background: radial-gradient(circle at 35% 35%, #fff 0 2px, var(--primary) 3px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent), 0 0 12px color-mix(in srgb, var(--primary) 45%, transparent); }
-  .ot-step.now i::before{ content:''; position:absolute; inset:-5px; border-radius:50%; border:2px solid color-mix(in srgb, var(--primary) 55%, transparent); opacity:0; pointer-events:none; }
+  .ot-step.now i::before{ content:''; position:absolute; top:-5px;right:-5px;bottom:-5px;left:-5px;inset:-5px; border-radius:50%; border:2px solid color-mix(in srgb, var(--primary) 55%, transparent); opacity:0; pointer-events:none; }
   html.motion-full .ot-step.now i::before{ animation: stepPulse 2.4s ease-out infinite; }
   @keyframes stepPulse{ 0%{ transform:scale(.7); opacity:.9; } 70%,100%{ transform:scale(1.5); opacity:0; } }
   .ot-step.now em{ font-size:0.6875rem; color: var(--primary); overflow:visible; max-width:none; text-overflow:clip; }
@@ -3681,7 +3681,7 @@
   .empty .big{ position:relative; width:92px; height:92px; margin:6px auto 18px; font-size:2.5rem;
     background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%), radial-gradient(circle, color-mix(in srgb, var(--primary) 16%, var(--surface)) 0%, color-mix(in srgb, var(--primary) 7%, var(--surface)) 70%);
     box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 6%, transparent), 0 12px 24px -12px color-mix(in srgb, var(--primary) 55%, transparent); }
-  .empty .big::before{ content:''; position:absolute; inset:-12px; border-radius:50%; border:2px dashed color-mix(in srgb, var(--primary) 28%, transparent); pointer-events:none; }
+  .empty .big::before{ content:''; position:absolute; top:-12px;right:-12px;bottom:-12px;left:-12px;inset:-12px; border-radius:50%; border:2px dashed color-mix(in srgb, var(--primary) 28%, transparent); pointer-events:none; }
   .empty .big::after{ content:''; position:absolute; left:18%; right:18%; bottom:-22px; height:8px; border-radius:50%; background: color-mix(in srgb, var(--ink) 14%, transparent); filter: blur(2px); pointer-events:none; }
   html.motion-full .empty .big{ animation: emptyFloat 3.2s ease-in-out infinite; }
   html.motion-full .empty .big::before{ animation: emptySpin 18s linear infinite; }
@@ -4050,7 +4050,7 @@
 
   /* ============ ROUND 98 (12) -- the login / welcome screen ============ */
   .login-v2{ position:relative; overflow-x:hidden; justify-content:center; gap:14px; }
-  .login-deco{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .login-deco{ position:absolute; top:0;right:0;bottom:0;left:0;inset:0; pointer-events:none; overflow:hidden; }
   .login-deco .ld{ position:absolute; color:rgba(255,255,255,0.10); }
   .login-deco .ld .oi{ width:100%; height:100%; stroke-width:1.4; }
   .login-deco .oi .acc, .login-deco .oi .accf, .login-deco .oi .bi, .login-deco .oi .laser, .login-deco .oi .badge{ opacity:.35; }
@@ -4237,7 +4237,7 @@
 
 
   /* ============ ROUND 102 -- the dispatch film ============ */
-  .dsp{ position:fixed; inset:0; z-index:470; background:rgba(8,12,10,0.38); animation: dspFade .25s ease both; pointer-events:none; }
+  .dsp{ position:fixed; top:0;right:0;bottom:0;left:0;inset:0; z-index:470; background:rgba(8,12,10,0.38); animation: dspFade .25s ease both; pointer-events:none; }
   .dsp.is-out{ animation: dspFadeOut .35s ease forwards; }
   @keyframes dspFade{ from{ opacity:0; } to{ opacity:1; } }
   @keyframes dspFadeOut{ to{ opacity:0; } }
@@ -4303,7 +4303,7 @@
      One short film per kind of work, same rules as the dispatch film: every
      move is a transform or an opacity, nothing blocks a tap, Light = a small
      chip, Off = nothing. Drawn in SVG; colours come from the theme. */
-  .fm{ position:fixed; inset:0; z-index:470; background:rgba(8,12,10,0.22); pointer-events:none; animation: fmIn .25s ease both; }
+  .fm{ position:fixed; top:0;right:0;bottom:0;left:0;inset:0; z-index:470; background:rgba(8,12,10,0.22); pointer-events:none; animation: fmIn .25s ease both; }
   .fm.fm-bare{ background:transparent; }
   /* ROUND 110 -- full screen, catches taps */
   .fm.fm-full, .dsp{ pointer-events:auto; touch-action:none; cursor:pointer; }
@@ -4351,7 +4351,7 @@
     border:1px solid rgba(255,255,255,.7);
     box-shadow:0 30px 70px -24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25);
     animation: fmPanel .38s cubic-bezier(.3,1.35,.5,1) both; }
-  .fm-panel::before{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  .fm-panel::before{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; border-radius:inherit; pointer-events:none;
     background:radial-gradient(90% 60% at 20% 0%, rgba(255,255,255,.55), transparent 60%); }
   .fm-panel{ position:relative; }
   .fm-glass{ padding:8px 12px; border-radius:18px; }
@@ -4613,7 +4613,7 @@
   /* ============ ROUND 108 -- Factory today (tablet / laptop) ============ */
   .ft-card{ padding:14px 14px 12px; }
   /* ROUND 109 -- always ONE line, tablet portrait included; each station sizes its own text */
-  .ft-grid{ display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:clamp(6px, .8vw, 10px); margin-top:6px; }
+  .ft-grid{ display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:.8vw;gap:clamp(6px, .8vw, 10px); margin-top:6px; }
   .ft-st{ container-type:inline-size; }
   .ft-st{ position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:10px 8px 10px; border-radius:16px; text-align:center;
     background:linear-gradient(180deg, color-mix(in srgb, var(--tone) 10%, var(--surface)), var(--surface));
@@ -4629,7 +4629,7 @@
   .ft-txt{ display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; width:100%; }
   .ft-num{ display:flex; align-items:baseline; justify-content:center; gap:2px; white-space:nowrap; max-width:100%; }
   .ft-num small{ font-size:.8125rem; font-weight:800; color:var(--ink-soft); }
-  .ft-txt .n{ font-size:clamp(.85rem, 15cqi, 1.5rem); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; font-family:var(--font-mono, ui-monospace, monospace); letter-spacing:-.02em; color:var(--ink); }
+  .ft-txt .n{ font-size:15cqi;font-size:clamp(.85rem, 15cqi, 1.5rem); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; font-family:var(--font-mono, ui-monospace, monospace); letter-spacing:-.02em; color:var(--ink); }
   .ft-txt .l{ font-size:.8125rem; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
   .ft-txt .d{ display:inline-block; font-size:.6875rem; font-weight:800; line-height:1; padding:3px 8px; border-radius:999px; }
   .ft-txt .d.up{ background:color-mix(in srgb, var(--success) 15%, var(--surface)); color:color-mix(in srgb, var(--success) 80%, var(--ink)); }
@@ -4767,7 +4767,7 @@
   .tv-made-track, .tvm-track, .tv-mp-t, .tv-ct, .tv-scroll{ will-change:transform; backface-visibility:hidden; transform:translateZ(0); }
   .tv-scroll{ will-change:scroll-position; transform:none; }
   .tv-live{ animation:none !important; position:relative; box-shadow:0 0 0 .3em color-mix(in srgb, var(--tv-ok) 25%, transparent) !important; }
-  .tv-live::after{ content:''; position:absolute; inset:-.35em; border-radius:50%; border:2px solid var(--tv-ok); opacity:0; animation:tvLiveRing 2.4s ease-out infinite; }
+  .tv-live::after{ content:''; position:absolute; top:-.35em;right:-.35em;bottom:-.35em;left:-.35em;inset:-.35em; border-radius:50%; border:2px solid var(--tv-ok); opacity:0; animation:tvLiveRing 2.4s ease-out infinite; }
   @keyframes tvLiveRing{ 0%{ transform:scale(.6); opacity:.7; } 100%{ transform:scale(1.5); opacity:0; } }
   .tvm-card{ animation:none !important; }
   .tvm-card::before{ animation:tvnSweep 1.6s .3s ease-out 1 both !important; }
@@ -4791,7 +4791,7 @@
     background-color:#E9EEF3; background-image:linear-gradient(rgba(20,80,130,.065) 1px, transparent 1px), linear-gradient(90deg, rgba(20,80,130,.065) 1px, transparent 1px); background-size:28px 28px, 28px 28px; }
   .tv.tv-dark .tv-tile{ --tv-wash:#0E1A28; }
   .tv .tv-kpi, .tv .tv-col, .tv .tv-made, .tv .tv-mach{ position:relative; border-radius:.4em; }
-  .tv .tv-kpi::after, .tv .tv-col::after, .tv .tv-made::after, .tv .tv-mach::after, .tvm-card::after{ content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:.8;
+  .tv .tv-kpi::after, .tv .tv-col::after, .tv .tv-made::after, .tv .tv-mach::after, .tvm-card::after{ content:''; position:absolute; top:0;right:0;bottom:0;left:0;inset:0; pointer-events:none; border-radius:inherit; opacity:.8;
     background:linear-gradient(var(--cc),var(--cc)) top left / .9em 2px no-repeat, linear-gradient(var(--cc),var(--cc)) top left / 2px .9em no-repeat,
       linear-gradient(var(--cc),var(--cc)) top right / .9em 2px no-repeat, linear-gradient(var(--cc),var(--cc)) top right / 2px .9em no-repeat,
       linear-gradient(var(--cc),var(--cc)) bottom left / .9em 2px no-repeat, linear-gradient(var(--cc),var(--cc)) bottom left / 2px .9em no-repeat,
@@ -4853,12 +4853,12 @@
   .tvp-seg{ display:flex; gap:6px; flex-wrap:wrap; } .tvp-seg .btn{ flex:1 1 0; min-width:0; width:auto; }
 
   /* ROUND 154b -- TV text size set by the admin, settings dialog hints */
-  .tv.tv-sz-l{ font-size:clamp(15px, 1.34vw, 40px); } .tv.tv-sz-xl{ font-size:clamp(16px, 1.5vw, 44px); }
-  @media (max-aspect-ratio: 4/3){ .tv.tv-sz-l{ font-size:clamp(15px, 1.9vw, 40px); } .tv.tv-sz-xl{ font-size:clamp(16px, 2.1vw, 44px); } }
+  .tv.tv-sz-l{ font-size:1.34vw;font-size:clamp(15px, 1.34vw, 40px); } .tv.tv-sz-xl{ font-size:1.5vw;font-size:clamp(16px, 1.5vw, 44px); }
+  @media (max-aspect-ratio: 4/3){ .tv.tv-sz-l{ font-size:1.9vw;font-size:clamp(15px, 1.9vw, 40px); } .tv.tv-sz-xl{ font-size:2.1vw;font-size:clamp(16px, 2.1vw, 44px); } }
   .tvp-hint{ font-size:.78rem; color:var(--ink-soft); margin-top:-3px; }
 
   /* ROUND 154b -- bigger text: Tomorrow / Later keep the normal size so their sideways cards still fit; Urdu: times and dates read left-to-right */
-  .tv.tv-sz-l .tv-c-ahead, .tv.tv-sz-xl .tv-c-ahead{ font-size:clamp(14px, 1.2vw, 36px); }
+  .tv.tv-sz-l .tv-c-ahead, .tv.tv-sz-xl .tv-c-ahead{ font-size:1.2vw;font-size:clamp(14px, 1.2vw, 36px); }
   html[dir="rtl"] .tv .tv-slot, html[dir="rtl"] .tv .tv-when span, html[dir="rtl"] .tv .tv-sec small, html[dir="rtl"] .tv .tv-tm span, html[dir="rtl"] .tvx-date, html[dir="rtl"] .tv .tv-eta b{ direction:ltr; unicode-bidi:isolate; }
   /* ROUND 155 -- the version on each What's new entry */
   .wn-ver{ color:var(--primary); }
@@ -4968,6 +4968,39 @@
   .tv .tv-batt .tv-bbody{ height:1.75em; width:1.1em; } .tv .tv-batt{ gap:.08em; }
   /* ROUND 159 -- Tomorrow / Later headings a bit slimmer, so their orders get more room */
   .tv .tv-c-ahead .tv-sec{ font-size:1.2em; padding:.2em .55em; }
+  /* ROUND 160 -- old browsers (Chrome < 84, e.g. the factory Android TV) have no flex 'gap': html.no-fgap gets margins instead (words ran together, cards touched) */
+  html.no-fgap .tv .tv-top > * + *{ margin-left:0.83em; } html.no-fgap[dir="rtl"] .tv .tv-top > * + *{ margin-left:0; margin-right:0.83em; }
+  html.no-fgap .tv .tv-shift > * + *{ margin-left:0.45em; } html.no-fgap[dir="rtl"] .tv .tv-shift > * + *{ margin-left:0; margin-right:0.45em; }
+  html.no-fgap .tv .tv-livel > * + *{ margin-left:0.45em; } html.no-fgap[dir="rtl"] .tv .tv-livel > * + *{ margin-left:0; margin-right:0.45em; }
+  html.no-fgap .tv .tv-col > h2 > * + *{ margin-left:0.5em; } html.no-fgap[dir="rtl"] .tv .tv-col > h2 > * + *{ margin-left:0; margin-right:0.5em; }
+  html.no-fgap .tv .tv-th > * + *{ margin-left:0.5em; } html.no-fgap[dir="rtl"] .tv .tv-th > * + *{ margin-left:0; margin-right:0.5em; }
+  html.no-fgap .tv .tv-tags > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-tags > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .dt-st > * + *{ margin-left:0.3em; } html.no-fgap[dir="rtl"] .tv .dt-st > * + *{ margin-left:0; margin-right:0.3em; }
+  html.no-fgap .tv .tv-railrow > * + *{ margin-left:0.5em; } html.no-fgap[dir="rtl"] .tv .tv-railrow > * + *{ margin-left:0; margin-right:0.5em; }
+  html.no-fgap .tv .tv-tm > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-tm > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-tm > span > * + *{ margin-left:0.3em; } html.no-fgap[dir="rtl"] .tv .tv-tm > span > * + *{ margin-left:0; margin-right:0.3em; }
+  html.no-fgap .tv .tv-dot > * + *{ margin-left:0.3em; } html.no-fgap[dir="rtl"] .tv .tv-dot > * + *{ margin-left:0; margin-right:0.3em; }
+  html.no-fgap .tv .tv-eta > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-eta > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-dots > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-dots > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-sec > * + *{ margin-left:0.5em; } html.no-fgap[dir="rtl"] .tv .tv-sec > * + *{ margin-left:0; margin-right:0.5em; }
+  html.no-fgap .tv .tv-pbox > h3 > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-pbox > h3 > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-slot > * + *{ margin-left:0.3em; } html.no-fgap[dir="rtl"] .tv .tv-slot > * + *{ margin-left:0; margin-right:0.3em; }
+  html.no-fgap .tv .tv-pshort > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-pshort > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-foot > * + *{ margin-left:0.67em; } html.no-fgap[dir="rtl"] .tv .tv-foot > * + *{ margin-left:0; margin-right:0.67em; }
+  html.no-fgap .tv .tv-made-l > * + *{ margin-left:0.45em; } html.no-fgap[dir="rtl"] .tv .tv-made-l > * + *{ margin-left:0; margin-right:0.45em; }
+  html.no-fgap .tv .tv-mi > * + *{ margin-left:0.4em; } html.no-fgap[dir="rtl"] .tv .tv-mi > * + *{ margin-left:0; margin-right:0.4em; }
+  html.no-fgap .tv .tv-ctx > * + *{ margin-left:1.2em; } html.no-fgap[dir="rtl"] .tv .tv-ctx > * + *{ margin-left:0; margin-right:1.2em; }
+  html.no-fgap .tv > * + *{ margin-top:0.47em; }
+  html.no-fgap .tv .tv-batt > * + *{ margin-top:0.08em; }
+  html.no-fgap .tv .tv-cty > * + *{ margin-top:0.6em; }
+  html.no-fgap .tv .tv-col > * + *{ margin-top:0.5em; }
+  html.no-fgap .tv .tv-hsec > * + *{ margin-top:0.4em; }
+  html.no-fgap .tv .tv-scroll > * + *{ margin-top:0.55em; }
+  html.no-fgap .tv .tv-mi > b{ margin-right:.4em; } html.no-fgap[dir="rtl"] .tv .tv-mi > b{ margin-right:0; margin-left:.4em; } /* the word after it is a bare text run, which a margin on it cannot reach */
+  /* ROUND 161 -- old browsers without color-mix (Chrome < 111, the factory Android TV): plain colours for the top tiles and the battery */
+  html.no-cmix .tv .tv-kpi .tv-kl{ color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bbody{ border-color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bcap{ background:var(--kc); } html.no-cmix .tv .tv-batt em{ color:var(--kc); }
+  html.no-cmix .tv .tv-kpi.k-disp{ background:rgba(61,220,132,.15); border-color:rgba(61,220,132,.55); } html.no-cmix .tv .tv-kpi.k-late{ background:rgba(255,138,143,.15); border-color:rgba(255,138,143,.55); } html.no-cmix .tv .tv-kpi.k-next{ background:rgba(127,178,255,.15); border-color:rgba(127,178,255,.55); } html.no-cmix .tv .tv-kpi.k-new{ background:rgba(195,161,255,.15); border-color:rgba(195,161,255,.55); } html.no-cmix .tv .tv-kpi.k-fill{ background:rgba(92,200,255,.15); border-color:rgba(92,200,255,.55); } html.no-cmix .tv .tv-kpi.k-pack{ background:rgba(255,180,94,.15); border-color:rgba(255,180,94,.55); } html.no-cmix .tv .tv-kpi.k-pres{ background:rgba(79,227,201,.15); border-color:rgba(79,227,201,.55); }
+  html.no-cmix .tv.tv-light .tv-kpi.k-disp{ background:rgba(30,158,87,.1); border-color:rgba(30,158,87,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-late{ background:rgba(210,58,58,.1); border-color:rgba(210,58,58,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-next{ background:rgba(42,111,214,.1); border-color:rgba(42,111,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-new{ background:rgba(123,79,214,.1); border-color:rgba(123,79,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-fill{ background:rgba(27,143,203,.1); border-color:rgba(27,143,203,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pack{ background:rgba(217,130,28,.1); border-color:rgba(217,130,28,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pres{ background:rgba(20,163,139,.1); border-color:rgba(20,163,139,.45); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5031,6 +5064,11 @@
   if(!Object.fromEntries) Object.fromEntries = function(it){ var o = {}; Array.from(it).forEach(function(p){ o[p[0]] = p[1]; }); return o; };
   if(!Array.prototype.flat) Object.defineProperty(Array.prototype, 'flat', { configurable:true, writable:true, value:function(d){ d = d === undefined ? 1 : Math.floor(d); var r = []; (function f(a, n){ a.forEach(function(x){ if(Array.isArray(x) && n > 0) f(x, n - 1); else r.push(x); }); })(this, d); return r; } });
   if(!Array.prototype.flatMap) Object.defineProperty(Array.prototype, 'flatMap', { configurable:true, writable:true, value:function(fn, th){ return this.map(fn, th).flat(1); } });
+  // ROUND 160 -- features old TV browsers lack: flex gap (Chrome 84) and color-mix (Chrome 111); CSS gives them fallbacks
+  try{ var d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div')); document.documentElement.appendChild(d);
+    if(d.scrollHeight !== 1) document.documentElement.classList.add('no-fgap'); d.parentNode.removeChild(d); }catch(e){}
+  try{ if(!(window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'))) document.documentElement.classList.add('no-cmix'); }catch(e){}
   var firstErr = '';
   window.addEventListener('error', function(e){ if(!firstErr && e) firstErr = (e.message || 'error') + (e.lineno ? ' @' + e.lineno : ''); });
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
@@ -5056,7 +5094,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview185"; // ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
+const APP_BUILD = "2026-12-18-firestore-preview186"; // ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
+// was: ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
 // was: ROUND 159 (2026-12-18). TV: a whole order on one card -- every item (no 5-item cap); a card that does not fit first goes compact (tv-fit1), then its items go in 2 columns (tv-2col, 6+ items), then the text gets smaller, per card (tvFitTile, memoised); Tomorrow / Later share the column by what their orders need (tvSizeAhead). Top tiles: own light colour each, shorter, a battery (bottom to top) for dispatch / filled / packed / present. Production plan column runs from the top tiles' row to the bottom (.tv-body grid). Production plan on the TV in two boxes: Filling (blue) and Packing (orange), each scrolling on its own, shortages in a strip below.
 // was: ROUND 158 (2026-12-18). Plan: filling in pieces, packing in cases + pieces; packing lists only what is already filled (an urgent item shows "Waiting for filling", no time; the rest comes in once it is filled). Raw oil in cans (rawCanL in attendanceSettings/current: olive 35 L, jasmine 20 L, sesame 25 L, neem / castor / flaxseed / kalonji 50 L, others empty); admin edits can sizes in Stock > Raw material, purchase can be entered in cans; the plan's oil card counts cans and buys whole cans.
 // was: ROUND 157 (2026-12-18). Plan edit (pieces / line / take off / add) and approval of the next day's plan by planApproveHour (default 7 PM; not approved = goes ahead as it is, auto). Approved / edited days keep their rows (planPins); new orders fill the time left by dispatch date, an urgent one may cut a batch.
@@ -5262,6 +5301,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview186', date:'2026-12-18', items:[
+    { ico:'check', t:"TV: works on older Android TV browsers too (full screen, spaces between words, colours)." },
+    { ico:'team', t:"One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings." },
+  ] },
   { build:'preview185', date:'2026-12-18', items:[
     { ico:'check', t:"OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen." },
   ] },
@@ -6448,6 +6491,10 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "TV: works on older Android TV browsers too (full screen, spaces between words, colours).":"TV: पुराने Android TV ब्राउज़र पर भी ठीक चलता है (पूरी स्क्रीन, शब्दों के बीच जगह, रंग)।",
+    "One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings.":"एक TV लॉगिन अब एक साथ 3 स्क्रीन पर खुल सकता है। एडमिन Users → TV settings में संख्या बदल सकते हैं।",
+    "Screens on this login at once":"इस लॉगिन पर एक साथ कितनी स्क्रीन",
+    "How many TVs can stay signed in with this one ID. One more signs out the oldest.":"इस एक ID से कितने TV एक साथ लॉगिन रह सकते हैं। एक और लॉगिन होने पर सबसे पुराना लॉग आउट हो जाता है।",
     "OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen.":"OMS अब पुराने Android TV और ब्राउज़र पर भी खुलता है। अगर ब्राउज़र बहुत पुराना हो, तो सफ़ेद स्क्रीन की जगह ठीक करने का तरीका दिखता है।",
     "TV: production plan in two boxes, Filling and Packing, now from the top of the screen, so more items show.":"TV: प्रोडक्शन प्लान दो बॉक्स में, फिलिंग और पैकिंग, अब स्क्रीन के ऊपर से, ताकि ज़्यादा आइटम दिखें।",
     "TV: new colours for the top tiles, and a battery that fills from bottom to top.":"TV: ऊपर की टाइल्स के नए रंग, और नीचे से ऊपर भरने वाली बैटरी।",
@@ -8393,6 +8440,10 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "TV: works on older Android TV browsers too (full screen, spaces between words, colours).":"TV: پرانے Android TV براؤزر پر بھی ٹھیک چلتا ہے (پوری اسکرین، لفظوں کے بیچ جگہ، رنگ)۔",
+    "One TV login can now be open on 3 screens at once. Admin can change the number in Users → TV settings.":"ایک TV لاگ ان اب ایک ساتھ 3 اسکرین پر کھل سکتا ہے۔ ایڈمن Users → TV settings میں تعداد بدل سکتے ہیں۔",
+    "Screens on this login at once":"اس لاگ ان پر ایک ساتھ کتنی اسکرین",
+    "How many TVs can stay signed in with this one ID. One more signs out the oldest.":"اس ایک ID سے کتنے TV ایک ساتھ لاگ ان رہ سکتے ہیں۔ ایک اور لاگ ان ہونے پر سب سے پرانا لاگ آؤٹ ہو جاتا ہے۔",
     "OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen.":"OMS اب پرانے Android TV اور براؤزر پر بھی کھلتا ہے۔ اگر براؤزر بہت پرانا ہو، تو سفید اسکرین کی جگہ ٹھیک کرنے کا طریقہ دکھتا ہے۔",
     "TV: production plan in two boxes, Filling and Packing, now from the top of the screen, so more items show.":"TV: پروڈکشن پلان دو باکس میں، فلنگ اور پیکنگ، اب اسکرین کے اوپر سے، تاکہ زیادہ آئٹم دکھیں۔",
     "TV: new colours for the top tiles, and a battery that fills from bottom to top.":"TV: اوپر کی ٹائلز کے نئے رنگ، اور نیچے سے اوپر بھرنے والی بیٹری۔",
@@ -15254,7 +15305,8 @@ function sendHeartbeat(){
   // Only OUR key is sent: the write merges, so the other devices' counts stay as they are.
   delete entry.reads; entry.rd = {}; entry.rd[fsDeviceId()] = fsMeterSummary();
   S.activeSessions[S.currentUser.username] = entry;
-  fsSetStaticSubKey('activeSessions', S.currentUser.username, entry); // FIXED (Task #54) -- was safeSet('app:activeSessions', S.activeSessions), which re-writes EVERY user's subkey from this device's local copy on every 60s heartbeat tick, risking stomping another user's concurrently-updated session (force-logout, fresh login) with stale cached data. Write only this device's own subkey instead.
+  const send = Object.assign({}, entry); delete send.toks; delete send.fl; // ROUND 160 -- a stale copy must not bring back old TV screens or undo a Force logout
+  fsSetStaticSubKey('activeSessions', S.currentUser.username, send); // FIXED (Task #54) -- was safeSet('app:activeSessions', S.activeSessions), which re-writes EVERY user's subkey from this device's local copy on every 60s heartbeat tick, risking stomping another user's concurrently-updated session (force-logout, fresh login) with stale cached data. Write only this device's own subkey instead.
 }
 // ROUND 87 -- the owner: "4-5 users me bhi Firebase payment mang rha h ...
 // koi b chiz be wja to nhi h". The heartbeat was the one write the app makes
@@ -15582,8 +15634,18 @@ function issueNewSessionToken(username, isThisDevice, reason){
   const prev = S.activeSessions[username];
   const entry = Object.assign({}, (prev && typeof prev==='object') ? prev : null, { token, at, lastSeen: at, reason: reason || 'login' });
   delete entry.rd; delete entry.reads; // ROUND 117 -- never write back an old copy of the read counts
+  // ROUND 160 -- a TV login keeps up to N screens: add this token to toks, drop the old ones beyond 2N; a Force logout (fl) ends them all
+  const send = Object.assign({}, entry); delete send.toks;
+  if(reason === 'forceLogout'){ entry.fl = at; send.fl = at; }
+  const lim = reason === 'forceLogout' ? 1 : sessDeviceLimit(username);
+  if(lim > 1){
+    const toks = Object.assign({}, (prev && prev.toks && typeof prev.toks === 'object') ? prev.toks : null); toks[token] = at;
+    const keep = sessValidToks({ toks, fl: entry.fl }, lim * 2), out = {}, wr = {}; wr[token] = at;
+    Object.keys(toks).forEach(k=>{ if(keep.indexOf(k) >= 0) out[k] = toks[k]; else { try{ wr[k] = firebase.firestore.FieldValue.delete(); }catch(e){} } });
+    entry.toks = out; send.toks = wr;
+  }
   S.activeSessions[username] = entry;
-  fsSetStaticSubKey('activeSessions', username, entry); // FIXED (Task #54) -- was safeSet('app:activeSessions', S.activeSessions); see sendHeartbeat's identical fix above for why writing the whole object is unsafe
+  fsSetStaticSubKey('activeSessions', username, send); // FIXED (Task #54) -- was safeSet('app:activeSessions', S.activeSessions); see sendHeartbeat's identical fix above for why writing the whole object is unsafe
   if(isThisDevice){
     try{
       localStorage.setItem(DEVICE_SESSION_TOKEN_KEY, token);
@@ -15647,6 +15709,15 @@ function checkSessionStillValid(){
   // myTokenAt is false and nothing happens; once our write lands, the
   // token itself matches too. A genuinely newer login (or a force-logout)
   // elsewhere is the only way remoteAt ends up newer with a different token.
+  // ROUND 160 -- a TV login: fine while this screen is one of the newest N; out only when newer logins pushed it out, or a Force logout came after it
+  const lim = sessDeviceLimit(S.currentUser.username);
+  if(lim > 1 && rec && typeof rec === 'object'){
+    if((rec.fl || 0) > myTokenAt){ doLogout(); showAlert('An admin signed this account out remotely, so you have been signed out here automatically.'); return; }
+    const valid = sessValidToks(rec, lim); if(valid.indexOf(myToken) >= 0) return;
+    const m = Object.assign({}, rec.toks || null); if(rec.token) m[rec.token] = rec.at || 0;
+    if(valid.length >= lim && valid.every(k=>(m[k] || 0) > myTokenAt)) showSessionSupersededWarning();
+    return;
+  }
   if(remoteToken && remoteToken!==myToken && remoteAt>myTokenAt){
     // ROUND 18 (explicit user request -- "One Device one Login isko
     // impliment krna hai, naya device login kre to phle device pr 5 second
@@ -17882,6 +17953,9 @@ function startPostLoginSequence(user){
     if(S.postLoginLoadingStep < POST_LOGIN_LOADING_MSGS.length){
       if(!updatePostLoginSequenceText()) render(); // see this function's own header comment — avoids the "blink"
       setTimeout(tick, stepMs);
+    } else if(S.pendingUser && (isTvAccount(S.pendingUser) || isTvUser(S.pendingUser))){
+      // ROUND 161 -- "TV ko zrurt nhi h click to Continue ki. Login krte ho Page start kr dena": a TV login goes straight to the TV screen
+      finalizeLogin(S.pendingUser);
     } else {
       S.postLoginPhase = 'welcome';
       render();
@@ -25456,15 +25530,31 @@ function tvNightHtml(now, today, next){
   </div></div>`;
 }
 // ROUND 154 -- "TV ki theme aur language change karne ka option admin ko users me do. Dark / light wahi jahan already hai."
+const TV_DEV_DEFAULT = 3, TV_DEV_OPTS = [1, 2, 3, 4, 5];
 function tvPrefsOf(id){ const p = ((S.attendanceSettings || {}).tvPrefs || {})[id]; return p && typeof p === 'object' ? p : null; }
 const TV_DWELL_Y = [3, 5, 8, 10, 15], TV_DWELL_X = [5, 7, 10, 15, 20];
 const TV_SIZES = [{ code:'n', label:'Normal' }, { code:'l', label:'Big' }, { code:'xl', label:'Bigger' }];
-function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true }; }
+function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true, dev:TV_DEV_DEFAULT }; }
+// ROUND 160 -- "TV users k liye 3 Users ik sath (ik ID) use ho skte h. Admin ko dedo no of Devices edit krne ka option":
+// a TV login may be open on several screens at once (tvPrefs[uid].dev, default 3). Every other login stays one device (ROUND 18).
+// The session doc keeps toks = {token: at}; the newest `dev` tokens (and none from before a Force logout, fl) are valid.
+function sessDeviceLimit(username){
+  const u = (S.users || []).find(x=>x && x.username === username) || (S.currentUser && S.currentUser.username === username ? S.currentUser : null);
+  if(!u || !(isTvAccount(u) || isTvUser(u))) return 1;
+  const n = Number((tvPrefsOf(u.id) || {}).dev); return TV_DEV_OPTS.indexOf(n) >= 0 ? n : TV_DEV_DEFAULT;
+}
+function sessValidToks(rec, n){
+  if(!rec || typeof rec !== 'object') return [];
+  const fl = rec.fl || 0, m = Object.assign({}, rec.toks && typeof rec.toks === 'object' ? rec.toks : null);
+  if(rec.token && !(rec.token in m)) m[rec.token] = rec.at || 0;
+  return Object.keys(m).filter(k=>typeof m[k] === 'number' && m[k] >= fl).sort((a, b)=>m[b] - m[a]).slice(0, Math.max(1, n));
+}
 function openTvPrefs(id){
   const u = (S.users || []).find(x=>x && String(x.id) === String(id)); if(!u) return;
   const p = Object.assign(tvPrefDefaults(), { lang: LANG_OPTIONS.some(o=>o.code === u.language) ? u.language : 'en' }, tvPrefsOf(u.id) || {});
   const v = { theme: p.theme === 'light' ? 'light' : 'dark', lang: LANG_OPTIONS.some(o=>o.code === p.lang) ? p.lang : 'en', snd: p.snd !== false, size: TV_SIZES.some(z=>z.code === p.size) ? p.size : 'n',
-    dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false };
+    dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false,
+    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT };
   const seg = (key, list)=>`<div class="tvp-seg" role="group" data-tvp="${key}">${list.map(o=>`<button type="button" class="btn btn-sm ${String(o.code) === String(v[key]) ? 'btn-primary' : 'btn-outline'}" data-v="${o.code}" aria-pressed="${String(o.code) === String(v[key])}">${o.label}</button>`).join('')}</div>`;
   const onOff = key=>seg(key, [{ code:"1", label:esc(t("On")) }, { code:"0", label:esc(t("Off")) }]);
   const row = (label, hint, inner)=>`<div class="tvp-row"><b>${esc(t(label))}</b>${hint ? `<span class="tvp-hint">${esc(t(hint))}</span>` : ''}${inner}</div>`;
@@ -25480,6 +25570,7 @@ function openTvPrefs(id){
     ${row('Night screen', 'From 30 min after the shift until 30 min before it: only the clock and tomorrow\'s plan.', onOff('night'))}
     ${row('Each Today order stays for', '', seg('dy', TV_DWELL_Y.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
     ${row('Each Tomorrow / Later order stays for', '', seg('dx', TV_DWELL_X.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
+    ${row('Screens on this login at once', 'How many TVs can stay signed in with this one ID. One more signs out the oldest.', seg('dev', TV_DEV_OPTS.map(n=>({ code:n, label:String(n) }))))}
     ${p.at ? `<p class="note">${esc(t('Last changed'))}: ${esc(fmtDate(p.at))} ${esc(fmtTime(p.at))}${p.by ? ' · ' + esc(p.by) : ''}</p>` : ''}
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button>
@@ -25493,7 +25584,7 @@ function openTvPrefs(id){
   document.getElementById('tvpSave').addEventListener('click', async e=>{
     e.currentTarget.disabled = true;
     const all = Object.assign({}, (S.attendanceSettings || {}).tvPrefs || {});
-    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx),
+    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx), dev:Number(v.dev),
       at:Date.now(), by:(S.currentUser && (S.currentUser.name || S.currentUser.username)) || '' };
     const ok = await saveMachineSettings({ tvPrefs:all });
     closeModal(); render();
