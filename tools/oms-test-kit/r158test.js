@@ -92,7 +92,7 @@ const PLAN = `(()=>{ const p = buildProductionPlan(); const rows = l=>l.map(r=>(
   // languages
   const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['can','cans','Can sizes','Cans','in one can','Litres in one can of each oil. Leave it empty for an oil that is not kept in cans.','Can sizes saved','Waiting for filling','waiting for filling','now','will come here once they are filled', WHATS_NEW[0].items[0].t, WHATS_NEW[0].items[1].t].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);
   ok('Hindi + Urdu for every new text', !tr.hi.length && !tr.ur.length, tr);
-  ok('What\'s new: preview183 on top, build + meta match', await ev(`WHATS_NEW[0].build==='preview183' && APP_BUILD.endsWith('preview183') && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
+  ok('What\'s new: current build on top, build + meta match', await ev(`APP_BUILD.endsWith(WHATS_NEW[0].build) && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
   const errs = o.errs.filter(e=>!/favicon|net::|^not-found$/.test(e)); // the fake DB has no stock doc for a purchase: the same on preview182
   ok('no page errors', !errs.length, errs);
   console.log(`RESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail ? 1 : 0);

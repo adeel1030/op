@@ -12,7 +12,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   await o.login('tv1'); await o.page.waitForTimeout(800); await ev(`lastRenderedHtml=null; render()`); await o.page.waitForTimeout(800);
   const r = await ev(`(()=>{ const cols=[...document.querySelectorAll('.tv-main > .tv-col')]; const nm=document.querySelector('.tv-c-today .tv-tile .tv-th b');
     const ahead=document.querySelector('.tv-c-ahead'); const secs=[...ahead.querySelectorAll('.tv-sec')].map(x=>x.textContent.trim());
-    return { cols: cols.length, orderCols: cols.filter(c=>c.classList.contains('tv-c-big')).length, nameFs: parseFloat(getComputedStyle(nm).fontSize), secs,
+    return { cols: cols.length + (document.querySelector('.tv-body > .tv-side') ? 1 : 0) /* ROUND 159: plan column sits beside the tiles, outside .tv-main */, orderCols: cols.filter(c=>c.classList.contains('tv-c-big')).length, nameFs: parseFloat(getComputedStyle(nm).fontSize), secs,
       todayMoving: document.querySelector('[data-tv-car=today]').classList.contains('moving'), copies: document.querySelectorAll('[data-tv-car=today] .tv-clone').length, orig: document.querySelectorAll('[data-tv-car=today] .tv-tile:not(.tv-clone)').length,
       sh: document.querySelector('.tv').scrollHeight, sw: document.documentElement.scrollWidth }; })()`);
   ok('2 order columns + plan (was 3 + plan)', r.cols === 3 && r.orderCols === 2, r);
