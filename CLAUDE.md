@@ -26,7 +26,7 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview184** (ROUND 159, 18/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview185** (ROUND 160, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
 - **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
@@ -99,6 +99,7 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
     - `tvBurnShift()`: moves the picture a few pixels against burn-in.
   - TV settings: admin opens **Users → 📺 TV settings** (`openTvPrefs`). Saved in `attendanceSettings/current.tvPrefs[uid]`: theme, language, text size, sound, change cards, night screen, and how long each order waits. On the TV, `tvApplyAdminPrefs()` applies them. Theme and sound are applied once per admin save (the TV's own buttons still work). Language always holds.
 - **Raw oil in cans (ROUND 158):** `fmtCans(ml, cat)` ("29 cans + 12.00 L"; oils with no can stay in litres) and `buyCansText(ml, cat)` (whole cans, rounded up). Stock → Raw material shows cans. The admin's **🛢 Can sizes** button opens `openCanSizesModal`, which saves `rawCanL`. The purchase modal has a Cans box (`#purCans`): cans × size fills the litres. The plan's oil card uses cans.
+- **Old browsers (ROUND 160, Android TV white screen):** the app script must stay at **ES2018** (the level of Firebase 10.14.1 compat, about Chrome 64+). So **no `??`, no `?.`, no `??=` / `||=`, no class fields** in `index.html`; `r160test` checks this. A small ES5 script right before the main script adds polyfills (`Object.fromEntries`, `Array.prototype.flat` / `flatMap`) and a **boot guard**: if `#root` is still empty 6 s after load, it shows "OMS could not start" with the browser's Chrome version, the first error, and the fix (update Android System WebView / Chrome, or TV Bro) instead of a white screen. CSS like `color-mix()` (Chrome 111) or `inset` (87) only degrades the look on old browsers; it does not stop the app.
 - **CSS:** new CSS goes **right before the first `</style>`**, so it wins over earlier rules.
 - **Tablet performance:** no animated `box-shadow`, no `backdrop-filter`, no `mask-image` on moving things, and no infinite glow animations. Weak devices get `html.fm-lite`. Under 6x CPU throttle the TV runs at about 60 fps; keep it there.
 
@@ -115,13 +116,13 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test r159test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test r157test r158test r159test r160test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
 node e2e.js $F a1 phone out.json   # crawler for one role + phone|desk, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
 node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
 ```
-- All of these passed on preview184 (r132tv, r135tv and r158test were updated in ROUND 159 for the new TV layout). r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
+- All of these passed on preview185 (r132tv, r135tv and r158test were updated in ROUND 159 for the new TV layout; r155, r158 and r159 in ROUND 160 so they find their own What's new entry, not `WHATS_NEW[0]`). r129, r138, r139 and r155 were updated in ROUND 156 for the new plan rules (changeover minutes, crew A, current build). r129, r141plan, r156 and r157 were updated in ROUND 158, because packing now waits for filling. `r158test` ignores one `not-found` page error from a purchase in the fake DB; preview182 gives the same error. Run them with a daytime TZ: after 7 PM the admin's 20 s loop approves the next day by itself and pins its rows, which changes long tests. A test that saves settings must also save its seeded settings to the fake DB (`saveMachineSettings(...)`), or the listener brings back the old ones (see r157test). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
 - `e2e.js` needs `FILE ROLE phone|desk OUT.json`.
 - `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
 - The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
@@ -130,11 +131,12 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 
 ## 6. Open ideas the owner was offered (not done)
 - A "Night screen dekho" button for the admin, so he can preview the TV's night screen.
-- Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model.
+- Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model. (ROUND 160: the owner's Android TV showed a white screen; the boot guard now shows its browser version. If it is older than Chrome 64, updating Android System WebView / Chrome or using TV Bro is the fix.)
 - Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
 - After ROUND 156 (not offered yet): let the admin pin an item's class (fast / slow) by hand; show the coming bulk batches on the TV.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview185 (ROUND 160): opens on older Android TV browsers.** The owner's Android TV showed a white screen. The app needed Chrome 80+ (5 uses of `??` / `?.`) and Chrome 73+ (`Object.fromEntries` at start). Now: those rewritten (ES2018, like Firebase), polyfills, and a boot guard message instead of a white screen. Test `r160test.js`. Firebase rules / indexes unchanged.
 - **18/12/2026 — preview184 (ROUND 159): TV.**
   - Every item of an order is on its card (no "+N more"). A long order goes compact, then 2 columns, then smaller text. Tomorrow / Later share their column by need.
   - Production plan runs from the top tiles' row down, in two boxes: Filling (pieces) and Packing (cases + pieces), each scrolling on its own, with a shortage strip below.

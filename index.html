@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview184">
+<meta name="app-build" content="2026-12-18-firestore-preview185">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5024,13 +5024,40 @@
 </div>
 
 <script>
+/* ROUND 160 -- "Android TV m nhi khul rhi, white screen". Plain ES5 on purpose: it must run on old browsers too.
+   1) polyfills the app uses at start (Object.fromEntries: Chrome 73, flat / flatMap: Chrome 69);
+   2) boot guard: if the app has drawn nothing 6 s after load, show why instead of a white screen. */
+(function(){
+  if(!Object.fromEntries) Object.fromEntries = function(it){ var o = {}; Array.from(it).forEach(function(p){ o[p[0]] = p[1]; }); return o; };
+  if(!Array.prototype.flat) Object.defineProperty(Array.prototype, 'flat', { configurable:true, writable:true, value:function(d){ d = d === undefined ? 1 : Math.floor(d); var r = []; (function f(a, n){ a.forEach(function(x){ if(Array.isArray(x) && n > 0) f(x, n - 1); else r.push(x); }); })(this, d); return r; } });
+  if(!Array.prototype.flatMap) Object.defineProperty(Array.prototype, 'flatMap', { configurable:true, writable:true, value:function(fn, th){ return this.map(fn, th).flat(1); } });
+  var firstErr = '';
+  window.addEventListener('error', function(e){ if(!firstErr && e) firstErr = (e.message || 'error') + (e.lineno ? ' @' + e.lineno : ''); });
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function check(){
+    var r = document.getElementById('root'); if(!r || r.childElementCount || r.textContent.trim()) return;
+    var ua = navigator.userAgent || '', m = ua.match(/(?:Chrome|Chromium|CriOS)\/(\d+)/), v = m ? +m[1] : 0;
+    r.innerHTML = '<div class="oms-boot-old" style="font:16px/1.5 system-ui,Arial,sans-serif;color:#17251C;background:#fff;padding:24px;max-width:640px;margin:0 auto">'
+      + '<h2 style="margin:0 0 8px;color:#B3261E">M A Products INDIA — OMS could not start</h2>'
+      + '<p style="margin:0 0 10px">' + (v && v < 80 ? 'This browser is too old (Chrome ' + v + '). ' : 'This browser could not run OMS. ')
+      + 'Open the Play Store and update <b>Android System WebView</b> and <b>Google Chrome</b>, then open again. On an Android TV you can also use the <b>TV Bro</b> browser.</p>'
+      + '<p style="margin:0 0 10px">यह ब्राउज़र OMS नहीं चला पाया। Play Store से <b>Android System WebView</b> और <b>Chrome</b> अपडेट करें, फिर दोबारा खोलें।</p>'
+      + '<button type="button" onclick="location.reload()" style="font:inherit;padding:8px 18px;border-radius:8px;border:1px solid #1E9E57;background:#1E9E57;color:#fff">Reload</button>'
+      + '<p style="margin:14px 0 0;color:#667;font-size:12px;word-break:break-all">' + esc((firstErr ? firstErr + ' · ' : '') + ua) + '</p></div>';
+  }
+  window.addEventListener('load', function(){ setTimeout(check, 6000); });
+  setTimeout(check, 30000); // in case load never fires (a script that hangs)
+})();
+</script>
+<script>
 /* ============================= PRODUCT CATALOG ============================= */
 /* ============================= BRANDING ============================= */
 const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview184"; // ROUND 159 (2026-12-18). TV: a whole order on one card -- every item (no 5-item cap); a card that does not fit first goes compact (tv-fit1), then its items go in 2 columns (tv-2col, 6+ items), then the text gets smaller, per card (tvFitTile, memoised); Tomorrow / Later share the column by what their orders need (tvSizeAhead). Top tiles: own light colour each, shorter, a battery (bottom to top) for dispatch / filled / packed / present. Production plan column runs from the top tiles' row to the bottom (.tv-body grid). Production plan on the TV in two boxes: Filling (blue) and Packing (orange), each scrolling on its own, shortages in a strip below.
+const APP_BUILD = "2026-12-18-firestore-preview185"; // ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
+// was: ROUND 159 (2026-12-18). TV: a whole order on one card -- every item (no 5-item cap); a card that does not fit first goes compact (tv-fit1), then its items go in 2 columns (tv-2col, 6+ items), then the text gets smaller, per card (tvFitTile, memoised); Tomorrow / Later share the column by what their orders need (tvSizeAhead). Top tiles: own light colour each, shorter, a battery (bottom to top) for dispatch / filled / packed / present. Production plan column runs from the top tiles' row to the bottom (.tv-body grid). Production plan on the TV in two boxes: Filling (blue) and Packing (orange), each scrolling on its own, shortages in a strip below.
 // was: ROUND 158 (2026-12-18). Plan: filling in pieces, packing in cases + pieces; packing lists only what is already filled (an urgent item shows "Waiting for filling", no time; the rest comes in once it is filled). Raw oil in cans (rawCanL in attendanceSettings/current: olive 35 L, jasmine 20 L, sesame 25 L, neem / castor / flaxseed / kalonji 50 L, others empty); admin edits can sizes in Stock > Raw material, purchase can be entered in cans; the plan's oil card counts cans and buys whole cans.
 // was: ROUND 157 (2026-12-18). Plan edit (pieces / line / take off / add) and approval of the next day's plan by planApproveHour (default 7 PM; not approved = goes ahead as it is, auto). Approved / edited days keep their rows (planPins); new orders fill the time left by dispatch date, an urgent one may cut a batch.
 // was: ROUND 156 (2026-12-18). Production plan: low stock with no order in one batch (half / full day by 30-day sales: pieces AND orders, one big order capped), fast sellers first; crew A (Manual / New / Old) one line at a time; Automatic / Pneumatic one machine a day, max 2 days a week each; 15 min changeover; new settings in Planning rules.
@@ -5235,6 +5262,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview185', date:'2026-12-18', items:[
+    { ico:'check', t:"OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen." },
+  ] },
   { build:'preview184', date:'2026-12-18', items:[
     { ico:'chart', t:"TV: every item of an order is on its card. A long order goes into two columns, so nothing is cut." },
     { ico:'factory', t:"TV: production plan in two boxes, Filling and Packing, now from the top of the screen, so more items show." },
@@ -6418,6 +6448,7 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen.":"OMS अब पुराने Android TV और ब्राउज़र पर भी खुलता है। अगर ब्राउज़र बहुत पुराना हो, तो सफ़ेद स्क्रीन की जगह ठीक करने का तरीका दिखता है।",
     "TV: production plan in two boxes, Filling and Packing, now from the top of the screen, so more items show.":"TV: प्रोडक्शन प्लान दो बॉक्स में, फिलिंग और पैकिंग, अब स्क्रीन के ऊपर से, ताकि ज़्यादा आइटम दिखें।",
     "TV: new colours for the top tiles, and a battery that fills from bottom to top.":"TV: ऊपर की टाइल्स के नए रंग, और नीचे से ऊपर भरने वाली बैटरी।",
     "Filling":"फिलिंग",
@@ -8362,6 +8393,7 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "OMS now opens on older Android TVs and browsers. If a browser is too old, it shows how to fix it instead of a white screen.":"OMS اب پرانے Android TV اور براؤزر پر بھی کھلتا ہے۔ اگر براؤزر بہت پرانا ہو، تو سفید اسکرین کی جگہ ٹھیک کرنے کا طریقہ دکھتا ہے۔",
     "TV: production plan in two boxes, Filling and Packing, now from the top of the screen, so more items show.":"TV: پروڈکشن پلان دو باکس میں، فلنگ اور پیکنگ، اب اسکرین کے اوپر سے، تاکہ زیادہ آئٹم دکھیں۔",
     "TV: new colours for the top tiles, and a battery that fills from bottom to top.":"TV: اوپر کی ٹائلز کے نئے رنگ، اور نیچے سے اوپر بھرنے والی بیٹری۔",
     "Filling":"فلنگ",
@@ -23190,7 +23222,7 @@ function dispatchTickerItems(){
     if(o.status === 'processed'){ const at = o.dispatchedAt || o.processedAt; return !!at && localDateKey(at) === today && o.dispatchOn <= today; }
     return o.dispatchOn <= today;
   }).map(o=>({ o, late: o.status !== 'processed' && o.dispatchOn < today }))
-    .sort((a,b)=>(b.late - a.late) || ((rank[a.o.status] ?? 5) - (rank[b.o.status] ?? 5)) || String(a.o.customerName || '').localeCompare(String(b.o.customerName || '')));
+    .sort((a,b)=>(b.late - a.late) || ((rank[a.o.status] != null ? rank[a.o.status] : 5) - (rank[b.o.status] != null ? rank[b.o.status] : 5)) || String(a.o.customerName || '').localeCompare(String(b.o.customerName || '')));
 }
 // ROUND 126 -- one order's stage, used by the details window
 function dispatchItemState(x){
@@ -25142,7 +25174,7 @@ function tvHtml(){
   const rank = { packed:0, ready:1, processing:2, pending:3, hold:4, processed:9 };
   const cols = { late:[], today:[], next:[], later:[], done:[] };
   orders.forEach(o=>cols[tvOrderWhen(o, today, next)].push(o));
-  const byStage = (a,b)=>((rank[a.status] ?? 5) - (rank[b.status] ?? 5)) || ((a.createdAt || 0) - (b.createdAt || 0));
+  const byStage = (a,b)=>((rank[a.status] != null ? rank[a.status] : 5) - (rank[b.status] != null ? rank[b.status] : 5)) || ((a.createdAt || 0) - (b.createdAt || 0));
   ['late','today','next'].forEach(k=>cols[k].sort(byStage));
   cols.later.sort((a,b)=>{ const ea = orderDispatchEstimate(a), eb = orderDispatchEstimate(b); return String((a.status === 'hold' ? 'z' : '') + ((a.dispatchOn && a.status !== 'pending') ? a.dispatchOn : (ea && ea.day) || '9999')).localeCompare(String((b.status === 'hold' ? 'z' : '') + ((b.dispatchOn && b.status !== 'pending') ? b.dispatchOn : (eb && eb.day) || '9999'))) || byStage(a,b); });
   const todayAll = cols.late.length + cols.today.length + cols.done.length;
@@ -32633,7 +32665,7 @@ function openRetailModal(type, existingEntry){
     // When editing, this entry's OWN current quantities are already
     // deducted from readyStock — add them back in before checking
     // availability, since they'll be released and re-deducted below.
-    const ownQty = key => existingEntry ? ((existingEntry.items||[]).find(x=>x.key===key)?.qty||0) : 0;
+    const ownQty = key => existingEntry ? (((existingEntry.items||[]).find(x=>x.key===key) || {}).qty||0) : 0;
     for(const d of retailDraft){
       const currentAvail = (S.readyStock[d.key]||0) + ownQty(d.key);
       if(currentAvail < d.qty){

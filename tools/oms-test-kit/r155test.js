@@ -13,7 +13,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('every icon exists', await ev(`WHATS_NEW.every(e=>e.items.every(it=>!!OI[it.ico]))`));
   // which entries a phone gets after an update
   ok('from preview177: every newer build only (the current one first, 180 + 179 in it)', await ev(`(()=>{ const l = whatsNewSince('2026-12-17-firestore-preview177').map(e=>wnNum(e.build)); return l[0]===wnNum(APP_BUILD) && l.includes(180) && l.includes(179) && l.every(n=>n>177); })()`));
-  ok('from preview155: every build 156..180 (none older)', await ev(`(()=>{ const l = whatsNewSince('2026-12-16-firestore-preview155').map(e=>wnNum(e.build)); return l[0]===wnNum(APP_BUILD) && l[l.length-1]===156 && l.length===WHATS_NEW.filter(e=>wnNum(e.build)>155).length; })()`));
+  ok('from preview155: every build 156..180 (none older)', await ev(`(()=>{ const l = whatsNewSince('2026-12-16-firestore-preview155').map(e=>wnNum(e.build)); const all = WHATS_NEW.filter(e=>wnNum(e.build)>155).map(e=>wnNum(e.build)); return l[0]===wnNum(APP_BUILD) && l.length===Math.min(15, all.length) && l[l.length-1]===all[l.length-1]; /* ROUND 160: the window shows the newest 15 */ })()`));
   ok('from a build not in the list (preview170): only newer ones', await ev(`whatsNewSince('2026-12-17-firestore-preview170').every(e=>wnNum(e.build) > 170)`));
   ok('already on this build: nothing', await ev(`whatsNewSince(APP_BUILD).length === 0`));
   // the window after an update

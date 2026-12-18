@@ -50,9 +50,9 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   const a2 = await ev(`(()=>{ tvBindCarousels(); return [...document.querySelectorAll('.tv-tile:not(.tv-clone)')].map(t=>t.style.fontSize + '|' + t.className).join(';'); })()`);
   ok('fitting is stable (same result each time)', a1 === a2);
   // languages + build
-  const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Filling','Packing', WHATS_NEW[0].items[0].t, WHATS_NEW[0].items[1].t].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);
+  const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Filling','Packing', WHATS_NEW.find(e=>e.build==='preview184').items[0].t, WHATS_NEW.find(e=>e.build==='preview184').items[1].t].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);
   ok('Hindi + Urdu for every new text', !tr.hi.length && !tr.ur.length, tr);
-  ok('What\'s new: preview184 on top, build + meta match', await ev(`WHATS_NEW[0].build==='preview184' && APP_BUILD.endsWith('preview184') && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
+  ok('What\'s new: preview184 listed, current build on top, build + meta match', await ev(`WHATS_NEW.some(e=>e.build==='preview184') && APP_BUILD.endsWith(WHATS_NEW[0].build) && document.querySelector('meta[name=app-build]').content===APP_BUILD`));
   ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
   console.log(`RESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.error(e); process.exit(1); });
