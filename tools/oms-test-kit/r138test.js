@@ -20,13 +20,13 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('a full day = 8 working hours (9-6, 1 h break)', P.dayH === 8 && P.avail[0] === 8, P);
   ok('day 1 filling fits in 8 h', P.fillH <= 8.0001 && P.fillH > 0, P);
   const c = P.f.find(r=>r.k==='Castor Oil__100ml');
-  ok('hours of a line = pieces / its size\'s speed (Castor 100 ml at 300/h)', c && Math.abs(c.h - c.q / 300) < 1e-6, c);
+  ok('hours of a line = pieces / its size\'s speed (Castor 100 ml at 300/h) + 15 min changeover (ROUND 156)', c && Math.abs(c.h - (c.q / 300 + 0.25)) < 1e-6, c);
   ok('first line starts at 9:00, lines follow one after another', P.f[0].from === 9 && P.f.every((r,i)=>i===0 || Math.abs(r.from - P.f[i-1].to) < 0.02 || (P.f[i-1].to <= 13 && r.from >= 13)), P.f);
   ok('the 1 pm break is skipped', !P.f.some(r=>r.from > 13 - 1e-6 && r.from < 14 - 1e-6), P.f);
   // admin sets 100 ml to 600/h -> half the time
   await ev(`(()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { planRates:{ '100ml':{ f:600, p:0 } } }); _ppMemo={key:null}; _ppRateMemo={key:null,val:null}; })()`);
   const c2 = await ev(`(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); const r = buildProductionPlan(nx).days[0].fill.find(r=>r.key==='Castor Oil__100ml'); return r && { q:r.qty, h:r.hours }; })()`);
-  ok('admin speed 600/h halves the time for 100 ml', c2 && Math.abs(c2.h - c2.q / 600) < 1e-6, c2);
+  ok('admin speed 600/h halves the time for 100 ml', c2 && Math.abs(c2.h - (c2.q / 600 + 0.25)) < 1e-6, c2);
   // hours left today
   ok('hours left today follow the clock', await ev(`(()=>{ const n=new Date(), h=n.getHours()+n.getMinutes()/60; const pr=Object.assign(planRules(), { planShiftStart:0, planShiftEnd:24, planBreakMin:0 }); return Math.abs(ppHoursLeftToday(pr) - (24 - h)) < 0.05; })()`));
   ok('after the shift: 0 hours left today', await ev(`(()=>{ const n=new Date(); const pr=Object.assign(planRules(), { planShiftStart:0, planShiftEnd:Math.max(1, n.getHours()), planBreakMin:0 }); return n.getHours() < 1 || ppHoursLeftToday(pr) === 0; })()`));

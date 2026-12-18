@@ -26,7 +26,7 @@ A push to `firebase` goes live, so **ask the owner "push kar doon?" and wait for
 - **Firestore rules, indexes and Cloud Functions are NOT in this repo.** They live in the owner's PC folder `Desktop\OMS\oms-verify\` (firestore.rules, firebase.json, functions/). If a change needs a rule change, tell him exactly what to change. He deploys it himself.
 - The order form (order.maproductsindia.com) is a separate site and repo. See its own CLAUDE.md.
 
-Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview180** (ROUND 155, 18/12/2026). The repo's `index.html` is now the source of truth.
+Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on every change and add a short `// ROUND x` note. **The current build is preview181** (ROUND 156, 18/12/2026). The repo's `index.html` is now the source of truth.
 - **Also bump `<meta name="app-build" content="...">` at the top of the file to the same value.** Phones read that meta (first 4 KB, Range request) to decide whether to show the update window. If it lags behind `APP_BUILD`, phones are never offered the new version. The handover file had it stuck at preview175; it was fixed when preview179 went live.
 - **Every build that changes something users see gets a `WHATS_NEW` entry** (top of the list, `build:'previewNNN'`, date, 1-3 short lines with an `OI` icon, and the Hindi + Urdu text added to both dictionaries). The window after an update lists every entry newer than the phone's last build (`whatsNewSince`, by number), so a missing entry means users never hear about that change. `r155test` checks the list.
 - `index.html` is stored with CRLF line endings. Keep CRLF, or the git diff becomes the whole file.
@@ -41,6 +41,7 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
   - Do not give generic words odd translations.
 - **Settings:** `saveMachineSettings(patch)` merges into `attendanceSettings/current`. It is admin only (rules).
   - Plan rules: `planShiftStart/End`, `planLunchAt`, `planBreakMin`, `planRestMin`, `planRates`, …. Read them through `planRules()`.
+  - ROUND 156 plan rules: `planBulk`, `planBulkFast` / `planBulkNormal` (batch in days), `planFastDays` / `planFastOrders`, `planSlowDays` / `planSlowOrders`, `planCoverDays`, `planCrewOne`, `planMachWeek`, `planChangeMin`.
   - Machines: `machines[]`, `machineDown`, `machineService`, `machineRun`.
   - Other: `planLearned`, `planSnap`, `staffSkills`.
   - TV: `tvMsg` + `tvMsgs` (the TV message) and `tvPrefs` (per-TV settings, see below).
@@ -48,6 +49,14 @@ Build id: `const APP_BUILD = "2026-12-17-firestore-previewNNN"`. Bump NNN on eve
   - Main function: `buildProductionPlan(day)`.
   - Speeds: `ppAutoRates`, `ppRateFor`, `machineRateFor`, `machineCanFill`. Learned speeds are kept in `planLearned`.
   - Machines are New Filling (olive oils), Old Filling (other oils), Automatic (200 mL) and Pneumatic (500 mL / 1 L). Castor oil is filled by hand only.
+  - **ROUND 156 logic** (in `buildProductionPlan`):
+    - **Sales:** `ppSales30()` (from `S.orders`, no new reads) gives pieces, number of orders and the biggest order per item. `ppEffQty` caps one big order at 3x the usual order; an item with only 1 order counts half. `ppClassOf` returns fast / normal / slow (fast needs BOTH enough days of work a month AND enough orders). `ppSalesList()` feeds the list in the rules card.
+    - **Low stock with no open order:** one bulk unit per item (`u.bulk`, `u.batch`, `u.cls`). The batch is fast `planBulkFast` days or else `planBulkNormal`, capped at `planCoverDays` of sales, and never less than the need. `placeBulk` puts it on ONE line on ONE day. Only the shelf need is packed (`u.packAfter`). An item an order needs is filled only to the need.
+    - **Crew A** (Manual, New Filling, Old Filling): with `planCrewOne` they share one pool of hours (`left.fill`) and one time line (`'_team'`).
+    - **Crew B** (machines ticked `shared` = Automatic, Pneumatic; their own people): `dayMach[d]` picks one machine per day. A machine already running today stays today. Otherwise it picks the most urgent order work; without urgent work it runs only for half a day of work or more. Each machine runs at most `planMachWeek` days a week (Mon–Sun; past runs come from `activityLog`). `lineOf(key)` makes an item B when a B machine can fill it. A B item waits for its machine's next day when that comes before its deadline (`dlOf`), else crew A does it.
+    - **Changeover:** `planChangeMin` per item per line per day (`putOn`, `chgSeen`), added to row hours.
+    - Packing of an after-filling row can start once ITS pieces are filled (`readyAt` = {st, end, q}).
+    - The plan returns `dayMach` and `bWeek`; `ppBDayHtml` shows the machine of the day. Settings UI: `ppBulkRulesHtml`.
   - Time slots come from `slotDay`. The admin phone runs `syncOrderEtas`, `syncMachineRun`, `syncPlanLearned` and `syncPlanSnap` every 20 s (`scheduleEtaSync`).
   - The planning tools are 6 buttons that open modals: `PP_TOOLS`, `openPlanTool(k)`, `ppToolDone()`.
 - **Factory TV mode:**
@@ -80,16 +89,17 @@ Headless Chromium with a **fake Firestore** (`fakedb.js`, with `__seed`, `__db` 
 ```bash
 cd tools/oms-test-kit && npm i && npx playwright install chromium
 F=../../index.html
-for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
+for t in r129test r130test r131test r132tv r132tvlist r133test r134tv r135tv r137test r138test r139test r141tv r141plan r141notify r142test r143test r144test r145test r146test r148test r149test r151tv r154test r155test r156test; do echo -n "$t: "; node $t.js $F | grep -E "RESULT|FAIL"; done
 node smoke.js $F          # every view renders, no errors
-node e2e.js $F            # crawler: every role, phone + desktop, clicks every button (slow)
+node e2e.js $F a1 phone out.json   # crawler for one role + phone|desk, clicks every button (slow)
 node perf.js $F; node perf2.js $F dark; node perf3.js $F a1   # fps under 6x CPU throttle
 node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / down / card / msg / night)
 ```
-- All of these passed on preview179.
+- All of these passed on preview181 (r129, r138, r139, r155 were updated in ROUND 156 for the new plan rules: changeover minutes, crew A, current build). `r131test` and `r132tvlist` print `ok` lines, not a RESULT line.
+- `e2e.js` needs `FILE ROLE phone|desk OUT.json`.
 - `r141notify` has one timing-sensitive check that can flake once. Re-run it before you worry.
 - The tests that use the TV set `localStorage oms:planSet` (shift times). The night screen depends on the real clock.
-  - **After the shift (evening / night) the TV tests fail** (r131, r132tvlist, r133, r134tv, r135tv, r141tv, r141notify) because the TV shows the night screen. Run them with a daytime clock, e.g. `export TZ=Etc/GMT+9` (pick a zone where it is mid-shift now). With that, all of them passed on preview179.
+  - **After the shift (evening / night) the TV tests fail** (r131, r132tvlist, r133, r134tv, r135tv, r141tv, r141notify) because the TV shows the night screen. Run them with a daytime clock: pick a zone where it is mid-shift NOW (check with `date`). `Asia/Kolkata` works in the Indian daytime; `Etc/GMT+9` works when it is night in India. With that, all of them passed on preview179.
 - In a Claude Code cloud session Playwright + Chromium are already installed: skip `npm i` and `npx playwright install`, just run `node <test>.js ../../index.html`.
 
 ## 6. Open ideas the owner was offered (not done)
@@ -97,8 +107,18 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - Android TV setup help: TV Bro browser, or a kiosk browser that opens OMS on boot. Ask for the TV model.
 - Bigger TV text when Tomorrow and Later both have orders.
 - Order form date format to match the app (`DD/MM/YYYY (Ddd)`). This is in the order repo.
+- After ROUND 156 (not offered yet): let the admin pin an item's class (fast / slow) by hand; show the coming bulk batches on the TV.
 
 ## 7. Change log (newest first; add a line for every big change)
+- **18/12/2026 — preview181 (ROUND 156): smarter production plan.**
+  - Low-stock items with no order are filled in one batch: half a day, or a full day for fast sellers; fast sellers first.
+  - Classes come from 30 days of pieces AND number of orders (one big order capped).
+  - Manual / New / Old Filling are one crew, so one line at a time.
+  - Automatic / Pneumatic have their own crew: one machine a day, the whole day, max 2 days a week each.
+  - 15 min changeover between items.
+  - All of these are editable in Planning rules, which also lists the 30-day sales.
+  - Packing starts once its pieces are filled.
+  - Test `r156test.js`. Firebase rules / indexes unchanged.
 - **18/12/2026 — preview180 (ROUND 155): What's new fixed.** The list stopped at preview155, so builds 156-179 had no notes, and the window only stopped at an exact build match (most builds were not in the list), so it showed 3 old entries. Now: entries for 156-180 (en/hi/ur), each entry shows `Version NNN · DD/MM/YYYY (Ddd)`, the header shows the current version, and after an update every newer entry is shown (`wnNum`, `whatsNewSince` by build number, max 15). Profile > What's new shows the last 15. Test `r155test.js`. Firebase rules / indexes unchanged.
 - **17/12/2026 — preview179 live** (commit `c6ff7bb`): the owner's handover build (rounds up to 154). `app-build` meta fixed from preview175 to preview179. Test kit all green (TV tests with a daytime TZ). Firebase rules / indexes unchanged.
 - **17/12/2026 — handover files added to the repo:** this `CLAUDE.md`, `tools/oms-test-kit/`, and `_config.yml` (keeps them off the website).

@@ -12,8 +12,8 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('every line has Hindi and Urdu', await ev(`(()=>{ const miss=[]; const keep=S.language; for(const l of ['hi','ur']){ S.language=l; WHATS_NEW.forEach(e=>e.items.forEach(it=>{ if(t(it.t)===it.t) miss.push(l+': '+it.t); })); } S.language=keep; return miss.length===0 || miss; })()`));
   ok('every icon exists', await ev(`WHATS_NEW.every(e=>e.items.every(it=>!!OI[it.ico]))`));
   // which entries a phone gets after an update
-  ok('from preview177: 180 + 179 only', await ev(`JSON.stringify(whatsNewSince('2026-12-17-firestore-preview177').map(e=>wnNum(e.build)))`) === '[180,179]');
-  ok('from preview155: every build 156..180 (none older)', await ev(`(()=>{ const l = whatsNewSince('2026-12-16-firestore-preview155').map(e=>wnNum(e.build)); return l[0]===180 && l[l.length-1]===156 && l.length===11; })()`));
+  ok('from preview177: every newer build only (the current one first, 180 + 179 in it)', await ev(`(()=>{ const l = whatsNewSince('2026-12-17-firestore-preview177').map(e=>wnNum(e.build)); return l[0]===wnNum(APP_BUILD) && l.includes(180) && l.includes(179) && l.every(n=>n>177); })()`));
+  ok('from preview155: every build 156..180 (none older)', await ev(`(()=>{ const l = whatsNewSince('2026-12-16-firestore-preview155').map(e=>wnNum(e.build)); return l[0]===wnNum(APP_BUILD) && l[l.length-1]===156 && l.length===WHATS_NEW.filter(e=>wnNum(e.build)>155).length; })()`));
   ok('from a build not in the list (preview170): only newer ones', await ev(`whatsNewSince('2026-12-17-firestore-preview170').every(e=>wnNum(e.build) > 170)`));
   ok('already on this build: nothing', await ev(`whatsNewSince(APP_BUILD).length === 0`));
   // the window after an update
@@ -21,8 +21,8 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   const txt = await ev(`(document.querySelector('.wn') || {}).innerText || ''`);
   ok('window opens after the update', !!txt, txt.slice(0, 80));
   ok('shows Version 180 and Version 179', /Version 180/i.test(txt) && /Version 179/i.test(txt), txt.slice(0, 300));
-  ok('header shows the current version', await ev(`/Version 180/i.test(document.querySelector('.wn-head').innerText)`));
-  ok('both entries tagged New, none dimmed', await ev(`document.querySelectorAll('.wn-rel').length===2 && document.querySelectorAll('.wn-rel .wn-tag').length===2 && !document.querySelector('.wn-rel.older')`));
+  ok('header shows the current version', await ev(`new RegExp('Version ' + wnNum(APP_BUILD), 'i').test(document.querySelector('.wn-head').innerText)`));
+  ok('every newer entry tagged New, none dimmed', await ev(`(()=>{ const n = WHATS_NEW.filter(e=>wnNum(e.build)>177).length; return n >= 2 && document.querySelectorAll('.wn-rel').length===n && document.querySelectorAll('.wn-rel .wn-tag').length===n && !document.querySelector('.wn-rel.older'); })()`));
   ok('seen build saved', await ev(`localStorage.getItem('oms:seenBuild') === APP_BUILD`));
   ok('window fits the phone (no sideways scroll)', await ev(`(()=>{ const m=document.querySelector('.modal'); return m && m.scrollWidth <= m.clientWidth + 1; })()`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/wn_update.png' });

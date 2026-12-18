@@ -46,11 +46,12 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('machine lines in the plan (200 ml on Automatic, 1 L on Pneumatic)', P.mach.some(r=>r.k==='Castor Oil__200ml' && r.v==='m:auto') || P.mach.some(r=>r.k==='Olife__1L' && r.v==='m:pneu'), P);
   ok('one at a time: machines together use at most the day\'s 8 h', P.machH > 0 && P.machH <= 8.0001, P);
   ok('machine time line starts at 9 like the team', P.mach.length && P.mach[0].from === 9, P);
-  ok('the rest of those sizes goes to the team', P.team.some(r=>r.k==='Olife__1L' || r.k==='Castor Oil__200ml'), P);
-  await ev(`(()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: S.attendanceSettings.machines.map(m=>Object.assign({}, m, { shared:false })) }); _ppMemo={key:null}; })()`);
+  // ROUND 156: what the machine cannot do that day goes to the team, or waits for the machine's next day when that comes in time
+  ok('the rest of those sizes goes to the team or waits for the machine', P.team.some(r=>r.k==='Olife__1L' || r.k==='Castor Oil__200ml') || await ev(`(()=>{ const nx=ppNextWorkingDay(localDateKey(Date.now())); const p=buildProductionPlan(nx); return p.days.slice(1).some(d=>d.fill.some(r=>r.key==='Olife__1L')); })()`), P);
+  await ev(`(()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: S.attendanceSettings.machines.map(m=>Object.assign({}, m, { shared:false })), planCrewOne:false }); _ppMemo={key:null}; })()`); // ROUND 156: and not one crew
   const P2 = await ev(`(()=>{ const nx=ppNextWorkingDay(localDateKey(Date.now())); const p=buildProductionPlan(nx); return { machH:p.totals[0].machH, n:p.days[0].fill.filter(r=>r.via).map(r=>r.via) }; })()`);
   ok('both at once allowed: up to 8 h each', P2.machH > 8.0001 && P2.n.includes('m:auto') && P2.n.includes('m:pneu'), P2);
-  await ev(`(()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: S.attendanceSettings.machines.map(m=>Object.assign({}, m, { shared: m.id==='auto' || m.id==='pneu' })) }); _ppMemo={key:null}; S.view='plan'; S.ppDay=0; render(); })()`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: S.attendanceSettings.machines.map(m=>Object.assign({}, m, { shared: m.id==='auto' || m.id==='pneu' })), planCrewOne:true }); _ppMemo={key:null}; S.view='plan'; S.ppDay=0; render(); })()`); await o.page.waitForTimeout(300);
   ok('plan screen tags machine lines', await ev(`[...document.querySelectorAll('.prp-tag.prp-mach')].some(x=>/Machine/.test(x.textContent))`));
   // machine count + service
   const n = await ev(`syncMachineRun()`);
