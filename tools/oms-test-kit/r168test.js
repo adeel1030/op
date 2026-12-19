@@ -65,8 +65,10 @@ const doc = id=>`JSON.parse(JSON.stringify(__db.get('orders').get('${id}') || nu
   await ev(`document.querySelector('[data-bill-send="k1"]').click()`); await o.page.waitForTimeout(400);
   const D2 = await ev(doc('k1'));
   ok('changed order goes again as rev 2 with the new qty (no question)', D2.billWant === true && D2.billSent.rev === 2 && D2.billPay.items[0].qty === 36, D2.billSent);
-  // ---- auto at Ready to dispatch
+  // ---- auto at Ready to dispatch (ROUND 169: one write with the packing fields)
+  const wp0 = await ev(`__dbStats.writes`);
   await ev(`markOrderPacked('k2', null, true)`); await o.page.waitForTimeout(400);
+  ok('auto: packing + bill go in ONE write', (await ev(`__dbStats.writes`)) - wp0 === 1, await ev(`__dbStats.writes`) - wp0);
   const D3 = await ev(doc('k2'));
   ok('auto: Ready to dispatch sends for bill (rev 1)', D3.status === 'packed' && D3.billWant === true && D3.billSent.rev === 1 && D3.billPay.items[0].qty === 24, D3);
   // already sent + unchanged -> not again
@@ -87,7 +89,14 @@ const doc = id=>`JSON.parse(JSON.stringify(__db.get('orders').get('${id}') || nu
   ok('auto off: Ready to dispatch does not send', await ev(`${doc('k3')}.billWant === undefined`));
   // a failed write (rules not deployed) does not break the packing write
   await ev(`saveMachineSettings({ billAuto:true })`); await o.page.waitForTimeout(200);
-  ok('bill send is its own write (packing write never carries bill fields)', await ev(`/sendOrderForBill\\(o\\.id, true\\)/.test(markOrderPacked.toString()) && !/billWant/.test(markOrderPacked.toString())`));
+  // the joint write refused (e.g. rules) -> the packing fields are saved alone
+  await ev(`(()=>{ const x = S.orders.find(q=>q.id==='k3'); x.status = 'ready'; x.items[0].qty = 72; window.__realColl = fsDb.collection.bind(fsDb);
+    fsDb.collection = function(n){ const c = window.__realColl(n); if(n !== 'orders') return c; const realDoc = c.doc.bind(c);
+      c.doc = function(id){ const d = realDoc(id); const realSet = d.set.bind(d); d.set = function(f, o2){ return (f && f.billWant) ? Promise.reject({ code:'permission-denied' }) : realSet(f, o2); }; return d; }; return c; }; })()`);
+  await ev(`markOrderPacked('k3', null, true)`); await o.page.waitForTimeout(500);
+  await ev(`fsDb.collection = window.__realColl`);
+  const D6 = await ev(doc('k3'));
+  ok('joint write refused: the packing is still saved (status packed), no bill fields', D6.status === 'packed' && D6.billWant === undefined, D6);
   if(SHOT){ await ev(reOrders); await o.page.waitForTimeout(300); await o.page.screenshot({ path: SHOT + '_orders.png' }); }
   ok('no page errors', o.errs.length === 0, o.errs);
   await o.b.close();
