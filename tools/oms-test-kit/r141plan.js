@@ -10,6 +10,8 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
     L.push({ id:'f2', kind:'filling', key:'Castor Oil__200ml', qty:100, at:ppAt(y,12), method:'manual' });   // 50/h for 200 ml
     L.push({ id:'m1', kind:'filling', key:'Olife__1L', qty:240, at:ppAt(y,11), method:'m:pneu' });            // machine 120/h (9-11)
     L.push({ id:'p1', kind:'packaging', key:'Castor Oil__100ml', qty:400, at:ppAt(y,10) });
+    // ROUND 164 -- an item's own speed needs entries on 2+ days: the same day once more, 2 days back
+    const y2 = localDateKey(Date.now() - 2 * 864e5); L.slice().forEach(e=>L.push(Object.assign({}, e, { id:e.id + 'b', at: e.at - 864e5 })));
     S.activityLog = L; _ppRateMemo = { key:null, val:null }; _ppMemo = { key:null }; })()`);
   const A = await ev(`ppAutoRates()`);
   ok('team speed per item (Castor 100 ml 300/h) and per size', A.filling.byItem['Castor Oil__100ml'] === 300 && A.filling.bySize['200ml'] === 50, A.filling);

@@ -1,0 +1,22 @@
+// ROUND 164 screenshots: node shot164.js FILE OUTPREFIX  (approval card + filling lane of an over-full approved day, oil card)
+const { openOms } = require('./harness.js'); const fs = require('fs');
+const SETUP = eval('(' + fs.readFileSync(__dirname + '/r156test.js', 'utf8').match(/const SETUP = (\(extra\)=>`[\s\S]*?`);/)[1] + ')');
+(async()=>{ const F = process.argv[2], OUT = process.argv[3]; const o = await openOms(F, { dpr:2, viewport:{ width:390, height:844 } }); const ev = o.ev;
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0 }))`);
+  await o.login('a1'); await o.page.waitForTimeout(400);
+  await ev(SETUP(`{ planPins:[], planApproveHour:23.5 }`)); await ev(`saveMachineSettings(Object.assign({}, S.attendanceSettings))`); await o.page.waitForTimeout(300);
+  await ev(`ppApproveDay(ppApproveTarget(), false)`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ const pins = JSON.parse(JSON.stringify(S.attendanceSettings.planPins)); pins[0].rows.forEach(r=>{ r.q = Math.round(r.q * 2.2); }); S.attendanceSettings.planPins = pins; return saveMachineSettings({ planPins:pins }); })()`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ S.rawMaterial = Object.assign({}, S.rawMaterial, { 'Olive Oil':310000 });
+    S.orders.push({ id:'pend', orderNumber:'PEND', customerName:'New Party', status:'pending', createdAt:Date.now(), items:[{ key:'Olife__1L', name:'Olife', size:'1L', qty:120 }] });
+    S.orders.push({ id:'acc', orderNumber:'ACC', customerName:'Khan Traders', status:'processing', stockDeducted:true, createdAt:Date.now(), dispatchOn:buildProductionPlan().workDays[2], items:[{ key:'Olife__1L', name:'Olife', size:'1L', qty:150 }] });
+    S.readyStock = Object.assign({}, S.readyStock, { 'Olife__1L': (S.readyStock['Olife__1L'] || 0) - 150 });
+    _ppMemo = { key:null }; S.view='plan'; S.ppDay=0; render(); })()`); await o.page.waitForTimeout(500);
+  const shot = async (sel, name)=>{ const h = await o.page.$(sel); if(!h){ console.log('missing', sel); return; } await h.scrollIntoViewIfNeeded(); await o.page.waitForTimeout(150); await h.screenshot({ path: OUT + '_' + name + '.png' }); };
+  await shot('.prp-appr', 'appr');
+  await ev(`(()=>{ const c = [...document.querySelectorAll('.prp-lane')]; c.forEach((x,i)=>x.setAttribute('data-sh', i)); })()`);
+  await shot('.prp-lane[data-sh="0"]', 'fill');
+  const oilIdx = await ev(`[...document.querySelectorAll('.prp-lane')].findIndex(x=>x.querySelector('.prp-oil'))`);
+  await shot(`.prp-lane[data-sh="${oilIdx}"]`, 'oil');
+  console.log('errs', o.errs); await o.b.close();
+})();

@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-18-firestore-preview188">
+<meta name="app-build" content="2026-12-19-firestore-preview189">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5023,6 +5023,10 @@
   html.tv-lite .tvm.shrink{ opacity:0; }
   /* ROUND 163 -- attendance note on the plan */
   .prp-staff{ color:var(--warning) !important; } .prp-staff b{ font-weight:800; }
+  /* ROUND 164 -- oil card: orders vs new orders / batches; shift overflow note */
+  .prp-oilx{ display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:3px; font-size:.75rem; color:var(--ink-soft); }
+  html.no-fgap .prp-oilx > span{ margin-right:12px; }
+  .prp-apt .prp-moved{ color:var(--danger); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5116,7 +5120,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-18-firestore-preview188"; // ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
+const APP_BUILD = "2026-12-19-firestore-preview189"; // ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
+// ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
 // was: ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
 // was: ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
 // was: ROUND 160 (2026-12-18). Opens on older Android TV browsers: no nullish (double question mark) or optional chaining in the app (JS level now ES2018, same as Firebase 10 compat, about Chrome 64+), polyfills for Object.fromEntries / Array flat + flatMap, and a boot guard: if the app has not drawn anything 6 s after load, #root shows the browser version + how to fix it (update Android System WebView / Chrome, or use TV Bro / Chrome) instead of a white screen.
@@ -5325,6 +5330,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview189', date:'2026-12-19', items:[
+    { ico:'calendar', t:"Production plan: an approved day no longer runs past the shift. What does not fit moves to the next working day, and the card says what moved." },
+    { ico:'purchase', t:"Oil card: 'Buy' is only for accepted orders. New orders and low-stock batches are shown apart, with litres next to cans." },
+    { ico:'chart', t:"Speeds: an odd entry no longer spoils an item's speed (needs 2+ days, close to its size). Row speed leaves out the changeover time." },
+  ] },
   { build:'preview188', date:'2026-12-18', items:[
     { ico:'team', t:"Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it." },
     { ico:'gear', t:"A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules." },
@@ -5778,6 +5788,8 @@ function fmtCans(ml, cat){
   if(rem >= 0.01) parts.push(fmtMl(rem * 1000));
   return (neg ? '-' : '') + parts.join(' + ');
 }
+// ROUND 164 -- cans with the litres beside them ("8 cans + 30.00 L = 310 L"); nothing = "0 L"
+function fmtCansL(ml, cat){ ml = Number(ml) || 0; if(Math.abs(ml) < 10) return '0 L'; const c = rawCanL(cat), L = Math.round(ml / 1000 * 10) / 10; return c ? `${fmtCans(ml, cat)} = ${L.toLocaleString('en-IN')} L` : `${L.toLocaleString('en-IN')} L`; }
 function buyCansText(ml, cat){ const c = rawCanL(cat); if(!c || !(ml > 0)) return fmtMl(ml); const n = Math.ceil(ml / 1000 / c - 1e-6); return `${n} ${t(n === 1 ? 'can' : 'cans')} (${fmtMl(ml)} ${t('short')})`; }
 // Total pc on its own line, then (*case+pc) and (#pkt+pc) as secondary lines.
 // ROUND 94 -- "1c 0pc (12 pc)" read like a code. Now plain words: "1 case",
@@ -6524,6 +6536,16 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "for orders":"ऑर्डर के लिए",
+    "changeover":"बदलाव",
+    "New orders (not accepted)":"नए ऑर्डर (मंज़ूर नहीं)",
+    "Low-stock batches":"कम स्टॉक के बैच",
+    "To cover all of it":"सब के लिए",
+    "Stock covers all of it":"स्टॉक सब के लिए काफ़ी है",
+    "Not enough time in the shift — moved to the next working day":"शिफ़्ट में समय नहीं — अगले काम के दिन पर गया",
+    "Production plan: an approved day no longer runs past the shift. What does not fit moves to the next working day, and the card says what moved.":"उत्पादन योजना: मंज़ूर दिन अब शिफ़्ट से आगे नहीं जाता। जो नहीं समाता वह अगले काम के दिन जाता है, और कार्ड बताता है क्या गया।",
+    "Oil card: 'Buy' is only for accepted orders. New orders and low-stock batches are shown apart, with litres next to cans.":"तेल कार्ड: 'खरीदें' सिर्फ़ मंज़ूर ऑर्डर के लिए। नए ऑर्डर और कम स्टॉक के बैच अलग दिखते हैं, डिब्बों के साथ लीटर भी।",
+    "Speeds: an odd entry no longer spoils an item's speed (needs 2+ days, close to its size). Row speed leaves out the changeover time.":"स्पीड: एक गलत एंट्री अब आइटम की स्पीड नहीं बिगाड़ती (2+ दिन, साइज़ के पास)। रो की स्पीड में बदलाव का समय नहीं गिना जाता।",
     "Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it.":"प्रोडक्शन प्लान: कोई गैरहाज़िर (या हाफ डे) हो तो आज की फिलिंग / पैकिंग का समय हाज़िर लोगों के हिसाब से बनता है, और डिस्पैच की तारीख़ भी उसी हिसाब से बदलती है।",
     "A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules.":"जिस मशीन का ऑपरेटर गैरहाज़िर है, वह आज नहीं चलेगी; उसका काम टीम को या अगले दिन जाएगा। Planning rules में चालू / बंद करें।",
     "here":"हाज़िर",
@@ -8486,6 +8508,16 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "for orders":"آرڈر کے لیے",
+    "changeover":"بدلاؤ",
+    "New orders (not accepted)":"نئے آرڈر (منظور نہیں)",
+    "Low-stock batches":"کم اسٹاک کے بیچ",
+    "To cover all of it":"سب کے لیے",
+    "Stock covers all of it":"اسٹاک سب کے لیے کافی ہے",
+    "Not enough time in the shift — moved to the next working day":"شفٹ میں وقت نہیں — اگلے کام کے دن پر گیا",
+    "Production plan: an approved day no longer runs past the shift. What does not fit moves to the next working day, and the card says what moved.":"پروڈکشن پلان: منظور شدہ دن اب شفٹ سے آگے نہیں جاتا۔ جو نہیں سماتا وہ اگلے کام کے دن جاتا ہے، اور کارڈ بتاتا ہے کیا گیا۔",
+    "Oil card: 'Buy' is only for accepted orders. New orders and low-stock batches are shown apart, with litres next to cans.":"تیل کارڈ: 'خریدیں' صرف منظور آرڈر کے لیے۔ نئے آرڈر اور کم اسٹاک کے بیچ الگ دکھتے ہیں، ڈبوں کے ساتھ لیٹر بھی۔",
+    "Speeds: an odd entry no longer spoils an item's speed (needs 2+ days, close to its size). Row speed leaves out the changeover time.":"اسپیڈ: ایک غلط اینٹری اب آئٹم کی اسپیڈ نہیں بگاڑتی (2+ دن، سائز کے قریب)۔ رو کی اسپیڈ میں بدلاؤ کا وقت نہیں گنا جاتا۔",
     "Production plan: when someone is absent (or on half day), today's filling / packing time follows who is here, and dispatch dates move with it.":"پروڈکشن پلان: کوئی غیر حاضر (یا ہاف ڈے) ہو تو آج کی فلنگ / پیکنگ کا وقت حاضر لوگوں کے حساب سے بنتا ہے، اور ڈسپیچ کی تاریخ بھی اسی حساب سے بدلتی ہے۔",
     "A machine whose operator is absent stops for today; its work goes to the team or the next day. Switch in Planning rules.":"جس مشین کا آپریٹر غیر حاضر ہے، وہ آج نہیں چلے گی؛ اس کا کام ٹیم کو یا اگلے دن جائے گا۔ Planning rules میں چالو / بند کریں۔",
     "here":"حاضر",
@@ -23988,7 +24020,7 @@ function ppAutoRates(){
     const dk = localDateKey(e.at); const T = tracks[tk] = tracks[tk] || {}; (T[dk] = T[dk] || []).push(e);
   });
   const calc = byDay=>{
-    const qi = {}, hi = {}, qs = {}, hs = {}; let Q = 0, Hs = 0;
+    const qi = {}, hi = {}, qs = {}, hs = {}, di = {}, sz = {}; let Q = 0, Hs = 0;
     Object.entries(byDay || {}).forEach(([dk, list])=>{
       list.sort((a,b)=>a.at - b.at);
       let prev = ppAt(dk, pr.planShiftStart);
@@ -23997,13 +24029,15 @@ function ppAutoRates(){
         let dur = (e.at - prev) / 3600e3; prev = Math.max(prev, e.at);
         dur = Math.min(3, Math.max(5 / 60, dur)); // a gap over 3 h is a break / idle time, not work
         const k = ppSizeKey(it), n = Number(e.qty);
-        qi[e.key] = (qi[e.key] || 0) + n; hi[e.key] = (hi[e.key] || 0) + dur;
+        qi[e.key] = (qi[e.key] || 0) + n; hi[e.key] = (hi[e.key] || 0) + dur; (di[e.key] = di[e.key] || {})[dk] = 1; sz[e.key] = k;
         qs[k] = (qs[k] || 0) + n; hs[k] = (hs[k] || 0) + dur; Q += n; Hs += dur;
       });
     });
     const byItem = {}, bySize = {};
-    Object.keys(qi).forEach(k=>{ if(hi[k] >= 0.5) byItem[k] = Math.round(qi[k] / hi[k]); });
     Object.keys(qs).forEach(k=>{ if(hs[k] >= 0.5) bySize[k] = Math.round(qs[k] / hs[k]); });
+    // ROUND 164 -- an item's own speed only with entries on 2+ days, and only near its size's speed (a late or bunched-up entry
+    // once made Olio Classico 100 mL 77 pc/h and a 200 mL packing 37 pc/h); otherwise the size's speed is used
+    Object.keys(qi).forEach(k=>{ if(hi[k] >= 0.5 && Object.keys(di[k]).length >= 2){ const v = Math.round(qi[k] / hi[k]); if(ppNearSize(v, bySize[sz[k]])) byItem[k] = v; } });
     return { byItem, bySize, all: Hs >= 1 ? Math.round(Q / Hs) : null, hours: Hs };
   };
   const out = { filling: calc(tracks.fill), packaging: calc(tracks.pack), mach:{} };
@@ -24012,6 +24046,8 @@ function ppAutoRates(){
   return out;
 }
 function ppLearned(){ const l = (S.attendanceSettings || {}).planLearned; return (l && typeof l === 'object') ? l : {}; }
+// ROUND 164 -- an item's speed counts only between half and double its size's speed (no size speed known = it counts)
+function ppNearSize(v, size){ return v > 0 && (!(size > 0) || (v >= size * 0.5 && v <= size * 2)); }
 // pieces an hour: the admin's number for the size > this week's speed for the item > its saved speed > the size this week > saved > overall
 function ppRateFor(lane, it, pr, auto){
   pr = pr || planRules(); auto = auto || ppAutoRates();
@@ -24019,7 +24055,7 @@ function ppRateFor(lane, it, pr, auto){
   if(man > 0) return { rate:man, src:'admin' };
   const a = auto[lane === 'fill' ? 'filling' : 'packaging'], L = ppLearned()[lane] || {};
   if(a.byItem[it.key]) return { rate:a.byItem[it.key], src:'item' };
-  if((L.i || {})[it.key] > 0) return { rate:L.i[it.key], src:'saved' };
+  if((L.i || {})[it.key] > 0 && ppNearSize(L.i[it.key], a.bySize[k] || (L.s || {})[k])) return { rate:L.i[it.key], src:'saved' }; // ROUND 164
   if(a.bySize[k]) return { rate:a.bySize[k], src:'size' };
   if((L.s || {})[k] > 0) return { rate:L.s[k], src:'saved' };
   if(a.all) return { rate:a.all, src:'all' };
@@ -24033,7 +24069,8 @@ function machineRateFor(m, it, dayHours, auto){
   if(m.perDay[k] > 0) return m.perDay[k] / dayHours;
   auto = auto || ppAutoRates();
   const a = auto.mach[m.id] || { byItem:{}, bySize:{} }, L = ((ppLearned().m || {})[m.id]) || {};
-  return a.byItem[it.key] || (L.i || {})[it.key] || a.bySize[k] || (L.s || {})[k] || 0;
+  const sz = a.bySize[k] || (L.s || {})[k], li = (L.i || {})[it.key]; // ROUND 164 -- a saved item speed far from the size's is not used
+  return a.byItem[it.key] || (li > 0 && ppNearSize(li, sz) ? li : 0) || sz || 0;
 }
 // admin's phone: keep the learned speeds (only when something really changed, at most every 6 hours)
 function syncPlanLearned(){
@@ -24399,23 +24436,36 @@ function buildProductionPlan(forDay){
     return u.need > 0 ? takeFill(u.need, from, u.key, H) : [];
   };
   // ROUND 157 -- reserve the hours of every kept row (less what was filled of it since it was saved)
-  const buckets = [], doneLeft = {};
+  const buckets = [], doneLeft = {}, moved = [[], []]; // ROUND 164 -- moved: what an approved day could not fit in its shift
+  // ROUND 164 -- "Shift timing se upar kyu ja raha hai plan": kept rows take the day's hours in this order -- order work by its
+  // dispatch (today / late first), then low stock, batches last; what does not fit goes to the next working day (never past the shift)
+  const keyRank = {};
+  units.forEach(u=>{ if(u.hidden || u.low || !u.o) return; const r = [u.prio, u.o.dispatchOn || '9999-99-99'], o = keyRank[u.key]; if(!o || r[0] < o[0] || (r[0] === o[0] && r[1] < o[1])) keyRank[u.key] = r; });
+  const pinRank = x=>{ const o = keyRank[x.key]; return [o ? 0 : 1, x.r.b ? 1 : 0, o ? o[0] : 9, o ? o[1] : '9999-99-99']; };
   pinD.forEach((p, d)=>{
     if(!p) return;
-    const isT = workDays[d] === todayKey;
+    const isT = workDays[d] === todayKey, rows = [];
     (p.rows || []).forEach(r=>{
       const key = r.k; if(!findItem(key)) return;
       let q = Math.max(0, Math.round(Number(r.q) || 0));
       if(isT){ if(!(key in doneLeft)) doneLeft[key] = Math.max(0, (doneT[key] || 0) - (Number(r.t) || 0)); const tk = Math.min(q, doneLeft[key]); q -= tk; doneLeft[key] -= tk; }
-      if(q <= 0) return;
+      if(q > 0) rows.push({ r, key, q });
+    });
+    rows.sort((a, b)=>{ const A = pinRank(a), B = pinRank(b); for(let i = 0; i < A.length; i++){ if(A[i] < B[i]) return -1; if(A[i] > B[i]) return 1; } return 0; });
+    rows.forEach(({ r, key, q })=>{
       const L = lineOf(key), id = String(r.v || '').replace(/^m:/, ''), bm = Bms.find(x=>x.id === id), am = Ams.find(x=>x.id === id);
       let pool, rate, trk, via;
       if(bm && dayMach[d] === bm.id && mRate(bm, key) > 0){ pool = bLeft; rate = mRate(bm, key); trk = '_b'; via = 'm:' + bm.id; }
       else if(am && mRate(am, key) > 0 && !opOff(am.id, d)){ pool = aPool(am.id); rate = mRate(am, key); trk = aTrk(am.id); via = 'm:' + am.id; }
       else { pool = left.fill; rate = L.man; trk = '_team'; via = 'manual'; }
-      const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH; chgSeen.add(ck);
-      pool[d] = (pool[d] || 0) - (rate > 0 ? q / rate : 0) - ch;
-      buckets.push({ d, key, rem:q, via, pool, rate, ch, b: !!r.b, cut:0 });
+      const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH;
+      let fit = q;
+      if(rate > 0){ const av = (pool[d] || 0) - ch; fit = av > 1e-9 ? Math.min(q, Math.floor(av * rate + 1e-9)) : 0; }
+      if(fit < q && d < 2){ const mv = moved[d].find(m=>m.key === key); if(mv) mv.q += q - fit; else moved[d].push({ key, q: q - fit }); }
+      if(fit <= 0) return;
+      chgSeen.add(ck);
+      pool[d] = (pool[d] || 0) - (rate > 0 ? fit / rate : 0) - ch;
+      buckets.push({ d, key, rem:fit, via, pool, rate, ch, b: !!r.b, cut:0 });
     });
   });
   const usePins = (key, qty)=>{
@@ -24486,6 +24536,7 @@ function buildProductionPlan(forDay){
       const mm = via ? MC.list.find(z=>'m:' + z.id === via) : null; // ROUND 139 -- a machine line takes the machine's time
       const sk = !d0 ? 1 : lane === 'pack' ? SA.pk : (mm && (mm.shared || !crewOne)) ? 1 : SA.fk; // ROUND 163 -- fewer people today: each row takes longer
       r.hours = (r.hours || 0) + (x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)) + (x.chg || 0)) / (sk > 0 ? sk : 1); // ROUND 138; ROUND 156 -- + changeover
+      if(x.chg) r.chgH = (r.chgH || 0) + x.chg / (sk > 0 ? sk : 1); // ROUND 164 -- shown apart from the speed
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
       if(x.u.low && x.u.cls) r.cls = x.u.cls;
       if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; } // ROUND 157
@@ -24551,10 +24602,12 @@ function buildProductionPlan(forDay){
   [0, 1].forEach(i=>['fill','pack'].forEach(l=>days[i][l].sort((a,b)=>((a.slot ? a.slot.from : 9e15) - (b.slot ? b.slot.from : 9e15)) || (a.prio - b.prio))));
   // oil: what the filling in this plan needs, against what is in the tanks
   const oil = {};
-  lanes.fill.forEach((list, di)=>{ const d = Math.min(di, 2); list.forEach(x=>{ if(x.u.hidden) return; const it = findItem(x.u.key); if(!it || !it.rawCat) return; const o = oil[it.rawCat] = oil[it.rawCat] || { cat:it.rawCat, need:[0,0,0], have: Number(S.rawMaterial[it.rawCat]) || 0 }; o.need[d] += x.qty * (Number(it.ml) || 0); }); });
+  // ROUND 164 -- "120 L chahiye, phir 360 L kyu": need[] / Buy are for accepted orders only; orders not accepted yet (newO) and
+  // low-stock batches (stock) are counted apart and shown as information
+  lanes.fill.forEach((list, di)=>{ const d = Math.min(di, 2); list.forEach(x=>{ if(x.u.hidden) return; const it = findItem(x.u.key); if(!it || !it.rawCat) return; const o = oil[it.rawCat] = oil[it.rawCat] || { cat:it.rawCat, need:[0,0,0], newO:0, stock:0, have: Number(S.rawMaterial[it.rawCat]) || 0 }; const ml = x.qty * (Number(it.ml) || 0); if(x.u.low || x.u.extra) o.stock += ml; else if(x.u.pending) o.newO += ml; else o.need[d] += ml; }); });
   // ROUND 141 -- order work waiting for oil is oil needed NOW (today's filling was cut to what the tank holds)
   const oilWaitMl = {}; units.forEach(u=>{ if(!u.oilWait || u.hidden || !(u.prio <= 3)) return; const it = findItem(u.key); if(!it || !it.rawCat) return; const sentToday = lanes.fill[0].filter(x=>x.u === u).reduce((a,x)=>a + x.qty, 0); oilWaitMl[it.rawCat] = (oilWaitMl[it.rawCat] || 0) + Math.max(0, u.fill - sentToday) * (Number(it.ml) || 0); });
-  const oilRows = Object.values(oil).map(o=>{ const total = o.need[0] + o.need[1] + o.need[2]; const have = Math.max(0, o.have); return Object.assign(o, { total, shortAll: Math.max(0, total - have), shortDay0: Math.max(0, o.need[0] - have) + Math.max(0, Math.min(oilWaitMl[o.cat] || 0, total - have)) }); })
+  const oilRows = Object.values(oil).map(o=>{ const total = o.need[0] + o.need[1] + o.need[2]; const have = Math.max(0, o.have); return Object.assign(o, { total, shortFull: Math.max(0, total + o.newO + o.stock - have), shortAll: Math.max(0, total - have), shortDay0: Math.max(0, o.need[0] - have) + Math.max(0, Math.min(oilWaitMl[o.cat] || 0, total - have)) }); })
     .sort((a,b)=>(b.shortDay0 - a.shortDay0) || (b.shortAll - a.shortAll) || a.cat.localeCompare(b.cat));
   const sum = list=>list.reduce((s,r)=>s + r.qty, 0);
   // ROUND 130 -- the working days of the plan, and when each order's goods are ready (= the day it can go out)
@@ -24566,7 +24619,7 @@ function buildProductionPlan(forDay){
   const hsumT = list=>hsum(list.filter(r=>!r.via)), hsumM = list=>hsum(list.filter(r=>r.via)); // ROUND 139 -- team hours / machine hours
   return { day0, day1, capF, capP, days, oil: oilRows, totals: days.map(d=>({ fill: sum(d.fill), pack: d.pack.reduce((s,r)=>s + r.qty - (r.waitFill || 0), 0), packWait: d.packWait, fillH: hsumT(d.fill), machH: hsumM(d.fill), packH: hsum(d.pack) })),
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
-    pins: [pinD[0] || null, pinD[1] || null], cuts, // ROUND 157
+    pins: [pinD[0] || null, pinD[1] || null], cuts, moved, // ROUND 157; ROUND 164 -- moved
     staff: SA, // ROUND 163
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
 }
@@ -24626,8 +24679,9 @@ function ppCapText(plan, lanes){
 }
 function ppSlotHtml(r){
   if(!r.slot && !(r.hours > 0)) return '';
-  const it = r.item, sp = r.hours > 0 ? Math.round((r.qty - (r.waitFill || 0)) / r.hours) : 0; // ROUND 158 -- the waiting pieces are not in the hours
-  return `<div class="prp-time">${oi('clock')}<span>${r.slot ? `<b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ` : ''}~${esc(ppHrs(r.hours))}${sp ? ` · ${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}` : ''}</span></div>`;
+  const it = r.item, work = (r.hours || 0) - (r.chgH || 0), sp = work > 0.001 ? Math.round((r.qty - (r.waitFill || 0)) / work) : 0; // ROUND 158 -- the waiting pieces are not in the hours; ROUND 164 -- nor the changeover
+  const chm = Math.round((r.chgH || 0) * 60);
+  return `<div class="prp-time">${oi('clock')}<span>${r.slot ? `<b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ` : ''}~${esc(ppHrs(r.hours))}${sp ? ` · ${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}` : ''}${chm > 0 ? ` · +${chm} ${esc(t('min'))} ${esc(t('changeover'))}` : ''}</span></div>`;
 }
 function renderProductionPlan(){
   const role = S.currentUser.role, lanes = ppLanesFor(role);
@@ -24668,10 +24722,11 @@ function renderProductionPlan(){
   </div>` : ''}
   ${boss && plan.oil.length ? `<div class="card prp-lane">
     <h3>${oi('purchase')} ${esc(t('Oil for this plan'))}</h3>
-    ${plan.oil.map(o=>`<div class="prp-row prp-oil${o.shortDay0 > 0 ? ' bad' : o.shortAll > 0 ? ' warn' : ''}">
-      <div class="prp-line"><span class="prp-name">${esc(o.cat)}</span><span class="prp-qty"><b>${esc(fmtCans(o.total, o.cat))}</b> ${esc(t('needed'))}</span></div>
-      <div class="prp-for"><span>${esc(t('In stock'))}: ${esc(fmtCans(Math.max(0, o.have), o.cat))}${o.shortAll > 0 ? ` · <b>${esc(t('Buy'))} ${esc(buyCansText(o.shortAll, o.cat))}</b>${o.shortDay0 > 0 ? ` (${esc(t('short even for'))} ${esc(ppDayName(0, plan))})` : ''}` : ` · ${esc(t('enough'))}`}</span></div>
-    </div>`).join('')}
+    ${plan.oil.map(o=>{ const more = o.newO + o.stock; return `<div class="prp-row prp-oil${o.shortDay0 > 0 ? ' bad' : o.shortAll > 0 ? ' warn' : ''}">
+      <div class="prp-line"><span class="prp-name">${esc(o.cat)}</span><span class="prp-qty"><b>${esc(fmtCansL(o.total, o.cat))}</b> ${esc(t('for orders'))}</span></div>
+      <div class="prp-for"><span>${esc(t('In stock'))}: ${esc(fmtCansL(Math.max(0, o.have), o.cat))}${o.shortAll > 0 ? ` · <b>${esc(t('Buy'))} ${esc(buyCansText(o.shortAll, o.cat))}</b>${o.shortDay0 > 0 ? ` (${esc(t('short even for'))} ${esc(ppDayName(0, plan))})` : ''}` : ` · ${esc(t('enough'))}`}</span></div>
+      ${more >= 10 ? `<div class="prp-oilx">${o.newO >= 10 ? `<span>${esc(t('New orders (not accepted)'))}: ${esc(fmtCansL(o.newO, o.cat))}</span>` : ''}${o.stock >= 10 ? `<span>${esc(t('Low-stock batches'))}: ${esc(fmtCansL(o.stock, o.cat))}</span>` : ''}<span>${o.shortFull > o.shortAll ? `${esc(t('To cover all of it'))}: ${esc(buyCansText(o.shortFull, o.cat))}` : esc(t('Stock covers all of it'))}</span></div>` : ''}
+    </div>`; }).join('')}
   </div>` : ''}
   ${boss && !oilShort.length && !plan.totals.some(x=>x.fill || x.pack) ? `<div class="card"><div class="empty">${esc(t('Nothing to fill or pack -- every order has its goods ready.'))}</div></div>` : ''}
 `;
@@ -24696,6 +24751,8 @@ function ppApprovalHtml(plan, d){
   else if(dk === tg){ cls = 'wait'; body = `<b>${esc(t('Waiting for approval'))}</b><small>${esc(t('Approve by'))} ${esc(ppHourLabel(PR.planApproveHour))}. ${esc(t('If it is not approved by then, this plan goes ahead as it is.'))}</small>`; }
   else if(p){ cls = 'ed'; body = `<b>${esc(t('Edited by the admin'))}</b>`; }
   else if(!admin) return '';
+  const mv = (plan.moved && plan.moved[d]) || []; // ROUND 164 -- kept rows that did not fit in the shift
+  if(mv.length) body += `<small class="prp-cut prp-moved">${oi('warn')} ${esc(t('Not enough time in the shift — moved to the next working day'))}: ${mv.map(c=>{ const it = findItem(c.key); return esc((it ? it.name + ' ' + it.size : c.key) + ' ' + c.q.toLocaleString('en-IN') + ' ' + t('pc')); }).join(', ')}</small>`;
   if(cuts.length) body += `<small class="prp-cut">${oi('warn')} ${esc(t('Cut for an urgent new order'))}: ${cuts.map(c=>{ const it = findItem(c.key); return esc((it ? it.name + ' ' + it.size : c.key) + ' ' + c.q.toLocaleString('en-IN') + ' ' + t('pc')); }).join(', ')}</small>`;
   return `<div class="card prp-appr ${cls}">${body ? `<div class="prp-apt">${body}</div>` : ''}${btns}</div>`;
 }

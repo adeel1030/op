@@ -25,7 +25,7 @@ const SCEN = `(()=>{
   const o = await openOms(FILE, { dpr: SHOT ? 2 : 1 }); const ev = o.ev;
   await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:10, planBreakMin:0 }))`); // R138: a 1-hour day = the old 150 / 200 pieces a day
   await ev(SCEN); await o.login('a1'); await o.page.waitForTimeout(400);
-  const P = await ev(`(()=>{ const p = buildProductionPlan(); const sh = l=>l.map(r=>[r.key, r.qty, r.prio, r.parties.join('|'), r.pending, r.low, r.afterFill, r.late]); return { capF:p.capF, capP:p.capP, d0f: sh(p.days[0].fill), d0p: sh(p.days[0].pack), d1f: sh(p.days[1].fill), d1p: sh(p.days[1].pack), lf: sh(p.days[2].fill), lp: sh(p.days[2].pack), oil: p.oil.map(x=>[x.cat, x.total, x.shortAll, x.shortDay0]), totals:p.totals }; })()`);
+  const P = await ev(`(()=>{ const p = buildProductionPlan(); const sh = l=>l.map(r=>[r.key, r.qty, r.prio, r.parties.join('|'), r.pending, r.low, r.afterFill, r.late]); return { capF:p.capF, capP:p.capP, d0f: sh(p.days[0].fill), d0p: sh(p.days[0].pack), d1f: sh(p.days[1].fill), d1p: sh(p.days[1].pack), lf: sh(p.days[2].fill), lp: sh(p.days[2].pack), oil: p.oil.map(x=>[x.cat, x.total, x.shortAll, x.shortDay0, x.stock, x.shortFull]), totals:p.totals }; })()`);
   ok('speed from the last 7 days: filling 150, packing 200 pc/hour', P.capF === 150 && P.capP === 200, P);
   // Castor 100ml short 216 (late 72, now 144); filled 72 goes to the late order first -> pack 72 now; fill 144 for "now"
   const c0p = P.d0p.find(r=>r[0]==='Castor Oil__100ml'), c0f = P.d0f.find(r=>r[0]==='Castor Oil__100ml');
@@ -38,7 +38,7 @@ const SCEN = `(()=>{
   ok('low stock refill last: Mustard 1L up to 24 (5 on shelf -> 19)', [...P.d0f,...P.d1f,...P.lf].filter(r=>r[0]==='Mustard Oil__1L' && r[5]).reduce((a,r)=>a+r[1],0) === 19, P.lf);
   ok('dispatched order ignored', !JSON.stringify(P).includes('Party GONE'));
   const mustard = P.oil.find(x=>x[0]==='Mustard Oil'), castor = P.oil.find(x=>x[0]==='Castor Oil');
-  ok('oil: Mustard (0 in tank) to buy; Castor 144 x 100 ml = 14.4 L needed vs 5 L -> short even on day 1', mustard && mustard[2] > 0 && castor && castor[1] === 14400 && castor[3] > 0, P.oil);
+  ok('oil: Mustard (0 in tank, low stock only) shown apart -- not in Buy for orders, but short for all of it (ROUND 164); Castor 144 x 100 ml = 14.4 L needed vs 5 L -> short even on day 1', mustard && mustard[2] === 0 && mustard[4] > 0 && mustard[5] > 0 && castor && castor[1] === 14400 && castor[3] > 0, P.oil);
   // screens
   await ev(`(()=>{ S.view='home'; render(); })()`); await o.page.waitForTimeout(300);
   ok('admin Home: Production plan card with fill / pack / oil short', await ev(`(()=>{ const c=document.querySelector('#root .prp-home'); return !!c && /Fill/.test(c.textContent) && /Pack/.test(c.textContent) && /short/.test(c.textContent); })()`));
