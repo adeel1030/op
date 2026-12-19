@@ -184,6 +184,7 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - After ROUND 167 (not offered yet): a min stock for filled stock too (now ready only); the weekly scorecard sent by itself every Monday; bottle / box / tin stock in the plan (owner: "bd m dekhenge").
 
 ## 7. Change log (newest first; add a line for every big change)
+- **19/12/2026 — order form round132:** the tracking page's Share sent the link twice on WhatsApp; fixed in the order repo (`shareTrackLink`). Staff app unchanged (preview194).
 - **19/12/2026 — preview194 (ROUND 169): Tally bills, fewer reads.** The auto send at Ready to dispatch now goes in the same write as the packing fields (one order change instead of two; about 1 read less per listening phone per order). If that joint write is refused, the packing is saved alone. Test `r168test.js` (25). Firebase rules / indexes unchanged.
 - **19/12/2026 — preview193 (ROUND 168): Tally bills.**
   - An accepted order has "🧾 Send for bill" (admin / order-stage permission): party + items go on the order for the office software. At Ready to dispatch it goes by itself (not again when unchanged; a changed order goes as a new rev).
