@@ -7,6 +7,10 @@ The live code is on the owner's PC: `Desktop\OMS\oms-verify\` (deployed by the o
 - Rules change (ROUND 168): `'billWant','billSent','billPay'` were added to two lists in `match /orders/{orderId}` of `firestore.rules`:
   the processed-lock exemption list and the `canEntry('entry_order_stage')` list. `orders-rule.test.rules` is a compact copy of that rule for the emulator.
 - Deploy: the owner runs `oms-verify\BILL-DEPLOY.bat` (npm install, `firebase deploy --only functions:verify:billPull`, `firebase deploy --only firestore:rules`).
+- ROUND 171 (preview196): `billed` takes an optional `total` (the bill's grand total in rupees, a number; stored as
+  `billDone.{gst|challan}.total`, rounded to paise; the order card shows it). `'bookWas'` was added to the processed-lock list
+  (a dispatched order that was edited after booking can be booked again, which deletes `bookWas`). Deploy: `oms-verify\BILL-TOTAL-DEPLOY.bat`
+  (backup `_purani-files\oms-verify-backup-2026-12-19-before-billTotal\`).
 - Backup of the files before ROUND 168: `Desktop\OMS\_purani-files\oms-verify-backup-2026-12-19-before-billPull\`.
 
 ## Tests (Firestore emulator, Java needed)
@@ -14,7 +18,7 @@ Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-func
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:
 
 ```bash
-../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node run.js"   # rules-test.js: 8 checks
-../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node fn.js"    # billpull-test.js: 20 checks
+../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node run.js"   # rules-test.js: 10 checks
+../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node fn.js"    # billpull-test.js: 25 checks
 ```
 (The test files were named `run.js` / `fn.js` / `test.rules` there.) Both passed on 19/12/2026.

@@ -51,6 +51,12 @@ function call(body, key){
   r = await call({ action:'billed', id:'o1', type:'challan', no:'45' }); ok(r.status === 200, 'billed challan');
   const d2 = (await db.doc('orders/o1').get()).data();
   ok(d2.billDone.gst.no === 'GST-123' && d2.billDone.challan.no === '45', 'billDone keeps both');
+  ok(d2.billDone.gst.total === undefined, 'billed without total: no total field (old office software still works)');
+  r = await call({ action:'billed', id:'o1', type:'challan', no:'46', total:'12345.678' }); ok(r.status === 200, 'billed challan with total');
+  const d3 = (await db.doc('orders/o1').get()).data();
+  ok(d3.billDone.challan.no === '46' && d3.billDone.challan.total === 12345.68 && d3.billDone.gst.no === 'GST-123', 'total stored (rounded to paise), GST kept');
+  r = await call({ action:'billed', id:'o1', type:'gst', no:'GST-9', total:'abc' }); ok(r.status === 400, 'bad total -> 400');
+  r = await call({ action:'billed', id:'o1', type:'gst', no:'GST-9', total:-5 }); ok(r.status === 400, 'negative total -> 400');
   r = await call({ action:'billed', id:'o1', type:'cash', no:'1' }); ok(r.status === 400, 'bad type -> 400');
   r = await call({ action:'billed', id:'zz', type:'gst', no:'1' }); ok(r.status === 404, 'unknown order -> 404');
   r = await call({ action:'bogus' }); ok(r.status === 400, 'unknown action -> 400');

@@ -12,6 +12,7 @@ const ok = (c, m)=>{ if(c){ pass++; console.log('ok  ', m); } else { fail++; con
     await db.doc('users/f1').set({ role:'filling', perms:{ entry_filling:true } });
     await db.doc('orders/o1').set({ status:'ready', items:[{key:'A',qty:1}] });
     await db.doc('orders/o2').set({ status:'processed', items:[{key:'A',qty:1}] });
+    await db.doc('orders/o3').set({ status:'processed', booked:false, items:[{key:'A',qty:2}], bookWas:{ at:1, by:'a1', p:'X', items:[{k:'A',q:1,n:'A'}] } });
   });
   const pay = { party:{ name:'X' }, items:[{ sku:'A', qty:1 }], note:'' };
   const bill = { billWant:true, billSent:{ at:1, by:'p1', byName:'P', rev:1, sig:'s' }, billPay:pay };
@@ -26,6 +27,9 @@ const ok = (c, m)=>{ if(c){ pass++; console.log('ok  ', m); } else { fail++; con
   ok(await assertFails(f1.doc('orders/o1').set({ billWant:true, billSent:{ rev:9 } }, { merge:true })).then(()=>1,()=>0), 'filling (no stage perm): cannot send for bill');
   ok(await assertSucceeds(a1.doc('orders/o2').set({ billWant:true, billSent:{ rev:2 } }, { merge:true })).then(()=>1,()=>0), 'admin: send again on a dispatched order');
   ok(await assertFails(a1.doc('orders/o2').set({ items:[] }, { merge:true })).then(()=>1,()=>0), 'admin: dispatched lock still holds');
+  // ROUND 171 -- booking a dispatched order again deletes bookWas (full set without it)
+  ok(await assertSucceeds(a1.doc('orders/o3').set({ status:'processed', booked:true, items:[{key:'A',qty:2}] })).then(()=>1,()=>0), 'admin: book a dispatched order again, bookWas removed');
+  ok(await assertFails(p1.doc('orders/o2').set({ bookWas:{ at:1 } }, { merge:true })).then(()=>1,()=>0), 'packing: cannot write bookWas');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

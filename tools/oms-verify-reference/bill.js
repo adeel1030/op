@@ -7,12 +7,12 @@
 //   billPay:  { party:{...}, items:[...], note }   (snapshot made by the OMS when it was sent)
 // This function writes (admin SDK):
 //   billWant: false, billTook: { at, rev }          after "ack"
-//   billDone.challan / billDone.gst: { no, at, rev }  after "billed"
+//   billDone.challan / billDone.gst: { no, at, rev, total? }  after "billed"
 //
 // Same sync key as verifySync ("Authorization: Bearer <key>"). POST JSON only.
 //   { action:'list' }                         -> { ok, orders:[ORDER], more }
 //   { action:'ack', ids:[...], revs:{id:rev} } -> { ok, n, skipped:[ids] }
-//   { action:'billed', id, type:'challan'|'gst', no } -> { ok }
+//   { action:'billed', id, type:'challan'|'gst', no, total } -> { ok }   (total = bill grand total in rupees, optional)
 'use strict';
 const { onRequest } = require('firebase-functions/v2/https');
 const { FieldPath } = require('firebase-admin/firestore');
@@ -105,8 +105,14 @@ module.exports = function makeBillFunctions(db, core){
     if(!no) return { status: 400, json: { error: '"no" (the bill number) is missing' } };
     const ref = db.collection('orders').doc(id), s = await ref.get();
     if(!s.exists) return { status: 404, json: { error: 'order not found' } };
+    // ROUND 171 -- optional "total": the bill's grand total in rupees; the OMS order card shows it
+    const hasTotal = body.total != null && body.total !== '';
+    const total = hasTotal ? Number(body.total) : null;
+    if(hasTotal && !(isFinite(total) && total >= 0 && total < 1e9)) return { status: 400, json: { error: '"total" must be the bill amount in rupees (a number)' } };
     const o = s.data() || {}, rev = Math.round(num(o.billSent && o.billSent.rev)) || 1;
-    await ref.update(new FieldPath('billDone', type), { no, at: Date.now(), rev });
+    const rec = { no, at: Date.now(), rev };
+    if(hasTotal) rec.total = Math.round(total * 100) / 100;
+    await ref.update(new FieldPath('billDone', type), rec);
     return { status: 200, json: { ok: true } };
   }
 

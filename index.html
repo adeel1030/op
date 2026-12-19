@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview195">
+<meta name="app-build" content="2026-12-19-firestore-preview197">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5074,6 +5074,17 @@ html.no-fgap .ws-tiles > * + *{ margin-left:0; } html.no-fgap .ws-days > * + *{ 
   .ot-bill{ display:flex; align-items:center; gap:6px; font-size:.8125rem; color:#6B4FA0; margin:4px 0 2px; } .ot-bill .oi{ width:1.15em; height:1.15em; flex:0 0 auto; }
   .ot-bill i{ font-style:normal; color:var(--ink-soft); } .ot-bill-billed{ color:#2E7D4F; } .ot-bill-chg{ color:var(--danger); font-weight:600; }
   html.no-fgap .ot-bill > * + *{ margin-left:6px; }
+  /* ROUND 171 -- booked order changed: highlight in Daily Work; approx / bill value */
+  .dwr-line.dwr-hl{ background:#FFF3C4; border-radius:6px; padding:1px 6px; margin:2px -6px; }
+  .dwr-line.dwr-add{ background:#DDF5E4; } .dwr-line.dwr-del{ background:#FDE2E2; color:#9B1C1C; }
+  .dwr-line s{ opacity:.75; } .dwr-tag{ font-style:normal; font-size:.72em; font-weight:800; text-transform:uppercase; letter-spacing:.3px; padding:0 5px; border-radius:5px; background:rgba(0,0,0,.08); }
+  .dwr-chgtag{ color:#8A5A00; font-weight:700; }
+  .ot-rebook{ color:#8A5A00; font-weight:700; font-size:0.8125rem; background:#FFF3C4; border-radius:8px; padding:5px 9px; margin:6px 0 8px; }
+  html.dark .dwr-line.dwr-hl, [data-theme="dark"] .dwr-line.dwr-hl{ background:rgba(255,200,60,.18); }
+  html.dark .dwr-line.dwr-add, [data-theme="dark"] .dwr-line.dwr-add{ background:rgba(60,200,120,.18); }
+  html.dark .dwr-line.dwr-del, [data-theme="dark"] .dwr-line.dwr-del{ background:rgba(240,80,80,.18); color:#ffb4b4; }
+  html.dark .dwr-chgtag, html.dark .ot-rebook, [data-theme="dark"] .dwr-chgtag, [data-theme="dark"] .ot-rebook{ color:#FFC857; }
+  .ot-approx b{ font-weight:800; } .ot-billv{ white-space:normal; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5167,7 +5178,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview195"; // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-19-firestore-preview197"; // ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5382,6 +5393,14 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview197', date:'2026-12-19', items:[
+    { ico:'factory', t:"Each item is planned on one line a day: the whole quantity together, never twice on the same day." },
+    { ico:'calendar', t:"An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day." },
+  ] },
+  { build:'preview196', date:'2026-12-19', items:[
+    { ico:'edit', t:"A booked order that is edited shows its new, changed and removed items highlighted in Daily Work until it is booked again." },
+    { ico:'doc', t:"The order card shows an approximate value until the bill is made, then the bill's real total." },
+  ] },
   { build:'preview195', date:'2026-12-19', items:[
     { ico:'check', t:"Book an order with one click: no item-by-item billing list any more." },
     { ico:'factory', t:"The factory TV picks up a new version within about 2 minutes." },
@@ -6613,6 +6632,17 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+"Each item is planned on one line a day: the whole quantity together, never twice on the same day.": "हर आइटम एक दिन में एक ही लाइन पर प्लान होता है: पूरी मात्रा एक साथ, एक दिन में दो बार नहीं।",
+"An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day.": "अर्जेंट ऑर्डर उसी लाइन पर जाता है (स्टॉक बैच का समय ले सकता है); जो नहीं समाता वह अगले दिन जाता है।",
+"A booked order that is edited shows its new, changed and removed items highlighted in Daily Work until it is booked again.": "बुक हुआ ऑर्डर बदला जाए तो Daily Work में नए, बदले और हटाए आइटम दोबारा बुक होने तक हाइलाइट दिखेंगे।",
+"The order card shows an approximate value until the bill is made, then the bill's real total.": "ऑर्डर कार्ड पर बिल बनने तक अनुमानित कीमत, बिल बनने के बाद बिल का असली टोटल दिखेगा।",
+"Approx.": "लगभग",
+"GST bill": "GST बिल",
+"Removed": "हटाया",
+"Changed": "बदला",
+"Changed after booking": "बुकिंग के बाद बदला",
+"Party was": "पहले पार्टी",
+"book it again in Daily Work": "Daily Work में दोबारा बुक करें",
 "Book an order with one click: no item-by-item billing list any more.": "ऑर्डर अब एक क्लिक में बुक होगा: हर आइटम की बिलिंग लिस्ट नहीं।",
 "The factory TV picks up a new version within about 2 minutes.": "फैक्ट्री TV नया वर्ज़न लगभग 2 मिनट में ले लेगा।",
     "Ready to dispatch saves the bill request in the same step: fewer reads, same result.": "Ready to dispatch पर बिल की माँग उसी बार में सेव होती है: कम reads, नतीजा वही।",
@@ -8720,6 +8750,17 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+"Each item is planned on one line a day: the whole quantity together, never twice on the same day.": "ہر آئٹم ایک دن میں ایک ہی لائن پر پلان ہوتا ہے: پوری مقدار ایک ساتھ، ایک دن میں دو بار نہیں۔",
+"An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day.": "ارجنٹ آرڈر اسی لائن پر جاتا ہے (اسٹاک بیچ کا وقت لے سکتا ہے)؛ جو نہیں سماتا وہ اگلے دن جاتا ہے۔",
+"A booked order that is edited shows its new, changed and removed items highlighted in Daily Work until it is booked again.": "بُک ہوا آرڈر بدلا جائے تو Daily Work میں نئے، بدلے اور ہٹائے آئٹم دوبارہ بُک ہونے تک ہائی لائٹ دکھیں گے۔",
+"The order card shows an approximate value until the bill is made, then the bill's real total.": "آرڈر کارڈ پر بل بننے تک اندازاً قیمت، بل بننے کے بعد بل کا اصل ٹوٹل دکھے گا۔",
+"Approx.": "تقریباً",
+"GST bill": "GST بل",
+"Removed": "ہٹایا",
+"Changed": "بدلا",
+"Changed after booking": "بُکنگ کے بعد بدلا",
+"Party was": "پہلے پارٹی",
+"book it again in Daily Work": "Daily Work میں دوبارہ بُک کریں",
 "Book an order with one click: no item-by-item billing list any more.": "آرڈر اب ایک کلک میں بُک ہوگا: ہر آئٹم کی بلنگ لسٹ نہیں۔",
 "The factory TV picks up a new version within about 2 minutes.": "فیکٹری TV نیا ورژن تقریباً 2 منٹ میں لے لے گا۔",
     "Ready to dispatch saves the bill request in the same step: fewer reads, same result.": "Ready to dispatch پر بل کی مانگ اسی بار میں سیو ہوتی ہے: کم reads، نتیجہ وہی۔",
@@ -20714,7 +20755,7 @@ function renderDailyWork(){
     <p class="desc" style="margin-top:-6px;">${esc(t('Delete an order from Home/Orders\' Accept · Reject · Delete flow, not from here.'))}</p>
     ${newOrderEntries.length===0?`<div class="empty">${esc(t('No orders created this day.'))}</div>`:`
     <div class="dwr-list">${newOrderEntries.map(o=>dwRow({ title: esc(orderDisplayLabel(o)),
-      sub: o.items.filter(i=>!i.cancelled).map(i=>`<div class="dwr-line">${esc(i.name)} ${esc(i.size)} <span class="dwr-x">×${i.qty}</span></div>`).join(''),
+      sub: bookDiffLinesHtml(o) /* ROUND 171 -- changed since it was booked: highlighted */, tags: bookDiffTagHtml(o),
       fig: `<span class="dwr-val">${orderValueHtml(o)}</span>`, by: o.createdBy, at: o.createdAt, booked: o.booked, actions: actionCell(o,'orders',false) })).join('')}</div>`}
   </div>`;
 
@@ -20883,6 +20924,37 @@ function deleteDailyEntry(source, id){
   }
   // orders are intentionally NOT deletable from here -- see actionCell's canDelete=false above
 }
+// ROUND 171 -- "booked order edit ho to dobara book krte waqt jo item add / change kiya vo highlight ho"
+function bookSnapOf(o, party){
+  return { at: Date.now(), by: (S.currentUser && S.currentUser.username) || '', p: String(party != null ? party : (o.customerName || '')),
+    items: ((o && o.items) || []).filter(i=>i && !i.cancelled).map(i=>({ k: i.key, q: Number(i.qty) || 0, n: ((i.name || '') + ' ' + (i.size || '')).trim() })) };
+}
+function bookDiff(o){
+  if(!o || o.booked || !o.bookWas || !Array.isArray(o.bookWas.items)) return null;
+  const was = {}, now = {}, names = {};
+  o.bookWas.items.forEach(x=>{ if(x && x.k){ was[x.k] = (was[x.k] || 0) + (Number(x.q) || 0); names[x.k] = x.n || x.k; } });
+  (o.items || []).filter(i=>i && !i.cancelled).forEach(i=>{ now[i.key] = (now[i.key] || 0) + (Number(i.qty) || 0); });
+  const add = {}, chg = {}, del = [];
+  Object.keys(now).forEach(k=>{ if(!(k in was)) add[k] = 1; else if(was[k] !== now[k]) chg[k] = was[k]; });
+  Object.keys(was).forEach(k=>{ if(!(k in now)) del.push({ k, n: names[k], q: was[k] }); });
+  const party = (o.bookWas.p && o.bookWas.p !== (o.customerName || '')) ? o.bookWas.p : null;
+  return { add, chg, del, party, n: Object.keys(add).length + Object.keys(chg).length + del.length + (party ? 1 : 0) };
+}
+function bookDiffLinesHtml(o){
+  const bd = bookDiff(o);
+  const lines = (o.items || []).filter(i=>!i.cancelled).map(i=>{
+    const cls = bd && bd.add[i.key] ? ' dwr-hl dwr-add' : bd && (i.key in bd.chg) ? ' dwr-hl dwr-chg' : '';
+    const q = bd && (i.key in bd.chg) ? `<s>×${bd.chg[i.key]}</s> → ×${i.qty}` : `×${i.qty}`;
+    return `<div class="dwr-line${cls}">${esc(i.name)} ${esc(i.size)} <span class="dwr-x">${q}</span>${bd && bd.add[i.key] ? ` <em class="dwr-tag">${esc(t('New'))}</em>` : bd && (i.key in bd.chg) ? ` <em class="dwr-tag">${esc(t('Changed'))}</em>` : ''}</div>`;
+  });
+  if(bd) bd.del.forEach(x=>lines.push(`<div class="dwr-line dwr-hl dwr-del"><s>${esc(x.n)} ×${x.q}</s> <em class="dwr-tag">${esc(t('Removed'))}</em></div>`));
+  if(bd && bd.party) lines.unshift(`<div class="dwr-line dwr-hl dwr-chg">${esc(t('Party was'))}: <s>${esc(bd.party)}</s></div>`);
+  return lines.join('');
+}
+function bookDiffTagHtml(o){
+  const bd = bookDiff(o);
+  return bd ? `<span class="dwr-chgtag">✏️ ${esc(t('Changed after booking'))}${bd.n ? ' (' + bd.n + ')' : ''}</span>` : '';
+}
 function toggleEntryBooked(source, id){
   // Booking/unbooking marks an entry as reflected in the external
   // accounting software -- that's an admin-only accounting action, not
@@ -20900,6 +20972,7 @@ function toggleEntryBooked(source, id){
   // billing checklist no longer stands in the way (the office software makes
   // the challan / bill from OMS now). One click books any order.
   e.booked = !e.booked;
+  if(source === 'orders' && e.booked && e.bookWas) delete e.bookWas; // ROUND 171 -- booked again: nothing left to highlight
   savePartitionForItem(source, e);
   render();
   showToast(e.booked ? 'Booked ✅' : 'Unbooked');
@@ -21138,7 +21211,7 @@ function bindDailyWork(){
     // ROUND 170 -- no longer: every order of the day books in one click.
     const heldBack = 0;
     S.orders.filter(o=>localDateKey(o.createdAt)===date && !o.booked).forEach(o=>{
-      o.booked = true; savePartitionForItem('orders', o);
+      o.booked = true; if(o.bookWas) delete o.bookWas; savePartitionForItem('orders', o); // ROUND 171
     });
     render();
     showToast(heldBack
@@ -24837,19 +24910,54 @@ function buildProductionPlan(forDay, opts){
   const bDayFor = (L, a, b)=>{ for(let d = a; d <= Math.min(b, H - 1); d++) if(dayMach[d] && L.b.some(x=>x.m.id === dayMach[d])) return d; return -1; };
   // ROUND 139 / 156 -- a B item goes on its machine's days (and waits for the next one if it comes in time); otherwise crew A:
   // its fastest machine first, then by hand
+  // ROUND 172 -- "same day ki planning me 1 hi item 2 bar q": an item sits on ONE line on a day. The first time an item is put on a
+  // day, the line is chosen to take the whole of it (every open order of it, keyLeft), the machine of the day first, then crew A's
+  // fastest machine, then by hand; later orders of the same item that day go on the same line (home). What does not fit that line
+  // goes to a later day (an urgent order may first take the hours of a batch row on that line) -- never onto a second line that day.
+  const home = {}, keyLeft = {}, dueLeft = {};
+  units.forEach(u=>{ if(!u.hidden && !u.low && u.fill > 0){ keyLeft[u.key] = (keyLeft[u.key] || 0) + u.fill; const m = dueLeft[u.key] = dueLeft[u.key] || {}, l = dlOf(u); m[l] = (m[l] || 0) + u.fill; } });
+  const mustBy = (key, d)=>{ const m = dueLeft[key] || {}; let s = 0; Object.keys(m).forEach(l=>{ if(+l <= d) s += m[l]; }); return s; }; // order pieces of this item that must be filled by day d
+  const usedFor = (key, dl, c)=>{ if(!(c > 0)) return; keyLeft[key] = Math.max(0, (keyLeft[key] || 0) - c); const m = dueLeft[key]; if(m && m[dl] != null) m[dl] = Math.max(0, m[dl] - c); };
+  const lineOpts = (L, d)=>{
+    const o = [], bm = L.isB && dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
+    if(bm) o.push({ pool:bLeft, rate:bm.r, trk:'_b', via:'m:' + bm.m.id });
+    L.a.forEach(x=>{ if(!opOff(x.m.id, d)) o.push({ pool:aPool(x.m.id), rate:x.r, trk:aTrk(x.m.id), via:'m:' + x.m.id }); });
+    o.push({ pool:left.fill, rate:L.man, trk:'_team', via:'manual' });
+    return o;
+  };
+  const fitOn = (o, d, key)=>{ const av = (o.pool[d] || 0) - chgFor(o.trk, d, key); return av > 1e-9 ? (o.rate > 0 ? Math.floor(av * o.rate + 1e-9) : 1e12) : 0; };
+  const cutRoom = (o, d, key)=>buckets.filter(b=>b.d === d && b.b && b.rem > 0 && b.pool === o.pool && b.key !== key && b.rate > 0).reduce((s, b)=>s + b.rem / b.rate, 0) * (o.rate > 0 ? o.rate : 0);
+  const homeSet = (d, key, via)=>{ if(!home[d + '|' + key]) home[d + '|' + key] = via; };
+  const capLater = (L, key, a, b)=>{ let t = 0; for(let e = a; e <= Math.min(b, H - 1); e++){ if(offOn(e, key)) continue; const hv = home[e + '|' + key]; let m = 0; lineOpts(L, e).forEach(x=>{ if(!hv || x.via === hv) m = Math.max(m, fitOn(x, e, key)); }); t += m; } return t; }; // what the item's lines can still take on days a..b
+  const lineFor = (L, d, key, qty, dl, ord)=>{ // the one line this item uses on day d (null = not today)
+    const opts = lineOpts(L, d), hv = home[d + '|' + key];
+    if(hv){ const h = opts.find(x=>x.via === hv); if(h) return h; }
+    const fits = x=>fitOn(x, d, key), want = Math.max(qty, ord ? (keyLeft[key] || 0) : 0);
+    // a line with its own people (the machine of the day; with separate crews, any machine) is free hands for the team. It goes
+    // first when it takes all of today's due work of the item; with time to spare it takes what it can when the rest still fits
+    // by the deadline, and a machine item waits for its machine's next day when that comes in time
+    const need = Math.max(d >= dl ? qty : 0, ord ? mustBy(key, d) : 0);
+    const own = opts.filter(x=>x.trk === '_b' || (!crewOne && x.via !== 'manual'));
+    if(d < dl){
+      const later = capLater(L, key, d + 1, dl);
+      const o = own.find(x=>{ const f = fits(x); return f > 0 && f >= need && qty - f <= later; }); if(o) return o;
+      if(L.isB && need === 0 && bDayFor(L, d + 1, dl) >= 0 && qty <= later) return null;
+    } else { const o = own.find(x=>need > 0 && fits(x) >= need); if(o) return o; }
+    const whole = opts.find(x=>fits(x) >= want) || opts.find(x=>fits(x) >= Math.max(qty, need));
+    if(whole) return whole;
+    const last = ord && d >= dl && buckets.length; // its last day: a batch row on the line can make room
+    let best = null, bv = 0;
+    opts.forEach(x=>{ const v = fits(x) + (last ? cutRoom(x, d, key) : 0); if(v > bv){ bv = v; best = x; } });
+    return best;
+  };
   const takeFill = (qty, from, key, dl, ord)=>{
     const L = lineOf(key), parts = []; dl = dl == null ? H : dl;
     for(let d = from; qty > 0 && d < H; d++){
       if(offOn(d, key) || (!ord && okDay(d))) continue; // ROUND 157 -- the admin took it off that day; an approved day takes no new low-stock work
-      if(L.isB){
-        const bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
-        if(bm){ const [c, ch] = putOn(bLeft, d, bm.r, qty, '_b', key); if(c > 0){ parts.push([d, c, 'm:' + bm.m.id, ch]); qty -= c; } }
-        if(qty <= 0) break;
-        if(d < dl && bDayFor(L, d + 1, dl) >= 0) continue;
-      }
-      L.a.forEach(x=>{ if(qty <= 0 || opOff(x.m.id, d)) return; const [c, ch] = putOn(aPool(x.m.id), d, x.r, qty, aTrk(x.m.id), key); if(c > 0){ parts.push([d, c, 'm:' + x.m.id, ch]); qty -= c; } });
-      if(qty > 0){ const [c, ch] = putOn(left.fill, d, L.man, qty, '_team', key); if(c > 0){ parts.push([d, c, 'manual', ch]); qty -= c; } }
-      if(qty > 0 && ord && d === dl && buckets.length) qty = preempt(d, key, L, qty, parts); // ROUND 157 -- only on its last possible day
+      const o = lineFor(L, d, key, qty, dl, ord); if(!o) continue;
+      const [c, ch] = putOn(o.pool, d, o.rate, qty, o.trk, key);
+      if(c > 0){ parts.push([d, c, o.via, ch]); qty -= c; homeSet(d, key, o.via); if(ord) usedFor(key, dl, c); }
+      if(qty > 0 && ord && d === dl && buckets.length){ const q0 = qty; qty = preempt(d, key, o, qty, parts); if(qty < q0){ homeSet(d, key, o.via); usedFor(key, dl, q0 - qty); } } // ROUND 157 -- only on its last possible day
     }
     if(qty > 0) parts.push([H, qty, 'manual', 0]);
     return parts;
@@ -24858,9 +24966,10 @@ function buildProductionPlan(forDay, opts){
   const placeBulk = (u, from)=>{
     const L = lineOf(u.key), half = Math.max(u.need, Math.ceil(u.fill / 2)), bAny = bDayFor(L, from, H - 1) >= 0;
     const capOn = d=>{
-      const opts = [], bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
+      let opts = [], bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
       if(L.isB && bm) opts.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
       if(!L.isB || !bAny){ L.a.forEach(x=>{ if(!opOff(x.m.id, d)) opts.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]); }); if(L.man > 0) opts.push([left.fill, L.man, '_team', 'manual']); }
+      const hv = home[d + '|' + u.key]; if(hv) opts = opts.filter(o=>o[3] === hv); // ROUND 172 -- one line a day
       let best = null;
       opts.forEach(o=>{ const ch = chgFor(o[2], d, u.key); const c = Math.floor(Math.max(0, o[0][d] - ch) * o[1] + 1e-9); if(!best || c > best.c) best = { o, c }; });
       return best;
@@ -24869,10 +24978,10 @@ function buildProductionPlan(forDay, opts){
     for(let d = from; d < H; d++){
       if(offOn(d, u.key) || okDay(d)) continue; // ROUND 157
       const b = capOn(d); if(!b || b.c <= 0) continue;
-      if(b.c >= u.fill){ const [c, ch] = putOn(b.o[0], d, b.o[1], u.fill, b.o[2], u.key); return [[d, c, b.o[3], ch]]; }
+      if(b.c >= u.fill){ const [c, ch] = putOn(b.o[0], d, b.o[1], u.fill, b.o[2], u.key); homeSet(d, u.key, b.o[3]); return [[d, c, b.o[3], ch]]; }
       if(!alt && b.c >= half) alt = { d, b };
     }
-    if(alt){ const [c, ch] = putOn(alt.b.o[0], alt.d, alt.b.o[1], alt.b.c, alt.b.o[2], u.key); u.fill = c; u.packAfter = Math.min(u.packAfter, c); return [[alt.d, c, alt.b.o[3], ch]]; }
+    if(alt){ const [c, ch] = putOn(alt.b.o[0], alt.d, alt.b.o[1], alt.b.c, alt.b.o[2], u.key); homeSet(alt.d, u.key, alt.b.o[3]); u.fill = c; u.packAfter = Math.min(u.packAfter, c); return [[alt.d, c, alt.b.o[3], ch]]; }
     u.fill = u.need; u.bulk = false; u.batch = 0; u.packAfter = Math.min(u.packAfter, u.need);
     return u.need > 0 ? takeFill(u.need, from, u.key, H) : [];
   };
@@ -24907,6 +25016,7 @@ function buildProductionPlan(forDay, opts){
       chgMark(trk, d, key);
       pool[d] = (pool[d] || 0) - (rate > 0 ? fit / rate : 0) - ch;
       buckets.push({ d, key, rem:fit, via, pool, rate, ch, b: !!r.b, cut:0 });
+      homeSet(d, key, via); // ROUND 172 -- a kept row is the item's line that day
     });
   });
   const usePins = (key, qty)=>{
@@ -24915,14 +25025,11 @@ function buildProductionPlan(forDay, opts){
     return [parts, qty];
   };
   // an urgent order that does not fit an approved day takes the hours of its batch / low-stock rows (on the same line)
-  const preempt = (d, key, L, qty, parts)=>{
-    const cands = [], bm = L.isB && dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]);
-    if(bm) cands.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
-    L.a.forEach(x=>{ if(!opOff(x.m.id, d)) cands.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]); });
-    if(L.man > 0) cands.push([left.fill, L.man, '_team', 'manual']);
+  const preempt = (d, key, line, qty, parts)=>{
+    const cands = [[line.pool, line.rate, line.trk, line.via]]; // ROUND 172 -- only on the item's own line that day
     cands.forEach(([pool, rate, trk, via])=>{
       if(qty <= 0) return;
-      buckets.filter(b=>b.d === d && b.b && b.rem > 0 && b.pool === pool && b.key !== key && b.rate > 0).forEach(b=>{
+      if(rate > 0) buckets.filter(b=>b.d === d && b.b && b.rem > 0 && b.pool === pool && b.key !== key && b.rate > 0).forEach(b=>{
         const needH = qty / rate + chgFor(trk, d, key) - pool[d];
         if(needH <= 1e-9) return;
         const fq = Math.min(b.rem, Math.ceil(needH * b.rate - 1e-9)); if(!(fq > 0)) return;
@@ -24943,6 +25050,7 @@ function buildProductionPlan(forDay, opts){
       if(u.low){ const ps = buckets.filter(b=>b.key === u.key && b.rem > 0).reduce((s, b)=>s + b.rem, 0); if(ps > 0){ u.fill = Math.max(u.need != null ? u.need : 0, ps); u.bulk = false; u.batch = 0; if(u.packAfter != null) u.packAfter = Math.min(u.packAfter, u.fill); } }
       const [pp, rest] = buckets.length ? usePins(u.key, u.fill) : [[], u.fill];
       pp.forEach(pt=>parts.push(pt));
+      if(ord && !u.hidden) usedFor(u.key, dl, u.fill - rest); // ROUND 172 -- kept rows are not open work any more
       if(rest > 0){
         if(u.bulk){
           const oilOk = !(cat && ml > 0 && cat in oilLeft) || oilLeft[cat] >= u.fill * ml; // a batch waits a day for oil rather than run short
@@ -24967,11 +25075,11 @@ function buildProductionPlan(forDay, opts){
   buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
   const cuts = [0, 1].map(d=>buckets.filter(b=>b.d === d && b.cut > 0).map(b=>({ key:b.key, q:b.cut })));
   // one row per item per day
-  const group = (list, lane, d0)=>{
+  const group = (list, lane, d0, byKey)=>{
     const m = new Map();
     list.forEach(x=>{
       if(x.u.hidden) return;
-      const k = x.u.key, via = (lane === 'fill' && x.via && x.via !== 'manual') ? x.via : '', gk = k + (via ? '|' + via : ''); let r = m.get(gk);
+      const k = x.u.key, via = (lane === 'fill' && x.via && x.via !== 'manual') ? x.via : '', gk = byKey ? k : k + (via ? '|' + via : ''); let r = m.get(gk); // ROUND 172 -- the Later list (several days): one row per item
       if(!r){ r = { key:k, item:findItem(k), qty:0, prio:9, parties:[], pending:false, low:false, late:false, afterFill:0, dispatchOn:null, via }; m.set(gk, r); }
       r.qty += x.qty; r.prio = Math.min(r.prio, x.u.prio);
       const mm = via ? MC.list.find(z=>'m:' + z.id === via) : null; // ROUND 139 -- a machine line takes the machine's time
@@ -25002,7 +25110,7 @@ function buildProductionPlan(forDay, opts){
     return [...m.values()].filter(r=>r.item).sort((a,b)=>(a.prio - b.prio) || String(a.item.name + a.item.size).localeCompare(String(b.item.name + b.item.size)));
   };
   const later = lane=>[].concat(...lanes[lane].slice(2));
-  const days = [{ fill: group(lanes.fill[0], 'fill', true), pack: group(lanes.pack[0], 'pack', true) }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill'), pack: group(later('pack'), 'pack') }];
+  const days = [{ fill: group(lanes.fill[0], 'fill', true), pack: group(lanes.pack[0], 'pack', true) }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill', false, true), pack: group(later('pack'), 'pack', false, true) }];
   // ROUND 165 -- "ek tel ke items saath": a line's day runs urgent work first (late / today / tomorrow), then one oil after the other,
   // so the line is cleaned as few times as it can be; each row then carries its own changeover (size / oil)
   const trkOf = r=>r.via ? ((MC.list.find(z=>'m:' + z.id === r.via) || {}).shared ? '_m' : (crewOne ? '_team' : r.via)) : '_team';
@@ -27111,10 +27219,24 @@ function orderMrpValue(o){
 // discount shown beside it always was.
 function orderDiscountPct(o){ const c = liveCustomerFor(o); return c ? (Number(c.discountPercent) || 0) : 0; }
 function orderFinalValue(o){ const d = orderDiscountPct(o); return Math.round(orderMrpValue(o) * (1 - d / 100)); }
+// ROUND 171 -- the bill's real total, sent by the office software with "billed" (billDone.challan / .gst .total)
+function orderBillTotals(o){
+  const d = (o && o.billDone) || {}, out = [];
+  ['challan', 'gst'].forEach(k=>{ const b = d[k]; const v = b ? Number(b.total) : NaN; if(b && isFinite(v) && v > 0) out.push({ k, no: b.no, v }); });
+  return out;
+}
 function orderValueHtml(o, plain){
   const mrp = orderMrpValue(o), d = orderDiscountPct(o);
-  const money = n=>'₹' + Number(n).toLocaleString('en-IN');
+  const money = n=>'₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits:2 });
   if(plain) return d > 0 ? `${money(mrp)} (${d}% ${t('off')}) → ${money(orderFinalValue(o))}` : money(mrp);
+  // ROUND 171 -- "MRP Value or Net Value ki zrurt nahi. Challan na bne to Approximate Value; challan bne to bill ki actual total value"
+  const bt = orderBillTotals(o);
+  if(bt.length) return `<span class="ot-mrp ot-billv">${bt.map(b=>`${esc(t(b.k === 'gst' ? 'GST bill' : 'Challan'))} <b class="ot-final">${money(b.v)}</b>`).join(' · ')}</span>`;
+  return `<span class="ot-mrp ot-approx">${esc(t('Approx.'))} <b>≈ ${money(orderFinalValue(o))}</b></span>`;
+}
+function orderValueHtmlOld(o){ // was the tile's value line until ROUND 171 (kept for reference / tests)
+  const mrp = orderMrpValue(o), d = orderDiscountPct(o);
+  const money = n=>'₹' + Number(n).toLocaleString('en-IN');
   return `<span class="ot-mrp">${esc(t('MRP'))} <b>${money(mrp)}</b>${d > 0 ? ` <i>(${d}% ${esc(t('off'))})</i> → <b class="ot-final">${money(orderFinalValue(o))}</b>` : ''}</span>`;
 }
 // PERF BUGFIX (2026-09-02, crash/stress sweep): renderOrderTile used to call
@@ -28358,6 +28480,7 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
     ${orderDispatchLineHtml(o)}
     ${orderEtaHtml(o) /* ROUND 130 */}
     ${orderBillHtml(o) /* ROUND 168 */}
+    ${isAdmin && bookDiff(o) ? `<div class="ot-rebook">✏️ ${esc(t('Changed after booking'))} — ${esc(t('book it again in Daily Work'))}</div>` : '' /* ROUND 171 */}
     <div class="ot-meta ot-line ot-valrow">
       ${isAdmin ? (()=>orderValueHtml(o))() : '<span></span>'}
       <button type="button" class="ot-detail-btn" data-ot-detail="${o.id}" aria-expanded="false">ⓘ ${esc(t('Details'))}</button>
@@ -29529,6 +29652,7 @@ function openOrderModal(existingOrder){
         }
         // Still pending (not yet accepted) — nothing was ever deducted, so
         // editing quantities is just an item-list change, no stock math needed.
+        const _bookedParty = existingOrder.customerName; // ROUND 171 -- for bookWas.p
         existingOrder.customerId = custId; existingOrder.customerName = custName; existingOrder.customerCity = custCity;
         existingOrder.customerPhone = custPhone; existingOrder.customerAddress = custAddress; existingOrder.customerGstin = custGstin;
         // FEATURE (Round 17): apply an admin-edited order date, if changed.
@@ -29546,6 +29670,8 @@ function openOrderModal(existingOrder){
             existingOrder.createdAt = new Date(ny, nm-1, nd, orig.getHours(), orig.getMinutes(), orig.getSeconds(), orig.getMilliseconds()).getTime();
           }
         }
+        // ROUND 171 -- remember what was booked (before this edit), so Daily Work can highlight what changed
+        if(existingOrder.booked) existingOrder.bookWas = bookSnapOf(existingOrder, _bookedParty);
         existingOrder.items = orderDraft.slice();
         if(existingOrder.booked){ existingOrder.booked = false; _orderUnbookedByEdit = true; } // ROUND 92 -- see openOrderModal
         savePartitionForItem('orders', existingOrder);

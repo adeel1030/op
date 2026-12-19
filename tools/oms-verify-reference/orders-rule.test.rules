@@ -16,7 +16,9 @@ service cloud.firestore {
              'booked','updatedByUsername','acceptClaimedBy',
              'packChecked','bookChecked',
              // ROUND 168: Tally bills -- "Send for bill" works on a dispatched order too
-             'billWant','billSent','billPay'
+             'billWant','billSent','billPay',
+             // ROUND 171: booking a dispatched order again clears bookWas
+             'bookWas'
            ])
       ) && (
         isManagerOrAdmin() || (
