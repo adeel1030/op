@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview190">
+<meta name="app-build" content="2026-12-19-firestore-preview191">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5029,6 +5029,17 @@
   .prp-apt .prp-moved{ color:var(--danger); }
   /* ROUND 165 -- work factor note */
   .prp-eff b{ font-weight:800; }
+  /* ROUND 166 -- may be late, transport note, new order's dispatch day */
+  .prp-late{ border-left:4px solid var(--danger); }
+  .prp-late h3{ color:var(--danger); }
+  .prp-late-r{ display:flex; flex-direction:column; padding:7px 0; border-top:1px solid var(--line); font-size:.8125rem; line-height:1.35; }
+  .prp-late-r small{ color:var(--ink-soft); font-weight:600; }
+  .prp-late-r span{ color:var(--ink-soft); } .prp-late-r span i{ color:var(--danger); font-style:normal; font-weight:700; }
+  .prp-late-r em{ font-style:normal; color:var(--danger); font-weight:600; }
+  .prp-cutnote{ display:flex; align-items:flex-start; gap:6px; margin:2px 0 8px; font-size:.8125rem; color:var(--success); }
+  html.no-fgap .prp-cutnote > * + *{ margin-left:6px; }
+  .prp-cutnote .oi{ width:1.1em; height:1.1em; flex:0 0 auto; } .prp-cutnote.bad{ color:var(--danger); }
+  .ot-eta-hurt{ color:var(--danger); font-weight:600; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5122,7 +5133,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview190"; // ROUND 165 (2026-12-19). Work factor: the plan uses the share of the shift that really gets done (planDayLog: plan vs done per day, last 21; auto = average of the last 10 good days, 60-100%; or fixed / off: planEffMode, planEffFix); smart changeover: same oil other size planChgSize 10 min, other oil planChgOil 30 min, rows on a line run urgent first then one oil after another (seqFill).
+const APP_BUILD = "2026-12-19-firestore-preview191"; // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
+// ROUND 165 (2026-12-19). Work factor: the plan uses the share of the shift that really gets done (planDayLog: plan vs done per day, last 21; auto = average of the last 10 good days, 60-100%; or fixed / off: planEffMode, planEffFix); smart changeover: same oil other size planChgSize 10 min, other oil planChgOil 30 min, rows on a line run urgent first then one oil after another (seqFill).
 // ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
 // ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
 // was: ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
@@ -5333,6 +5345,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview191', date:'2026-12-19', items:[
+    { ico:'truck', t:"Transport time (7 PM, in Planning rules): today's dispatch is packed first; an order that cannot be ready by then shows it goes the next working day." },
+    { ico:'warn', t:"'May be late' list on the plan, home and TV: orders that will miss their planned day, with the reason. The admin is told once a day." },
+    { ico:'check', t:"A new order shows its real dispatch day if accepted now, and which other orders it would make late." },
+  ] },
   { build:'preview190', date:'2026-12-19', items:[
     { ico:'chart', t:"Production plan: a work factor. The plan uses the share of the shift that really gets done (learned from plan vs done, or set in Planning rules)." },
     { ico:'gear', t:"Changeover: 10 min for another size of the same oil, 30 min for another oil. Items of one oil are kept together, after the urgent ones." },
@@ -6543,6 +6560,30 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "If accepted now, dispatch":"अभी मंज़ूर करें तो भेजेंगे",
+    "other order would be late":"दूसरा ऑर्डर लेट होगा",
+    "other orders would be late":"दूसरे ऑर्डर लेट होंगे",
+    "order misses it, goes the next working day":"ऑर्डर छूटेगा, अगले काम के दिन जाएगा",
+    "orders miss it, go the next working day":"ऑर्डर छूटेंगे, अगले काम के दिन जाएँगे",
+    "today's dispatch packed by":"आज का डिस्पैच पैक होगा",
+    "order may be late":"ऑर्डर लेट हो सकता है",
+    "orders may be late":"ऑर्डर लेट हो सकते हैं",
+    "may be late":"लेट हो सकते हैं",
+    "Order may be late":"ऑर्डर लेट हो सकता है",
+    "Transport picks up at":"ट्रांसपोर्ट माल उठाता है",
+    "Today's dispatch is packed first and must be done by this time; what is not ready by then goes the next working day.":"आज का डिस्पैच पहले पैक होता है और इस समय तक तैयार होना चाहिए; जो तब तक तैयार नहीं, वह अगले काम के दिन जाता है।",
+    "May be late":"लेट हो सकते हैं",
+    "already late":"पहले से लेट",
+    "Ready, not dispatched yet":"तैयार है, अभी भेजा नहीं",
+    "Packing ends after the transport time":"पैकिंग ट्रांसपोर्ट के समय के बाद ख़त्म होगी",
+    "No time in the next 3 weeks":"अगले 3 हफ़्ते में समय नहीं",
+    "Waiting for oil":"तेल का इंतज़ार",
+    "Waits for the day of":"इसके दिन का इंतज़ार",
+    "the machine":"मशीन",
+    "Not enough time before its day":"इसके दिन से पहले समय कम",
+    "Transport time (7 PM, in Planning rules): today's dispatch is packed first; an order that cannot be ready by then shows it goes the next working day.":"ट्रांसपोर्ट का समय (शाम 7, योजना नियमों में): आज का डिस्पैच पहले पैक होता है; जो तब तक तैयार न हो, वह अगले काम के दिन जाता दिखता है।",
+    "'May be late' list on the plan, home and TV: orders that will miss their planned day, with the reason. The admin is told once a day.":"योजना, होम और टीवी पर 'लेट हो सकते हैं' सूची: जो ऑर्डर अपने दिन से चूकेंगे, कारण के साथ। एडमिन को दिन में एक बार बताया जाता है।",
+    "A new order shows its real dispatch day if accepted now, and which other orders it would make late.":"नया ऑर्डर दिखाता है कि अभी मंज़ूर करें तो असल में किस दिन जाएगा, और कौन से दूसरे ऑर्डर लेट होंगे।",
     "oil change":"तेल बदला",
     "Work factor":"काम का फ़ैक्टर",
     "set by the admin":"एडमिन ने तय किया",
@@ -8529,6 +8570,30 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "If accepted now, dispatch":"ابھی منظور کریں تو بھیجیں گے",
+    "other order would be late":"دوسرا آرڈر لیٹ ہوگا",
+    "other orders would be late":"دوسرے آرڈر لیٹ ہوں گے",
+    "order misses it, goes the next working day":"آرڈر چھوٹے گا، اگلے کام کے دن جائے گا",
+    "orders miss it, go the next working day":"آرڈر چھوٹیں گے، اگلے کام کے دن جائیں گے",
+    "today's dispatch packed by":"آج کا ڈسپیچ پیک ہوگا",
+    "order may be late":"آرڈر لیٹ ہو سکتا ہے",
+    "orders may be late":"آرڈر لیٹ ہو سکتے ہیں",
+    "may be late":"لیٹ ہو سکتے ہیں",
+    "Order may be late":"آرڈر لیٹ ہو سکتا ہے",
+    "Transport picks up at":"ٹرانسپورٹ مال اٹھاتا ہے",
+    "Today's dispatch is packed first and must be done by this time; what is not ready by then goes the next working day.":"آج کا ڈسپیچ پہلے پیک ہوتا ہے اور اس وقت تک تیار ہونا چاہیے؛ جو تب تک تیار نہیں، وہ اگلے کام کے دن جاتا ہے۔",
+    "May be late":"لیٹ ہو سکتے ہیں",
+    "already late":"پہلے سے لیٹ",
+    "Ready, not dispatched yet":"تیار ہے، ابھی بھیجا نہیں",
+    "Packing ends after the transport time":"پیکنگ ٹرانسپورٹ کے وقت کے بعد ختم ہوگی",
+    "No time in the next 3 weeks":"اگلے 3 ہفتے میں وقت نہیں",
+    "Waiting for oil":"تیل کا انتظار",
+    "Waits for the day of":"اس کے دن کا انتظار",
+    "the machine":"مشین",
+    "Not enough time before its day":"اس کے دن سے پہلے وقت کم",
+    "Transport time (7 PM, in Planning rules): today's dispatch is packed first; an order that cannot be ready by then shows it goes the next working day.":"ٹرانسپورٹ کا وقت (شام 7، پلاننگ رولز میں): آج کا ڈسپیچ پہلے پیک ہوتا ہے؛ جو تب تک تیار نہ ہو، وہ اگلے کام کے دن جاتا دکھتا ہے۔",
+    "'May be late' list on the plan, home and TV: orders that will miss their planned day, with the reason. The admin is told once a day.":"پلان، ہوم اور ٹی وی پر 'لیٹ ہو سکتے ہیں' فہرست: جو آرڈر اپنے دن سے چوکیں گے، وجہ کے ساتھ۔ ایڈمن کو دن میں ایک بار بتایا جاتا ہے۔",
+    "A new order shows its real dispatch day if accepted now, and which other orders it would make late.":"نیا آرڈر دکھاتا ہے کہ ابھی منظور کریں تو اصل میں کس دن جائے گا، اور کون سے دوسرے آرڈر لیٹ ہوں گے۔",
     "oil change":"تیل بدلا",
     "Work factor":"کام کا فیکٹر",
     "set by the admin":"ایڈمن نے طے کیا",
@@ -19872,8 +19937,10 @@ function unholdOrderFlow(orderId){
 // ROUND 107 -- the Accept button: the same setOrderStatus, then the slip-and-stamp film when it really moved
 function acceptOrderWithFilm(id){
   const o = S.orders.find(x=>x.id===id); const was = o ? o.status : null;
+  let acc = null; try{ acc = was === 'pending' ? ppIfAccepted(o) : null; }catch(e){} // ROUND 166 -- say its dispatch day
   setOrderStatus(id, 'processing');
   if(o && was === 'pending' && o.status === 'processing') filmAlso('accept', { no:o.orderNumber || '', party:orderDisplayLabel(o) });
+  if(o && was === 'pending' && o.status === 'processing' && acc && (acc.day || acc.beyond)) setTimeout(()=>showToast(`🚚 ${t('Dispatch')}: ${acc.beyond ? t('more than 3 weeks') : dispatchPlanDayLabel(acc.day)}`), 1800);
 }
 function setOrderStatus(id, status){
   if((status==='processing' || status==='rejected') && S.currentUser.role!=='admin') return; // Accept/Reject are admin-only
@@ -23558,7 +23625,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85, planDispatchCut:19 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -23586,6 +23653,7 @@ function planRules(){
   r.planApproveHour = hr(r.planApproveHour, 19, 0, 23.5); // ROUND 157
   // ROUND 165 -- changeover: same oil other size / other oil (cleaning); work factor: auto (plan vs done) / fixed % / off
   r.planChgSize = hr(r.planChgSize, 10, 0, 120); r.planChgOil = hr(r.planChgOil, 30, 0, 180);
+  r.planDispatchCut = hr(r.planDispatchCut, 19, 8, 24); // ROUND 166 -- transport picks up at (7 PM)
   r.planEffMode = ['auto', 'fix', 'off'].indexOf(r.planEffMode) >= 0 ? r.planEffMode : 'auto'; r.planEffFix = Math.round(hr(r.planEffFix, 85, 50, 100));
   return r;
 }
@@ -24321,7 +24389,8 @@ function ppStaffNoteText(sa){
   sa.noOp.forEach(id=>{ const m = machineCfg().list.find(x=>x.id === id); bits.push(`${t(m ? m.name : id)}: ${t('no operator here today')}`); });
   return bits;
 }
-function buildProductionPlan(forDay){
+function buildProductionPlan(forDay, opts){
+  opts = opts || {}; // ROUND 166 -- opts.acc: plan a new order as if it were accepted now (its real dispatch day)
   const day0 = forDay || ppPlanDay(), day1 = ppNextWorkingDay(day0); // ROUND 134 -- the TV asks for today's plan
   const PR = planRules();
   const units = [];
@@ -24343,7 +24412,7 @@ function buildProductionPlan(forDay){
       if(i.cancelled || !findItem(i.key)) return;
       const q = Number(i.qty) || 0, take = Math.min(q, freeReady[i.key] || 0);
       freeReady[i.key] = (freeReady[i.key] || 0) - take;
-      if(q - take > 0) units.push({ prio: PR.planPending ? 4 : 6, key:i.key, qty:q - take, o, pending:true, hidden: !PR.planPending }); // ROUND 137 -- left out: still timed (for its estimate), after everything else, not listed
+      if(q - take > 0) units.push(opts.acc === o.id ? { prio: prioOf(o), key:i.key, qty:q - take, o, sim:true } : { prio: PR.planPending ? 4 : 6, key:i.key, qty:q - take, o, pending:true, hidden: !PR.planPending }); // ROUND 137 -- left out: still timed (for its estimate), after everything else, not listed
     });
   });
   // ROUND 156 -- speeds, machines and working days come first: low-stock work is sized in batches
@@ -24623,7 +24692,7 @@ function buildProductionPlan(forDay){
         } else takeFill(rest, 0, u.key, dl, ord).forEach(pt=>parts.push(pt));
       }
       const after = d=>!!(u.o && pinD[d] && pinD[d].ok && (Number(u.o.createdAt) || 0) > (Number(pinD[d].ok.at) || 0));
-      parts.forEach(([d, c, via, chg, why])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil', pin: why === 'pin', fresh: why !== 'pin' && d < H && after(d) }); lastFill = Math.max(lastFill, d); });
+      parts.forEach(([d, c, via, chg, why])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil', pin: why === 'pin', fresh: why !== 'pin' && d < H && after(d) }); if(d >= lastFill){ lastFill = d; u.lastVia = via; } }); // ROUND 166 -- lastVia: the line of its last filling
     }
     if(u.packNow > 0) take('pack', u.packNow, 0, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c }); u.readyIdx = Math.max(u.readyIdx, d); });
     const pa = u.fillOnly ? 0 : (u.packAfter != null ? Math.min(u.packAfter, u.fill) : u.fill); // ROUND 156 -- a batch packs only what the shelf needs
@@ -24657,6 +24726,8 @@ function buildProductionPlan(forDay){
         if(o.customerName && !r.parties.includes(o.customerName)) r.parties.push(o.customerName);
         if(o.dispatchOn && o.status !== 'pending' && (!r.dispatchOn || o.dispatchOn < r.dispatchOn)) r.dispatchOn = o.dispatchOn;
         if(o.dispatchOn && o.dispatchOn < localDateKey(Date.now())) r.late = true;
+        if(!(r.oids = r.oids || []).includes(o.id)) r.oids.push(o.id); // ROUND 166
+        if(o.dispatchOn && o.dispatchOn <= todayKey && o.status !== 'pending') r.qToday = (r.qToday || 0) + x.qty;
       }
     });
     return [...m.values()].filter(r=>r.item).sort((a,b)=>(a.prio - b.prio) || String(a.item.name + a.item.size).localeCompare(String(b.item.name + b.item.size)));
@@ -24732,6 +24803,25 @@ function buildProductionPlan(forDay){
   });
   // the lists read in time order (what to start first, on top)
   [0, 1].forEach(i=>['fill','pack'].forEach(l=>days[i][l].sort((a,b)=>((a.slot ? a.slot.from : 9e15) - (b.slot ? b.slot.from : 9e15)) || (a.prio - b.prio))));
+  // ROUND 166 -- "transport 7 baje": today's dispatch is packed first (it is the most urgent) and must be done by the transport time;
+  // an order whose packing (or the filling it waits for) ends after it goes the next working day
+  const cut = { at:null, last:null, miss:[] };
+  if(day0 === todayKey){
+    cut.at = ppAt(day0, PR.planDispatchCut);
+    const fillEnd = {}; days[0].fill.forEach(r=>{ if(r.slot) fillEnd[r.key] = Math.max(fillEnd[r.key] || 0, r.slot.to); });
+    const miss = new Set();
+    days[0].pack.forEach(r=>{
+      if(!(r.qToday > 0) || !r.oids) return;
+      let end = null;
+      if(r.slot){ const q = Math.max(1, r.qty - (r.waitFill || 0)); end = r.slot.from + (r.slot.to - r.slot.from) * Math.min(1, r.qToday / q); }
+      if(r.waitFill > 0 && fillEnd[r.key]) end = Math.max(end || 0, fillEnd[r.key]);
+      if(end == null) return;
+      cut.last = Math.max(cut.last || 0, end);
+      if(end > cut.at + 60e3) r.oids.forEach(id=>{ const o = (S.orders || []).find(x=>x && x.id === id); if(o && o.dispatchOn && o.dispatchOn <= todayKey) miss.add(id); });
+    });
+    cut.miss = [...miss];
+    units.forEach(u=>{ if(u.o && miss.has(u.o.id)) u.readyIdx = Math.max(u.readyIdx || 0, 1); });
+  }
   // oil: what the filling in this plan needs, against what is in the tanks
   const oil = {};
   // ROUND 164 -- "120 L chahiye, phir 360 L kyu": need[] / Buy are for accepted orders only; orders not accepted yet (newO) and
@@ -24746,6 +24836,7 @@ function buildProductionPlan(forDay){
   const readyIdx = new Map();
   units.forEach(u=>{ if(u.o) readyIdx.set(u.o.id, Math.max(readyIdx.get(u.o.id) || 0, u.readyIdx || 0)); });
   const workIds = new Set(units.filter(u=>u.o && u.qty > 0).map(u=>u.o.id)); // ROUND 136 -- orders that still need filling / packing
+  const oUnits = new Map(); units.forEach(u=>{ if(!u.o) return; const l = oUnits.get(u.o.id) || oUnits.set(u.o.id, []).get(u.o.id); l.push({ key:u.key, r:u.readyIdx || 0, oil:!!u.oilWait, via:u.lastVia || '' }); }); // ROUND 166 -- why an order is late
   const hsum = list=>list.reduce((s,r)=>s + (r.hours || 0), 0);
   const capF = auto.filling.all, capP = auto.packaging.all; // pieces an hour, all sizes together (for the header line)
   const hsumT = list=>hsum(list.filter(r=>!r.via)), hsumM = list=>hsum(list.filter(r=>r.via)); // ROUND 139 -- team hours / machine hours
@@ -24753,6 +24844,7 @@ function buildProductionPlan(forDay){
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
     pins: [pinD[0] || null, pinD[1] || null], cuts, moved, // ROUND 157; ROUND 164 -- moved
     staff: SA, // ROUND 163
+    cut, oUnits, // ROUND 166
     eff: EF, free: { f: left0.f > 0.01 ? Math.max(0, left.fill[0]) / left0.f : 0, p: left0.p > 0.01 ? Math.max(0, left.pack[0]) / left0.p : 0 }, // ROUND 165
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
 }
@@ -24843,6 +24935,7 @@ function renderProductionPlan(){
   <div class="prp-days" role="tablist">
     ${[0,1,2].map(i=>`<button type="button" role="tab" class="prp-day${i === d ? ' on' : ''}" data-pp-day="${i}" aria-selected="${i === d}"><b>${esc(ppDayName(i, plan))}</b><span>${count(i).toLocaleString('en-IN')} ${esc(t('pc'))}</span></button>`).join('')}
   </div>
+  ${boss ? ppLateCardHtml(ppLateList()) : '' /* ROUND 166 */}
   ${d < 2 ? ppApprovalHtml(plan, d) : ''}
   ${lanes.includes('fill') ? `<div class="card prp-lane">
     <h3>${oi('filling')} ${esc(t('Fill'))} <span class="prp-sum">${plan.totals[d].fill.toLocaleString('en-IN')} ${esc(t('pc'))}${d < 2 && plan.totals[d].fillH ? ` · ${esc(ppHrs(plan.totals[d].fillH))} / ${esc(ppHrs(plan.hoursAvail[d]))}` : ''}${d < 2 && plan.totals[d].machH ? ` · ⚙ ${esc(ppHrs(plan.totals[d].machH))}` : ''}</span></h3>
@@ -24851,6 +24944,7 @@ function renderProductionPlan(){
   </div>` : ''}
   ${lanes.includes('pack') ? `<div class="card prp-lane">
     <h3>${oi('packing')} ${esc(t('Pack'))} <span class="prp-sum">${plan.totals[d].pack.toLocaleString('en-IN')} ${esc(t('pc'))}${d < 2 && plan.totals[d].packH ? ` · ${esc(ppHrs(plan.totals[d].packH))} / ${esc(ppHrs(plan.hoursAvail[d]))}` : ''}</span></h3>
+    ${d === 0 && plan.cut && plan.cut.at && plan.cut.last ? `<div class="prp-cutnote${plan.cut.miss.length ? ' bad' : ''}">${oi('truck')}<span><b>${esc(t('Transport'))} ${esc(fmtAmPm(new Date(plan.cut.at), true))}</b> — ${plan.cut.miss.length ? esc(`${plan.cut.miss.length} ${t(plan.cut.miss.length === 1 ? 'order misses it, goes the next working day' : 'orders miss it, go the next working day')}`) : esc(`${t('today\'s dispatch packed by')} ${fmtAmPm(new Date(plan.cut.last), true)}`)}</span></div>` : '' /* ROUND 166 */}
     ${ppRowsHtml(day.pack, 'pack')}
     ${day.packWait && day.packWait.n ? `<div class="prp-waitnote">⏳ ${day.packWait.n} ${esc(t(day.packWait.n === 1 ? 'item' : 'items'))} (${day.packWait.q.toLocaleString('en-IN')} ${esc(t('pc'))}) ${esc(t('will come here once they are filled'))}</div>` : ''}
   </div>` : ''}
@@ -25091,6 +25185,10 @@ function ppBulkRulesHtml(r){
       <div class="prp-shift prp-wrap">${sel('prCover', [15, 30, 45, 60, 90, 120], r.planCoverDays)}<span>${esc(t('days of sales'))}</span></div>
       <small>${esc(t('One very big order counts at most 3 times the item\'s usual order, so it does not make the item a fast seller.'))}</small>
     </div>
+    <div class="prp-rcap prp-bulk"><span>${esc(t('Transport'))}</span>
+      <div class="prp-shift prp-wrap"><span>${esc(t('Transport picks up at'))}</span>${(()=>{ const o = []; for(let h = 12; h <= 23.5; h += 0.5) o.push(`<option value="${h}"${Math.abs(h - r.planDispatchCut) < 0.01 ? ' selected' : ''}>${esc(ppHourLabel(h))}</option>`); return `<select id="prCut">${o.join('')}</select>`; })()}</div>
+      <small>${esc(t('Today\'s dispatch is packed first and must be done by this time; what is not ready by then goes the next working day.'))}</small>
+    </div>
     <div class="prp-rcap prp-bulk"><span>${esc(t('Approval of the next day\'s plan'))}</span>
       <div class="prp-shift prp-wrap"><span>${esc(t('Approve by'))}</span>${(()=>{ const o = []; for(let h = 12; h <= 23.5; h += 0.5) o.push(`<option value="${h}"${Math.abs(h - r.planApproveHour) < 0.01 ? ' selected' : ''}>${esc(ppHourLabel(h))}</option>`); return `<select id="prApprove">${o.join('')}</select>`; })()}</div>
       <small>${esc(t('If it is not approved by then, this plan goes ahead as it is.'))}</small>
@@ -25132,7 +25230,7 @@ function bindPlanRules(){
     box.querySelectorAll('input[data-rate]').forEach(inp=>{ const k = inp.dataset.rate; rates[k] = rates[k] || { f:0, p:0 }; rates[k][inp.dataset.lane] = Math.max(0, Math.round(Number(inp.value) || 0)); });
     sv.disabled = true;
     const ok = await savePlanRules({ planSwitchHour:Number(v('prSwitch').value), planSameDayHour:Number(v('prSame').value), planCapDays:Number(v('prDays').value), planShiftStart:st, planShiftEnd:en, planBreakMin:Number(v('prBreak').value), planLunchAt:Number(v('prLunchAt').value), planRestMin:Number(v('prRest').value), planRates:rates, planPending:v('prPending').checked, planLowStock:v('prLow').checked,
-      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChgSize:Number(v('prChgSize').value), planChgOil:Number(v('prChgOil').value), planEffMode:v('prEffMode').value, planEffFix:Number(v('prEffFix').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
+      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChgSize:Number(v('prChgSize').value), planChgOil:Number(v('prChgOil').value), planEffMode:v('prEffMode').value, planEffFix:Number(v('prEffFix').value), planApproveHour:Number(v('prApprove').value), planDispatchCut: v('prCut') ? Number(v('prCut').value) : 19 }); // ROUND 156 / 157
     showToast(t(ok ? 'Rules saved' : 'Saved on this device'));
     ppToolDone();
   });
@@ -25177,6 +25275,7 @@ function planHomeCardHtml(){
   if(lanes.includes('fill')) bits.push(`<span>${oi('filling')}${esc(t('Fill'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}</span>`);
   if(lanes.includes('pack')) bits.push(`<span>${oi('packing')}${esc(t('Pack'))} <b>${p.toLocaleString('en-IN')}</b> ${esc(t('pc'))}</span>`);
   if(lanes.length === 2 && oilBad) bits.push(`<span class="bad">${oi('warn')}${oilBad} ${esc(t(oilBad === 1 ? 'oil short' : 'oils short'))}</span>`);
+  if(S.currentUser.role === 'admin' || lanes.length === 2){ const nl = ppLateList().length; if(nl) bits.push(`<span class="bad">${oi('warn')}${nl} ${esc(t(nl === 1 ? 'order may be late' : 'orders may be late'))}</span>`); } // ROUND 166
   if(S.currentUser.role === 'admin'){ const tp = ppPinDay(ppApproveTarget()); if(!(tp && tp.ok)) bits.push(`<span class="wait">${oi('clock')}${esc(t('Approve the plan for'))} ${esc(dispatchPlanDayLabel(ppApproveTarget()))} · ${esc(ppHourLabel(planRules().planApproveHour))}</span>`); } // ROUND 157
   return `<button type="button" class="card prp-home" data-open-plan="1">
     <span class="prp-home-h">${oi('factory')}<b>${esc(t('Production plan'))}</b><em>${esc(ppDayName(0, plan))}</em><span class="prp-home-go" aria-hidden="true">›</span></span>
@@ -25226,8 +25325,86 @@ function orderDispatchEstimate(o){
   const day = beyond ? null : (planned && planned >= today && planned > ready ? planned : ready);
   return { day, beyond, ready, planned, late: !!(planned && ready && ready > planned) || !!(planned && beyond), pending: o.status === 'pending' };
 }
+// ROUND 166 -- "late ho sakte hain": accepted orders with a planned day the plan cannot make (or already past), with the reason
+const PP_LATE_ST = ['processing','ready','packed'];
+function ppLateList(){
+  const plan = productionPlanCached(); if(!plan) return [];
+  const today = localDateKey(Date.now()), MC = machineCfg(), out = [];
+  (S.orders || []).forEach(o=>{
+    if(!o || !PP_LATE_ST.includes(o.status) || !o.dispatchOn) return;
+    const e = orderDispatchEstimate(o); if(!e || !e.late) return;
+    const us = (plan.oUnits && plan.oUnits.get(o.id)) || [], worst = us.reduce((m, x)=>Math.max(m, x.r), 0), slow = us.filter(x=>x.r === worst);
+    let why = 'time';
+    if(o.status === 'packed') why = 'notsent';
+    else if(plan.cut && plan.cut.miss.includes(o.id)) why = 'cut';
+    else if(e.beyond) why = 'beyond';
+    else if(slow.some(x=>x.oil)) why = 'oil';
+    else if(slow.some(x=>{ const m = MC.list.find(z=>'m:' + z.id === x.via); return !!(m && m.shared); })) why = 'mach';
+    out.push({ o, e, why, past: o.dispatchOn < today, keys: slow.map(x=>x.key), via: (slow.find(x=>/^m:/.test(x.via)) || {}).via || '' });
+  });
+  return out.sort((a, b)=>a.o.dispatchOn < b.o.dispatchOn ? -1 : a.o.dispatchOn > b.o.dispatchOn ? 1 : 0);
+}
+function ppLateWhyText(x){
+  const names = ks=>ks.slice(0, 2).map(k=>{ const it = findItem(k); return it ? it.name + ' ' + it.size : k; }).join(', ') + (ks.length > 2 ? ' +' + (ks.length - 2) : '');
+  if(x.why === 'notsent') return t('Ready, not dispatched yet');
+  if(x.why === 'cut') return t('Packing ends after the transport time');
+  if(x.why === 'beyond') return t('No time in the next 3 weeks');
+  if(x.why === 'oil') return t('Waiting for oil') + ': ' + [...new Set(x.keys.map(k=>(findItem(k) || {}).rawCat).filter(Boolean))].join(', ');
+  if(x.why === 'mach'){ const m = machineCfg().list.find(z=>'m:' + z.id === x.via); return t('Waits for the day of') + ' ' + t(m ? m.name : 'the machine'); }
+  return t('Not enough time before its day') + (x.keys.length ? ': ' + names(x.keys) : '');
+}
+function ppLateLineText(x){
+  const now = x.e.beyond ? t('more than 3 weeks') : dispatchPlanDayLabel(x.e.day);
+  return `${t('planned')} ${dispatchPlanDayLabel(x.o.dispatchOn)} → ${t('now')} ${now}`;
+}
+function ppLateCardHtml(list){
+  if(!list.length) return '';
+  return `<div class="card prp-late"><h3>${oi('warn')} ${esc(t('May be late'))} <span class="prp-sum">${list.length}</span></h3>
+    ${list.slice(0, 8).map(x=>`<div class="prp-late-r"><b>${esc(orderDisplayLabel(x.o))}</b>${x.o.orderNumber ? ` <small>#${esc(x.o.orderNumber)}</small>` : ''}<span>${esc(ppLateLineText(x))}${x.past ? ` · <i>${esc(t('already late'))}</i>` : ''}</span><em>${esc(ppLateWhyText(x))}</em></div>`).join('')}
+    ${list.length > 8 ? `<small>+${list.length - 8} ${esc(t('more'))}</small>` : ''}</div>`;
+}
+// the admin's phone says it once a day per order (a toast; Nigrani lists it too) -- no writes
+function syncLateAlerts(){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !fsLoaded.orders || !fsLoaded.stock) return 0;
+  const today = localDateKey(Date.now()); let seen = []; try{ seen = JSON.parse(localStorage.getItem('oms:lateSeen') || '[]') || []; }catch(e){}
+  const fresh = ppLateList().filter(x=>!seen.includes(x.o.id + '_' + today)); if(!fresh.length) return 0;
+  const x = fresh[0];
+  showToast(`⚠ ${t('Order may be late')}: ${orderDisplayLabel(x.o)} — ${ppLateWhyText(x)}${fresh.length > 1 ? ` (+${fresh.length - 1})` : ''}`);
+  try{ localStorage.setItem('oms:lateSeen', JSON.stringify(seen.filter(k=>k.slice(-10) === today).concat(fresh.map(f=>f.o.id + '_' + today)).slice(-300))); }catch(e){}
+  return fresh.length;
+}
+// ROUND 166 -- "accept karte waqt asli din": a new order planned as if it were accepted now (memo 30 s, at most 8 new orders at a time)
+let _ppAccMemo = { key:null, at:0, map:new Map() };
+function ppIfAccepted(o){
+  if(!o || o.status !== 'pending') return null;
+  const key = [S.orders, S.readyStock, S.filledStock, S.rawMaterial, S.lowStock, S.activityLog, ppPlanDay(), S.attendanceSettings], now = Date.now();
+  if(!(_ppAccMemo.key && now - _ppAccMemo.at < 30000 && key.every((v, i)=>v === _ppAccMemo.key[i]))) _ppAccMemo = { key, at:now, map:new Map() };
+  if(_ppAccMemo.map.has(o.id)) return _ppAccMemo.map.get(o.id);
+  if(_ppAccMemo.map.size >= 8) return null;
+  let res = null;
+  try{
+    const base = productionPlanCached(), sim = buildProductionPlan(undefined, { acc:o.id }), today = localDateKey(Date.now());
+    const need = sim.workIds.has(o.id), idx = sim.readyIdx.get(o.id) || 0, beyond = need && idx >= sim.workDays.length;
+    const cut6 = new Date(); cut6.setHours(planRules().planSameDayHour, 0, 0, 0);
+    const day = beyond ? null : need ? sim.workDays[idx] : ((isWorkingDay(today) && now < cut6.getTime()) ? today : ppNextWorkingDay(today));
+    const hurt = [];
+    if(base) (S.orders || []).forEach(x=>{
+      if(!x || x.id === o.id || !['processing','ready'].includes(x.status) || !x.dispatchOn) return;
+      const a = base.readyIdx.get(x.id) || 0, b = sim.readyIdx.get(x.id) || 0; if(!(b > a)) return;
+      const dA = base.workDays[a], dB = sim.workDays[b];
+      if((dB == null || dB > x.dispatchOn) && dA != null && dA <= x.dispatchOn) hurt.push(x);
+    });
+    res = { day, beyond, hurt };
+  }catch(e){ res = null; }
+  _ppAccMemo.map.set(o.id, res);
+  return res;
+}
 function orderEtaHtml(o){
   const e = orderDispatchEstimate(o); if(!e) return '';
+  if(e.pending){ // ROUND 166
+    const a = ppIfAccepted(o);
+    if(a) return `<div class="ot-eta ot-eta-acc">${oi('truck')}<span class="ot-eta-lines"><span>${esc(t('If accepted now, dispatch'))}: <b>${esc(a.beyond ? t('more than 3 weeks') : dispatchPlanDayLabel(a.day))}</b></span>${a.hurt.length ? `<span class="ot-eta-hurt">⚠ ${a.hurt.length} ${esc(t(a.hurt.length === 1 ? 'other order would be late' : 'other orders would be late'))}: ${esc(a.hurt.slice(0, 3).map(orderDisplayLabel).join(', '))}</span>` : ''}</span></div>`;
+  }
   const when = e.beyond ? t('more than 3 weeks') : dispatchPlanDayLabel(e.day);
   // ROUND 131 -- the admin's planned day under the estimate (red once it has passed)
   const planned = e.planned ? `<span class="ot-eta-plan${e.planned < localDateKey(Date.now()) ? ' past' : ''}">${esc(t('Planned dispatch'))}: <b>${esc(dispatchPlanDayLabel(e.planned))}</b></span>` : '';
@@ -25237,7 +25414,7 @@ function orderEtaHtml(o){
 let _etaSyncTimer = null;
 function scheduleEtaSync(){
   if(_etaSyncTimer || !S.currentUser || S.currentUser.role !== 'admin' || tvModeActive()) return;
-  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanStaff(); }catch(e){ console.error('plan staff', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanDayLog(); }catch(e){ console.error('plan day log', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
+  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanStaff(); }catch(e){ console.error('plan staff', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanDayLog(); }catch(e){ console.error('plan day log', e); } try{ syncLateAlerts(); }catch(e){ console.error('late alerts', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
 }
 function syncOrderEtas(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || typeof _fsPaused !== 'undefined' && _fsPaused) return 0;
@@ -25574,6 +25751,7 @@ function tvHtml(){
   let alerts = null; try{ alerts = getStockAlerts(); }catch(e){}
   const shortItems = alerts ? alerts.ready.filter(a=>a.level === 'critical').length : 0;
   const oilShort = plan ? plan.oil.filter(x=>x.shortDay0 > 0) : [];
+  let lateN = 0; try{ lateN = ppLateList().length; }catch(e){} // ROUND 166
   // ROUND 159 -- "Bottom to top bar, battery jesa": a battery on the tile's right, filling from the bottom
   const bar = (v, of)=>{ if(!(of > 0)) return ''; const p = Math.max(0, Math.min(100, Math.round(v / of * 100))); return `<div class="tv-batt${p >= 100 ? ' full' : p < 34 ? ' low' : ''}" title="${p}%"><span class="tv-bcap"></span><span class="tv-bbody"><i style="height:${p}%"></i></span><em>${p}%</em></div>`; };
   const kpi = (cls, label, big, sub, extra)=>`<div class="tv-kpi ${cls}" data-k="${cls.split(' ')[0]}"><span class="tv-kl">${esc(label)}</span><b class="tv-kv num">${big}</b>${sub ? `<span class="tv-ks">${sub}</span>` : ''}${extra || ''}</div>`;
@@ -25637,7 +25815,7 @@ function tvHtml(){
           <h3>${oi('packing')} ${esc(t('Packing'))} <span>${plan ? `${plan.totals[0].pack.toLocaleString('en-IN')} ${esc(t('pc'))}${plan.totals[0].packH ? ` · ${esc(ppHrs(plan.totals[0].packH))}` : ''}` : ''}</span></h3>
           <div class="tv-scroll" data-tv-scroll>${plan ? pRows(plan.days[0].pack, 'pack') : ''}${plan && plan.days[0].packWait && plan.days[0].packWait.n ? `<div class="tv-pwait">⏳ ${plan.days[0].packWait.n} ${esc(t(plan.days[0].packWait.n === 1 ? 'item' : 'items'))} · ${esc(t('will come here once they are filled'))}</div>` : ''}</div>
         </div>
-        ${(oilShort.length || shortItems) ? `<div class="tv-pshort">${oi('warn')}<span>${[...oilShort.map(x=>`<b>${esc(x.cat)}</b> ${esc(t('oil to buy'))} ${esc(buyCansText(x.shortDay0, x.cat))}`), shortItems ? `<b>${shortItems} ${esc(t(shortItems === 1 ? 'item' : 'items'))}</b> ${esc(t('short in ready stock'))}` : ''].filter(Boolean).join(' · ')}</span></div>` : ''}
+        ${(oilShort.length || shortItems || lateN) ? `<div class="tv-pshort">${oi('warn')}<span>${[lateN ? `<b>${lateN} ${esc(t(lateN === 1 ? 'order' : 'orders'))}</b> ${esc(t('may be late'))}` : '', ...oilShort.map(x=>`<b>${esc(x.cat)}</b> ${esc(t('oil to buy'))} ${esc(buyCansText(x.shortDay0, x.cat))}`), shortItems ? `<b>${shortItems} ${esc(t(shortItems === 1 ? 'item' : 'items'))}</b> ${esc(t('short in ready stock'))}` : ''].filter(Boolean).join(' · ')}</span></div>` : ''}
       </div>
     </div>
     <div class="tv-foot">${tvMadeLineHtml()}</div>
@@ -26080,6 +26258,8 @@ function watchFindings(){
       add({ id:'an_' + a.id, type:'noloc', sev:'warn', at:a.timestamp, by:a.username, title:t('Attendance without a location'), text:t('The phone did not give its location.') });
     }
   });
+  // ROUND 166 -- orders the plan says may be late (one line a day per order)
+  try{ const td = localDateKey(Date.now()), at0 = ppAt(td, planRules().planShiftStart); ppLateList().forEach(x=>add({ id:'late_' + x.o.id + '_' + td, type:'late', sev:'bad', at:at0, by:'', title:t('Order may be late') + ': ' + orderDisplayLabel(x.o), text:ppLateLineText(x) + ' · ' + ppLateWhyText(x) })); }catch(e){}
   return out.map(f=>Object.assign(f, { who: nameOf(f.by) })).sort((a,b)=>b.at - a.at);
 }
 function watchSeenSet(){ try{ return new Set(JSON.parse(localStorage.getItem('oms:watchSeen') || '[]')); }catch(e){ return new Set(); } }
@@ -26087,7 +26267,7 @@ function watchMarkSeen(ids){
   const s = watchSeenSet(); ids.forEach(i=>s.add(i));
   try{ localStorage.setItem('oms:watchSeen', JSON.stringify([...s].slice(-600))); }catch(e){}
 }
-const WATCH_ICON = { stock:'stock', order_del:'trash', order_edit:'edit', entry_del:'trash', entry_edit:'edit', odd:'clock', expense:'wallet', far:'pin', noloc:'pin' };
+const WATCH_ICON = { late:'truck', stock:'stock', order_del:'trash', order_edit:'edit', entry_del:'trash', entry_edit:'edit', odd:'clock', expense:'wallet', far:'pin', noloc:'pin' };
 function renderWatchTab(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return `<div class="card"><div class="empty">${esc(t('Only admin can open this.'))}</div></div>`;
   if(fsLazyNeeded('stockMovementLog')) setTimeout(()=>fsEnsureLazy('stockMovementLog'), 0);
