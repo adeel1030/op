@@ -18,7 +18,7 @@ const SETUP = `(()=>{
   S.lowStock = { raw:{}, filled:{}, ready:{} }; S.activityLog = [];
   const ms = machineCfg().list.map(m=>({ id:m.id, name:m.name, sizes:m.sizes, names:m.names, shared:m.shared, perDay: m.id==='pneu' ? { '1l':800, '500ml':800 } : {}, svcDays:0, svcPcs:0 }));
   const set = { machines: ms, machineDown:{}, planShiftStart:0, planShiftEnd:24, planBreakMin:0, planSwitchHour:24, planSameDayHour:24, planPins:[], planStaffAdj:true, planStaffNow:null,
-    planRates:{ '100ml':{ f:50, p:200 }, '500ml':{ f:40, p:100 }, '1l':{ f:30, p:100 } }, planBulk:true, planCrewOne:true, planMachWeek:2, planChangeMin:0, planLowStock:false,
+    planRates:{ '100ml':{ f:50, p:200 }, '500ml':{ f:40, p:100 }, '1l':{ f:30, p:100 } }, planBulk:true, planCrewOne:true, planMachWeek:2, planChangeMin:0, planChgSize:0, planChgOil:0, planLowStock:false,
     staffSkills:{ f1:{ f:true, m:[] }, f2:{ f:true, m:['pneu'] }, f3:{ f:true, m:[] }, f4:{ f:true, m:[] }, p1:{ p:true }, p2:{ p:true } } };
   S.attendanceSettings = Object.assign({}, S.attendanceSettings, set);
   saveMachineSettings(set);

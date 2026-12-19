@@ -21,7 +21,7 @@ const SETUP = (extra)=>`(()=>{
   const ms = machineCfg().list.map(m=>({ id:m.id, name:m.name, sizes:m.sizes, names:m.names, shared:m.shared, perDay: m.id==='pneu' ? { '1l':800, '500ml':800 } : m.id==='auto' ? { '200ml':800 } : {}, svcDays:0, svcPcs:0 }));
   S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: ms, machineDown:{},
     planRates:{ '100ml':{ f:50, p:200 }, '50ml':{ f:100, p:300 }, '200ml':{ f:40, p:200 }, '1l':{ f:30, p:100 }, '500ml':{ f:40, p:100 } },
-    planBulk:true, planCrewOne:true, planMachWeek:2, planChangeMin:15, planFastOrders:4 }, ${extra || '{}'});
+    planBulk:true, planCrewOne:true, planMachWeek:2, planChangeMin:15, planChgSize:15, planChgOil:15, planFastOrders:4 }, ${extra || '{}'});
   _ppMemo = { key:null }; _ppRateMemo = { key:null, val:null }; _ppSalesMemo = { key:null, val:null };
 })()`;
 const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); const p = buildProductionPlan(nx);
@@ -86,7 +86,7 @@ const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); cons
   const P4 = await ev(PLAN); const per4 = {}; P4.dm.forEach((m, i)=>{ if(m){ const w = wk(P4.wd[i]) + m; per4[w] = (per4[w] || 0) + 1; } });
   ok('setting 1 day a week: each machine once a week', Object.values(per4).every(c=>c<=1), per4);
   // changeover 0 -> the full 8 h batch, bulk off -> only the shortage
-  await ev(SETUP(`{ planChangeMin:0 }`)); const P5 = await ev(PLAN);
+  await ev(SETUP(`{ planChangeMin:0, planChgSize:0, planChgOil:0 }`)); const P5 = await ev(PLAN);
   ok('changeover 0: the full-day batch is 400', [...P5.f0, ...P5.f1, ...P5.fl].some(r=>r.k==='Castor Oil__100ml' && r.q===400), P5.f0);
   await ev(SETUP(`{ planBulk:false }`)); const P6 = await ev(PLAN);
   ok('bulk off: back to filling only the shortage (100)', [...P6.f0, ...P6.f1, ...P6.fl].filter(r=>r.k==='Castor Oil__100ml').reduce((s,r)=>s+r.q,0)===100 && ![...P6.f0, ...P6.f1, ...P6.fl].some(r=>r.bulk), P6.f0);
@@ -103,13 +103,13 @@ const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); cons
   if(SHOT){ await o.page.screenshot({ path: SHOT + '/plan156_day1.png', fullPage:true }); }
   // rules card
   await ev(`(()=>{ S.ppDay=0; render(); openPlanTool('rules'); })()`); await o.page.waitForTimeout(400);
-  const has = await ev(`['prBulk','prBulkFast','prBulkNormal','prFastDays','prFastOrders','prSlowDays','prSlowOrders','prCover','prCrewOne','prMachWeek','prChange'].filter(id=>!document.getElementById(id))`);
+  const has = await ev(`['prBulk','prBulkFast','prBulkNormal','prFastDays','prFastOrders','prSlowDays','prSlowOrders','prCover','prCrewOne','prMachWeek','prChgSize','prChgOil','prEffMode','prEffFix'].filter(id=>!document.getElementById(id))`);
   ok('Planning rules has every new setting', has.length===0, has);
   ok('30-day sales list in the rules (pieces, orders, class)', await ev(`(()=>{ const r=[...document.querySelectorAll('.prp-st-r')]; return r.length===5 && /Castor Oil/.test(r[0].textContent) && /Fast seller/.test(r[0].textContent) && [...document.querySelectorAll('.prp-st-r')].some(x=>/≈100/.test(x.textContent)); })()`), await ev(`[...document.querySelectorAll('.prp-st-r')].map(x=>x.textContent)`));
   if(SHOT){ await ev(`(()=>{ const d=document.querySelector('.prp-sales'); if(d) d.open=true; const b=document.querySelector('.prp-rcap.prp-bulk'); if(b) b.scrollIntoView(); })()`); await o.page.waitForTimeout(200); await o.page.screenshot({ path: SHOT + '/rules156.png' }); await ev(`document.querySelector('.prp-sales').scrollIntoView()`); await o.page.waitForTimeout(200); await o.page.screenshot({ path: SHOT + '/rules156b.png' }); }
-  await ev(`(()=>{ document.getElementById('prMachWeek').value='3'; document.getElementById('prChange').value='10'; document.getElementById('prFastOrders').value='6'; document.getElementById('prSave').click(); })()`); await o.page.waitForTimeout(600);
-  const sv = await ev(`(()=>{ const d=__db.get('attendanceSettings').get('current'); return { w:d.planMachWeek, c:d.planChangeMin, f:d.planFastOrders, b:d.planBulk, one:d.planCrewOne }; })()`);
-  ok('saved to attendanceSettings/current (no new reads)', sv.w===3 && sv.c===10 && sv.f===6 && sv.b===true && sv.one===true, sv);
+  await ev(`(()=>{ document.getElementById('prMachWeek').value='3'; document.getElementById('prChgSize').value='5'; document.getElementById('prChgOil').value='45'; document.getElementById('prFastOrders').value='6'; document.getElementById('prSave').click(); })()`); await o.page.waitForTimeout(600);
+  const sv = await ev(`(()=>{ const d=__db.get('attendanceSettings').get('current'); return { w:d.planMachWeek, c:d.planChgSize, co:d.planChgOil, f:d.planFastOrders, b:d.planBulk, one:d.planCrewOne }; })()`);
+  ok('saved to attendanceSettings/current (no new reads)', sv.w===3 && sv.c===5 && sv.co===45 && sv.f===6 && sv.b===true && sv.one===true, sv);
   ok('fast needs 6 orders now: Castor 100 ml (6) still fast', await ev(`ppSalesList().find(x=>x.key==='Castor Oil__100ml').cls==='fast'`));
   // languages
   const tr = await ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Bulk batch','Fast seller','Slow seller','Normal seller','whole day','not running','This week','Changeover between items','Sales of the last 30 days','Machines and crews','days a week','Low stock: bulk batches'].filter(k=>t(k)===k); }); S.language='en'; return o; })()`);

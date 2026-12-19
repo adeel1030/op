@@ -1,0 +1,20 @@
+// ROUND 165 screenshots: node shot165.js FILE OUTPREFIX  (plan header with the work factor, filling lane with changeovers, rules)
+const { openOms } = require('./harness.js'); const fs = require('fs');
+const SETUP = eval('(' + fs.readFileSync(__dirname + '/r156test.js', 'utf8').match(/const SETUP = (\(extra\)=>`[\s\S]*?`);/)[1] + ')');
+(async()=>{ const F = process.argv[2], OUT = process.argv[3]; const o = await openOms(F, { dpr:2, viewport:{ width:390, height:844 } }); const ev = o.ev;
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0 }))`);
+  await o.login('a1'); await o.page.waitForTimeout(400);
+  const LOG = `(()=>{ const L = []; for(let i = 0; i < 8; i++){ const d = new Date(); d.setDate(d.getDate() - 12 + i); L.push({ d:localDateKey(d.getTime()), ef:1, ep:1, rf:[0.82,0.9,0.85,0.78,0.88,0.86,0.83,0.88][i], rp:0.92, ff:1, fp:1, dn:0, fin:1 }); } return L; })()`;
+  await ev(SETUP(`{ planPins:[], planChangeMin:15, planChgSize:10, planChgOil:30, planDayLog:${LOG}, planBulk:false, planLowStock:false }`));
+  await ev(`saveMachineSettings(Object.assign({}, S.attendanceSettings))`); await o.page.waitForTimeout(300);
+  await ev(`(()=>{ const far = buildProductionPlan().workDays[6]; const add = (id, key, q)=>{ const it = findItem(key); S.orders.push({ id, orderNumber:id, customerName:'Party '+id, status:'processing', stockDeducted:true, createdAt:Date.now() - 1000 + S.orders.length, dispatchOn:far, items:[{ key, name:it.name, size:it.size, qty:q }] }); S.readyStock[key] = (S.readyStock[key] || 0) - q; };
+    add('A', 'Castor Oil__100ml', 120); add('B', 'Almond Oil__50ml', 200); add('C', 'Castor Oil__200ml', 60); add('D', 'Almond Oil__50ml', 0); _ppMemo = { key:null }; S.view='plan'; S.ppDay=0; lastRenderedHtml = null; render(); })()`); await o.page.waitForTimeout(500);
+  const shot = async (sel, name)=>{ const h = await o.page.$(sel); if(!h){ console.log('missing', sel); return; } await h.scrollIntoViewIfNeeded(); await o.page.waitForTimeout(150); await h.screenshot({ path: OUT + '_' + name + '.png' }); };
+  await shot('.prp-head', 'head');
+  await ev(`(()=>{ const c = [...document.querySelectorAll('.prp-lane')]; c.forEach((x,i)=>x.setAttribute('data-sh', i)); })()`);
+  await shot('.prp-lane[data-sh="0"]', 'fill');
+  await ev(`openPlanTool('rules')`); await o.page.waitForTimeout(400);
+  const box = await ev(`(()=>{ const el = document.getElementById('prMachWeek'); if(!el) return null; const c = el.closest('.prp-rcap'); c.setAttribute('data-sh', 'r'); const n = c.nextElementSibling; if(n && n.classList.contains('prp-rcap')) n.setAttribute('data-sh', 'r2'); return true; })()`);
+  await shot('[data-sh="r"]', 'rules'); await shot('[data-sh="r2"]', 'rules2');
+  console.log('errs', o.errs); await o.b.close();
+})();

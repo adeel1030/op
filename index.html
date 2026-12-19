@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview189">
+<meta name="app-build" content="2026-12-19-firestore-preview190">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5027,6 +5027,8 @@
   .prp-oilx{ display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:3px; font-size:.75rem; color:var(--ink-soft); }
   html.no-fgap .prp-oilx > span{ margin-right:12px; }
   .prp-apt .prp-moved{ color:var(--danger); }
+  /* ROUND 165 -- work factor note */
+  .prp-eff b{ font-weight:800; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5120,7 +5122,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview189"; // ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
+const APP_BUILD = "2026-12-19-firestore-preview190"; // ROUND 165 (2026-12-19). Work factor: the plan uses the share of the shift that really gets done (planDayLog: plan vs done per day, last 21; auto = average of the last 10 good days, 60-100%; or fixed / off: planEffMode, planEffFix); smart changeover: same oil other size planChgSize 10 min, other oil planChgOil 30 min, rows on a line run urgent first then one oil after another (seqFill).
+// ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
 // ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
 // was: ROUND 162 (2026-12-18). TV on the factory Android TV: time + its two buttons at the top right on every browser (margin-left:auto fallback); light motion html.tv-lite (tvLiteMode: old browser / slow device / <= 2 GB, or admin tvPrefs.anim = full | lite | auto) -- no endless pulses, no blur, plan boxes step a row every 4 s, Made-today steps an item every 5 s, carousels swap without sliding; the big message is a card near the top with the text once (no dark layer, no sliding line).
 // was: ROUND 161 (2026-12-18). The factory Android TV (an old browser) opened but showed one tile and no orders: CSS fallbacks for old browsers -- every inset gets top/right/bottom/left, every clamp() a plain value first, html.no-fgap (no flex gap, Chrome < 84) gets margins on the TV, html.no-cmix (no color-mix, Chrome < 111) plain tile colours. A TV login may be open on several screens at once (tvPrefs[uid].dev, default 3; sessDeviceLimit / sessValidToks, toks in the session doc). A TV login skips the "Tap to Continue" screen (startPostLoginSequence calls finalizeLogin itself).
@@ -5330,6 +5333,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview190', date:'2026-12-19', items:[
+    { ico:'chart', t:"Production plan: a work factor. The plan uses the share of the shift that really gets done (learned from plan vs done, or set in Planning rules)." },
+    { ico:'gear', t:"Changeover: 10 min for another size of the same oil, 30 min for another oil. Items of one oil are kept together, after the urgent ones." },
+  ] },
   { build:'preview189', date:'2026-12-19', items:[
     { ico:'calendar', t:"Production plan: an approved day no longer runs past the shift. What does not fit moves to the next working day, and the card says what moved." },
     { ico:'purchase', t:"Oil card: 'Buy' is only for accepted orders. New orders and low-stock batches are shown apart, with litres next to cans." },
@@ -6536,6 +6543,20 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "oil change":"तेल बदला",
+    "Work factor":"काम का फ़ैक्टर",
+    "set by the admin":"एडमिन ने तय किया",
+    "learning":"सीख रहा है",
+    "from the last days: plan vs done":"पिछले दिनों से: योजना बनाम काम",
+    "Changeover: same oil, another size":"बदलाव: वही तेल, दूसरा साइज़",
+    "Changeover: another oil (cleaning)":"बदलाव: दूसरा तेल (सफ़ाई)",
+    "Items of one oil are kept together on a line, after the urgent ones, so it is cleaned as few times as it can be.":"एक तेल के आइटम लाइन पर साथ रखे जाते हैं, ज़रूरी काम के बाद, ताकि सफ़ाई कम से कम बार हो।",
+    "Auto (plan vs done)":"ऑटो (योजना बनाम काम)",
+    "Off (100%)":"बंद (100%)",
+    "Now":"अभी",
+    "The work never fills the whole shift, so the plan uses this share of it. Auto learns it from the last 10 days of plan vs done; days with very little done or a machine down are not counted.":"काम पूरी शिफ़्ट नहीं भरता, इसलिए योजना शिफ़्ट का इतना हिस्सा लेती है। ऑटो इसे पिछले 10 दिन की योजना बनाम काम से सीखता है; बहुत कम काम वाले या मशीन ख़राब वाले दिन नहीं गिने जाते।",
+    "Production plan: a work factor. The plan uses the share of the shift that really gets done (learned from plan vs done, or set in Planning rules).":"उत्पादन योजना: काम का फ़ैक्टर। योजना शिफ़्ट का उतना हिस्सा लेती है जितना असल में होता है (योजना बनाम काम से सीखा, या योजना नियमों में तय)।",
+    "Changeover: 10 min for another size of the same oil, 30 min for another oil. Items of one oil are kept together, after the urgent ones.":"बदलाव: उसी तेल का दूसरा साइज़ 10 मिनट, दूसरा तेल 30 मिनट। एक तेल के आइटम साथ रहते हैं, ज़रूरी काम के बाद।",
     "for orders":"ऑर्डर के लिए",
     "changeover":"बदलाव",
     "New orders (not accepted)":"नए ऑर्डर (मंज़ूर नहीं)",
@@ -8508,6 +8529,20 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "oil change":"تیل بدلا",
+    "Work factor":"کام کا فیکٹر",
+    "set by the admin":"ایڈمن نے طے کیا",
+    "learning":"سیکھ رہا ہے",
+    "from the last days: plan vs done":"پچھلے دنوں سے: پلان بمقابلہ کام",
+    "Changeover: same oil, another size":"بدلاؤ: وہی تیل، دوسرا سائز",
+    "Changeover: another oil (cleaning)":"بدلاؤ: دوسرا تیل (صفائی)",
+    "Items of one oil are kept together on a line, after the urgent ones, so it is cleaned as few times as it can be.":"ایک تیل کے آئٹم لائن پر ساتھ رکھے جاتے ہیں، ضروری کام کے بعد، تاکہ صفائی کم سے کم بار ہو۔",
+    "Auto (plan vs done)":"آٹو (پلان بمقابلہ کام)",
+    "Off (100%)":"بند (100%)",
+    "Now":"ابھی",
+    "The work never fills the whole shift, so the plan uses this share of it. Auto learns it from the last 10 days of plan vs done; days with very little done or a machine down are not counted.":"کام پوری شفٹ نہیں بھرتا، اس لیے پلان شفٹ کا اتنا حصہ لیتا ہے۔ آٹو اسے پچھلے 10 دن کے پلان بمقابلہ کام سے سیکھتا ہے؛ بہت کم کام والے یا مشین خراب والے دن نہیں گنے جاتے۔",
+    "Production plan: a work factor. The plan uses the share of the shift that really gets done (learned from plan vs done, or set in Planning rules).":"پروڈکشن پلان: کام کا فیکٹر۔ پلان شفٹ کا اتنا حصہ لیتا ہے جتنا اصل میں ہوتا ہے (پلان بمقابلہ کام سے سیکھا، یا پلاننگ رولز میں طے)۔",
+    "Changeover: 10 min for another size of the same oil, 30 min for another oil. Items of one oil are kept together, after the urgent ones.":"بدلاؤ: اسی تیل کا دوسرا سائز 10 منٹ، دوسرا تیل 30 منٹ۔ ایک تیل کے آئٹم ساتھ رہتے ہیں، ضروری کام کے بعد۔",
     "for orders":"آرڈر کے لیے",
     "changeover":"بدلاؤ",
     "New orders (not accepted)":"نئے آرڈر (منظور نہیں)",
@@ -23523,7 +23558,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -23549,6 +23584,9 @@ function planRules(){
   r.planBulkFast = hr(r.planBulkFast, 1, 0.25, 3); r.planBulkNormal = hr(r.planBulkNormal, 0.5, 0.25, 3);
   r.planCoverDays = hr(r.planCoverDays, 60, 7, 180); r.planMachWeek = Math.round(hr(r.planMachWeek, 2, 1, 7)); r.planChangeMin = hr(r.planChangeMin, 15, 0, 120);
   r.planApproveHour = hr(r.planApproveHour, 19, 0, 23.5); // ROUND 157
+  // ROUND 165 -- changeover: same oil other size / other oil (cleaning); work factor: auto (plan vs done) / fixed % / off
+  r.planChgSize = hr(r.planChgSize, 10, 0, 120); r.planChgOil = hr(r.planChgOil, 30, 0, 180);
+  r.planEffMode = ['auto', 'fix', 'off'].indexOf(r.planEffMode) >= 0 ? r.planEffMode : 'auto'; r.planEffFix = Math.round(hr(r.planEffFix, 85, 50, 100));
   return r;
 }
 function savePlanRules(patch){
@@ -23629,7 +23667,10 @@ function syncPlanSnap(){
   const f = {}, pk = {}, fm = {};
   plan.days[0].fill.forEach(r=>{ f[r.key] = (f[r.key] || 0) + r.qty; if(r.via) fm[r.via] = (fm[r.via] || 0) + r.qty; });
   plan.days[0].pack.forEach(r=>{ pk[r.key] = (pk[r.key] || 0) + r.qty; });
-  saveMachineSettings({ planSnap: { day:today, at:Date.now(), f, p:pk, fm, fDone:ppTodaySums('filling'), pDone:ppTodaySums('packaging'), go:ppGoTodayIds() } });
+  const patch = { planSnap: { day:today, at:Date.now(), f, p:pk, fm, fDone:ppTodaySums('filling'), pDone:ppTodaySums('packaging'), go:ppGoTodayIds(),
+    ef:[plan.eff.f, plan.eff.p], sf:plan.staff.fk || 1, sp:plan.staff.pk || 1, ff: plan.free.f < 0.2 ? 1 : 0, fp: plan.free.p < 0.2 ? 1 : 0, dn: machineCfg().list.some(m=>m.down) ? 1 : 0 } }; // ROUND 165
+  if(old && old.day && old.day < today){ try{ const prev = ppDayLogList().find(x=>x.d === old.day); patch.planDayLog = ppDayLogWith(ppDayLogEntry(old, true, prev)); }catch(e){} } // ROUND 165 -- yesterday's line, final
+  saveMachineSettings(patch);
   return true;
 }
 function planReport(){
@@ -23920,7 +23961,9 @@ function ppToolDone(){ S.ppTool = null; try{ closeModal(); }catch(e){} lastRende
 function setMachineDown(id, on, note){
   const cfg = machineCfg(), map = Object.assign({}, cfg.downMap);
   map[id] = on ? { at:Date.now(), by:(S.currentUser && S.currentUser.name) || '', note:String(note || '').slice(0, 120) } : null;
-  return saveMachineSettings({ machineDown: map });
+  const patch = { machineDown: map }, snap = (S.attendanceSettings || {}).planSnap; // ROUND 165 -- a day with a machine down is not counted in the work factor
+  if(on && snap && snap.day === localDateKey(Date.now()) && !snap.dn) patch.planSnap = Object.assign({}, snap, { dn:1 });
+  return saveMachineSettings(patch);
 }
 function machineAlerts(){
   const cfg = machineCfg(), out = [];
@@ -24214,6 +24257,62 @@ function syncPlanStaff(){
   if(sv && JSON.stringify(sv) === JSON.stringify(c)) return 0;
   saveMachineSettings({ planStaffNow: c }); return 1;
 }
+// ROUND 165 -- "kaam ka factor": the work never fills a whole shift. Each day the admin's phone keeps how much of the day's first
+// plan (planSnap) got done, in hours at today's speeds (attendanceSettings/current.planDayLog, last 21 days, no new reads). The plan
+// then uses that share of the shift: the average of the last 10 good days (5 needed), between 60% and 100%. Days where very little
+// got done (< 30%), a machine went down, or the plan did not fill the shift are left out.
+function ppDaySums(kind, dk){ const o = {}; (S.activityLog || []).forEach(e=>{ if(e && e.kind === kind && localDateKey(e.at) === dk) o[e.key] = (o[e.key] || 0) + (Number(e.qty) || 0); }); return o; }
+function ppDayLogList(){ const l = (S.attendanceSettings || {}).planDayLog; return Array.isArray(l) ? l.filter(e=>e && e.d).slice().sort((a, b)=>a.d < b.d ? -1 : a.d > b.d ? 1 : 0) : []; }
+function ppEffNow(PR){
+  PR = PR || planRules();
+  if(PR.planEffMode === 'off') return { f:1, p:1, mode:'off', nf:0, np:0 };
+  if(PR.planEffMode === 'fix'){ const v = PR.planEffFix / 100; return { f:v, p:v, mode:'fix', nf:0, np:0 }; }
+  const L = ppDayLogList();
+  const one = (rk, ek, fk)=>{
+    const v = L.filter(e=>!e.dn && e[fk] && e[rk] != null && Number(e[rk]) >= 0.3).slice(-10).map(e=>(Number(e[ek]) || 1) * Math.min(1.15, Number(e[rk])));
+    if(v.length < 5) return [1, v.length];
+    const a = v.reduce((x, y)=>x + y, 0) / v.length; return [Math.round(Math.max(0.6, Math.min(1, a)) * 100) / 100, v.length];
+  };
+  const f = one('rf', 'ef', 'ff'), p = one('rp', 'ep', 'fp');
+  return { f:f[0], p:p[0], mode:'auto', nf:f[1], np:p[1] };
+}
+function ppDayLogEntry(snap, fin, prev){
+  const PR = planRules(), auto = ppAutoRates();
+  const lane = (plan, before, kind, lk)=>{
+    const done = ppDaySums(kind, snap.day); let ph = 0, ah = 0;
+    new Set([...Object.keys(plan || {}), ...Object.keys(before || {}), ...Object.keys(done)]).forEach(k=>{
+      const it = findItem(k); if(!it) return; const r = ppRateFor(lk, it, PR, auto).rate; if(!(r > 0)) return;
+      ph += ((Number((plan || {})[k]) || 0) + (Number((before || {})[k]) || 0)) / r; ah += (Number(done[k]) || 0) / r;
+    });
+    return ph > 0.25 ? ah / ph : null;
+  };
+  let rf = lane(snap.f, snap.fDone, 'filling', 'fill'), rp = lane(snap.p, snap.pDone, 'packaging', 'pack');
+  // attendance marked after the first plan: that plan counted on more people than were here
+  let sa = prev && prev.sa ? prev.sa : null;
+  if(!sa && snap.day === localDateKey(Date.now())){ const st = ppStaffToday(); if(st && st.on) sa = [Math.round((Number(snap.sf) || 1) / Math.max(0.2, st.fk) * 100) / 100, Math.round((Number(snap.sp) || 1) / Math.max(0.2, st.pk) * 100) / 100]; }
+  if(sa){ if(rf != null) rf *= sa[0]; if(rp != null) rp *= sa[1]; }
+  const r2 = x=>x == null ? null : Math.round(x * 100) / 100, ef = snap.ef || [1, 1];
+  const e = { d:snap.day, ef:Number(ef[0]) || 1, ep:Number(ef[1]) || 1, rf:r2(rf), rp:r2(rp), ff:snap.ff ? 1 : 0, fp:snap.fp ? 1 : 0, dn:snap.dn ? 1 : 0, fin:fin ? 1 : 0 };
+  if(sa) e.sa = sa;
+  return e;
+}
+function ppDayLogWith(e){ return ppDayLogList().filter(x=>x.d !== e.d).concat([e]).sort((a, b)=>a.d < b.d ? -1 : 1).slice(-21); }
+// after the shift the admin's phone keeps today's line (once); the next morning it is written again, final, with the new snapshot
+function syncPlanDayLog(){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !fsLoaded.activityLog || !fsLoaded.orders || !fsLoaded.stock) return false;
+  const snap = (S.attendanceSettings || {}).planSnap, today = localDateKey(Date.now()), PR = planRules();
+  if(!snap || snap.day !== today || Date.now() < ppAt(today, PR.planShiftEnd)) return false;
+  if(ppDayLogList().some(x=>x.d === today)) return false;
+  saveMachineSettings({ planDayLog: ppDayLogWith(ppDayLogEntry(snap, false)) });
+  return true;
+}
+function ppEffNoteText(ef){
+  if(!ef || ef.mode === 'off') return '';
+  const pc = x=>Math.round(x * 100) + '%';
+  if(ef.mode === 'fix') return `${t('Filling')} ${pc(ef.f)} · ${t('Packing')} ${pc(ef.p)} (${t('set by the admin')})`;
+  if(ef.nf < 5 && ef.np < 5) return `100% — ${t('learning')} (${Math.max(ef.nf, ef.np)}/5 ${t('days')})`;
+  return `${t('Filling')} ${pc(ef.f)} · ${t('Packing')} ${pc(ef.p)} (${t('from the last days: plan vs done')})`;
+}
 function ppStaffNoteText(sa){
   const pct = k=>Math.round(k * 100) + '%', n = x=>String(Math.round(x * 10) / 10);
   const bits = [];
@@ -24252,6 +24351,7 @@ function buildProductionPlan(forDay){
   const dayHours = PR.planShiftEnd > PR.planShiftStart ? ppWorkHours(PR) : 8;
   const h0 = day0 === todayKey ? ppHoursLeftToday(PR) : dayHours;
   const SA = day0 === todayKey ? ppStaffToday() : { on:false, fk:1, pk:1, noOp:[] }; // ROUND 163 -- who is here today
+  const EF = ppEffNow(PR); // ROUND 165 -- the share of the shift that really is work (plan vs done)
   const opOff = (id, d)=>d === 0 && SA.noOp.includes(id); // ROUND 163 -- no operator here today
   const workDays = [day0]; while(workDays.length < H) workDays.push(ppNextWorkingDay(workDays[workDays.length - 1]));
   const costMemo = {};
@@ -24260,7 +24360,10 @@ function buildProductionPlan(forDay){
   const mRate = (m, key)=>machineRateFor(m, findItem(key), dayHours, auto); // ROUND 140 product + size; ROUND 141 -- learned from the machine's own entries too
   // ROUND 156 -- "Manual, Old Filling, New Filling: ik wqt m teeno mese koi ek" (one crew, A) -- "Pneumatic / Automatic: alag log,
   // dono m se 1 hi, start hui to vo din yehi chlegi, week me 2 bar" (B = the machines ticked "runs one at a time")
-  const crewOne = PR.planCrewOne, chgH = (PR.planChangeMin || 0) / 60;
+  const crewOne = PR.planCrewOne;
+  // ROUND 165 -- changeover: the same oil in another size planChgSize, another oil (cleaning) planChgOil; a line's first item of the day planChgSize
+  const chgSz = PR.planChgSize / 60, chgOilH = PR.planChgOil / 60;
+  const oilOf = key=>{ const it = findItem(key); return (it && it.rawCat) || key; };
   const Ams = MC.list.filter(m=>!m.shared), Bms = MC.list.filter(m=>m.shared);
   const lineMemo = {};
   const lineOf = key=>{ // an item's line: B when an Automatic / Pneumatic machine can fill it (its own people = extra hands), else crew A
@@ -24301,7 +24404,7 @@ function buildProductionPlan(forDay){
       let fill = need, batch = 0;
       if(need > 0 && !orderKeys.has(k) && L.best > 0 && eff > 0){
         batch = cls === 'fast' ? PR.planBulkFast : PR.planBulkNormal;
-        const want = Math.round(Math.max(0, batch * dayHours - chgH) * L.best);
+        const want = Math.round(Math.max(0, batch * dayHours * EF.f - chgSz) * L.best); // ROUND 165 -- x work factor
         const cover = Math.ceil(eff / 30 * PR.planCoverDays) - (fr + ffl);
         fill = Math.max(need, Math.min(want, cover));
         if(fill <= need){ fill = need; batch = 0; }
@@ -24315,7 +24418,8 @@ function buildProductionPlan(forDay){
   }
   // a day at a time (ROUND 130: up to PP_HORIZON working days, so every order gets a dispatch estimate)
   // ROUND 138 -- in HOURS: each size takes its own time (pieces / speed of that size); today only the hours still left
-  const left = { fill: Array.from({ length:H }, (x, i)=>i === 0 ? h0 * SA.fk : dayHours), pack: Array.from({ length:H }, (x, i)=>i === 0 ? h0 * SA.pk : dayHours) }; // ROUND 163 -- fewer people, fewer hours of work today
+  const left = { fill: Array.from({ length:H }, (x, i)=>(i === 0 ? h0 * SA.fk : dayHours) * EF.f), pack: Array.from({ length:H }, (x, i)=>(i === 0 ? h0 * SA.pk : dayHours) * EF.p) }; // ROUND 163 -- fewer people, fewer hours of work today; ROUND 165 -- x work factor
+  const left0 = { f:left.fill[0], p:left.pack[0] };
   const lanes = { fill: Array.from({ length:H + 1 }, ()=>[]), pack: Array.from({ length:H + 1 }, ()=>[]) };
   const take = (lane, qty, from, key)=>{
     const parts = [], c1 = cost(lane, key); let d = from;
@@ -24338,7 +24442,7 @@ function buildProductionPlan(forDay){
   };
   // crew A: the team and its machines share one set of hours (one at a time); untick it and each machine keeps its own hours
   const mLeft = {};
-  const aPool = id=>crewOne ? left.fill : (mLeft[id] = mLeft[id] || Array.from({ length:H }, (x, i)=>i === 0 ? h0 : dayHours));
+  const aPool = id=>crewOne ? left.fill : (mLeft[id] = mLeft[id] || Array.from({ length:H }, (x, i)=>(i === 0 ? h0 : dayHours) * EF.f));
   const aTrk = id=>crewOne ? '_team' : id;
   // ROUND 157 -- edited / approved days: their rows keep their hours (reserved first); orders that come later fill what is left,
   // and an urgent one may take the hours of a batch row
@@ -24356,11 +24460,11 @@ function buildProductionPlan(forDay){
     (S.activityLog || []).forEach(e=>{ if(!e || e.kind !== 'filling') return; const mt = normFillMethod(e.method); if(!mt.startsWith('m:')) return; const id = mt.slice(2); if(!Bms.some(m=>m.id === id)) return; const dk = localDateKey(e.at); if(dk > todayKey) return; addRun(dk, id); if(dk === todayKey) ranQ[id] = (ranQ[id] || 0) + (Number(e.qty) || 0); });
     const ranToday = Object.keys(ranQ).sort((a,b)=>ranQ[b] - ranQ[a])[0] || null;
     const dem = {}; Bms.forEach(m=>{ dem[m.id] = []; });
-    units.forEach(u=>{ if(!(u.fill > 0)) return; const L = lineOf(u.key); if(!L.isB) return; dem[L.bm.id].push({ dl:dlOf(u), h:u.fill / L.b[0].r + chgH, bulk:!!u.low }); });
+    units.forEach(u=>{ if(!(u.fill > 0)) return; const L = lineOf(u.key); if(!L.isB) return; dem[L.bm.id].push({ dl:dlOf(u), h:u.fill / L.b[0].r + chgSz, bulk:!!u.low }); });
     Object.values(dem).forEach(l=>l.sort((a,b)=>(a.bulk - b.bulk) || (a.dl - b.dl)));
     const cmp = (a, b)=>{ for(let i = 0; i < a.length; i++) if(a[i] !== b[i]) return a[i] - b[i]; return 0; };
     for(let d = 0; d < H; d++){
-      const cap = d === 0 ? h0 : dayHours; if(cap < 0.25) continue;
+      const cap = (d === 0 ? h0 : dayHours) * EF.f; if(cap < 0.25) continue; // ROUND 165 -- x work factor
       let pick = null;
       if(forcedB[d]) pick = forcedB[d]; // ROUND 157 -- the edited / approved day says which machine
       else if(d === 0 && day0 === todayKey && ranToday && Bms.some(m=>m.id === ranToday && !m.down && !opOff(m.id, 0))) pick = ranToday;
@@ -24385,13 +24489,16 @@ function buildProductionPlan(forDay){
   }
   // ROUND 156 -- "changeover 15 min (edit ka option)": every item a line starts on a day first costs planChangeMin
   const chgSeen = new Set();
+  // ROUND 165 -- what a new item on a line costs: nothing if it is already on it that day, else (first item / same oil) size, else oil
+  const chgFor = (trk, d, key)=>{ const b = trk + '|' + d; if(chgSeen.has(b + '|' + key)) return 0; if(!chgSeen.has(b)) return chgSz; return chgSeen.has(b + '|~' + oilOf(key)) ? chgSz : chgOilH; };
+  const chgMark = (trk, d, key)=>{ const b = trk + '|' + d; chgSeen.add(b); chgSeen.add(b + '|' + key); chgSeen.add(b + '|~' + oilOf(key)); };
   const putOn = (pool, d, rate, qty, trk, key)=>{
     if(!(qty > 0) || !(pool[d] > 0)) return [0, 0];
-    const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH, av = pool[d] - ch;
+    const ch = chgFor(trk, d, key), av = pool[d] - ch;
     if(av <= 1e-9) return [0, 0];
     const c = rate > 0 ? Math.min(qty, Math.floor(av * rate + 1e-9)) : qty;
     if(c <= 0) return [0, 0];
-    pool[d] = av - (rate > 0 ? c / rate : 0); chgSeen.add(ck); return [c, ch];
+    pool[d] = av - (rate > 0 ? c / rate : 0); chgMark(trk, d, key); return [c, ch];
   };
   const bDayFor = (L, a, b)=>{ for(let d = a; d <= Math.min(b, H - 1); d++) if(dayMach[d] && L.b.some(x=>x.m.id === dayMach[d])) return d; return -1; };
   // ROUND 139 / 156 -- a B item goes on its machine's days (and waits for the next one if it comes in time); otherwise crew A:
@@ -24421,7 +24528,7 @@ function buildProductionPlan(forDay){
       if(L.isB && bm) opts.push([bLeft, bm.r, '_b', 'm:' + bm.m.id]);
       if(!L.isB || !bAny){ L.a.forEach(x=>{ if(!opOff(x.m.id, d)) opts.push([aPool(x.m.id), x.r, aTrk(x.m.id), 'm:' + x.m.id]); }); if(L.man > 0) opts.push([left.fill, L.man, '_team', 'manual']); }
       let best = null;
-      opts.forEach(o=>{ const ch = chgSeen.has(o[2] + '|' + d + '|' + u.key) ? 0 : chgH; const c = Math.floor(Math.max(0, o[0][d] - ch) * o[1] + 1e-9); if(!best || c > best.c) best = { o, c }; });
+      opts.forEach(o=>{ const ch = chgFor(o[2], d, u.key); const c = Math.floor(Math.max(0, o[0][d] - ch) * o[1] + 1e-9); if(!best || c > best.c) best = { o, c }; });
       return best;
     };
     let alt = null;
@@ -24458,12 +24565,12 @@ function buildProductionPlan(forDay){
       if(bm && dayMach[d] === bm.id && mRate(bm, key) > 0){ pool = bLeft; rate = mRate(bm, key); trk = '_b'; via = 'm:' + bm.id; }
       else if(am && mRate(am, key) > 0 && !opOff(am.id, d)){ pool = aPool(am.id); rate = mRate(am, key); trk = aTrk(am.id); via = 'm:' + am.id; }
       else { pool = left.fill; rate = L.man; trk = '_team'; via = 'manual'; }
-      const ck = trk + '|' + d + '|' + key, ch = chgSeen.has(ck) ? 0 : chgH;
+      const ch = chgFor(trk, d, key);
       let fit = q;
       if(rate > 0){ const av = (pool[d] || 0) - ch; fit = av > 1e-9 ? Math.min(q, Math.floor(av * rate + 1e-9)) : 0; }
       if(fit < q && d < 2){ const mv = moved[d].find(m=>m.key === key); if(mv) mv.q += q - fit; else moved[d].push({ key, q: q - fit }); }
       if(fit <= 0) return;
-      chgSeen.add(ck);
+      chgMark(trk, d, key);
       pool[d] = (pool[d] || 0) - (rate > 0 ? fit / rate : 0) - ch;
       buckets.push({ d, key, rem:fit, via, pool, rate, ch, b: !!r.b, cut:0 });
     });
@@ -24482,7 +24589,7 @@ function buildProductionPlan(forDay){
     cands.forEach(([pool, rate, trk, via])=>{
       if(qty <= 0) return;
       buckets.filter(b=>b.d === d && b.b && b.rem > 0 && b.pool === pool && b.key !== key && b.rate > 0).forEach(b=>{
-        const needH = qty / rate + (chgSeen.has(trk + '|' + d + '|' + key) ? 0 : chgH) - pool[d];
+        const needH = qty / rate + chgFor(trk, d, key) - pool[d];
         if(needH <= 1e-9) return;
         const fq = Math.min(b.rem, Math.ceil(needH * b.rate - 1e-9)); if(!(fq > 0)) return;
         b.rem -= fq; b.cut += fq; pool[d] += fq / b.rate;
@@ -24534,7 +24641,8 @@ function buildProductionPlan(forDay){
       if(!r){ r = { key:k, item:findItem(k), qty:0, prio:9, parties:[], pending:false, low:false, late:false, afterFill:0, dispatchOn:null, via }; m.set(gk, r); }
       r.qty += x.qty; r.prio = Math.min(r.prio, x.u.prio);
       const mm = via ? MC.list.find(z=>'m:' + z.id === via) : null; // ROUND 139 -- a machine line takes the machine's time
-      const sk = !d0 ? 1 : lane === 'pack' ? SA.pk : (mm && (mm.shared || !crewOne)) ? 1 : SA.fk; // ROUND 163 -- fewer people today: each row takes longer
+      const sk = (!d0 ? 1 : lane === 'pack' ? SA.pk : (mm && (mm.shared || !crewOne)) ? 1 : SA.fk) * (lane === 'pack' ? EF.p : EF.f); // ROUND 163 -- fewer people today: each row takes longer; ROUND 165 -- x work factor
+      r.sk = sk;
       r.hours = (r.hours || 0) + (x.qty * (mm ? 1 / mRate(mm, k) : cost(lane, k)) + (x.chg || 0)) / (sk > 0 ? sk : 1); // ROUND 138; ROUND 156 -- + changeover
       if(x.chg) r.chgH = (r.chgH || 0) + x.chg / (sk > 0 ? sk : 1); // ROUND 164 -- shown apart from the speed
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
@@ -24555,6 +24663,30 @@ function buildProductionPlan(forDay){
   };
   const later = lane=>[].concat(...lanes[lane].slice(2));
   const days = [{ fill: group(lanes.fill[0], 'fill', true), pack: group(lanes.pack[0], 'pack', true) }, { fill: group(lanes.fill[1], 'fill'), pack: group(lanes.pack[1], 'pack') }, { fill: group(later('fill'), 'fill'), pack: group(later('pack'), 'pack') }];
+  // ROUND 165 -- "ek tel ke items saath": a line's day runs urgent work first (late / today / tomorrow), then one oil after the other,
+  // so the line is cleaned as few times as it can be; each row then carries its own changeover (size / oil)
+  const trkOf = r=>r.via ? ((MC.list.find(z=>'m:' + z.id === r.via) || {}).shared ? '_m' : (crewOne ? '_team' : r.via)) : '_team';
+  const seqFill = rows=>{
+    const tier = r=>(r.late || r.prio <= 2) ? 0 : 1, out = [];
+    let lastOil = null;
+    [0, 1].forEach(tv=>{
+      const g = new Map();
+      rows.forEach((r, i)=>{ if(tier(r) !== tv) return; const o = oilOf(r.key); let x = g.get(o); if(!x){ x = { o, p:r.prio, i, rows:[] }; g.set(o, x); } x.p = Math.min(x.p, r.prio); x.rows.push(r); });
+      const gs = [...g.values()].sort((a, b)=>((b.o === lastOil) - (a.o === lastOil)) || (a.p - b.p) || (a.i - b.i));
+      gs.forEach(x=>{ out.push(...x.rows); lastOil = x.o; });
+    });
+    const T = {};
+    out.forEach(r=>{
+      const k = trkOf(r), t0 = T[k] = T[k] || { oil:null, keys:new Set() }, o = oilOf(r.key);
+      let m = 0, oc = false;
+      if(!t0.keys.has(r.key)){ if(t0.oil == null || t0.oil === o) m = PR.planChgSize; else { m = PR.planChgOil; oc = true; } }
+      t0.keys.add(r.key); t0.oil = o;
+      const nw = m / 60 / (r.sk > 0 ? r.sk : 1);
+      r.hours = Math.max(0, (r.hours || 0) - (r.chgH || 0) + nw); r.chgH = nw; r.chgOil = oc;
+    });
+    return out;
+  };
+  days[0].fill = seqFill(days[0].fill); days[1].fill = seqFill(days[1].fill);
   // ROUND 158 -- packing lists only what is already filled. An urgent item (late / dispatch today or the next day) stays,
   // with its waiting pieces marked and no time for them; anything else comes into the list once its filling is entered.
   days.forEach(dd=>{
@@ -24621,6 +24753,7 @@ function buildProductionPlan(forDay){
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
     pins: [pinD[0] || null, pinD[1] || null], cuts, moved, // ROUND 157; ROUND 164 -- moved
     staff: SA, // ROUND 163
+    eff: EF, free: { f: left0.f > 0.01 ? Math.max(0, left.fill[0]) / left0.f : 0, p: left0.p > 0.01 ? Math.max(0, left.pack[0]) / left0.p : 0 }, // ROUND 165
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
 }
 // who sees which lane: admin / manager everything; a filling team its filling, a packing team its packing
@@ -24680,8 +24813,8 @@ function ppCapText(plan, lanes){
 function ppSlotHtml(r){
   if(!r.slot && !(r.hours > 0)) return '';
   const it = r.item, work = (r.hours || 0) - (r.chgH || 0), sp = work > 0.001 ? Math.round((r.qty - (r.waitFill || 0)) / work) : 0; // ROUND 158 -- the waiting pieces are not in the hours; ROUND 164 -- nor the changeover
-  const chm = Math.round((r.chgH || 0) * 60);
-  return `<div class="prp-time">${oi('clock')}<span>${r.slot ? `<b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ` : ''}~${esc(ppHrs(r.hours))}${sp ? ` · ${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}` : ''}${chm > 0 ? ` · +${chm} ${esc(t('min'))} ${esc(t('changeover'))}` : ''}</span></div>`;
+  const chm = Math.round((r.chgH || 0) * (r.sk > 0 ? r.sk : 1) * 60); // ROUND 165 -- the set minutes (the row's hours are stretched by the work factor / attendance)
+  return `<div class="prp-time">${oi('clock')}<span>${r.slot ? `<b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ` : ''}~${esc(ppHrs(r.hours))}${sp ? ` · ${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}` : ''}${chm > 0 ? ` · +${chm} ${esc(t('min'))} ${esc(t(r.chgOil ? 'oil change' : 'changeover'))}` : ''}</span></div>`;
 }
 function renderProductionPlan(){
   const role = S.currentUser.role, lanes = ppLanesFor(role);
@@ -24698,6 +24831,7 @@ function renderProductionPlan(){
     <p class="desc">${esc(t(boss ? 'What to fill and pack first, so planned orders leave on time.' : (lanes[0] === 'fill' ? 'What to fill first, in this order.' : 'What to pack first, in this order.')))}</p>
     <div class="prp-cap">${oi('clock')}<span>${esc(ppCapText(plan, lanes))}</span></div>
     ${(()=>{ const f = tvTodaySum('filling'), pk = tvTodaySum('packaging'); return (f || pk) ? `<div class="prp-cap prp-done">${oi('check')}<span>${esc(t('Today so far'))}: ${lanes.includes('fill') ? `${esc(t('filled'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}${lanes.length === 2 ? ' · ' : ''}${lanes.includes('pack') ? `${esc(t('packed'))} <b>${pk.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}</span></div>` : ''; })() /* ROUND 141 */}
+    ${(()=>{ const ef = plan.eff, tx = ppEffNoteText(ef); if(!tx || (ef.mode === 'auto' && ef.f >= 1 && ef.p >= 1 && !boss)) return ''; return `<div class="prp-cap prp-eff">${oi('chart')}<span><b>${esc(t('Work factor'))}</b> — ${esc(tx)}</span></div>`; })() /* ROUND 165 */}
     ${plan.staff && plan.staff.on ? `<div class="prp-cap prp-staff">${oi('team')}<span><b>${esc(t('Attendance today'))}</b> — ${ppStaffNoteText(plan.staff).map(esc).join(' · ')}</span></div>` : '' /* ROUND 163 */}
     ${machineCfg().list.filter(m=>m.down).map(m=>`<div class="prp-cap prp-mdown">${oi('warn')}<span><b>${esc(t(m.name))}</b> ${esc(t('is down'))} (${esc(t('since'))} ${esc(fmtAmPm(new Date(m.down.at), true))}) — ${esc(t('its work is with the team'))}</span></div>`).join('') /* ROUND 142 */}
     <div class="prp-actions">
@@ -24966,8 +25100,16 @@ function ppBulkRulesHtml(r){
       <label class="prp-chk"><input type="checkbox" id="prStaffAdj"${r.planStaffAdj ? ' checked' : ''}><span>${esc(t('Today\'s plan follows attendance: fewer people = slower; a machine with no operator stops for the day'))}</span></label>
       <div class="prp-tl">${esc(t('Automatic / Pneumatic (own people): one machine a day, the whole day'))}</div>
       <div class="prp-shift prp-wrap"><span>${esc(t('each at most'))}</span>${sel('prMachWeek', [1, 2, 3, 4, 5, 6], r.planMachWeek)}<span>${esc(t('days a week'))}</span></div>
-      <div class="prp-tl">${esc(t('Changeover between items'))}</div>
-      <div class="prp-shift prp-wrap">${sel('prChange', [0, 5, 10, 15, 20, 30, 45, 60], r.planChangeMin)}<span>${esc(t('min'))}</span></div>
+      <div class="prp-tl">${esc(t('Changeover: same oil, another size'))}</div>
+      <div class="prp-shift prp-wrap">${sel('prChgSize', [0, 5, 10, 15, 20, 30, 45], r.planChgSize)}<span>${esc(t('min'))}</span></div>
+      <div class="prp-tl">${esc(t('Changeover: another oil (cleaning)'))}</div>
+      <div class="prp-shift prp-wrap">${sel('prChgOil', [0, 10, 15, 20, 30, 45, 60, 90, 120], r.planChgOil)}<span>${esc(t('min'))}</span></div>
+      <small>${esc(t('Items of one oil are kept together on a line, after the urgent ones, so it is cleaned as few times as it can be.'))}</small>
+    </div>
+    <div class="prp-rcap prp-bulk"><span>${esc(t('Work factor'))}</span>
+      <div class="prp-shift prp-wrap"><select id="prEffMode">${[['auto', 'Auto'], ['fix', 'Fixed'], ['off', 'Off (100%)']].map(([v, l])=>`<option value="${v}"${r.planEffMode === v ? ' selected' : ''}>${esc(t(l))}</option>`).join('')}</select>${sel('prEffFix', [60, 65, 70, 75, 80, 85, 90, 95, 100], r.planEffFix)}<span>%</span></div>
+      <small>${esc(t('Now'))}: ${esc(ppEffNoteText(ppEffNow(r)) || '100%')}</small>
+      <small>${esc(t('The work never fills the whole shift, so the plan uses this share of it. Auto learns it from the last 10 days of plan vs done; days with very little done or a machine down are not counted.'))}</small>
     </div>
     <details class="prp-sales"><summary>${esc(t('Sales of the last 30 days'))} (${list.length})</summary>
       ${list.length ? `<div class="prp-st" role="table"><div class="prp-st-h" role="row"><span>${esc(t('Item'))}</span><span>${esc(t('pc'))}</span><span>${esc(t('Orders'))}</span><span>${esc(t('Days of work'))}</span><span></span></div>
@@ -24990,7 +25132,7 @@ function bindPlanRules(){
     box.querySelectorAll('input[data-rate]').forEach(inp=>{ const k = inp.dataset.rate; rates[k] = rates[k] || { f:0, p:0 }; rates[k][inp.dataset.lane] = Math.max(0, Math.round(Number(inp.value) || 0)); });
     sv.disabled = true;
     const ok = await savePlanRules({ planSwitchHour:Number(v('prSwitch').value), planSameDayHour:Number(v('prSame').value), planCapDays:Number(v('prDays').value), planShiftStart:st, planShiftEnd:en, planBreakMin:Number(v('prBreak').value), planLunchAt:Number(v('prLunchAt').value), planRestMin:Number(v('prRest').value), planRates:rates, planPending:v('prPending').checked, planLowStock:v('prLow').checked,
-      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChangeMin:Number(v('prChange').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
+      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChgSize:Number(v('prChgSize').value), planChgOil:Number(v('prChgOil').value), planEffMode:v('prEffMode').value, planEffFix:Number(v('prEffFix').value), planApproveHour:Number(v('prApprove').value) }); // ROUND 156 / 157
     showToast(t(ok ? 'Rules saved' : 'Saved on this device'));
     ppToolDone();
   });
@@ -25095,7 +25237,7 @@ function orderEtaHtml(o){
 let _etaSyncTimer = null;
 function scheduleEtaSync(){
   if(_etaSyncTimer || !S.currentUser || S.currentUser.role !== 'admin' || tvModeActive()) return;
-  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanStaff(); }catch(e){ console.error('plan staff', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
+  _etaSyncTimer = setTimeout(()=>{ _etaSyncTimer = null; try{ syncOrderEtas(); }catch(e){ console.error('eta sync', e); } try{ syncMachineRun(); }catch(e){ console.error('machine run', e); } try{ syncPlanLearned(); }catch(e){ console.error('plan learned', e); } try{ syncPlanStaff(); }catch(e){ console.error('plan staff', e); } try{ syncPlanSnap(); }catch(e){ console.error('plan snap', e); } try{ syncPlanDayLog(); }catch(e){ console.error('plan day log', e); } try{ syncPlanApprove(); }catch(e){ console.error('plan approve', e); } }, 20000); // ROUND 157 -- + approval time
 }
 function syncOrderEtas(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || typeof _fsPaused !== 'undefined' && _fsPaused) return 0;

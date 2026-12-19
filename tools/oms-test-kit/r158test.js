@@ -10,7 +10,7 @@ const SETUP = `(()=>{
   S.readyStock = { 'Olife__1L':-60, 'Castor Oil__100ml':-120 };
   S.filledStock = {}; S.rawMaterial = { [findItem('Olife__1L').rawCat]:1050000, 'Castor Oil':40000 };
   S.lowStock = { raw:{}, filled:{}, ready:{} }; S.activityLog = [];
-  S.attendanceSettings = Object.assign({}, S.attendanceSettings, { planPins:[], planBulk:true, planChangeMin:0,
+  S.attendanceSettings = Object.assign({}, S.attendanceSettings, { planPins:[], planBulk:true, planChangeMin:0, planChgSize:0, planChgOil:0,
     planRates:{ '100ml':{ f:200, p:400 }, '1l':{ f:60, p:120 } } });
   _ppMemo = { key:null }; _ppRateMemo = { key:null, val:null }; _ppSalesMemo = { key:null, val:null };
 })()`;

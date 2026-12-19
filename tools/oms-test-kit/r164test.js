@@ -9,7 +9,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0 }))`);
   await o.login('a1'); await o.page.waitForTimeout(400);
   await ev(SETUP(`{ planPins:[], planApproveHour:23.5 }`)); await ev(`saveMachineSettings(Object.assign({}, S.attendanceSettings))`); await o.page.waitForTimeout(300);
-  ok('build is preview189 (APP_BUILD and meta)', await ev(`/preview189$/.test(APP_BUILD) && document.querySelector('meta[name=app-build]').content === APP_BUILD`));
+  ok('build is preview189 or later (APP_BUILD and meta)', await ev(`Number((/preview(\\d+)$/.exec(APP_BUILD) || [])[1]) >= 189 && document.querySelector('meta[name=app-build]').content === APP_BUILD`));
 
   // ---- 1. speeds
   ok('ppNearSize: half to double of the size speed; no size speed = counts', await ev(`ppNearSize(100, 100) && ppNearSize(50, 100) && ppNearSize(200, 100) && !ppNearSize(49, 100) && !ppNearSize(201, 100) && ppNearSize(30, 0) && !ppNearSize(0, 100)`));

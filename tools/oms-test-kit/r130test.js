@@ -5,7 +5,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
 const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SCEN = (`[\s\S]*?`);/)[1];
 (async()=>{
   const o = await openOms(FILE, { dpr: 1 }); const ev = o.ev;
-  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:10, planBreakMin:0 }))`); // R138: a 1-hour day, as the old 150 / 200 a day
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:10, planBreakMin:0, planChgSize:15, planChgOil:15 }))`); // R138: a 1-hour day, as the old 150 / 200 a day
   await ev(eval(SCEN)); await o.login('a1'); await o.page.waitForTimeout(300);
   // ---- (1) estimate ----
   const E = await ev(`(()=>{ const r={}; ['late','now','next','pend','gone'].forEach(id=>{ const o=S.orders.find(x=>x.id===id); r[id]=orderDispatchEstimate(o); }); return { r, d:__d, wd: productionPlanCached().workDays.slice(0,4) }; })()`);

@@ -4,6 +4,7 @@ const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SC
 const SHOT = process.argv[3];
 let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,700):''));} };
 (async()=>{ const o = await openOms(process.argv[2], { dpr: SHOT ? 2 : 1 }); const ev=o.ev;
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planChgSize:15, planChgOil:15 }))`); // ROUND 165 -- the old 15 min changeover
   await ev(eval(SCEN)); await o.login('a1'); await o.page.waitForTimeout(400);
   // yesterday: 100 ml filled 300 in the first hour (9-10), 1 L 60 in the next two (10-12); packing 400 / 100 an hour
   await ev(`(()=>{ const y = (()=>{ let d = localDateKey(Date.now() - 864e5); return d; })(); const L=[];
