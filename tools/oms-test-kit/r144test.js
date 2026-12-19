@@ -7,7 +7,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   await ev(eval(SCEN)); await o.login('a1'); await o.page.waitForTimeout(400);
   await ev(`(()=>{ S.view='plan'; S.ppDay=0; render(); })()`); await o.page.waitForTimeout(400);
   const T = await ev(`[...document.querySelectorAll('#root .pp-tools [data-pp-tool]')].map(b=>b.dataset.ppTool)`);
-  ok('six tool buttons at the top (before the day tabs)', JSON.stringify(T) === JSON.stringify(['work','report','msg','skills','rules','mach']) && await ev(`(()=>{ const a=document.querySelector('.pp-tools'), b=document.querySelector('.prp-days'); return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); })()`), T);
+  ok('tool buttons at the top (before the day tabs): the six + Min stock + Weekly scorecard (ROUND 167)', JSON.stringify(T.slice(0, 6)) === JSON.stringify(['work','report','msg','skills','rules','mach']) && await ev(`(()=>{ const a=document.querySelector('.pp-tools'), b=document.querySelector('.prp-days'); return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); })()`), T);
   ok('nothing of them left at the bottom of the page', await ev(`!document.querySelector('#root #ppRules, #root #ppMach, #root #ppWork, #root #ppReport, #root #ppTvMsg')`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tools_bar.png' });
   for(const k of ['work','report','msg','skills','rules','mach']){

@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview191">
+<meta name="app-build" content="2026-12-19-firestore-preview192">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5040,6 +5040,36 @@
   html.no-fgap .prp-cutnote > * + *{ margin-left:6px; }
   .prp-cutnote .oi{ width:1.1em; height:1.1em; flex:0 0 auto; } .prp-cutnote.bad{ color:var(--danger); }
   .ot-eta-hurt{ color:var(--danger); font-weight:600; }
+/* ROUND 167 -- Kyun? window, min stock, weekly scorecard */
+.prp-why{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; padding:3px 9px; border-radius:999px; border:1px solid var(--line, #d8e2dc); background:transparent; color:var(--muted, #5b6b62); font:600 .75rem/1.3 inherit; cursor:pointer; }
+.prp-why svg, .prp-why .oi{ width:14px; height:14px; }
+.prp-tags{ align-items:center; }
+.pw h3{ display:flex; align-items:center; gap:8px; margin:0 0 4px; } .pw h3 small{ font-weight:500; opacity:.7; }
+.pw-sec{ margin-top:12px; } .pw-sec h4{ display:flex; align-items:center; gap:6px; margin:0 0 6px; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; opacity:.75; }
+.pw-sec h4 svg, .pw-sec h4 .oi{ width:15px; height:15px; }
+.pw-sec ul{ margin:0; padding-left:18px; } .pw-sec li{ margin:3px 0; font-size:.9rem; line-height:1.4; }
+.pw-bad{ color:#c0392b; font-weight:700; } .pw-new{ color:#1f6fb2; font-weight:700; }
+.pm-days{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:4px 0 10px; } .pm-days label{ display:flex; flex-direction:column; gap:4px; font-size:.78rem; font-weight:600; opacity:.9; } .pm-days select{ width:100%; min-width:0; } .pm-h{ font-weight:700; margin:10px 0 6px; }
+.pm-list{ display:flex; flex-direction:column; gap:6px; }
+.pm-r{ display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border:1px solid var(--line, #d8e2dc); border-radius:10px; cursor:pointer; }
+.pm-r input{ margin-top:3px; flex:0 0 auto; }
+.pm-n{ flex:1 1 auto; display:flex; flex-direction:column; gap:3px; min-width:0; } .pm-n em{ align-self:flex-start; font-style:normal; } .pm-n i{ font-style:normal; font-size:.78rem; opacity:.7; }
+.pm-v{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:2px; text-align:right; font-size:.85rem; } .pm-v s{ opacity:.55; } .pm-v b{ color:#1e7a46; } .pm-r.dn .pm-v b{ color:#b86e00; } .pm-v i{ font-style:normal; font-size:.75rem; opacity:.7; }
+.prp-cls-none{ background:#eee; color:#666; }
+.pm-same{ margin-top:10px; } .pm-same summary{ cursor:pointer; font-weight:600; }
+.ws-tiles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:8px 0 12px; }
+.ws-t{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:10px; border-radius:12px; background:rgba(30,122,70,.07); border:1px solid rgba(30,122,70,.18); }
+.ws-t span{ font-size:.75rem; line-height:1.2; opacity:.8; } .ws-t b{ font-size:1.4rem; line-height:1.1; } .ws-t small{ font-size:.72rem; opacity:.7; }
+.ws-t em{ font-style:normal; font-size:.75rem; font-weight:700; } .ws-t em.up{ color:#1e7a46; } .ws-t em.dn{ color:#c0392b; }
+.ws-t.warn{ background:rgba(214,140,0,.08); border-color:rgba(214,140,0,.25); } .ws-t.bad{ background:rgba(192,57,43,.07); border-color:rgba(192,57,43,.22); }
+.ws-t.bad b{ color:#c0392b; } .ws-t.ok b{ color:#1e7a46; } .ws-t.warn b{ color:#b86e00; }
+.ws-days{ display:flex; justify-content:space-between; gap:4px; padding:8px 4px; border-radius:12px; background:rgba(0,0,0,.03); }
+.ws-d{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.7rem; } .ws-d b{ font-size:.72rem; } .ws-d span{ opacity:.75; }
+.ws-bars{ height:60px; display:flex; align-items:flex-end; gap:3px; }
+.ws-b{ display:inline-block; width:9px; border-radius:3px 3px 0 0; background:#1e7a46; } .ws-b.p, .ws-bars .ws-b + .ws-b{ opacity:.55; }
+.ws-b.warn{ background:#d68c00; } .ws-b.bad{ background:#c0392b; } .ws-b.none{ height:4px; background:#ccc; }
+.ws-leg{ display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 10px; font-size:.75rem; opacity:.8; } .ws-leg span{ display:inline-flex; align-items:center; gap:4px; } .ws-leg .ws-b{ height:10px; } .ws-leg .ws-b.lg{ background:#6b7a72; } .ws-leg .ws-b.lg.p{ opacity:.55; } .ws-leg .ws-b.lg2{ width:10px; border-radius:2px; }
+html.no-fgap .ws-tiles > * + *{ margin-left:0; } html.no-fgap .ws-days > * + *{ margin-left:4px; } html.no-fgap .pm-r > * + *{ margin-left:8px; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5133,7 +5163,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview191"; // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
+const APP_BUILD = "2026-12-19-firestore-preview192"; // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
+// ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
 // ROUND 165 (2026-12-19). Work factor: the plan uses the share of the shift that really gets done (planDayLog: plan vs done per day, last 21; auto = average of the last 10 good days, 60-100%; or fixed / off: planEffMode, planEffFix); smart changeover: same oil other size planChgSize 10 min, other oil planChgOil 30 min, rows on a line run urgent first then one oil after another (seqFill).
 // ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
 // ROUND 163 (2026-12-18). Production plan follows today's attendance: absent = 0, half day = 0.5, not marked = here; filling / packing hours today scale with who is here, a machine with no operator here stops for today (ppStaffCalc, ppStaffToday, syncPlanStaff -> attendanceSettings/current.planStaffNow); Planning rules switch planStaffAdj.
@@ -5345,6 +5376,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview192', date:'2026-12-19', items:[
+    { ico:'help', t:"Every row of the production plan has a 'Why?' button: for whom it is, why it is on this day and in this order, the line, speed and changeover." },
+    { ico:'cartons', t:"Min stock (admin, plan tools): suggested ready-stock levels from 30 days of sales — fast sellers 7 days, normal 4, slow 2. Tick and apply." },
+    { ico:'flag', t:"Weekly scorecard (admin, plan tools): dispatch on time, plan done, made, machine down — against the week before. Send it on WhatsApp." },
+  ] },
   { build:'preview191', date:'2026-12-19', items:[
     { ico:'truck', t:"Transport time (7 PM, in Planning rules): today's dispatch is packed first; an order that cannot be ready by then shows it goes the next working day." },
     { ico:'warn', t:"'May be late' list on the plan, home and TV: orders that will miss their planned day, with the reason. The admin is told once a day." },
@@ -6560,6 +6596,74 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Days of sales to keep":"कितने दिन की बिक्री रखें",
+    "Why?":"क्यों?",
+    "Min stock":"न्यूनतम स्टॉक",
+    "Weekly scorecard":"हफ़्ते का स्कोरकार्ड",
+    "to change":"बदलने हैं",
+    "this item's own speed (last days)":"इसी आइटम की अपनी स्पीड (पिछले दिन)",
+    "saved speed (learned before)":"सेव की हुई स्पीड (पहले सीखी)",
+    "average of this size (last days)":"इस साइज़ का औसत (पिछले दिन)",
+    "average of all items":"सभी आइटम का औसत",
+    "no entries yet":"अभी एंट्री नहीं",
+    "learned from this machine's entries":"इस मशीन की एंट्री से सीखी",
+    "30 days":"30 दिन",
+    "at most":"ज़्यादा से ज़्यादा",
+    "Kept from the approved plan":"मंज़ूर योजना से रखा",
+    "no order needs it now":"अभी किसी ऑर्डर को नहीं चाहिए",
+    "An order is already late, so it comes first.":"एक ऑर्डर पहले से लेट है, इसलिए यह सबसे पहले।",
+    "It is for today's dispatch, so it comes first.":"यह आज के डिस्पैच का है, इसलिए पहले।",
+    "It is for tomorrow's dispatch, so it comes before later orders.":"यह कल के डिस्पैच का है, इसलिए बाद वाले ऑर्डर से पहले।",
+    "Its order goes on a later day: it comes after the work for today and tomorrow.":"इसका ऑर्डर बाद के दिन जाता है: आज और कल के काम के बाद।",
+    "No order waits for it: it uses the time left after the orders.":"कोई ऑर्डर इसका इंतज़ार नहीं कर रहा: ऑर्डर के बाद बचा समय लेता है।",
+    "It is in the approved plan for this day, so it stays.":"यह इस दिन की मंज़ूर योजना में है, इसलिए रहेगा।",
+    "A new order came after approval: it uses the time that was left.":"मंज़ूरी के बाद नया ऑर्डर आया: बचा हुआ समय लेता है।",
+    "one machine a day, the whole day; it runs on its own day":"दिन में एक मशीन, पूरा दिन; यह अपने दिन चलती है",
+    "Today's time is already full with more urgent work.":"आज का समय ज़्यादा ज़रूरी काम से भरा है।",
+    "Items of one oil are done together, so the line is cleaned less.":"एक तेल के आइटम साथ में होते हैं, ताकि लाइन कम बार साफ़ हो।",
+    "Line":"लाइन",
+    "own people":"अपने लोग",
+    "same people as the team":"टीम वाले ही लोग",
+    "Team (by hand)":"टीम (हाथ से)",
+    "Speed":"स्पीड",
+    "the line had another oil before it, so it is cleaned":"लाइन पर पहले दूसरा तेल था, इसलिए सफ़ाई",
+    "same oil, another size":"वही तेल, दूसरा साइज़",
+    "Slower today":"आज धीमा",
+    "still to be filled; packing goes on as they are filled":"अभी भरने बाकी; जैसे भरते जाएँ पैकिंग चलती रहेगी",
+    "are packed after they are filled":"भरने के बाद पैक होंगे",
+    "oil is short: it is filled after the oil is bought":"तेल कम है: तेल आने के बाद भरेगा",
+    "Today's dispatch part":"आज के डिस्पैच का हिस्सा",
+    "must be packed by":"तक पैक होना चाहिए",
+    "misses it":"छूट रहा है",
+    "the next working day":"अगला काम का दिन",
+    "For":"किसके लिए",
+    "Why here":"यहाँ क्यों",
+    "How":"कैसे",
+    "Waiting":"इंतज़ार",
+    "No sale in 30 days":"30 दिन में बिक्री नहीं",
+    "Min stock = days of sales to keep ready. Worked out from the last 30 days of orders (one very big order counted less), rounded up to whole cases (from half a case).":"न्यूनतम स्टॉक = कितने दिन की बिक्री तैयार रखनी है। पिछले 30 दिन के ऑर्डर से निकाला (एक बहुत बड़ा ऑर्डर कम गिना), पूरे केस तक ऊपर।",
+    "Suggested changes":"सुझाए बदलाव",
+    "All min stock levels already match the sales.":"सभी न्यूनतम स्टॉक बिक्री से मेल खाते हैं।",
+    "Already right":"पहले से सही",
+    "Only the ticked items change. The plan fills low-stock items in batches when no order needs them.":"सिर्फ़ टिक किए आइटम बदलेंगे। जब किसी ऑर्डर को ज़रूरत न हो, योजना कम स्टॉक वाले आइटम बैच में भरती है।",
+    "Apply":"लागू करें",
+    "min stock level saved":"न्यूनतम स्टॉक सेव हुआ",
+    "min stock levels saved":"न्यूनतम स्टॉक सेव हुए",
+    "vs last week":"पिछले हफ़्ते से",
+    "Dispatched on time":"समय पर डिस्पैच",
+    "on average":"औसतन",
+    "Plan done":"योजना पूरी",
+    "Made":"बनाया",
+    "Days with fewer people":"कम लोगों वाले दिन",
+    "last 7 days, ▲▼ = against the 7 days before":"पिछले 7 दिन, ▲▼ = उससे पहले के 7 दिन से",
+    "Filling plan done":"फ़िलिंग योजना पूरी",
+    "Packing plan done":"पैकिंग योजना पूरी",
+    "Sent late":"देर से भेजे",
+    "May be late now":"अभी लेट हो सकते हैं",
+    "Plan done comes from the daily plan vs done log, which the admin's phone keeps from now on.":"योजना पूरी — रोज़ के योजना बनाम काम के रिकॉर्ड से आती है, जो एडमिन का फ़ोन अब से रखता है।",
+    "Every row of the production plan has a 'Why?' button: for whom it is, why it is on this day and in this order, the line, speed and changeover.":"उत्पादन योजना की हर लाइन पर 'क्यों?' बटन: किसके लिए है, इस दिन और इस क्रम में क्यों, लाइन, स्पीड और बदलाव का समय।",
+    "Min stock (admin, plan tools): suggested ready-stock levels from 30 days of sales — fast sellers 7 days, normal 4, slow 2. Tick and apply.":"न्यूनतम स्टॉक (एडमिन, योजना टूल): 30 दिन की बिक्री से सुझाया तैयार स्टॉक — तेज़ बिकने वाले 7 दिन, सामान्य 4, धीमे 2। टिक करें और लागू करें।",
+    "Weekly scorecard (admin, plan tools): dispatch on time, plan done, made, machine down — against the week before. Send it on WhatsApp.":"हफ़्ते का स्कोरकार्ड (एडमिन, योजना टूल): समय पर डिस्पैच, योजना पूरी, बनाया, मशीन बंद — पिछले हफ़्ते से तुलना। व्हाट्सऐप पर भेजें।",
     "If accepted now, dispatch":"अभी मंज़ूर करें तो भेजेंगे",
     "other order would be late":"दूसरा ऑर्डर लेट होगा",
     "other orders would be late":"दूसरे ऑर्डर लेट होंगे",
@@ -8570,6 +8674,74 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Days of sales to keep":"کتنے دن کی فروخت رکھیں",
+    "Why?":"کیوں؟",
+    "Min stock":"کم از کم اسٹاک",
+    "Weekly scorecard":"ہفتے کا اسکور کارڈ",
+    "to change":"بدلنے ہیں",
+    "this item's own speed (last days)":"اسی آئٹم کی اپنی اسپیڈ (پچھلے دن)",
+    "saved speed (learned before)":"محفوظ اسپیڈ (پہلے سیکھی)",
+    "average of this size (last days)":"اس سائز کا اوسط (پچھلے دن)",
+    "average of all items":"سب آئٹم کا اوسط",
+    "no entries yet":"ابھی انٹری نہیں",
+    "learned from this machine's entries":"اس مشین کی انٹری سے سیکھی",
+    "30 days":"30 دن",
+    "at most":"زیادہ سے زیادہ",
+    "Kept from the approved plan":"منظور پلان سے رکھا",
+    "no order needs it now":"ابھی کسی آرڈر کو نہیں چاہیے",
+    "An order is already late, so it comes first.":"ایک آرڈر پہلے سے لیٹ ہے، اس لیے یہ سب سے پہلے۔",
+    "It is for today's dispatch, so it comes first.":"یہ آج کے ڈسپیچ کا ہے، اس لیے پہلے۔",
+    "It is for tomorrow's dispatch, so it comes before later orders.":"یہ کل کے ڈسپیچ کا ہے، اس لیے بعد والے آرڈر سے پہلے۔",
+    "Its order goes on a later day: it comes after the work for today and tomorrow.":"اس کا آرڈر بعد کے دن جاتا ہے: آج اور کل کے کام کے بعد۔",
+    "No order waits for it: it uses the time left after the orders.":"کوئی آرڈر اس کا انتظار نہیں کر رہا: آرڈر کے بعد بچا وقت لیتا ہے۔",
+    "It is in the approved plan for this day, so it stays.":"یہ اس دن کے منظور پلان میں ہے، اس لیے رہے گا۔",
+    "A new order came after approval: it uses the time that was left.":"منظوری کے بعد نیا آرڈر آیا: بچا ہوا وقت لیتا ہے۔",
+    "one machine a day, the whole day; it runs on its own day":"دن میں ایک مشین، پورا دن؛ یہ اپنے دن چلتی ہے",
+    "Today's time is already full with more urgent work.":"آج کا وقت زیادہ ضروری کام سے بھرا ہے۔",
+    "Items of one oil are done together, so the line is cleaned less.":"ایک تیل کے آئٹم ساتھ میں ہوتے ہیں، تاکہ لائن کم بار صاف ہو۔",
+    "Line":"لائن",
+    "own people":"اپنے لوگ",
+    "same people as the team":"ٹیم والے ہی لوگ",
+    "Team (by hand)":"ٹیم (ہاتھ سے)",
+    "Speed":"اسپیڈ",
+    "the line had another oil before it, so it is cleaned":"لائن پر پہلے دوسرا تیل تھا، اس لیے صفائی",
+    "same oil, another size":"وہی تیل، دوسرا سائز",
+    "Slower today":"آج آہستہ",
+    "still to be filled; packing goes on as they are filled":"ابھی بھرنے باقی؛ جیسے بھرتے جائیں پیکنگ چلتی رہے گی",
+    "are packed after they are filled":"بھرنے کے بعد پیک ہوں گے",
+    "oil is short: it is filled after the oil is bought":"تیل کم ہے: تیل آنے کے بعد بھرے گا",
+    "Today's dispatch part":"آج کے ڈسپیچ کا حصہ",
+    "must be packed by":"تک پیک ہونا چاہیے",
+    "misses it":"چھوٹ رہا ہے",
+    "the next working day":"اگلا کام کا دن",
+    "For":"کس کے لیے",
+    "Why here":"یہاں کیوں",
+    "How":"کیسے",
+    "Waiting":"انتظار",
+    "No sale in 30 days":"30 دن میں فروخت نہیں",
+    "Min stock = days of sales to keep ready. Worked out from the last 30 days of orders (one very big order counted less), rounded up to whole cases (from half a case).":"کم از کم اسٹاک = کتنے دن کی فروخت تیار رکھنی ہے۔ پچھلے 30 دن کے آرڈر سے نکالا (ایک بہت بڑا آرڈر کم گنا)، پورے کیس تک اوپر۔",
+    "Suggested changes":"تجویز کردہ تبدیلیاں",
+    "All min stock levels already match the sales.":"سب کم از کم اسٹاک فروخت سے میل کھاتے ہیں۔",
+    "Already right":"پہلے سے صحیح",
+    "Only the ticked items change. The plan fills low-stock items in batches when no order needs them.":"صرف ٹک کیے آئٹم بدلیں گے۔ جب کسی آرڈر کو ضرورت نہ ہو، پلان کم اسٹاک والے آئٹم بیچ میں بھرتا ہے۔",
+    "Apply":"لاگو کریں",
+    "min stock level saved":"کم از کم اسٹاک محفوظ ہوا",
+    "min stock levels saved":"کم از کم اسٹاک محفوظ ہوئے",
+    "vs last week":"پچھلے ہفتے سے",
+    "Dispatched on time":"وقت پر ڈسپیچ",
+    "on average":"اوسطاً",
+    "Plan done":"پلان مکمل",
+    "Made":"بنایا",
+    "Days with fewer people":"کم لوگوں والے دن",
+    "last 7 days, ▲▼ = against the 7 days before":"پچھلے 7 دن، ▲▼ = اس سے پہلے کے 7 دن سے",
+    "Filling plan done":"فلنگ پلان مکمل",
+    "Packing plan done":"پیکنگ پلان مکمل",
+    "Sent late":"دیر سے بھیجے",
+    "May be late now":"ابھی لیٹ ہو سکتے ہیں",
+    "Plan done comes from the daily plan vs done log, which the admin's phone keeps from now on.":"پلان مکمل — روز کے پلان بمقابلہ کام کے ریکارڈ سے آتا ہے، جو ایڈمن کا فون اب سے رکھتا ہے۔",
+    "Every row of the production plan has a 'Why?' button: for whom it is, why it is on this day and in this order, the line, speed and changeover.":"پروڈکشن پلان کی ہر لائن پر 'کیوں؟' بٹن: کس کے لیے ہے، اس دن اور اس ترتیب میں کیوں، لائن، اسپیڈ اور تبدیلی کا وقت۔",
+    "Min stock (admin, plan tools): suggested ready-stock levels from 30 days of sales — fast sellers 7 days, normal 4, slow 2. Tick and apply.":"کم از کم اسٹاک (ایڈمن، پلان ٹولز): 30 دن کی فروخت سے تجویز کردہ تیار اسٹاک — تیز بکنے والے 7 دن، عام 4، آہستہ 2۔ ٹک کریں اور لاگو کریں۔",
+    "Weekly scorecard (admin, plan tools): dispatch on time, plan done, made, machine down — against the week before. Send it on WhatsApp.":"ہفتے کا اسکور کارڈ (ایڈمن، پلان ٹولز): وقت پر ڈسپیچ، پلان مکمل، بنایا، مشین بند — پچھلے ہفتے سے موازنہ۔ واٹس ایپ پر بھیجیں۔",
     "If accepted now, dispatch":"ابھی منظور کریں تو بھیجیں گے",
     "other order would be late":"دوسرا آرڈر لیٹ ہوگا",
     "other orders would be late":"دوسرے آرڈر لیٹ ہوں گے",
@@ -23625,7 +23797,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85, planDispatchCut:19 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85, planDispatchCut:19, planMinFast:7, planMinNormal:4, planMinSlow:2 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -23654,6 +23826,7 @@ function planRules(){
   // ROUND 165 -- changeover: same oil other size / other oil (cleaning); work factor: auto (plan vs done) / fixed % / off
   r.planChgSize = hr(r.planChgSize, 10, 0, 120); r.planChgOil = hr(r.planChgOil, 30, 0, 180);
   r.planDispatchCut = hr(r.planDispatchCut, 19, 8, 24); // ROUND 166 -- transport picks up at (7 PM)
+  r.planMinFast = hr(r.planMinFast, 7, 0, 30); r.planMinNormal = hr(r.planMinNormal, 4, 0, 30); r.planMinSlow = hr(r.planMinSlow, 2, 0, 30); // ROUND 167 -- min stock = days of sales
   r.planEffMode = ['auto', 'fix', 'off'].indexOf(r.planEffMode) >= 0 ? r.planEffMode : 'auto'; r.planEffFix = Math.round(hr(r.planEffFix, 85, 50, 100));
   return r;
 }
@@ -23996,12 +24169,16 @@ const PP_TOOLS = [
   { k:'msg', ico:'chat', label:'TV message' },
   { k:'skills', ico:'clients', label:'Who can do what' },
   { k:'rules', ico:'gear', label:'Planning rules' },
-  { k:'mach', ico:'filling', label:'Machines' }];
+  { k:'mach', ico:'filling', label:'Machines' },
+  { k:'mins', ico:'cartons', label:'Min stock' }, // ROUND 167
+  { k:'week', ico:'flag', label:'Weekly scorecard' }];
 function ppToolBadge(k){
   try{
     if(k === 'report'){ const R = planReport(); return R && R.fill.pct != null ? [R.fill.pct + '%', R.fill.pct < 80 ? 'bad' : 'ok'] : null; }
     if(k === 'msg'){ const m = tvMsgCurrent(), st = tvMsgStage(m); return st === 'big' ? [t('On screen'), 'ok'] : st === 'small' ? [t('On top'), 'ok'] : null; }
     if(k === 'mach'){ const a = machineAlerts(); const dn = a.filter(x=>x.k === 'down').length, sv = a.filter(x=>x.k === 'svc').length; return dn ? [dn + ' ' + t('down'), 'bad'] : sv ? [t('Service'), 'warn'] : null; }
+    if(k === 'mins'){ const n = ppMinSuggest().filter(x=>x.diff && x.cls !== 'none').length; return n ? [n + ' ' + t('to change'), 'warn'] : null; } // ROUND 167
+    if(k === 'week'){ const W = ppWeekScore(0); return W.disp.n ? [W.disp.pct + '%', W.disp.pct < 80 ? 'bad' : 'ok'] : null; }
     if(k === 'rules'){ const r = planRules(); return PLAN_KEYS.some(x=>JSON.stringify(r[x]) !== JSON.stringify(PLAN_DEFAULTS[x])) ? [t('changed'), 'warn'] : null; }
   }catch(e){}
   return null;
@@ -24016,12 +24193,14 @@ function openPlanTool(k){
     msg:   ()=>{ S.ppTvMsgOpen = true; return tvMsgCardHtml(); },
     skills:()=>{ S.ppSkillsOpen = true; return skillsEditorHtml(); },
     rules: ()=>{ S.ppRulesOpen = true; return ppRulesHtml(); },
-    mach:  ()=>{ S.ppMachOpen = true; return machinesCardHtml(); } };
+    mach:  ()=>{ S.ppMachOpen = true; return machinesCardHtml(); },
+    mins:  ()=>ppMinHtml(), // ROUND 167
+    week:  ()=>ppWeekHtml() };
   if(!map[k]) return;
   const tool = PP_TOOLS.find(x=>x.k === k);
   S.ppTool = k;
   showModal(`<div class="pp-dlg" data-tool="${k}"><h3>${oi(tool.ico)} ${esc(t(tool.label))}</h3>${map[k]()}</div>`, 'pp-dlg-modal');
-  bindTvMsgCard(); bindWorkCards(); bindPlanRules(); bindMachinesCard();
+  bindTvMsgCard(); bindWorkCards(); bindPlanRules(); bindMachinesCard(); bindMinStock(); bindWeekScore(); // ROUND 167
   document.querySelectorAll('.pp-dlg [data-pp-tool]').forEach(b=>b.addEventListener('click', ()=>openPlanTool(b.dataset.ppTool)));
 }
 // a save closes its window, then the page shows the change
@@ -24729,6 +24908,10 @@ function buildProductionPlan(forDay, opts){
         if(!(r.oids = r.oids || []).includes(o.id)) r.oids.push(o.id); // ROUND 166
         if(o.dispatchOn && o.dispatchOn <= todayKey && o.status !== 'pending') r.qToday = (r.qToday || 0) + x.qty;
       }
+      // ROUND 167 -- what this row is made of, for the "Kyun?" window
+      const sid = o ? o.id : x.u.extra ? '_extra' : x.u.low ? '_low' : '_x', src = (r.src = r.src || {})[sid] = (r.src || {})[sid] || { q:0 };
+      src.q += x.qty; if(x.pin) src.pin = 1; if(x.fresh) src.fresh = 1; if(x.oilWait) src.ow = 1; if(x.afterFill) src.aF = (src.aF || 0) + x.qty;
+      if(x.u.bulk){ src.bulk = 1; src.batch = Math.max(src.batch || 0, x.u.batch || 0); } if(x.u.cls) src.cls = x.u.cls; if(x.u.pending) src.pend = 1;
     });
     return [...m.values()].filter(r=>r.item).sort((a,b)=>(a.prio - b.prio) || String(a.item.name + a.item.size).localeCompare(String(b.item.name + b.item.size)));
   };
@@ -24886,10 +25069,10 @@ function ppTagsHtml(r, lane){
 }
 function ppRowsHtml(list, lane){
   if(!list.length) return `<div class="prp-empty">${esc(t(lane === 'fill' ? 'Nothing to fill.' : 'Nothing to pack.'))}</div>`;
-  return list.map(r=>`<div class="prp-row">
+  return list.map((r, i)=>`<div class="prp-row">
       <div class="prp-line"><span class="prp-name">${esc(r.item.name)} <span class="prp-size">${esc(r.item.size)}</span></span><span class="prp-qty">${ppQtyHtml(r, lane)}</span></div>
       ${ppSlotHtml(r)}
-      <div class="prp-tags">${ppTagsHtml(r, lane)}</div>
+      <div class="prp-tags">${ppTagsHtml(r, lane)}<button type="button" class="prp-why" data-pp-why="${lane}:${i}">${oi('help')}${esc(t('Why?'))}</button></div>
       ${r.parties.length ? `<div class="prp-for">${oi('clients')}<span>${esc(r.parties.slice(0, 3).join(', '))}${r.parties.length > 3 ? ` +${r.parties.length - 3}` : ''}</span></div>` : ''}
     </div>`).join('');
 }
@@ -25262,8 +25445,207 @@ function bindProductionPlan(){
   bindTvMsgCard(); // ROUND 143
   document.querySelectorAll('#root [data-pp-tool]').forEach(b=>b.addEventListener('click', ()=>openPlanTool(b.dataset.ppTool))); // ROUND 144
   document.querySelectorAll('#root [data-pp-edit]').forEach(b=>b.addEventListener('click', ()=>openPlanEdit(b.dataset.ppEdit))); // ROUND 157
+  document.querySelectorAll('#root [data-pp-why]').forEach(b=>b.addEventListener('click', ()=>{ const p = b.dataset.ppWhy.split(':'); ppOpenWhy(p[0], Number(p[1])); })); // ROUND 167
   document.querySelectorAll('#root [data-pp-ok]').forEach(b=>b.addEventListener('click', ()=>{ const dk = b.dataset.ppOk; showConfirm(t('Approve this plan? The teams will work by it.'), async ()=>{ const ok = await ppApproveDay(dk, false); showToast(t(ok ? 'Plan approved' : 'Saved on this device')); render(); }, { danger:false }); }));
   if(sh) sh.addEventListener('click', ()=>{ const plan = buildProductionPlan(); window.open('https://wa.me/?text=' + encodeURIComponent(ppShareText(plan, ppLanesFor(S.currentUser.role))), '_blank'); });
+}
+/* ===== ROUND 167 =====
+   (1) "Kyun?": every plan row opens a window that says what the row is for (orders, low stock, batch), why it is on this day /
+       in this order, which line and speed it uses, the changeover, today's slower speed (work factor, attendance), waiting for
+       filling / oil, and today's transport time.
+   (2) Min stock: suggested ready-stock levels = days of sales (fast 7, normal 4, slow 2; planMinFast / planMinNormal / planMinSlow),
+       from the last 30 days of orders, rounded up to whole cases; the admin ticks and applies (S.lowStock.ready, the stock doc).
+   (3) Weekly scorecard: the last 7 days against the 7 before -- plan done (planDayLog), dispatch on time (orders), made
+       (activityLog), machine-down days, late orders now; WhatsApp text. No new reads or writes. */
+function ppSpeedSrcText(src){ return t(({ admin:'set by the admin', item:"this item's own speed (last days)", saved:'saved speed (learned before)', size:'average of this size (last days)', all:'average of all items' })[src] || 'no entries yet'); }
+function ppWhyHtml(r, lane, plan, d){
+  const PR = planRules(), it = r.item, L = [], sec = (ico, title, lines)=>lines.length ? `<div class="pw-sec"><h4>${oi(ico)}${esc(title)}</h4><ul>${lines.map(x=>`<li>${x}</li>`).join('')}</ul></div>` : '';
+  const today = localDateKey(Date.now()), sales = ppSales30()[r.key], low = (S.lowStock || {}).ready || {}, lowF = (S.lowStock || {}).filled || {};
+  const pcs = n=>`${Math.round(n).toLocaleString('en-IN')} ${esc(t('pc'))}`, clsTxt = c=>t(c === 'fast' ? 'Fast seller' : c === 'slow' ? 'Slow seller' : 'Normal seller');
+  const dayTxt = n=>n === 0.25 ? t('quarter day') : n === 0.5 ? t('half day') : n === 1 ? t('full day') : (Math.round(n * 10) / 10) + ' ' + t('days');
+  // 1. for whom
+  const forL = [];
+  Object.keys(r.src || {}).forEach(id=>{
+    const x = r.src[id];
+    if(id === '_low'){
+      forL.push(`<b>${esc(t('Low stock'))}</b> — ${esc(t('ready'))} ${pcs(Math.max(0, Number(S.readyStock[r.key]) || 0))} / ${esc(t('min'))} ${pcs(Number(low[r.key]) || 0)}${Number(lowF[r.key]) > 0 ? ` · ${esc(t('filled'))} ${pcs(Math.max(0, Number(S.filledStock[r.key]) || 0))} / ${esc(t('min'))} ${pcs(lowF[r.key])}` : ''} · <b>${pcs(x.q)}</b>`);
+      if(x.bulk && lane === 'fill') forL.push(`${esc(t('Bulk batch'))}: <b>${esc(dayTxt(x.batch || PR.planBulkNormal))}</b>${x.cls ? ` — ${esc(clsTxt(x.cls))}` : ''}${sales ? ` (${esc(t('30 days'))}: ${pcs(sales.qty)}, ${sales.n} ${esc(t(sales.n === 1 ? 'order' : 'orders'))})` : ''}; ${esc(t('at most'))} ${PR.planCoverDays} ${esc(t('days of sales'))}`);
+      return;
+    }
+    if(id === '_extra'){ forL.push(`<b>${esc(t('Kept from the approved plan'))}</b> — ${esc(t('no order needs it now'))} · ${pcs(x.q)}`); return; }
+    if(id === '_x'){ forL.push(pcs(x.q)); return; }
+    const o = (S.orders || []).find(z=>z && z.id === id); if(!o) return;
+    const bits = [];
+    if(o.status === 'pending') bits.push(`<span class="pw-new">${esc(t('New order (if accepted)'))}</span>`);
+    if(o.dispatchOn){ bits.push(`${esc(t('dispatch'))} <b>${esc(dispatchPlanDayLabel(o.dispatchOn))}</b>`); if(o.dispatchOn < today) bits.push(`<span class="pw-bad">${esc(t('already late'))}</span>`); }
+    forL.push(`<b>${esc(orderDisplayLabel(o))}</b>${o.orderNumber ? ` <small>#${esc(o.orderNumber)}</small>` : ''} — ${pcs(x.q)}${bits.length ? ' · ' + bits.join(' · ') : ''}`);
+  });
+  // 2. why this day / this place in the list
+  const whyL = [];
+  if(r.late) whyL.push(esc(t('An order is already late, so it comes first.')));
+  else if(r.prio === 1) whyL.push(esc(t('It is for today\'s dispatch, so it comes first.')));
+  else if(r.prio === 2) whyL.push(esc(t('It is for tomorrow\'s dispatch, so it comes before later orders.')));
+  else if(r.prio === 3) whyL.push(esc(t('Its order goes on a later day: it comes after the work for today and tomorrow.')));
+  if(r.low && !r.oids) whyL.push(esc(t('No order waits for it: it uses the time left after the orders.')));
+  if(r.pinned) whyL.push(esc(t('It is in the approved plan for this day, so it stays.')));
+  if(r.fresh) whyL.push(esc(t('A new order came after approval: it uses the time that was left.')));
+  const mm = r.via ? machineCfg().list.find(z=>'m:' + z.id === r.via) : null;
+  if(d > 0 && mm && mm.shared) whyL.push(`${esc(t(mm.name))}: ${esc(t('one machine a day, the whole day; it runs on its own day'))} (${esc(t('at most'))} ${PR.planMachWeek} ${esc(t('days a week'))})`);
+  else if(d > 0 && !r.low && plan.free && (lane === 'fill' ? plan.free.f : plan.free.p) < 0.05) whyL.push(esc(t('Today\'s time is already full with more urgent work.')));
+  if(lane === 'fill' && (d < 2) && r.oids && !r.late && r.prio > 2) whyL.push(esc(t('Items of one oil are done together, so the line is cleaned less.')));
+  // 3. how: line, speed, changeover, today's pace
+  const howL = [];
+  if(lane === 'fill'){
+    if(mm) howL.push(`${esc(t('Line'))}: <b>⚙ ${esc(t(mm.name))}</b>${mm.shared ? ` — ${esc(t('own people'))}` : PR.planCrewOne ? ` — ${esc(t('same people as the team'))}` : ''}`);
+    else howL.push(`${esc(t('Line'))}: <b>${esc(t('Team (by hand)'))}</b>${PR.planCrewOne ? ` — ${esc(t('Manual, New Filling and Old Filling: one at a time (same people)'))}` : ''}`);
+  }
+  const work = (r.hours || 0) - (r.chgH || 0), sp = work > 0.001 ? Math.round((r.qty - (r.waitFill || 0)) / work) : 0;
+  if(sp){
+    let src = '';
+    if(mm){ src = (mm.perDay || {})[ppSizeKey(it)] > 0 ? t('set by the admin') : t('learned from this machine\'s entries'); }
+    else src = ppSpeedSrcText(ppRateFor(lane, it, PR).src);
+    howL.push(`${esc(t('Speed'))}: <b>${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}</b> — ${esc(src)}`);
+  }
+  if(r.slot) howL.push(`${esc(t('Time'))}: <b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ~${esc(ppHrs(r.hours || 0))}`);
+  else if(r.hours > 0) howL.push(`${esc(t('Time'))}: ~${esc(ppHrs(r.hours))}`);
+  const chm = Math.round((r.chgH || 0) * (r.sk > 0 ? r.sk : 1) * 60);
+  if(chm > 0) howL.push(`+${chm} ${esc(t('min'))} ${esc(t(r.chgOil ? 'oil change' : 'changeover'))} — ${esc(t(r.chgOil ? 'the line had another oil before it, so it is cleaned' : 'same oil, another size'))}`);
+  if(d === 0 && r.sk > 0 && r.sk < 0.995){
+    const ef = plan.eff ? (lane === 'fill' ? plan.eff.f : plan.eff.p) : 1, st = r.sk / (ef > 0 ? ef : 1);
+    howL.push(`${esc(t('Slower today'))}: <b>${Math.round(r.sk * 100)}%</b> — ${esc(t('Work factor'))} ${Math.round(ef * 100)}%${st < 0.995 ? ` · ${esc(t('Attendance today'))} ${Math.round(st * 100)}%` : ''}`);
+  }
+  // 4. waiting
+  const waitL = [];
+  if(lane === 'pack' && r.waitFill > 0) waitL.push(`${pcs(r.waitFill)} ${esc(t('still to be filled; packing goes on as they are filled'))}`);
+  else if(lane === 'pack' && r.afterFill > 0) waitL.push(`${pcs(r.afterFill)} ${esc(t('are packed after they are filled'))}`);
+  if(r.oilWait && lane === 'fill') waitL.push(`${esc(it.rawCat || '')} ${esc(t('oil is short: it is filled after the oil is bought'))}`);
+  if(d === 0 && lane === 'pack' && r.qToday > 0 && plan.cut && plan.cut.at){
+    const miss = (r.oids || []).filter(id=>plan.cut.miss.includes(id)).map(id=>{ const o = (S.orders || []).find(z=>z && z.id === id); return o ? orderDisplayLabel(o) : ''; }).filter(Boolean);
+    waitL.push(`${esc(t('Today\'s dispatch part'))} (${pcs(r.qToday)}) ${esc(t('must be packed by'))} <b>${esc(fmtAmPm(new Date(plan.cut.at), true))}</b> (${esc(t('Transport'))})${miss.length ? ` — <span class="pw-bad">${esc(t('misses it'))}: ${esc(miss.join(', '))} → ${esc(t('the next working day'))}</span>` : ''}`);
+  }
+  return `<div class="pw"><h3>${oi('help')} ${esc(t('Why?'))} — ${esc(it.name)} <small>${esc(it.size)}</small></h3>
+    <p class="desc">${esc(t(lane === 'fill' ? 'Fill' : 'Pack'))} <b>${esc(ppQtyText(r, lane))}</b> · ${esc(ppDayName(d, plan))}</p>
+    ${sec('clients', t('For'), forL)}${sec('flag', t('Why here'), whyL)}${sec('gear', t('How'), howL)}${sec('clock', t('Waiting'), waitL)}
+    <div class="modal-actions"><button type="button" class="btn btn-primary" id="pwClose">${esc(t('OK'))}</button></div></div>`;
+}
+function ppOpenWhy(lane, i){
+  const plan = buildProductionPlan(), d = [0, 1, 2].includes(S.ppDay) ? S.ppDay : 0, r = ((plan.days[d] || {})[lane] || [])[i];
+  if(!r) return;
+  showModal(ppWhyHtml(r, lane, plan, d), 'pw-modal');
+  const c = document.getElementById('pwClose'); if(c) c.addEventListener('click', closeModal);
+}
+// ---- min stock
+function ppMinSuggest(days){
+  const PR = planRules(), dz = days || { fast:PR.planMinFast, normal:PR.planMinNormal, slow:PR.planMinSlow }, low = (S.lowStock || {}).ready || {}, seen = new Set(), out = [];
+  const big = (cur, sug)=>cur !== sug && (!cur || !sug || Math.abs(cur - sug) > Math.max(2, 0.25 * Math.max(cur, sug))); // none set / none needed always counts
+  ppSalesList().forEach(x=>{
+    seen.add(x.key);
+    const cs = Number(x.it.caseSize) || 0, per = x.eff / 30, dd = Number(dz[x.cls]) || 0;
+    let sug = Math.ceil(per * dd - 1e-9); if(sug > 0 && cs > 1 && sug >= cs / 2) sug = Math.ceil(sug / cs) * cs; // whole cases, but a few pieces stay pieces (not a full case of a slow item)
+    const cur = Number(low[x.key]) || 0;
+    out.push({ key:x.key, it:x.it, cls:x.cls, per, days:dd, cur, sug, have:Number((S.readyStock || {})[x.key]) || 0, diff:big(cur, sug) });
+  });
+  Object.keys(low).forEach(k=>{ if(seen.has(k) || !(Number(low[k]) > 0)) return; const it = findItem(k); if(!it) return;
+    out.push({ key:k, it, cls:'none', per:0, days:0, cur:Number(low[k]), sug:0, have:Number((S.readyStock || {})[k]) || 0, diff:true }); });
+  const rank = { fast:0, normal:1, slow:2, none:3 };
+  return out.sort((a, b)=>(b.diff - a.diff) || (rank[a.cls] - rank[b.cls]) || (b.per - a.per));
+}
+function ppMinHtml(){
+  const PR = planRules(), dz = S.pmDays || { fast:PR.planMinFast, normal:PR.planMinNormal, slow:PR.planMinSlow };
+  const list = ppMinSuggest(dz), chg = list.filter(x=>x.diff), same = list.filter(x=>!x.diff);
+  const q = (n, it)=>{ const cs = Number(it.caseSize) || 0; return n > 0 ? esc(cs > 1 ? casesPcsText(n, cs) : n.toLocaleString('en-IN') + ' ' + t('pc')) : '—'; };
+  const sel = (id, cur)=>`<select id="${id}">${[0, 1, 2, 3, 4, 5, 7, 10, 14, 21, 30].map(n=>`<option value="${n}"${n === Number(cur) ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  const clsTxt = c=>t(c === 'fast' ? 'Fast seller' : c === 'slow' ? 'Slow seller' : c === 'none' ? 'No sale in 30 days' : 'Normal seller');
+  const row = (x, on)=>`<label class="pm-r${x.sug < x.cur ? ' dn' : ''}"><input type="checkbox" data-pm-key="${esc(x.key)}" data-pm-sug="${x.sug}"${on ? ' checked' : ''}>
+      <span class="pm-n"><b>${esc(x.it.name)} <small>${esc(x.it.size)}</small></b><em class="prp-tag prp-cls-${x.cls}">${esc(clsTxt(x.cls))}</em>${x.per > 0 ? `<i>~${x.per >= 10 ? Math.round(x.per) : Math.round(x.per * 10) / 10} ${esc(t('pc'))}/${esc(t('day'))} × ${x.days} ${esc(t('days'))}</i>` : ''}</span>
+      <span class="pm-v"><s>${q(x.cur, x.it)}</s><b>→ ${q(x.sug, x.it)}</b><i>${esc(t('In stock'))}: ${Math.max(0, x.have).toLocaleString('en-IN')}</i></span></label>`;
+  return `<div class="pm" id="ppMins">
+    <p class="desc">${esc(t('Min stock = days of sales to keep ready. Worked out from the last 30 days of orders (one very big order counted less), rounded up to whole cases (from half a case).'))}</p>
+    <div class="pm-h">${esc(t('Days of sales to keep'))}</div>
+    <div class="pm-days"><label><span>${esc(t('Fast seller'))}</span>${sel('pmFast', dz.fast)}</label><label><span>${esc(t('Normal seller'))}</span>${sel('pmNormal', dz.normal)}</label><label><span>${esc(t('Slow seller'))}</span>${sel('pmSlow', dz.slow)}</label></div>
+    ${chg.length ? `<div class="pm-h">${esc(t('Suggested changes'))} (${chg.length})</div><div class="pm-list">${chg.map(x=>row(x, x.cls !== 'none')).join('')}</div>` : `<div class="prp-empty">${esc(t('All min stock levels already match the sales.'))}</div>`}
+    ${same.length ? `<details class="pm-same"><summary>${esc(t('Already right'))} (${same.length})</summary><div class="pm-list">${same.map(x=>row(x, false)).join('')}</div></details>` : ''}
+    <small>${esc(t('Only the ticked items change. The plan fills low-stock items in batches when no order needs them.'))}</small>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="pmCancel">${esc(t('Cancel'))}</button><button type="button" class="btn btn-primary" id="pmApply">${esc(t('Apply'))} (<span id="pmN">0</span>)</button></div>
+  </div>`;
+}
+function bindMinStock(){
+  const box = document.getElementById('ppMins'); if(!box) return;
+  const cnt = ()=>{ const n = box.querySelectorAll('input[data-pm-key]:checked').length, e = document.getElementById('pmN'); if(e) e.textContent = n; };
+  box.querySelectorAll('input[data-pm-key]').forEach(c=>c.addEventListener('change', cnt)); cnt();
+  ['pmFast', 'pmNormal', 'pmSlow'].forEach(id=>{ const el = document.getElementById(id); if(el) el.addEventListener('change', ()=>{
+    S.pmDays = { fast:Number(document.getElementById('pmFast').value), normal:Number(document.getElementById('pmNormal').value), slow:Number(document.getElementById('pmSlow').value) }; openPlanTool('mins'); }); });
+  const cc = document.getElementById('pmCancel'); if(cc) cc.addEventListener('click', ()=>{ S.pmDays = null; ppToolDone(); });
+  const ap = document.getElementById('pmApply');
+  if(ap) ap.addEventListener('click', async ()=>{
+    const PR = planRules(), dz = S.pmDays, ch = [...box.querySelectorAll('input[data-pm-key]:checked')];
+    if(!ch.length && !dz){ showToast(t('No changes made')); return; }
+    S.lowStock = S.lowStock || { raw:{}, filled:{}, ready:{} }; S.lowStock.ready = S.lowStock.ready || {};
+    ch.forEach(c=>{ const k = c.dataset.pmKey, v = Number(c.dataset.pmSug) || 0; if(v > 0) S.lowStock.ready[k] = v; else delete S.lowStock.ready[k]; });
+    ap.disabled = true;
+    if(ch.length){ safeSet('app:lowStock', S.lowStock); try{ syncStockTasksFromAlerts(); }catch(e){} }
+    if(dz && (dz.fast !== PR.planMinFast || dz.normal !== PR.planMinNormal || dz.slow !== PR.planMinSlow)) await savePlanRules({ planMinFast:dz.fast, planMinNormal:dz.normal, planMinSlow:dz.slow });
+    S.pmDays = null; try{ _ppMemo = { key:null }; }catch(e){}
+    showToast(ch.length ? `${ch.length} ${t(ch.length === 1 ? 'min stock level saved' : 'min stock levels saved')}` : t('Rules saved'));
+    ppToolDone();
+  });
+}
+// ---- weekly scorecard
+function ppWeekScore(off){
+  const DAY = 864e5, now = Date.now(), end = localDateKey(now - off * 7 * DAY), start = localDateKey(now - (off * 7 + 6) * DAY), inW = k=>k >= start && k <= end;
+  const log = ppDayLogList().filter(e=>inW(e.d)), avg = a=>a.length ? Math.round(a.reduce((x, y)=>x + y, 0) / a.length * 100) : null;
+  const rf = log.filter(e=>e.rf != null && !e.dn).map(e=>Math.min(1.5, e.rf)), rp = log.filter(e=>e.rp != null && !e.dn).map(e=>Math.min(1.5, e.rp));
+  const sent = (S.orders || []).filter(o=>{ if(!o || o.status !== 'processed') return false; const at = o.dispatchedAt || o.processedAt; return !!at && inW(localDateKey(at)); });
+  const lateL = [];
+  sent.forEach(o=>{ const k = localDateKey(o.dispatchedAt || o.processedAt); if(o.dispatchOn && k > o.dispatchOn) lateL.push({ o, by:Math.round((new Date(k + 'T12:00:00') - new Date(o.dispatchOn + 'T12:00:00')) / DAY) }); });
+  lateL.sort((a, b)=>b.by - a.by);
+  const made = kind=>(S.activityLog || []).reduce((s, e)=>s + (e && e.kind === kind && inW(localDateKey(e.at)) ? (Number(e.qty) || 0) : 0), 0);
+  const days = []; for(let i = 6; i >= 0; i--){ const k = localDateKey(now - (off * 7 + i) * DAY); const e = log.find(x=>x.d === k); if(e || isWorkingDay(k)) days.push({ k, e, sent:sent.filter(o=>localDateKey(o.dispatchedAt || o.processedAt) === k).length }); }
+  return { start, end, log, days, fill:avg(rf), pack:avg(rp), disp:{ n:sent.length, late:lateL.length, pct: sent.length ? Math.round((sent.length - lateL.length) / sent.length * 100) : null, avgBy: lateL.length ? Math.round(lateL.reduce((s, x)=>s + x.by, 0) / lateL.length * 10) / 10 : 0, list:lateL },
+    madeF: off === 0 ? made('filling') : null, madeP: off === 0 ? made('packaging') : null, down:log.filter(e=>e.dn).length, att:log.filter(e=>e.sa && Math.min(e.sa[0] || 1, e.sa[1] || 1) < 0.95).length };
+}
+function ppWeekText(W, P){
+  const pc = x=>x == null ? '—' : x + '%', dl = (a, b)=>a == null || b == null || a === b ? '' : ` (${a > b ? '▲' : '▼'}${Math.abs(a - b)} ${t('vs last week')})`;
+  const L = [`*${t('Weekly scorecard')} — ${fmtDDMMYYYY(new Date(W.start + 'T12:00:00'))} – ${fmtDDMMYYYY(new Date(W.end + 'T12:00:00'))}*`, 'M A Products INDIA', ''];
+  L.push(`🚚 ${t('Dispatched on time')}: ${pc(W.disp.pct)} (${W.disp.n - W.disp.late}/${W.disp.n})${dl(W.disp.pct, P.disp.pct)}`);
+  if(W.disp.late) L.push(`   ${t('Late')}: ${W.disp.late} · ${t('on average')} +${W.disp.avgBy} ${t('days')}`);
+  L.push(`🏭 ${t('Plan done')}: ${t('Filling')} ${pc(W.fill)}${dl(W.fill, P.fill)} · ${t('Packing')} ${pc(W.pack)}${dl(W.pack, P.pack)}`);
+  if(W.madeF != null) L.push(`📦 ${t('Made')}: ${t('filled')} ${W.madeF.toLocaleString('en-IN')} ${t('pc')} · ${t('packed')} ${W.madeP.toLocaleString('en-IN')} ${t('pc')}`);
+  if(W.down) L.push(`⚠ ${t('Machine down')}: ${W.down} ${t(W.down === 1 ? 'day' : 'days')}`);
+  if(W.att) L.push(`👥 ${t('Days with fewer people')}: ${W.att}`);
+  W.disp.list.slice(0, 5).forEach(x=>L.push(`• ${orderDisplayLabel(x.o)} — +${x.by} ${t(x.by === 1 ? 'day' : 'days')}`));
+  return L.join('\n');
+}
+function ppWeekHtml(){
+  const W = ppWeekScore(0), P = ppWeekScore(1), nl = ppLateList().length;
+  const pc = x=>x == null ? '—' : x + '%', cls = x=>x == null ? '' : x >= 90 ? 'ok' : x >= 75 ? 'warn' : 'bad';
+  const dl = (a, b)=>a == null || b == null || a === b ? '' : `<em class="${a > b ? 'up' : 'dn'}">${a > b ? '▲' : '▼'} ${Math.abs(a - b)}</em>`;
+  const tile = (ico, label, v, prev, sub)=>`<div class="ws-t ${cls(v)}">${oi(ico)}<span>${esc(label)}</span><b>${pc(v)}</b>${dl(v, prev)}${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const bar = v=>v == null ? '<i class="ws-b none"></i>' : `<i class="ws-b ${cls(Math.round(v * 100))}" style="height:${Math.max(6, Math.min(100, Math.round(v * 100)))}%"></i>`;
+  return `<div class="ws" id="ppWeek">
+    <p class="desc">${esc(fmtDDMMYYYY(new Date(W.start + 'T12:00:00')))} – ${esc(fmtDDMMYYYY(new Date(W.end + 'T12:00:00')))} · ${esc(t('last 7 days, ▲▼ = against the 7 days before'))}</p>
+    <div class="ws-tiles">
+      ${tile('truck', t('Dispatched on time'), W.disp.pct, P.disp.pct, `${W.disp.n - W.disp.late}/${W.disp.n} ${esc(t('orders'))}`)}
+      ${tile('filling', t('Filling plan done'), W.fill, P.fill, `${W.log.filter(e=>e.rf != null).length} ${esc(t('days'))}`)}
+      ${tile('packing', t('Packing plan done'), W.pack, P.pack, '')}
+    </div>
+    <div class="ws-days">${W.days.map(x=>`<div class="ws-d"><div class="ws-bars">${bar(x.e ? x.e.rf : null)}${bar(x.e ? x.e.rp : null)}</div><b>${esc(fmtDDMMYYYY(new Date(x.k + 'T12:00:00')).slice(0, 5))}</b><span>${x.e && x.e.dn ? '⚠' : ''}🚚${x.sent}</span></div>`).join('')}</div>
+    <div class="ws-leg"><span><i class="ws-b lg"></i>${esc(t('Filling'))}</span><span><i class="ws-b lg p"></i>${esc(t('Packing'))}</span><span><i class="ws-b ok lg2"></i>90%+</span><span><i class="ws-b warn lg2"></i>75%+</span><span><i class="ws-b bad lg2"></i>&lt;75%</span><span>⚠ ${esc(t('Machine down'))}</span></div>
+    <div class="rp-lane">
+      ${W.madeF != null ? `<div class="rp-r"><span>${oi('filling')} ${esc(t('Filled'))}</span><b>${W.madeF.toLocaleString('en-IN')} ${esc(t('pc'))}</b></div><div class="rp-r"><span>${oi('packing')} ${esc(t('Packed'))}</span><b>${W.madeP.toLocaleString('en-IN')} ${esc(t('pc'))}</b></div>` : ''}
+      <div class="rp-r${W.disp.late ? ' bad' : ''}"><span>${oi('warn')} ${esc(t('Sent late'))}</span><b>${W.disp.late}${W.disp.late ? ` · +${W.disp.avgBy} ${esc(t('days'))}` : ''}</b></div>
+      <div class="rp-r${W.down ? ' bad' : ''}"><span>${oi('gear')} ${esc(t('Machine down'))}</span><b>${W.down} ${esc(t(W.down === 1 ? 'day' : 'days'))}</b></div>
+      <div class="rp-r"><span>${oi('team')} ${esc(t('Days with fewer people'))}</span><b>${W.att}</b></div>
+      <div class="rp-r${nl ? ' bad' : ''}"><span>${oi('clock')} ${esc(t('May be late now'))}</span><b>${nl}</b></div>
+    </div>
+    ${W.disp.list.length ? `<div class="pm-h">${esc(t('Sent late'))}</div><div class="rp-lane">${W.disp.list.slice(0, 6).map(x=>`<div class="rp-r bad"><span>${esc(orderDisplayLabel(x.o))} <small>${esc(t('planned'))} ${esc(fmtDDMMYYYY(new Date(x.o.dispatchOn + 'T12:00:00')))}</small></span><b>+${x.by} ${esc(t(x.by === 1 ? 'day' : 'days'))}</b></div>`).join('')}</div>` : ''}
+    ${!W.log.length ? `<small>${esc(t('Plan done comes from the daily plan vs done log, which the admin\'s phone keeps from now on.'))}</small>` : ''}
+    <div class="wt-acts"><button type="button" class="btn btn-outline btn-sm" id="wsShare">${oi('send')} ${esc(t('Send on WhatsApp'))}</button></div>
+  </div>`;
+}
+function bindWeekScore(){
+  const b = document.getElementById('wsShare'); if(!b) return;
+  b.addEventListener('click', ()=>{ window.open('https://wa.me/?text=' + encodeURIComponent(ppWeekText(ppWeekScore(0), ppWeekScore(1))), '_blank'); });
 }
 // Home: one line about the plan day, tap opens the plan
 function planHomeCardHtml(){
