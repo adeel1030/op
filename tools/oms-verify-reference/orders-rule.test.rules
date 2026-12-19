@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn(){ return request.auth != null; }
+    function me(){ return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function myRole(){ return me().role; }
+    function isManagerOrAdmin(){ return signedIn() && (myRole() == 'admin' || myRole() == 'manager'); }
+    function canEntry(k){ return signedIn() && me().perms[k] == true; }
+    match /users/{u} { allow read: if true; }
+    match /orders/{orderId} {
+      allow read: if signedIn();
+      allow update: if (
+        !(resource.data.status == 'processed' && request.resource.data.status == 'processed')
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+             'lrPhotoUrl','lrStoragePath','lrNumber','photoType','lrUploadedAt','lrUploadedBy','lrFileId',
+             'booked','updatedByUsername','acceptClaimedBy',
+             'packChecked','bookChecked',
+             // ROUND 168: Tally bills -- "Send for bill" works on a dispatched order too
+             'billWant','billSent','billPay'
+           ])
+      ) && (
+        isManagerOrAdmin() || (
+          signedIn() && myRole() == 'sales' && resource.data.createdByUsername == request.auth.token.username &&
+          request.resource.data == resource.data
+        ) || (
+          signedIn() && (canEntry('entry_filling') || canEntry('entry_packing')) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','fillingStatus','packagingStatus','updatedByUsername'])
+        ) || (
+          signedIn() && canEntry('entry_order_stage') &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status','packedAt','packedBy','updatedByUsername',
+            'transportName','totalCases','dispatchedAt','processedAt',
+            'lrPhotoUrl','lrStoragePath','lrNumber','photoType','lrUploadedAt','lrUploadedBy','lrFileId',
+            'packChecked',
+            // ROUND 168: Tally bills -- "Send for bill" and the auto send at Ready to dispatch
+            'billWant','billSent','billPay'
+          ])
+        )
+      );
+    }
+  }
+}

@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview192">
+<meta name="app-build" content="2026-12-19-firestore-preview193">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5070,6 +5070,10 @@
 .ws-b.warn{ background:#d68c00; } .ws-b.bad{ background:#c0392b; } .ws-b.none{ height:4px; background:#ccc; }
 .ws-leg{ display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 10px; font-size:.75rem; opacity:.8; } .ws-leg span{ display:inline-flex; align-items:center; gap:4px; } .ws-leg .ws-b{ height:10px; } .ws-leg .ws-b.lg{ background:#6b7a72; } .ws-leg .ws-b.lg.p{ opacity:.55; } .ws-leg .ws-b.lg2{ width:10px; border-radius:2px; }
 html.no-fgap .ws-tiles > * + *{ margin-left:0; } html.no-fgap .ws-days > * + *{ margin-left:4px; } html.no-fgap .pm-r > * + *{ margin-left:8px; }
+  /* ROUND 168 -- Tally bill chip */
+  .ot-bill{ display:flex; align-items:center; gap:6px; font-size:.8125rem; color:#6B4FA0; margin:4px 0 2px; } .ot-bill .oi{ width:1.15em; height:1.15em; flex:0 0 auto; }
+  .ot-bill i{ font-style:normal; color:var(--ink-soft); } .ot-bill-billed{ color:#2E7D4F; } .ot-bill-chg{ color:var(--danger); font-weight:600; }
+  html.no-fgap .ot-bill > * + *{ margin-left:6px; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5163,7 +5167,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview192"; // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
+const APP_BUILD = "2026-12-19-firestore-preview193"; // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
+// // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
 // ROUND 165 (2026-12-19). Work factor: the plan uses the share of the shift that really gets done (planDayLog: plan vs done per day, last 21; auto = average of the last 10 good days, 60-100%; or fixed / off: planEffMode, planEffFix); smart changeover: same oil other size planChgSize 10 min, other oil planChgOil 30 min, rows on a line run urgent first then one oil after another (seqFill).
 // ROUND 164 (2026-12-19). Plan sanity: an approved day never runs past the shift (kept rows fill the hours by urgency, the rest moves to the next working day, plan.moved + note); oil card: needed / Buy for accepted orders only, new orders + low-stock batches shown apart (newO, stock, shortFull, fmtCansL); an item speed needs 2+ days and must be 0.5x-2x of its size speed (ppNearSize); row speed leaves out changeover (r.chgH).
@@ -5376,6 +5381,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview193', date:'2026-12-19', items:[
+    { ico:'doc', t:"Tally bills: an accepted order has a 'Send for bill' button. Its party and items go to the office software, which makes the Challan / GST bill." },
+    { ico:'truck', t:"At 'Ready to dispatch' the order is sent for bill by itself (not again if nothing changed). The order shows: waiting, taken, or 'Billed: GST 123'." },
+  ] },
   { build:'preview192', date:'2026-12-19', items:[
     { ico:'help', t:"Every row of the production plan has a 'Why?' button: for whom it is, why it is on this day and in this order, the line, speed and changeover." },
     { ico:'cartons', t:"Min stock (admin, plan tools): suggested ready-stock levels from 30 days of sales — fast sellers 7 days, normal 4, slow 2. Tick and apply." },
@@ -6596,6 +6605,32 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Send for bill": "बिल के लिए भेजें",
+    "Send for bill again": "बिल के लिए फिर भेजें",
+    "Sent for bill ✓": "बिल के लिए भेज दिया ✓",
+    "Bill: sent, waiting for the office software": "बिल: भेजा, ऑफिस सॉफ्टवेयर का इंतज़ार",
+    "Bill: taken by the office software": "बिल: ऑफिस सॉफ्टवेयर ने ले लिया",
+    "Billed": "बिल बन गया",
+    "GST": "GST",
+    "Challan": "चालान",
+    "Changed after sending — send again": "भेजने के बाद बदला — फिर भेजें",
+    "Already waiting for the office software.": "पहले से ऑफिस सॉफ्टवेयर के इंतज़ार में है।",
+    "This order is already billed. Send it again?": "इस ऑर्डर का बिल बन चुका है। फिर भेजें?",
+    "Could not send for bill. Ask the admin: the PC file BILL-DEPLOY.bat must be run once.": "बिल के लिए नहीं भेज सके। एडमिन से कहें: PC पर BILL-DEPLOY.bat एक बार चलानी है।",
+    "Nothing to send: the order has no items.": "भेजने को कुछ नहीं: ऑर्डर में कोई आइटम नहीं।",
+    "Tally bills": "Tally बिल",
+    "OMS sends the party and items of an order to the office software, which makes the Challan / GST bill for Tally.": "OMS ऑर्डर की पार्टी और आइटम ऑफिस सॉफ्टवेयर को भेजता है, जो Tally के लिए चालान / GST बिल बनाता है।",
+    "Send by itself at Ready to dispatch": "Ready to dispatch पर अपने-आप भेजें",
+    "Run BILL-DEPLOY.bat on the office PC once before turning this on.": "इसे चालू करने से पहले ऑफिस PC पर BILL-DEPLOY.bat एक बार चलाएँ।",
+    "Waiting now": "अभी इंतज़ार में",
+    "Last fetch by the office software": "ऑफिस सॉफ्टवेयर ने आख़िरी बार लिया",
+    "Bill address": "बिल पता",
+    "The office software uses the same sync key as above.": "ऑफिस सॉफ्टवेयर ऊपर वाली वही sync key इस्तेमाल करता है।",
+    "Tally bills: On": "Tally बिल: चालू",
+    "Tally bills: Off": "Tally बिल: बंद",
+    "Never": "कभी नहीं",
+    "Tally bills: an accepted order has a 'Send for bill' button. Its party and items go to the office software, which makes the Challan / GST bill.": "Tally बिल: मंज़ूर ऑर्डर पर 'बिल के लिए भेजें' बटन है। उसकी पार्टी और आइटम ऑफिस सॉफ्टवेयर में जाते हैं, जो चालान / GST बिल बनाता है।",
+    "At 'Ready to dispatch' the order is sent for bill by itself (not again if nothing changed). The order shows: waiting, taken, or 'Billed: GST 123'.": "'Ready to dispatch' पर ऑर्डर अपने-आप बिल के लिए जाता है (कुछ न बदला हो तो दोबारा नहीं)। ऑर्डर पर दिखता है: इंतज़ार, ले लिया, या 'बिल बन गया: GST 123'।",
     "Days of sales to keep":"कितने दिन की बिक्री रखें",
     "Why?":"क्यों?",
     "Min stock":"न्यूनतम स्टॉक",
@@ -8674,6 +8709,32 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Send for bill": "بل کے لیے بھیجیں",
+    "Send for bill again": "بل کے لیے پھر بھیجیں",
+    "Sent for bill ✓": "بل کے لیے بھیج دیا ✓",
+    "Bill: sent, waiting for the office software": "بل: بھیجا، آفس سافٹ ویئر کا انتظار",
+    "Bill: taken by the office software": "بل: آفس سافٹ ویئر نے لے لیا",
+    "Billed": "بل بن گیا",
+    "GST": "GST",
+    "Challan": "چالان",
+    "Changed after sending — send again": "بھیجنے کے بعد بدلا — پھر بھیجیں",
+    "Already waiting for the office software.": "پہلے سے آفس سافٹ ویئر کے انتظار میں ہے۔",
+    "This order is already billed. Send it again?": "اس آرڈر کا بل بن چکا ہے۔ پھر بھیجیں؟",
+    "Could not send for bill. Ask the admin: the PC file BILL-DEPLOY.bat must be run once.": "بل کے لیے نہیں بھیج سکے۔ ایڈمن سے کہیں: PC پر BILL-DEPLOY.bat ایک بار چلانی ہے۔",
+    "Nothing to send: the order has no items.": "بھیجنے کو کچھ نہیں: آرڈر میں کوئی آئٹم نہیں۔",
+    "Tally bills": "Tally بل",
+    "OMS sends the party and items of an order to the office software, which makes the Challan / GST bill for Tally.": "OMS آرڈر کی پارٹی اور آئٹم آفس سافٹ ویئر کو بھیجتا ہے، جو Tally کے لیے چالان / GST بل بناتا ہے۔",
+    "Send by itself at Ready to dispatch": "Ready to dispatch پر خود بخود بھیجیں",
+    "Run BILL-DEPLOY.bat on the office PC once before turning this on.": "اسے چالو کرنے سے پہلے آفس PC پر BILL-DEPLOY.bat ایک بار چلائیں۔",
+    "Waiting now": "ابھی انتظار میں",
+    "Last fetch by the office software": "آفس سافٹ ویئر نے آخری بار لیا",
+    "Bill address": "بل کا پتہ",
+    "The office software uses the same sync key as above.": "آفس سافٹ ویئر اوپر والی وہی sync key استعمال کرتا ہے۔",
+    "Tally bills: On": "Tally بل: چالو",
+    "Tally bills: Off": "Tally بل: بند",
+    "Never": "کبھی نہیں",
+    "Tally bills: an accepted order has a 'Send for bill' button. Its party and items go to the office software, which makes the Challan / GST bill.": "Tally بل: منظور آرڈر پر 'بل کے لیے بھیجیں' بٹن ہے۔ اس کی پارٹی اور آئٹم آفس سافٹ ویئر میں جاتے ہیں، جو چالان / GST بل بناتا ہے۔",
+    "At 'Ready to dispatch' the order is sent for bill by itself (not again if nothing changed). The order shows: waiting, taken, or 'Billed: GST 123'.": "'Ready to dispatch' پر آرڈر خود بخود بل کے لیے جاتا ہے (کچھ نہ بدلا ہو تو دوبارہ نہیں)۔ آرڈر پر دکھتا ہے: انتظار، لے لیا، یا 'بل بن گیا: GST 123'۔",
     "Days of sales to keep":"کتنے دن کی فروخت رکھیں",
     "Why?":"کیوں؟",
     "Min stock":"کم از کم اسٹاک",
@@ -19413,6 +19474,7 @@ function markOrderPacked(orderId, onDone, cartonsDone){
   o.packedBy = S.currentUser.name;
   o.updatedByUsername = S.currentUser.username;
   saveOrderStageFields(o, { status:o.status, packedAt:o.packedAt, packedBy:o.packedBy, updatedByUsername:o.updatedByUsername }); // ROUND 91
+  if(billOn() && billAutoOn()) sendOrderForBill(o.id, true); // ROUND 168 -- Tally bills: sent by itself (not again when unchanged)
   hapticTap();   // ROUND 68
   render();
   showToast('Order marked Ready to Dispatch');
@@ -26738,6 +26800,102 @@ function orderNoteText(orderId){ const n = orderNoteFor(orderId); return (n && n
 // the modal and the save all agree. firestore.rules enforces the same thing
 // server-side -- this is the UI half, not the security half.
 function canEditOrderNote(){ return !!(S.currentUser && S.currentUser.role==='admin'); }
+// ROUND 168 -- Tally bills. OMS puts party + items on the order (billWant / billSent / billPay);
+// the office software pulls them with the Cloud Function billPull (sync key) and makes the
+// Challan / GST bill. billPull writes billTook (taken) and billDone {gst, challan} back.
+// Nothing is written until the admin turns "Tally bills" on (after BILL-DEPLOY.bat).
+const BILL_PULL_URL = 'https://asia-south2-oms-m-a-products-india.cloudfunctions.net/billPull';
+const BILL_STATUSES = ['processing','ready','packed','processed'];
+function billOn(){ return !!(S.attendanceSettings || {}).billOn; }
+function billAutoOn(){ return (S.attendanceSettings || {}).billAuto !== false; }
+function billCanSend(o){ return !!(o && billOn() && S.currentUser && canMoveOrderStage(S.currentUser.role) && BILL_STATUSES.indexOf(o.status) >= 0); }
+function billPayFor(o){
+  const c = liveCustomerFor(o) || {};
+  const items = (o.items || []).filter(it=>it && !it.cancelled && Number(it.qty) > 0).map(it=>{
+    const ci = findItem(it.key) || {};
+    return { sku:String(it.key || ''), name:String(it.name || ci.name || ''), size:String(it.size || ci.size || ''), category:String(ci.cat || ci.rawCat || ''),
+      qty:Number(it.qty) || 0, caseSize:Number(ci.caseSize) || 0, mrp:Number(it.mrp != null && it.mrp !== '' ? it.mrp : ci.mrp) || 0 };
+  });
+  return { party:{ name:String(c.name || o.customerName || ''), gstin:String(c.gstin || ''), city:String(c.city || o.customerCity || ''), address:String(c.address || ''),
+    phone:String(c.phone || ''), transport:String(o.transportName || c.transport || ''), omsDiscountPct:Number(c.discountPercent) || 0 },
+    items, note:String(orderNoteText(o.id) || '') };
+}
+// what makes a new version: the party and the items (not the note, transport or MRP)
+function billSig(pay){
+  const src = JSON.stringify([pay.party.name, pay.party.gstin, pay.items.map(it=>[it.sku, it.qty])]);
+  let h = 5381; for(let i = 0; i < src.length; i++) h = ((h << 5) + h + src.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36) + '.' + src.length;
+}
+function billFields(o, force){
+  const pay = billPayFor(o); if(!pay.items.length) return null;
+  const sig = billSig(pay), prev = o.billSent || null, prevRev = prev ? (Number(prev.rev) || 1) : 0;
+  if(!force && prev && prev.sig === sig) return null; // sent already and nothing changed
+  const u = S.currentUser || {};
+  return { billWant:true, billSent:{ at:Date.now(), by:u.username || '', byName:u.name || u.username || '', rev: prev ? (prev.sig === sig ? prevRev : prevRev + 1) : 1, sig }, billPay:pay };
+}
+// state for the chip: null / wait / took / billed, + changed (items or party edited after sending)
+function billState(o){
+  if(!o || !o.billSent) return null;
+  const done = o.billDone || {}, sent = o.billSent;
+  let changed = false; try{ const p = billPayFor(o); changed = !!p.items.length && billSig(p) !== sent.sig; }catch(e){}
+  const st = o.billWant ? 'wait' : (done.gst || done.challan) ? 'billed' : (o.billTook ? 'took' : 'wait');
+  return { st, changed, rev:Number(sent.rev) || 1, gst:done.gst && done.gst.no, challan:done.challan && done.challan.no,
+    billedOld: !!(done.gst || done.challan) && Math.max(Number(done.gst && done.gst.rev) || 0, Number(done.challan && done.challan.rev) || 0) < (Number(sent.rev) || 1) };
+}
+function orderBillHtml(o){
+  if(!billOn() || !S.currentUser || !(S.currentUser.role === 'admin' || canMoveOrderStage(S.currentUser.role))) return '';
+  const b = billState(o); if(!b) return '';
+  const done = o.billDone || {};
+  const billed = [done.gst ? t('GST') + ' ' + done.gst.no : '', done.challan ? t('Challan') + ' ' + done.challan.no : ''].filter(Boolean).join(' · ');
+  let main;
+  if(o.billWant) main = `${esc(t('Bill: sent, waiting for the office software'))}${b.rev > 1 ? ` <i>(v${b.rev})</i>` : ''}`;
+  else if(b.st === 'billed') main = `${esc(t('Billed'))}: <b>${esc(billed)}</b>`;
+  else main = `${esc(t('Bill: taken by the office software'))} ✓`;
+  const extra = o.billWant && billed ? `<span>${esc(t('Billed'))}: ${esc(billed)}</span>` : '';
+  return `<div class="ot-bill ot-bill-${b.st}${b.changed ? ' chg' : ''}">${oi('doc')}<span class="ot-eta-lines"><span>${main}</span>${extra}${b.changed ? `<span class="ot-bill-chg">⚠ ${esc(t('Changed after sending — send again'))}</span>` : ''}</span></div>`;
+}
+function sendOrderForBill(orderId, auto){
+  const o = (S.orders || []).find(x=>x.id === orderId);
+  if(!o || !billCanSend(o)) return Promise.resolve(false);
+  const f = billFields(o, !auto);
+  if(!f){ if(!auto) showToast(t('Nothing to send: the order has no items.')); return Promise.resolve(false); }
+  return fsDb.collection('orders').doc(String(o.id)).set(f, { merge:true }).then(()=>{
+    Object.assign(o, f);
+    if(!auto) showToast('🧾 ' + t('Sent for bill ✓'));
+    scheduleRender();
+    return true;
+  }).catch(err=>{
+    console.error('bill send', err);
+    showToast(t('Could not send for bill. Ask the admin: the PC file BILL-DEPLOY.bat must be run once.'));
+    return false;
+  });
+}
+function billSendClick(orderId){
+  const o = (S.orders || []).find(x=>x.id === orderId); if(!o) return;
+  const b = billState(o);
+  if(b && o.billWant && !b.changed){ showToast(t('Already waiting for the office software.')); return; }
+  if(b && b.st === 'billed' && !b.changed){ showConfirm(t('This order is already billed. Send it again?'), ()=>sendOrderForBill(orderId, false)); return; }
+  sendOrderForBill(orderId, false);
+}
+function billCardHtml(st){
+  const on = billOn(), auto = billAutoOn(), bp = st && st.billPull;
+  const waiting = (S.orders || []).filter(o=>o && o.billWant).length;
+  return `<div class="card" id="vtBillCard">
+    <h3>${oi('doc')} ${esc(t('Tally bills'))}</h3>
+    <p class="desc">${esc(t('OMS sends the party and items of an order to the office software, which makes the Challan / GST bill for Tally.'))}</p>
+    <div class="vt-public">
+      <label class="vt-switch"><input type="checkbox" id="vtBillOn"${on ? ' checked' : ''}> <span>${esc(t('Tally bills'))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>
+      <label class="vt-switch"><input type="checkbox" id="vtBillAuto"${auto ? ' checked' : ''}${on ? '' : ' disabled'}> <span>${esc(t('Send by itself at Ready to dispatch'))}</span></label>
+      ${on ? '' : `<div class="note">${esc(t('Run BILL-DEPLOY.bat on the office PC once before turning this on.'))}</div>`}
+    </div>
+    <div class="vt-kv" style="margin-top:8px;">
+      <div><span>${esc(t('Waiting now'))}</span><b>${waiting}</b></div>
+      <div><span>${esc(t('Last fetch by the office software'))}</span><b>${bp && bp.at ? `${esc(fmtAgo(bp.at))} · ${Number(bp.n) || 0} ${esc(t('orders'))}` : esc(t('Never'))}</b></div>
+      <div><span>${esc(t('Bill address'))}</span><b class="mono vt-url">${esc(BILL_PULL_URL)}</b></div>
+    </div>
+    <p class="note" style="margin-top:6px;">${esc(t('The office software uses the same sync key as above.'))}</p>
+  </div>`;
+}
 function fsSaveOrderNote(orderId, text){
   const entry = {
     id: String(orderId), orderId: String(orderId), text: String(text||''),
@@ -28175,6 +28333,7 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
          moves onto the Order Date line rather than owning a line of its own. -->
     ${orderDispatchLineHtml(o)}
     ${orderEtaHtml(o) /* ROUND 130 */}
+    ${orderBillHtml(o) /* ROUND 168 */}
     <div class="ot-meta ot-line ot-valrow">
       ${isAdmin ? (()=>orderValueHtml(o))() : '<span></span>'}
       <button type="button" class="ot-detail-btn" data-ot-detail="${o.id}" aria-expanded="false">ⓘ ${esc(t('Details'))}</button>
@@ -28211,6 +28370,7 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
            stop the order's own data changing after it has shipped; a note on
            a separate document cannot change any of that). -->
       ${canEditOrderNote()?`<button class="btn btn-sm btn-outline" data-order-note="${o.id}">📝 ${esc(t(orderNoteText(o.id)?'Edit note':'Add note'))}</button>`:''}
+      ${billCanSend(o)?`<button class="btn btn-sm btn-outline" data-bill-send="${o.id}">🧾 ${esc(t(o.billSent?'Send for bill again':'Send for bill'))}</button>`:'' /* ROUND 168 */}
       ${(isLRUploader && (o.status==='packed'||o.status==='processed'))?(((o.lrPhotoUrl && (Date.now()-o.lrUploadedAt)<30*24*60*60*1000) || o.lrNumber)?`<button class="btn btn-sm btn-outline" data-view-lr="${o.id}">${o.photoType==='stock'?'📦 Stock':'📄 LR'}</button>`:`<button class="btn btn-sm btn-outline" data-upload-lr="${o.id}">📄 Upload LR</button>`):''}
       ${(canScanCartons(S.currentUser.role) && ['ready','packed','processed'].includes(o.status))?`<button class="btn btn-sm btn-outline" data-cartons="${o.id}">📦 ${esc(t('Cartons'))}</button>`:''}
       ${(canDoReturns(S.currentUser.role) && o.status==='processed')?`<button class="btn btn-sm btn-outline" data-return-order="${o.id}">↩ ${esc(t('Return'))}</button>`:''}
@@ -28726,6 +28886,7 @@ Regards
   document.querySelectorAll('[data-mark-ready-now]').forEach(b=>b.addEventListener('click', ()=>{ markOrderReadyNow(b.dataset.markReadyNow, closeAfter ? closeModal : null); }));
   document.querySelectorAll('[data-undo-ready]').forEach(b=>b.addEventListener('click', ()=>{ undoMarkOrderReady(b.dataset.undoReady, closeAfter ? closeModal : null); }));
   document.querySelectorAll('[data-mark-packed]').forEach(b=>b.addEventListener('click', ()=>{ markOrderPacked(b.dataset.markPacked, closeAfter ? closeModal : null); }));
+  document.querySelectorAll('[data-bill-send]').forEach(b=>b.addEventListener('click', ()=>{ billSendClick(b.dataset.billSend); })); // ROUND 168
   document.querySelectorAll('[data-undo-packed]').forEach(b=>b.addEventListener('click', ()=>{ undoMarkOrderPacked(b.dataset.undoPacked, closeAfter ? closeModal : null); }));
   document.querySelectorAll('[data-dispatch-order]').forEach(b=>b.addEventListener('click', ()=>{ openDispatchModal(b.dataset.dispatchOrder); }));
   document.querySelectorAll('[data-edit-order]').forEach(b=>b.addEventListener('click', ()=>{
@@ -31609,7 +31770,8 @@ function renderVerifyTab(){
       <label class="vt-switch"><input type="checkbox" id="vtPublic"${st.publicEnabled ? ' checked' : ''}> <span>${esc(t('Public verify page'))}: <b>${esc(t(st.publicEnabled ? 'On' : 'Off'))}</b></span></label>
       <div class="note">${esc(t('The page for parties (order.maproductsindia.com/verify) comes later. When it is on, anyone with a document can check it there.'))}</div>
     </div>
-  </div>`;
+  </div>
+  ${billCardHtml(st) /* ROUND 168 */}`;
 }
 
 function vtApplyFilter(){
@@ -31702,6 +31864,13 @@ function bindVerifyTab(){
   const cu = $('vtCopyUrl'); if(cu) cu.addEventListener('click', ()=>vtCopy(VERIFY_SYNC_URL));
   const im = $('vtImport'), fi = $('vtFile');
   if(im && fi){ im.addEventListener('click', ()=>fi.click()); fi.addEventListener('change', ()=>{ const f = fi.files && fi.files[0]; fi.value = ''; if(f) vtImportFile(f); }); }
+  // ROUND 168 -- Tally bills switches (attendanceSettings/current: billOn, billAuto)
+  const bOn = $('vtBillOn'), bAuto = $('vtBillAuto');
+  if(bOn) bOn.addEventListener('change', ()=>{
+    const v = bOn.checked;
+    saveMachineSettings({ billOn:v }).then(ok=>{ showToast(ok ? t(v ? 'Tally bills: On' : 'Tally bills: Off') : t('Something went wrong. Please try again.')); render(); });
+  });
+  if(bAuto) bAuto.addEventListener('change', ()=>{ saveMachineSettings({ billAuto:bAuto.checked }).then(ok=>{ if(!ok) showToast(t('Something went wrong. Please try again.')); render(); }); });
   const pub = $('vtPublic');
   if(pub) pub.addEventListener('change', ()=>{
     const on = pub.checked;
