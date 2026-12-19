@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview194">
+<meta name="app-build" content="2026-12-19-firestore-preview195">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5167,7 +5167,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview194"; // ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-19-firestore-preview195"; // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5382,6 +5382,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview195', date:'2026-12-19', items:[
+    { ico:'check', t:"Book an order with one click: no item-by-item billing list any more." },
+    { ico:'factory', t:"The factory TV picks up a new version within about 2 minutes." },
+  ] },
   { build:'preview194', date:'2026-12-19', items:[
     { ico:'truck', t:"Ready to dispatch saves the bill request in the same step: fewer reads, same result." },
   ] },
@@ -6609,6 +6613,8 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+"Book an order with one click: no item-by-item billing list any more.": "ऑर्डर अब एक क्लिक में बुक होगा: हर आइटम की बिलिंग लिस्ट नहीं।",
+"The factory TV picks up a new version within about 2 minutes.": "फैक्ट्री TV नया वर्ज़न लगभग 2 मिनट में ले लेगा।",
     "Ready to dispatch saves the bill request in the same step: fewer reads, same result.": "Ready to dispatch पर बिल की माँग उसी बार में सेव होती है: कम reads, नतीजा वही।",
     "Send for bill": "बिल के लिए भेजें",
     "Send for bill again": "बिल के लिए फिर भेजें",
@@ -8714,6 +8720,8 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+"Book an order with one click: no item-by-item billing list any more.": "آرڈر اب ایک کلک میں بُک ہوگا: ہر آئٹم کی بلنگ لسٹ نہیں۔",
+"The factory TV picks up a new version within about 2 minutes.": "فیکٹری TV نیا ورژن تقریباً 2 منٹ میں لے لے گا۔",
     "Ready to dispatch saves the bill request in the same step: fewer reads, same result.": "Ready to dispatch پر بل کی مانگ اسی بار میں سیو ہوتی ہے: کم reads، نتیجہ وہی۔",
     "Send for bill": "بل کے لیے بھیجیں",
     "Send for bill again": "بل کے لیے پھر بھیجیں",
@@ -20888,10 +20896,9 @@ function toggleEntryBooked(source, id){
   // is a correction and must never be blocked by a checklist. Nothing else
   // in Daily Work (purchase/filling/packing/expense/retail) is touched;
   // those are single-line entries with nothing to tick off.
-  if(source==='orders' && !e.booked && orderNeedsChecklist(e) && !checklistState(e,'book').complete){
-    openItemChecklistModal(id, 'book', ()=>toggleEntryBooked(source, id));
-    return;
-  }
+  // ROUND 170 -- "Order book bs single click, har item k hisab se nahi": the
+  // billing checklist no longer stands in the way (the office software makes
+  // the challan / bill from OMS now). One click books any order.
   e.booked = !e.booked;
   savePartitionForItem(source, e);
   render();
@@ -21128,9 +21135,9 @@ function bindDailyWork(){
     // billing checklist, which would make the checklist pointless. Orders
     // whose checklist isn't finished are held back and counted; everything
     // else on the day (including 1-2 item orders) books exactly as before.
-    let heldBack = 0;
+    // ROUND 170 -- no longer: every order of the day books in one click.
+    const heldBack = 0;
     S.orders.filter(o=>localDateKey(o.createdAt)===date && !o.booked).forEach(o=>{
-      if(orderNeedsChecklist(o) && !checklistState(o,'book').complete){ heldBack++; return; }
       o.booked = true; savePartitionForItem('orders', o);
     });
     render();
@@ -39370,6 +39377,7 @@ let loadAllPromise = null;
 const UPDATE_CHECK_FIRST_MS = 25000;    // after the opening Firestore burst has settled
 const UPDATE_CHECK_EVERY_MS = 10*60*1000; // ROUND 121 -- was 30 min: updates must reach every phone quickly (a 4 KB read of index.html, not Firebase)
 const UPDATE_CHECK_MIN_GAP_MS = 2*60*1000; // on re-focus, don't re-ask within this
+const UPDATE_CHECK_TV_MS = 2*60*1000; // ROUND 170 -- "TV par update der se": a TV (nobody taps it) asks every 2 min
 const UPDATE_READ_CAP_BYTES = 32768;
 let _updateLastCheckAt = 0;
 let _updateBarShown = false;
@@ -39515,7 +39523,11 @@ function startUpdateChecks(){
   try{
     stripUpdateParamFromUrl();
     setTimeout(checkForUpdate, UPDATE_CHECK_FIRST_MS);
-    setInterval(checkForUpdate, UPDATE_CHECK_EVERY_MS);
+    // ROUND 170 -- ticks every 2 min; a TV checks each tick, everyone else still every 10 min
+    setInterval(()=>{
+      let tv = false; try{ tv = tvModeActive(); }catch(e){}
+      if(tv || Date.now() - _updateLastCheckAt >= UPDATE_CHECK_EVERY_MS - 5000) checkForUpdate();
+    }, UPDATE_CHECK_TV_MS);
   }catch(e){}
 }
 // FOUND IN TESTING, and without it this feature would have shipped dead. The
