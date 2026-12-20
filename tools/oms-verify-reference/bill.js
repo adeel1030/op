@@ -5,6 +5,7 @@
 //   billWant: true                      -> waiting for the office software
 //   billSent: { at, by, byName, rev, sig }
 //   billPay:  { party:{...}, items:[...], note }   (snapshot made by the OMS when it was sent)
+//   ROUND 173: each list item also has `batch` (the OMS batch number, e.g. "045 / Dec 2026"; '' when none)
 // This function writes (admin SDK):
 //   billWant: false, billTook: { at, rev }          after "ack"
 //   billDone.challan / billDone.gst: { no, at, rev, total? }  after "billed"
@@ -47,7 +48,8 @@ module.exports = function makeBillFunctions(db, core){
       const cs = Math.max(0, Math.round(num(it.caseSize)));
       return {
         sku: str(it.sku, 160), name: str(it.name, 120), size: str(it.size, 40), category: str(it.category, 80),
-        qty, caseSize: cs, cases: cs > 0 ? Math.floor(qty / cs) : 0, loose: cs > 0 ? qty % cs : qty, mrp: num(it.mrp)
+        qty, caseSize: cs, cases: cs > 0 ? Math.floor(qty / cs) : 0, loose: cs > 0 ? qty % cs : qty, mrp: num(it.mrp),
+        batch: str(it.batch, 40) // ROUND 173: the OMS batch number of the item ("045 / Dec 2026"), '' when it has none
       };
     }).filter(it=>it.qty > 0 && (it.sku || it.name));
     const day = orderDay(o);

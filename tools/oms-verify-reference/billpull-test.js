@@ -25,7 +25,7 @@ function call(body, key){
   await db.doc('verifyServer/secret').set({ syncKeyHash: sha256('KEY123') });
   const T = Date.UTC(2026,11,18,4,0); // 18/12/2026 09:30 IST
   const pay = (n)=>({ party:{ name:'Sharma Traders', gstin:'09abcde1234f1z5', city:'Agra', address:'Main rd', phone:'99', transport:'VRL', omsDiscountPct:10 },
-    items:[{ sku:'Olife__1L', name:'Olife', size:'1L', category:'Olife', qty:125, caseSize:12, mrp:450 }, { sku:'X__5L', name:'X', size:'5L', category:'X', qty:0, caseSize:4, mrp:1 }], note:n||'' });
+    items:[{ sku:'Olife__1L', name:'Olife', size:'1L', category:'Olife', qty:125, caseSize:12, mrp:450, batch:'045 / Dec 2026' }, { sku:'X__5L', name:'X', size:'5L', category:'X', qty:0, caseSize:4, mrp:1 }], note:n||'' });
   await db.doc('orders/o1').set({ status:'packed', orderNumber:'12182026-001', createdAt:T, dispatchOn:'2026-12-19', customerName:'Sharma Traders', billWant:true, billSent:{ at:T+2000, by:'p1', byName:'Packer', rev:1, sig:'a' }, billPay:pay('Fragile') });
   await db.doc('orders/o2').set({ status:'processing', orderNumber:'12182026-002', createdAt:T, billWant:true, billSent:{ at:T+1000, by:'a1', byName:'Adeel', rev:3, sig:'b' }, billPay:{ party:{ name:'Y' }, items:[{ sku:'Q__1L', name:'Q', size:'1L', qty:5, caseSize:0, mrp:1 }] } });
   await db.doc('orders/o3').set({ status:'ready', billWant:false });
@@ -38,6 +38,7 @@ function call(body, key){
   ok(o1.rev === 1 && o1.orderNo === '12182026-001' && o1.date === '2026-12-18' && o1.dateText === '18/12/2026 (Fri)' && o1.dispatchOn === '2026-12-19', 'ORDER head fields');
   ok(o1.party.gstin === '09ABCDE1234F1Z5' && o1.party.stateCode === '09' && o1.party.omsDiscountPct === 10 && o1.party.transport === 'VRL', 'party + stateCode');
   ok(o1.items.length === 1 && o1.items[0].cases === 10 && o1.items[0].loose === 5 && o1.items[0].mrp === 450, 'items: 0-qty dropped, cases + loose');
+  ok(o1.items[0].batch === '045 / Dec 2026', 'items: the OMS batch number goes through (ROUND 173)');
   ok(o1.note === 'Fragile' && o1.sentBy === 'Packer', 'note + sentBy');
   ok(r.body.orders[0].items[0].cases === 0 && r.body.orders[0].items[0].loose === 5 && r.body.orders[0].party.stateCode === '', 'no case size -> all loose; no GSTIN -> no state');
   const st = (await db.doc('verifyMeta/status').get()).data();
