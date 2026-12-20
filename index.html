@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-19-firestore-preview197">
+<meta name="app-build" content="2026-12-20-firestore-preview198">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5085,6 +5085,16 @@ html.no-fgap .ws-tiles > * + *{ margin-left:0; } html.no-fgap .ws-days > * + *{ 
   html.dark .dwr-line.dwr-del, [data-theme="dark"] .dwr-line.dwr-del{ background:rgba(240,80,80,.18); color:#ffb4b4; }
   html.dark .dwr-chgtag, html.dark .ot-rebook, [data-theme="dark"] .dwr-chgtag, [data-theme="dark"] .ot-rebook{ color:#FFC857; }
   .ot-approx b{ font-weight:800; } .ot-billv{ white-space:normal; }
+/* ROUND 173 -- batch numbers */
+.pk-batch{ margin:-4px 0 12px; padding:9px 12px; border-radius:10px; background:color-mix(in srgb, var(--primary) 10%, transparent); color:var(--ink); font-size:.875rem; }
+.pk-batch b{ font-family:var(--font-mono, monospace); font-size:1rem; color:var(--primary); }
+.pk-batch-no{ background:color-mix(in srgb, #d97706 14%, transparent); }
+html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ background:#fdf0dc; }
+.order-tile .oti-batch, .oti-batch{ display:block; font-size:.6875rem; font-weight:700; color:var(--ink-soft); font-family:var(--font-mono, monospace); letter-spacing:.01em; margin-top:1px; white-space:nowrap; }
+.dwr-tag.dwr-batch{ font-family:var(--font-mono, monospace); }
+.prp-tag.prp-batch{ font-family:var(--font-mono, monospace); }
+.bt-miss{ margin:4px 0 12px; padding:10px 12px; border-radius:12px; border:1px dashed #d97706; }
+.bt-miss-l{ display:flex; flex-wrap:wrap; margin-top:6px; } .bt-miss-l .btn{ margin:0 6px 6px 0; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5178,7 +5188,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-19-firestore-preview197"; // ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-20-firestore-preview198"; // ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5393,6 +5403,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview198', date:'2026-12-20', items:[
+    { ico:'batch', t:"Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it." },
+    { ico:'orders', t:"Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write." },
+  ] },
   { build:'preview197', date:'2026-12-19', items:[
     { ico:'factory', t:"Each item is planned on one line a day: the whole quantity together, never twice on the same day." },
     { ico:'calendar', t:"An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day." },
@@ -6632,6 +6646,17 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+"Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it.": "हर पैकिंग एंट्री पर बैच नंबर अपने आप लगता है (जैसे 045 / Dec 2026); लिखने की ज़रूरत नहीं।",
+"Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write.": "डिस्पैच के लिए तैयार होते ही ऑर्डर पर हर आइटम का बैच दिखता है, और प्लान की पैकिंग लिस्ट में लिखने वाला बैच दिखता है।",
+"Batch no.": "बैच नंबर",
+"(goes on by itself)": "(अपने आप लगता है)",
+"No batch number set for this product yet": "इस सामान का बैच नंबर अभी सेट नहीं है",
+"set it in More → Batch Number": "More → बैच नंबर में सेट करें",
+"ask the admin": "एडमिन से कहें",
+"Box marking / note (optional)": "बॉक्स मार्किंग / नोट (वैकल्पिक)",
+"Box marking, etc.": "बॉक्स मार्किंग, वगैरह",
+"No batch number set yet": "बैच नंबर अभी सेट नहीं",
+"Packing of these products gets no batch number. Tap one to save its January 2026 number.": "इन सामान की पैकिंग पर बैच नंबर नहीं लगेगा। किसी पर टैप करके उसका जनवरी 2026 का नंबर सेव करें।",
 "Each item is planned on one line a day: the whole quantity together, never twice on the same day.": "हर आइटम एक दिन में एक ही लाइन पर प्लान होता है: पूरी मात्रा एक साथ, एक दिन में दो बार नहीं।",
 "An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day.": "अर्जेंट ऑर्डर उसी लाइन पर जाता है (स्टॉक बैच का समय ले सकता है); जो नहीं समाता वह अगले दिन जाता है।",
 "A booked order that is edited shows its new, changed and removed items highlighted in Daily Work until it is booked again.": "बुक हुआ ऑर्डर बदला जाए तो Daily Work में नए, बदले और हटाए आइटम दोबारा बुक होने तक हाइलाइट दिखेंगे।",
@@ -8750,6 +8775,17 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+"Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it.": "ہر پیکنگ اینٹری پر بیچ نمبر خود لگتا ہے (جیسے 045 / Dec 2026)؛ لکھنے کی ضرورت نہیں۔",
+"Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write.": "ڈسپیچ کے لیے تیار ہوتے ہی آرڈر پر ہر آئٹم کا بیچ دکھتا ہے، اور پلان کی پیکنگ لسٹ میں لکھنے والا بیچ دکھتا ہے۔",
+"Batch no.": "بیچ نمبر",
+"(goes on by itself)": "(خود لگتا ہے)",
+"No batch number set for this product yet": "اس چیز کا بیچ نمبر ابھی سیٹ نہیں ہے",
+"set it in More → Batch Number": "More → بیچ نمبر میں سیٹ کریں",
+"ask the admin": "ایڈمن سے کہیں",
+"Box marking / note (optional)": "باکس مارکنگ / نوٹ (اختیاری)",
+"Box marking, etc.": "باکس مارکنگ، وغیرہ",
+"No batch number set yet": "بیچ نمبر ابھی سیٹ نہیں",
+"Packing of these products gets no batch number. Tap one to save its January 2026 number.": "ان چیزوں کی پیکنگ پر بیچ نمبر نہیں لگے گا۔ کسی پر ٹیپ کر کے اس کا جنوری 2026 کا نمبر محفوظ کریں۔",
 "Each item is planned on one line a day: the whole quantity together, never twice on the same day.": "ہر آئٹم ایک دن میں ایک ہی لائن پر پلان ہوتا ہے: پوری مقدار ایک ساتھ، ایک دن میں دو بار نہیں۔",
 "An urgent order uses the same line (it can take time from a stock batch); what does not fit moves to the next day.": "ارجنٹ آرڈر اسی لائن پر جاتا ہے (اسٹاک بیچ کا وقت لے سکتا ہے)؛ جو نہیں سماتا وہ اگلے دن جاتا ہے۔",
 "A booked order that is edited shows its new, changed and removed items highlighted in Daily Work until it is booked again.": "بُک ہوا آرڈر بدلا جائے تو Daily Work میں نئے، بدلے اور ہٹائے آئٹم دوبارہ بُک ہونے تک ہائی لائٹ دکھیں گے۔",
@@ -17205,7 +17241,7 @@ function logActivity(entry){
 function activityLabel(e){
   if(e.kind==='purchase') return `${t('Purchase')} — ${e.cat}`;
   if(e.kind==='filling') return `${t('Filling')} — ${e.itemLabel}${e.method && e.method !== 'manual' ? ` (${fillMethodLabel(e.method)})` : ''}`;
-  if(e.kind==='packaging') return `${t('Packaging')} — ${e.itemLabel}${e.note?` (${e.note})`:''}`;
+  if(e.kind==='packaging') return `${t('Packaging')} — ${e.itemLabel}${e.batch ? ` · ${t('Batch')} ${e.batch}` : ''}${e.note?` (${e.note})`:''}`;
   return e.kind;
 }
 function activityAmount(e){
@@ -20674,7 +20710,7 @@ function renderDailyWork(){
       const totalDisplay = e.totalAfter!=null ? (it && it.caseSize ? fmtCase(e.totalAfter, it.caseSize) : `${e.totalAfter} pc`) : null;
       const q = qtySplit(qtyDisplay);
       return dwRow({ title: esc(e.itemLabel), sub: totalDisplay ? `${esc(t('Stock after:'))} ${esc(String(totalDisplay).replace(/<[^>]*>/g, ''))}` : '', fig: q.fig, figNote: q.note,
-        by: mineOnly ? '' : e.by, at: e.at, tags: e.note ? `<span class="dwr-tag">${esc(t('Batch no-'))} ${esc(e.note)}</span>` : '', booked: e.booked, actions: actionCell(e,'activityLog',true) });
+        by: mineOnly ? '' : e.by, at: e.at, tags: (e.batch ? `<span class="dwr-tag dwr-batch">🏷 ${esc(t('Batch no-'))} ${esc(e.batch)}</span>` : '') + (e.note ? `<span class="dwr-tag">${e.batch ? '' : esc(t('Batch no-')) + ' '}${esc(e.note)}</span>` : ''), booked: e.booked, actions: actionCell(e,'activityLog',true) });
     }).join('')}</div>`}
   </div>`;
 
@@ -21075,7 +21111,7 @@ function printDailyWork(){
     fillingEntries.map(e=>`<tr><td>${esc(e.itemLabel)}</td><td>${e.qty} pc</td><td>${esc(e.by)}</td><td>${fmtTime(e.at)}</td></tr>`).join(''));
 
   html += `<h2>📦 Packing</h2>` + table(['Item','Qty','By','Time'],
-    packagingEntries.map(e=>`<tr><td>${esc(e.itemLabel)}${e.note?` (Batch no- ${esc(e.note)})`:''}</td><td>${e.qty} pc</td><td>${esc(e.by)}</td><td>${fmtTime(e.at)}</td></tr>`).join(''));
+    packagingEntries.map(e=>`<tr><td>${esc(e.itemLabel)}${e.batch?` (Batch no- ${esc(e.batch)})`:''}${e.note?` (${e.batch ? '' : 'Batch no- '}${esc(e.note)})`:''}</td><td>${e.qty} pc</td><td>${esc(e.by)}</td><td>${fmtTime(e.at)}</td></tr>`).join(''));
 
   if(!restrictedToProduction){
     html += `<h2>💰 Expenses ${totalExpense?`— Total ₹${totalExpense.toLocaleString('en-IN')}`:''}</h2>` + table(['To','Description','Amount','Time'],
@@ -25259,6 +25295,7 @@ function ppTagsHtml(r, lane){
   if(lane === 'fill' && r.fresh) tags.push(['fresh', t('New order, added after approval')]);
   if(lane === 'pack' && r.waitFill > 0) tags.push(['wait', '⏳ ' + (r.waitFill >= r.qty ? t('Waiting for filling') : `${(r.qty - r.waitFill).toLocaleString('en-IN')} ${t('pc')} ${t('now')} · ${r.waitFill.toLocaleString('en-IN')} ${t('pc')} ${t('waiting for filling')}`)]); // ROUND 158
   else if(lane === 'pack' && r.afterFill > 0) tags.push(['after', r.afterFill === r.qty ? t('after filling') : `${r.afterFill} ${t('pc')} ${t('after filling')}`]);
+  if(lane === 'pack' && r.item){ const bt = batchTextFor(r.item.key || r.key, (r.slot && r.slot.from) || Date.now()); if(bt) tags.push(['batch', '🏷 ' + t('Batch') + ' ' + bt]); } // ROUND 173
   return tags.map(([c, x])=>`<span class="prp-tag prp-${c}">${esc(x)}</span>`).join('');
 }
 function ppRowsHtml(list, lane){
@@ -26946,7 +26983,8 @@ function billPayFor(o){
   const items = (o.items || []).filter(it=>it && !it.cancelled && Number(it.qty) > 0).map(it=>{
     const ci = findItem(it.key) || {};
     return { sku:String(it.key || ''), name:String(it.name || ci.name || ''), size:String(it.size || ci.size || ''), category:String(ci.cat || ci.rawCat || ''),
-      qty:Number(it.qty) || 0, caseSize:Number(ci.caseSize) || 0, mrp:Number(it.mrp != null && it.mrp !== '' ? it.mrp : ci.mrp) || 0 };
+      qty:Number(it.qty) || 0, caseSize:Number(ci.caseSize) || 0, mrp:Number(it.mrp != null && it.mrp !== '' ? it.mrp : ci.mrp) || 0,
+      batch:batchTextFor(it.key, orderBatchAt(o) || Date.now()) }; // ROUND 173 -- the batch is not in billSig
   });
   return { party:{ name:String(c.name || o.customerName || ''), gstin:String(c.gstin || ''), city:String(c.city || o.customerCity || ''), address:String(c.address || ''),
     phone:String(c.phone || ''), transport:String(o.transportName || c.transport || ''), omsDiscountPct:Number(c.discountPercent) || 0 },
@@ -28460,7 +28498,8 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
       const status = avail
         ? `<span class="oti-ok success-pop" title="${esc(t('Ready'))}">✔</span>`
         : `<span class="ot-short">${esc(t('short by'))} ${fmtQtyPreferCase(shortQty, caseSize)}</span>`;
-      return `<div class="oti${avail ? '' : ' is-short'}"><span class="oti-name">${nameHtml}</span><span class="oti-st">${status}</span><span class="oti-qty">${qtyHtml}</span></div>`;
+      const btx = orderBatchText(o, i.key); // ROUND 173
+      return `<div class="oti${avail ? '' : ' is-short'}"><span class="oti-name">${nameHtml}${batchTagHtml(btx, 'oti-batch')}</span><span class="oti-st">${status}</span><span class="oti-qty">${qtyHtml}</span></div>`;
     }).join('')}</div>
     ${orderNoteHtml(o)}
     <!-- ROUND 46. Round 18 put the dispatch date on the tile and left the
@@ -28832,7 +28871,7 @@ function renderOrderDetailPane(){
       <div class="note" style="margin-bottom:6px;">${esc(t('Order details'))}${o.orderNumber ? ` · <span class="mono">#${esc(o.orderNumber)}</span>` : ''}</div>
       ${renderOrderTile(o, true, computeFifoShortages())}
       <table data-no-stack style="margin-top:10px;"><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Qty'))}</th>${isAdmin ? `<th class="num">${esc(t('MRP'))}</th>` : ''}</tr></thead><tbody>
-        ${lines.map(i=>{ const it = findItem(i.key) || {}; return `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td class="num">${esc(fmtQtyPreferCase(Number(i.qty)||0, Number(it.caseSize)||0))}</td>${isAdmin ? `<td class="num">₹${orderLineMrp(i).toLocaleString('en-IN')}</td>` : ''}</tr>`; }).join('')}
+        ${lines.map(i=>{ const it = findItem(i.key) || {}; return `<tr><td>${esc(i.name)} ${esc(i.size)}${batchTagHtml(orderBatchText(o, i.key), 'oti-batch')}</td><td class="num">${esc(fmtQtyPreferCase(Number(i.qty)||0, Number(it.caseSize)||0))}</td>${isAdmin ? `<td class="num">₹${orderLineMrp(i).toLocaleString('en-IN')}</td>` : ''}</tr>`; }).join('')}
         ${isAdmin ? `<tr><td colspan="2"><b>${esc(t('Value'))}</b></td><td class="num">${orderValueHtml(o)}</td></tr>` : ''}
       </tbody></table>
       <div class="note" style="margin-top:8px;line-height:1.6;">
@@ -33681,7 +33720,8 @@ function openPackagingModal(prefillKey, prefillQty){
       <div id="packCaseRow" class="field" style="display:none;"><label>${esc(t('Cases'))} (<span id="packCaseSizeHint"></span> ${esc(t('pc each'))})</label><input id="packCases" type="number" min="0" placeholder="${esc(t('Cases'))}" /></div>
       <div class="field"><label>${esc(t('Pieces (loose, on top of cases)'))}</label><input id="packQty" type="number" min="0" max="${MAX_PC_ENTRY}" placeholder="${esc(t('Pieces'))}" ${prefillQty>0?`value="${prefillQty}"`:''} /></div>
       ${prefillQty>0?`<p class="desc" style="margin-top:-6px;">${esc(t('Pre-filled with the shortfall — edit if needed.'))}</p>`:''}
-      <div class="field"><label>${esc(t('Batch / box note (optional)'))}</label><input id="packNote" placeholder="${esc(t('Batch no., box marking, etc.'))}" /></div>
+      <div id="packBatch" class="pk-batch" hidden></div>
+      <div class="field"><label>${esc(t('Box marking / note (optional)'))}</label><input id="packNote" placeholder="${esc(t('Box marking, etc.'))}" /></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button>
         <button type="submit" class="btn btn-primary">${esc(t('Record'))}</button>
@@ -33696,6 +33736,9 @@ function openPackagingModal(prefillKey, prefillQty){
     const it = findItem(currentKey());
     if(it && it.caseSize){ caseRow.style.display='block'; caseHint.textContent = it.caseSize; }
     else { caseRow.style.display='none'; }
+    const pb = document.getElementById('packBatch'); // ROUND 173 -- the batch number goes on by itself
+    if(pb){ const bt = it ? batchTextFor(it.key, Date.now()) : ''; pb.hidden = !it; pb.className = 'pk-batch' + (bt ? '' : ' pk-batch-no');
+      pb.innerHTML = !it ? '' : bt ? `🏷 ${esc(t('Batch no.'))} <b>${esc(bt)}</b> <span class="note">${esc(t('(goes on by itself)'))}</span>` : `🏷 ${esc(t('No batch number set for this product yet'))}${S.currentUser.role === 'admin' ? ` — ${esc(t('set it in More → Batch Number'))}` : ` — ${esc(t('ask the admin'))}`}`; }
   };
   itemSel.addEventListener('input', refreshCaseRow);
   itemSel.addEventListener('change', refreshCaseRow);
@@ -33744,7 +33787,9 @@ function openPackagingModal(prefillKey, prefillQty){
     // with a failed stock write is visible and correctable, whereas a stock
     // change with no record is invisible, and invisible is what hurt.
     const _stockWrites = [safeSet('app:filledStock',S.filledStock), safeSet('app:readyStock',S.readyStock)];
-    logActivity({kind:'packaging', key, itemLabel: it?`${it.name} ${it.size}`:key, qty, note, totalAfter: S.readyStock[key]});
+    const _pe = {kind:'packaging', key, itemLabel: it?`${it.name} ${it.size}`:key, qty, note, totalAfter: S.readyStock[key]};
+    const _bt = batchTextFor(key, Date.now()); if(_bt) _pe.batch = _bt; // ROUND 173
+    logActivity(_pe);
     // ROOT-CAUSE FIX (Round 22, live report "filled stock ke logs nhi arhe"):
     // packing is the ONLY routine operation that REMOVES filled stock, and it
     // was never logged. logStockMovement infers the pool from `kind` when no
@@ -33793,6 +33838,19 @@ function batchNumberFor(cat, ts){
   const digits = num>=1000 ? 4 : 3; // grows past 3 digits naturally if it ever crosses 999
   return String(Math.max(num,0)).padStart(digits,'0');
 }
+// ROUND 173 -- "jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026". The batch text of an item at a time
+// (its product's number for that month + the month); '' when the product has no reference yet.
+function batchTextFor(key, ts){
+  const it = findItem(key); const cat = it ? it.cat : null; if(cat == null || !S.batchReferences) return '';
+  const n = batchNumberFor(cat, ts); return n ? n + ' / ' + currentMonthLabel(ts) : '';
+}
+// an order's batch per item: the month it was made Ready to dispatch (packedAt; else dispatched) -- read from what the order
+// already has, so nothing new is written and the rules do not change
+function orderBatchAt(o){ if(!o || (o.status !== 'packed' && o.status !== 'processed')) return 0; return Number(o.packedAt || o.dispatchedAt || o.processedAt) || 0; }
+function orderBatchText(o, key){ const at = orderBatchAt(o); return at ? batchTextFor(key, at) : ''; }
+// products with no starting number yet (their items get no batch number)
+function batchMissingCats(){ const seen = new Map(); CATALOG_FLAT.forEach(it=>{ if(it && it.cat != null && !seen.has(it.cat)) seen.set(it.cat, it); }); return [...seen.values()].filter(it=>{ const r = (S.batchReferences || {})[it.cat]; return r == null || r === ''; }).sort((a,b)=>String(a.name).localeCompare(String(b.name))); }
+function batchTagHtml(txt, cls){ return txt ? `<span class="${cls || 'bt-tag'}">🏷 ${esc(t('Batch'))} ${esc(txt)}</span>` : ''; }
 function openBatchModal(){
   // Batch numbers are per PRODUCT (category), shared across all its sizes —
   // so the picker lists each product name once, not once per size.
@@ -33806,12 +33864,14 @@ function openBatchModal(){
       </select>
     </div>
     <div id="batchResultBox" style="margin:14px 0;"></div>
+    ${(()=>{ if(S.currentUser.role !== 'admin') return ''; const miss = batchMissingCats(); return miss.length ? `<div class="bt-miss"><b>⚠️ ${esc(t('No batch number set yet'))} (${miss.length})</b><div class="note">${esc(t('Packing of these products gets no batch number. Tap one to save its January 2026 number.'))}</div><div class="bt-miss-l">${miss.map(it=>`<button type="button" class="btn btn-outline btn-sm" data-bt-pick="${esc(it.cat)}">${esc(it.name)}</button>`).join('')}</div></div>` : ''; })()}
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button>
     </div>
   `);
   const sel = document.getElementById('batchItemSel');
   sel.addEventListener('change', renderBatchResult);
+  document.querySelectorAll('[data-bt-pick]').forEach(b=>b.addEventListener('click', ()=>{ sel.value = b.dataset.btPick; sel.dispatchEvent(new Event('change')); })); // ROUND 173
   renderBatchResult();
 }
 function renderBatchResult(){
@@ -33826,7 +33886,7 @@ function renderBatchResult(){
     const sizesForCat = CATALOG_FLAT.filter(it=>it.cat===cat);
     box.innerHTML = `<div style="background:var(--bg);border-radius:12px;padding:16px;text-align:center;">
       <div style="font-size:0.6875rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">${esc(cat)}</div>
-      <div style="font-size:1.625rem;font-weight:900;color:var(--primary);">${batchNo}/${currentMonthLabel()}</div>
+      <div style="font-size:1.625rem;font-weight:900;color:var(--primary);">${batchNo} / ${currentMonthLabel()}</div>
     </div>
     ${sizesForCat.length>0?`<div class="field" style="margin-top:10px;"><label>${esc(t('Size'))}</label>
       <select id="batchSizeSel"><option value="">${esc(t('Select a size…'))}</option>${sizesForCat.map(it=>{
@@ -35863,7 +35923,7 @@ function cartonBillHtml(r){
     </div>
     <h4 style="margin:4px 0 6px;">${esc(t('Everything in this order'))}</h4>
     <table><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Qty'))}</th></tr></thead><tbody>
-      ${lines.map(i=>{ const it = findItem(i.key) || {}; return `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td class="num">${esc(fmtQtyPreferCase(Number(i.qty) || 0, Number(it.caseSize) || 0))}</td></tr>`; }).join('')}
+      ${lines.map(i=>{ const it = findItem(i.key) || {}; return `<tr><td>${esc(i.name)} ${esc(i.size)}${batchTagHtml(orderBatchText(o, i.key), 'oti-batch')}</td><td class="num">${esc(fmtQtyPreferCase(Number(i.qty) || 0, Number(it.caseSize) || 0))}</td></tr>`; }).join('')}
     </tbody></table>
     <div class="note" style="margin-top:8px;">
       ${o.packedAt ? `${esc(t('Ready to Dispatch'))}: ${esc(fmtDate(o.packedAt))}${o.packedBy ? ' · ' + esc(o.packedBy) : ''}<br/>` : ''}
