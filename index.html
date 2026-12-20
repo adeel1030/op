@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-20-firestore-preview198">
+<meta name="app-build" content="2026-12-20-firestore-preview199">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5095,6 +5095,15 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
 .prp-tag.prp-batch{ font-family:var(--font-mono, monospace); }
 .bt-miss{ margin:4px 0 12px; padding:10px 12px; border-radius:12px; border:1px dashed #d97706; }
 .bt-miss-l{ display:flex; flex-wrap:wrap; margin-top:6px; } .bt-miss-l .btn{ margin:0 6px 6px 0; }
+/* ROUND 174 -- batch month dropdowns */
+.pk-batch-l{ display:block; font-weight:600; }
+.pk-batch-sel{ display:block; width:100%; margin-top:6px; }
+.pk-batch-sel, .chk-bm{ padding:5px 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-family:var(--font-mono, monospace); font-weight:700; font-size:.875rem; max-width:100%; }
+.pk-batch .note{ margin-top:4px; font-size:.75rem; }
+.chk-bm-l{ display:flex; align-items:center; margin-top:6px; font-size:.75rem; font-weight:700; color:var(--ink-soft); }
+.chk-bm{ flex:1; margin-left:6px; font-size:.8125rem; padding:4px 6px; min-width:0; }
+.chk-bm-none{ margin-top:3px; font-size:.6875rem; font-weight:700; color:#b45309; }
+.chk-bm-d{ font-family:var(--font-mono, monospace); font-weight:700; text-decoration:none; display:inline-block; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5188,7 +5197,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-20-firestore-preview198"; // ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-20-firestore-preview199"; // ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; in the last week of a month also the next one); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5403,6 +5412,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview199', date:'2026-12-20', items:[
+    { ico:'batch', t:"Packing: pick the batch month (this month, last month or next month); the batch number is written by itself." },
+    { ico:'check', t:"Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch." },
+  ] },
   { build:'preview198', date:'2026-12-20', items:[
     { ico:'batch', t:"Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it." },
     { ico:'orders', t:"Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write." },
@@ -6646,6 +6659,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Change the month only when these goods are for another month.": "महीना तभी बदलें जब यह माल किसी और महीने का हो।",
+    "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "पैकिंग: बैच का महीना चुनें (इस महीने, पिछला या अगला महीना); बैच नंबर अपने-आप लिखा जाता है।",
+    "Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch.": "रेडी टू डिस्पैच: हर आइटम का बैच महीना चुनें (इस महीने या पिछले 4); बिल में भी वही बैच जाता है।",
 "Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it.": "हर पैकिंग एंट्री पर बैच नंबर अपने आप लगता है (जैसे 045 / Dec 2026); लिखने की ज़रूरत नहीं।",
 "Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write.": "डिस्पैच के लिए तैयार होते ही ऑर्डर पर हर आइटम का बैच दिखता है, और प्लान की पैकिंग लिस्ट में लिखने वाला बैच दिखता है।",
 "Batch no.": "बैच नंबर",
@@ -8775,6 +8791,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Change the month only when these goods are for another month.": "مہینہ تبھی بدلیں جب یہ مال کسی اور مہینے کا ہو۔",
+    "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "پیکنگ: بیچ کا مہینہ چنیں (اس مہینے، پچھلا یا اگلا مہینہ)؛ بیچ نمبر خود لکھا جاتا ہے۔",
+    "Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch.": "ریڈی ٹو ڈسپیچ: ہر آئٹم کا بیچ مہینہ چنیں (اس مہینے یا پچھلے 4)؛ بل میں بھی وہی بیچ جاتا ہے۔",
 "Every packing entry gets its batch number by itself (like 045 / Dec 2026); no need to type it.": "ہر پیکنگ اینٹری پر بیچ نمبر خود لگتا ہے (جیسے 045 / Dec 2026)؛ لکھنے کی ضرورت نہیں۔",
 "Orders show each item's batch once they are ready to dispatch, and the plan's packing list shows the batch to write.": "ڈسپیچ کے لیے تیار ہوتے ہی آرڈر پر ہر آئٹم کا بیچ دکھتا ہے، اور پلان کی پیکنگ لسٹ میں لکھنے والا بیچ دکھتا ہے۔",
 "Batch no.": "بیچ نمبر",
@@ -19567,7 +19586,8 @@ function markOrderPacked(orderId, onDone, cartonsDone){
   const stage = { status:o.status, packedAt:o.packedAt, packedBy:o.packedBy, updatedByUsername:o.updatedByUsername }; // ROUND 91
   // ROUND 168/169 -- Tally bills: sent by itself (not again when unchanged), in the SAME write as the
   // packing fields, so the order changes once (every phone listening reads it once, not twice).
-  let bf = null; try{ if(billOn() && billAutoOn() && billCanSend(o)) bf = billFields(o, false); }catch(e){ bf = null; }
+  let bf = null; try{ if(billOn() && billAutoOn() && billCanSend(o)){ bf = billFields(o, false);
+    if(!bf && billBatchStale(o)){ bf = billFields(o, true); if(bf) bf.billSent.rev += 1; } } }catch(e){ bf = null; } // ROUND 174 -- the batch month changed: a new version
   if(bf && !(typeof orderCommitInFlight === 'function' && orderCommitInFlight(o.id))){
     (S._partitionKeysSeen.orders = S._partitionKeysSeen.orders || new Set()).add(localDateKey(o[PARTITIONED_TS_FIELD.orders]));
     fsDb.collection('orders').doc(String(o.id)).set(Object.assign({}, stage, bf), { merge:true })
@@ -19660,17 +19680,19 @@ function checklistState(o, mode){
 }
 // Rewrites the stored list from the order's live items every time, so stale
 // ticks from edited or removed items can never accumulate in the document.
-function checklistSetTick(o, mode, key, on){
+function checklistSetTick(o, mode, key, on, month){
   const cfg = checklistModeCfg(mode);
   const items = checklistItemsOf(o);
   const prev = checklistTickedList(o, mode);
+  // ROUND 174 -- a pack tick keeps its batch month (m, 'YYYY-MM'); inside packChecked, so the rules do not change
+  const keep = i => { const x = prev.find(p=>p.k===i.key && p.q===i.qty); const r = {k:i.key, q:i.qty}; if(x && x.m) r.m = x.m; return r; };
   const next = items
     .filter(i => prev.some(x=>x.k===i.key && x.q===i.qty))
     .filter(i => on || i.key!==key)
-    .map(i => ({k:i.key, q:i.qty}));
+    .map(keep);
   if(on && !next.some(x=>x.k===key)){
     const it = items.find(i=>i.key===key);
-    if(it) next.push({k:it.key, q:it.qty});
+    if(it){ const r = {k:it.key, q:it.qty}; if(month) r.m = String(month); next.push(r); }
   }
   o[cfg.field] = next;
   o.updatedByUsername = (S.currentUser && S.currentUser.username) || o.updatedByUsername;
@@ -19699,8 +19721,12 @@ function checklistLineDetail(i, cfg){
     : `<b>${cases} ${caseWord}</b>`;
   return `${head} <span style="opacity:.7;">(${i.qty} ${esc(t('pc'))} ${esc(t('total'))})</span>`;
 }
-function checklistBodyHtml(o, mode){
+function checklistBodyHtml(o, mode, chosen){
   const cfg = checklistModeCfg(mode);
+  const packBm = mode === 'pack'; // ROUND 174 -- the batch month of each item, picked where it is added
+  const nowMk = batchMonthKey(Date.now()), offs = packBm ? batchDispatchOffs() : [];
+  const bmHtml = i => packBm ? `<label class="chk-bm-l">🏷 ${esc(t('Batch'))} <select class="chk-bm" data-chk-bm="${esc(String(i.key))}">${batchMonthOptsHtml(i.key, offs, (chosen && chosen[i.key]) || nowMk)}</select></label>${batchTextFor(i.key, Date.now()) ? '' : `<div class="chk-bm-none">${esc(t('No batch number set for this product yet'))}</div>`}` : '';
+  const doneBm = i => { if(!packBm) return ''; const mk = orderBatchMonth(o, i.key); const ts = mk ? batchMonthTs(mk) : Date.now(); const bt = batchTextFor(i.key, ts) || currentMonthLabel(ts); return ` <b class="chk-bm-d">🏷 ${esc(bt)}</b>`; };
   const st = checklistState(o, mode);
   const pct = st.total ? Math.round(st.done.length/st.total*100) : 0;
   const visible = st.pending.slice(0, CHECKLIST_WINDOW);
@@ -19709,13 +19735,14 @@ function checklistBodyHtml(o, mode){
       <div class="chk-txt">
         <div class="chk-name">${esc(t(i.name))} ${esc(translateSizeUnit(i.size))}</div>
         <div class="chk-qty mono">${checklistLineDetail(i, cfg)}</div>
+        ${bmHtml(i)}
       </div>
       <button type="button" class="btn btn-sm btn-success chk-tick" data-chk-tick="${esc(String(i.key))}">${esc(t(cfg.tick))}</button>
     </div>`;
   const doneHtml = st.done.length ? `<details class="chk-done">
       <summary>✓ ${st.done.length} ${esc(t('done'))} — ${esc(t('tap to review'))}</summary>
       ${st.done.map(i=>`<div class="chk-done-row">
-        <span>${esc(t(i.name))} ${esc(translateSizeUnit(i.size))} — ${checklistLineDetail(i, cfg)}</span>
+        <span>${esc(t(i.name))} ${esc(translateSizeUnit(i.size))} — ${checklistLineDetail(i, cfg)}${doneBm(i)}</span>
         <button type="button" class="btn btn-sm btn-outline" data-chk-untick="${esc(String(i.key))}">↩</button>
       </div>`).join('')}
     </details>` : '';
@@ -19745,6 +19772,7 @@ function openItemChecklistModal(orderId, mode, onComplete){
     <div id="chkBody"></div>
     <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>
   `);
+  const chosen = {}; // ROUND 174 -- batch months picked on rows not added yet survive a repaint
   const paint = ()=>{
     const body = document.getElementById('chkBody');
     if(!body) return; // modal was closed between a tick and its repaint
@@ -19754,10 +19782,12 @@ function openItemChecklistModal(orderId, mode, onComplete){
       showAlert(t('This order no longer exists — it may have been deleted or changed on another device.'));
       render(); return;
     }
-    body.innerHTML = checklistBodyHtml(o, mode);
+    body.innerHTML = checklistBodyHtml(o, mode, chosen);
+    body.querySelectorAll('[data-chk-bm]').forEach(sel=>{ batchSelWire(sel); sel.addEventListener('change', ()=>{ chosen[sel.dataset.chkBm] = sel.value; }); });
     body.querySelectorAll('[data-chk-tick]').forEach(b=>b.addEventListener('click', ()=>{
       const cur = S.orders.find(x=>x.id===orderId); if(!cur) { paint(); return; }
-      checklistSetTick(cur, mode, b.dataset.chkTick, true);
+      const row = b.closest('.chk-row'), sel = row ? row.querySelector('[data-chk-bm]') : null; // ROUND 174
+      checklistSetTick(cur, mode, b.dataset.chkTick, true, sel ? sel.value : '');
       paint();
     }));
     body.querySelectorAll('[data-chk-untick]').forEach(b=>b.addEventListener('click', ()=>{
@@ -26984,7 +27014,7 @@ function billPayFor(o){
     const ci = findItem(it.key) || {};
     return { sku:String(it.key || ''), name:String(it.name || ci.name || ''), size:String(it.size || ci.size || ''), category:String(ci.cat || ci.rawCat || ''),
       qty:Number(it.qty) || 0, caseSize:Number(ci.caseSize) || 0, mrp:Number(it.mrp != null && it.mrp !== '' ? it.mrp : ci.mrp) || 0,
-      batch:batchTextFor(it.key, orderBatchAt(o) || Date.now()) }; // ROUND 173 -- the batch is not in billSig
+      batch:batchTextFor(it.key, orderBatchTs(o, it.key) || Date.now()) }; // ROUND 173 -- the batch is not in billSig (ROUND 174: the month picked at Ready to dispatch)
   });
   return { party:{ name:String(c.name || o.customerName || ''), gstin:String(c.gstin || ''), city:String(c.city || o.customerCity || ''), address:String(c.address || ''),
     phone:String(c.phone || ''), transport:String(o.transportName || c.transport || ''), omsDiscountPct:Number(c.discountPercent) || 0 },
@@ -33738,7 +33768,8 @@ function openPackagingModal(prefillKey, prefillQty){
     else { caseRow.style.display='none'; }
     const pb = document.getElementById('packBatch'); // ROUND 173 -- the batch number goes on by itself
     if(pb){ const bt = it ? batchTextFor(it.key, Date.now()) : ''; pb.hidden = !it; pb.className = 'pk-batch' + (bt ? '' : ' pk-batch-no');
-      pb.innerHTML = !it ? '' : bt ? `🏷 ${esc(t('Batch no.'))} <b>${esc(bt)}</b> <span class="note">${esc(t('(goes on by itself)'))}</span>` : `🏷 ${esc(t('No batch number set for this product yet'))}${S.currentUser.role === 'admin' ? ` — ${esc(t('set it in More → Batch Number'))}` : ` — ${esc(t('ask the admin'))}`}`; }
+      const was = document.getElementById('packBatchSel'), mk = (was && was.value) || batchMonthKey(Date.now()); // ROUND 174 -- this / last / next month
+      pb.innerHTML = !it ? '' : bt ? `<label class="pk-batch-l">🏷 ${esc(t('Batch no.'))} <select id="packBatchSel" class="pk-batch-sel">${batchMonthOptsHtml(it.key, [0, -1, 1], mk)}</select></label><div class="note">${esc(t('Change the month only when these goods are for another month.'))}</div>` : `🏷 ${esc(t('No batch number set for this product yet'))}${S.currentUser.role === 'admin' ? ` — ${esc(t('set it in More → Batch Number'))}` : ` — ${esc(t('ask the admin'))}`}`; batchSelWire(document.getElementById('packBatchSel')); }
   };
   itemSel.addEventListener('input', refreshCaseRow);
   itemSel.addEventListener('change', refreshCaseRow);
@@ -33788,7 +33819,8 @@ function openPackagingModal(prefillKey, prefillQty){
     // change with no record is invisible, and invisible is what hurt.
     const _stockWrites = [safeSet('app:filledStock',S.filledStock), safeSet('app:readyStock',S.readyStock)];
     const _pe = {kind:'packaging', key, itemLabel: it?`${it.name} ${it.size}`:key, qty, note, totalAfter: S.readyStock[key]};
-    const _bt = batchTextFor(key, Date.now()); if(_bt) _pe.batch = _bt; // ROUND 173
+    const _bs = document.getElementById('packBatchSel'), _bm = _bs ? batchMonthTs(_bs.value) : 0; // ROUND 174 -- the month picked
+    const _bt = batchTextFor(key, _bm || Date.now()); if(_bt) _pe.batch = _bt; // ROUND 173
     logActivity(_pe);
     // ROOT-CAUSE FIX (Round 22, live report "filled stock ke logs nhi arhe"):
     // packing is the ONLY routine operation that REMOVES filled stock, and it
@@ -33847,7 +33879,38 @@ function batchTextFor(key, ts){
 // an order's batch per item: the month it was made Ready to dispatch (packedAt; else dispatched) -- read from what the order
 // already has, so nothing new is written and the rules do not change
 function orderBatchAt(o){ if(!o || (o.status !== 'packed' && o.status !== 'processed')) return 0; return Number(o.packedAt || o.dispatchedAt || o.processedAt) || 0; }
-function orderBatchText(o, key){ const at = orderBatchAt(o); return at ? batchTextFor(key, at) : ''; }
+// ROUND 174 -- "batch ke month ka option do": the month is picked by hand (packing: this / last / next month; Ready to
+// dispatch, item by item: this month + the 4 before). Kept as a month key 'YYYY-MM'.
+function batchMonthKey(ts){ const d = new Date(ts || Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function batchMonthTs(mk){ const m = /^(\d{4})-(\d{2})$/.exec(String(mk || '')); return m ? new Date(+m[1], +m[2] - 1, 15, 12).getTime() : 0; }
+function batchMonthShift(n, ts){ const d = new Date(ts || Date.now()); return new Date(d.getFullYear(), d.getMonth() + n, 15, 12).getTime(); }
+// the months at Ready to dispatch: this month and the 4 before; in the last week of a month also the next one
+// (goods made early for next month's batch)
+function batchDispatchOffs(){ const offs = [0, -1, -2, -3, -4]; if(new Date().getDate() >= 24) offs.push(1); return offs; }
+// owner: "drop-down me sirf month dikhao, select kre to complete batch aaye (band hone ke baad)": the list shows months only,
+// the closed box shows the picked month's full batch (batchSelWire swaps the text)
+function batchMonthOptsHtml(key, offs, sel){
+  return offs.map(n=>{ const ts = batchMonthShift(n), mk = batchMonthKey(ts), m = currentMonthLabel(ts), bt = batchTextFor(key, ts) || m;
+    return `<option value="${mk}" data-m="${esc(m)}" data-full="${esc(bt)}"${mk === sel ? ' selected' : ''}>${esc(mk === sel ? bt : m)}</option>`; }).join('');
+}
+function batchSelWire(sel){
+  if(!sel || sel._bmw) return; sel._bmw = 1;
+  const months = ()=>{ [...sel.options].forEach(o=>{ o.textContent = o.dataset.m || o.textContent; }); };
+  const full = ()=>{ [...sel.options].forEach(o=>{ o.textContent = (o.selected ? o.dataset.full : o.dataset.m) || o.textContent; }); };
+  ['mousedown', 'touchstart', 'focus'].forEach(e=>sel.addEventListener(e, months, { passive:true }));
+  ['change', 'blur'].forEach(e=>sel.addEventListener(e, full));
+}
+// the month picked for an item in the packing checklist ('' = none: the order's own month counts)
+function orderBatchMonth(o, key){ const e = checklistTickedList(o, 'pack').find(x=>x.k === key && x.m); return e ? String(e.m) : ''; }
+function orderBatchTs(o, key){ const mk = orderBatchMonth(o, key); return (mk && batchMonthTs(mk)) || orderBatchAt(o); }
+function orderBatchText(o, key){ const at = orderBatchAt(o); return at ? batchTextFor(key, orderBatchTs(o, key)) : ''; }
+// a bill already sent whose items' batches changed at Ready to dispatch (and not billed yet) goes again
+function billBatchStale(o){
+  if(!o || !o.billSent || !o.billPay || !Array.isArray(o.billPay.items)) return false;
+  const d = o.billDone || {}; if(d.gst || d.challan) return false;
+  const now = billPayFor(o).items, was = o.billPay.items;
+  return now.some(it=>{ const w = was.find(x=>x && x.sku === it.sku); return !w || String(w.batch || '') !== String(it.batch || ''); });
+}
 // products with no starting number yet (their items get no batch number)
 function batchMissingCats(){ const seen = new Map(); CATALOG_FLAT.forEach(it=>{ if(it && it.cat != null && !seen.has(it.cat)) seen.set(it.cat, it); }); return [...seen.values()].filter(it=>{ const r = (S.batchReferences || {})[it.cat]; return r == null || r === ''; }).sort((a,b)=>String(a.name).localeCompare(String(b.name))); }
 function batchTagHtml(txt, cls){ return txt ? `<span class="${cls || 'bt-tag'}">🏷 ${esc(t('Batch'))} ${esc(txt)}</span>` : ''; }

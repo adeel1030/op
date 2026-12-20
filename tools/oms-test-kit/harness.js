@@ -23,6 +23,9 @@ async function openOms(file, opts){
   opts = opts || {};
   const b = opts.browser || await chromium.launch();
   const ctx = await b.newContext({ viewport: opts.viewport || { width:390, height:844 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
+  // OMS_NOW=2026-12-21T12:00:00 (with TZ=Asia/Kolkata) starts the page clock at that time and lets it run on (the tests
+  // depend on the shift / entry window / night screen; this runs them in the day whatever the real clock says)
+  if(process.env.OMS_NOW){ await ctx.clock.install({ time: new Date(process.env.OMS_NOW) }); await ctx.clock.resume(); }
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e=>errs.push(e.message));
   await page.route('**/*', r=>{ const u = r.request().url(); if(u.startsWith('file:')) return r.continue(); if(/fonts\.(googleapis|gstatic)/.test(u)) return r.fulfill({ status:200, contentType:'text/css', body:'' }); return r.request().resourceType()==='script' ? r.fulfill({ contentType:'application/javascript', body:STUB }) : r.fulfill({ status:204, body:'' }); });
   await page.addInitScript(STUB); await page.addInitScript(`window.__fmNoWatch=true;`);
