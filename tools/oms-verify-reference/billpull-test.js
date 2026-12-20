@@ -39,6 +39,7 @@ function call(body, key){
   ok(o1.party.gstin === '09ABCDE1234F1Z5' && o1.party.stateCode === '09' && o1.party.omsDiscountPct === 10 && o1.party.transport === 'VRL', 'party + stateCode');
   ok(o1.items.length === 1 && o1.items[0].cases === 10 && o1.items[0].loose === 5 && o1.items[0].mrp === 450, 'items: 0-qty dropped, cases + loose');
   ok(o1.items[0].batch === '045 / Dec 2026', 'items: the OMS batch number goes through (ROUND 173)');
+  ok(o1.status === 'packed' && o1.gstReady === true && r.body.orders[0].status === 'processing' && r.body.orders[0].gstReady === false, 'status + gstReady (ROUND 175)');
   ok(o1.note === 'Fragile' && o1.sentBy === 'Packer', 'note + sentBy');
   ok(r.body.orders[0].items[0].cases === 0 && r.body.orders[0].items[0].loose === 5 && r.body.orders[0].party.stateCode === '', 'no case size -> all loose; no GSTIN -> no state');
   const st = (await db.doc('verifyMeta/status').get()).data();
@@ -48,8 +49,14 @@ function call(body, key){
   const d1 = (await db.doc('orders/o1').get()).data();
   ok(d1.billWant === false && d1.billTook && d1.billTook.rev === 1, 'ack wrote billWant false + billTook');
   r = await call({ action:'list' }); ok(r.body.orders.length === 1 && r.body.orders[0].id === 'o2', 'list after ack: only o2');
-  r = await call({ action:'billed', id:'o1', type:'gst', no:'GST-123' }); ok(r.status === 200, 'billed gst');
+  r = await call({ action:'billed', id:'o1', type:'gst', no:'GST-0' }); ok(r.status === 409 && r.body.code === 'challan-first', 'gst before the challan -> 409 challan-first');
+  await db.doc('orders/o1').update({ booked:false, bookWas:{ at:1, items:[] } });
   r = await call({ action:'billed', id:'o1', type:'challan', no:'45' }); ok(r.status === 200, 'billed challan');
+  { const d = (await db.doc('orders/o1').get()).data(); ok(d.booked === true && d.bookWas === undefined, 'challan books the order (booked, bookWas gone)'); }
+  r = await call({ action:'billed', id:'o1', type:'gst', no:'GST-123' }); ok(r.status === 200, 'billed gst after the challan (Ready to Dispatch)');
+  r = await call({ action:'billed', id:'o2', type:'challan', no:'50' }); ok(r.status === 200, 'challan on an order in packing is fine');
+  r = await call({ action:'billed', id:'o2', type:'gst', no:'GST-50' }); ok(r.status === 409 && r.body.code === 'not-ready', 'gst before Ready to Dispatch -> 409 not-ready');
+  { const d = (await db.doc('orders/o2').get()).data(); ok(!d.billDone.gst && d.booked === true, 'refused gst wrote nothing'); }
   const d2 = (await db.doc('orders/o1').get()).data();
   ok(d2.billDone.gst.no === 'GST-123' && d2.billDone.challan.no === '45', 'billDone keeps both');
   ok(d2.billDone.gst.total === undefined, 'billed without total: no total field (old office software still works)');

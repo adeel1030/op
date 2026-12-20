@@ -79,7 +79,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
       packChecked:[{k:'Olife__1L', q:12, m:'2026-11'}, {k:'Olife__500ml', q:24, m:'2026-12'}, {k:'Mustard Oil__1L', q:12, m:'2026-12'}] }, extra || {});
     const a = mk('k4'), b = mk('k5');
     [a, b].forEach(x=>{ const f = billFields(Object.assign({}, x, { packChecked:[] }), true); Object.assign(x, f, { billWant:false, billTook:{ at:n, rev:1 } }); });
-    b.billDone = { challan:{ no:'45', at:n, rev:1 } };
+    b.billDone = { challan:{ no:'45', at:n, rev:1 }, gst:{ no:'G-9', at:n, rev:1 } };
     S.orders.push(a, b); __db.get('orders').set('k4', JSON.parse(JSON.stringify(a))); __db.get('orders').set('k5', JSON.parse(JSON.stringify(b)));
     markOrderPacked('k4', null, true); markOrderPacked('k5', null, true); })()`); await o.page.waitForTimeout(700);
   const R = await ev(`(()=>{ const a = __db.get('orders').get('k4'), b = __db.get('orders').get('k5'); return { a:{ rev:a.billSent.rev, want:a.billWant, bt:a.billPay.items.find(i=>i.sku==='Olife__1L').batch }, b:{ rev:b.billSent.rev, want:b.billWant, bt:b.billPay.items.find(i=>i.sku==='Olife__1L').batch } }; })()`);

@@ -6,6 +6,9 @@
 //   billSent: { at, by, byName, rev, sig }
 //   billPay:  { party:{...}, items:[...], note }   (snapshot made by the OMS when it was sent)
 //   ROUND 173: each list item also has `batch` (the OMS batch number, e.g. "045 / Dec 2026"; '' when none)
+//   ROUND 175: each ORDER also has `status` and `gstReady` (true once the order is Ready to Dispatch / dispatched).
+//   Rule (owner): a Challan can be made any time; the GST bill only after the Challan AND once gstReady -- "billed" gst is
+//   refused otherwise (409, code challan-first / not-ready). A Challan also books the order in OMS (booked: true).
 // This function writes (admin SDK):
 //   billWant: false, billTook: { at, rev }          after "ack"
 //   billDone.challan / billDone.gst: { no, at, rev, total? }  after "billed"
@@ -16,7 +19,7 @@
 //   { action:'billed', id, type:'challan'|'gst', no, total } -> { ok }   (total = bill grand total in rupees, optional)
 'use strict';
 const { onRequest } = require('firebase-functions/v2/https');
-const { FieldPath } = require('firebase-admin/firestore');
+const { FieldPath, FieldValue } = require('firebase-admin/firestore');
 
 const LIST_MAX = 50;
 const SCAN_MAX = 200;
@@ -40,6 +43,8 @@ module.exports = function makeBillFunctions(db, core){
     const t = num(o.createdAt);
     return t > 0 ? core.todayIST(t) : null;
   }
+  // ROUND 175 -- the GST bill may be made once the order is Ready to Dispatch (packed) or dispatched (processed)
+  function gstReadyOf(o){ return o.status === 'packed' || o.status === 'processed'; }
   function orderOut(id, o){
     const pay = o.billPay || {}, p = pay.party || {}, sent = o.billSent || {};
     const gstin = str(p.gstin, 20).toUpperCase().replace(/\s+/g, '');
@@ -55,6 +60,7 @@ module.exports = function makeBillFunctions(db, core){
     const day = orderDay(o);
     return {
       id, rev: Math.max(1, Math.round(num(sent.rev)) || 1),
+      status: str(o.status, 20), gstReady: gstReadyOf(o), // ROUND 175
       orderNo: str(o.orderNumber, 40), date: day, dateText: dateText(day),
       dispatchOn: dayKey(o.dispatchOn), sentAt: num(sent.at) || null, sentBy: str(sent.byName || sent.by, 80),
       party: {
@@ -112,9 +118,14 @@ module.exports = function makeBillFunctions(db, core){
     const total = hasTotal ? Number(body.total) : null;
     if(hasTotal && !(isFinite(total) && total >= 0 && total < 1e9)) return { status: 400, json: { error: '"total" must be the bill amount in rupees (a number)' } };
     const o = s.data() || {}, rev = Math.round(num(o.billSent && o.billSent.rev)) || 1;
+    if(type === 'gst'){ // ROUND 175 -- Challan first, and only once the order is Ready to Dispatch
+      if(!(o.billDone && o.billDone.challan)) return { status: 409, json: { error: 'make the challan first', code: 'challan-first' } };
+      if(!gstReadyOf(o)) return { status: 409, json: { error: 'order is not ready to dispatch yet', code: 'not-ready' } };
+    }
     const rec = { no, at: Date.now(), rev };
     if(hasTotal) rec.total = Math.round(total * 100) / 100;
-    await ref.update(new FieldPath('billDone', type), rec);
+    if(type === 'challan') await ref.update(new FieldPath('billDone', type), rec, 'booked', true, 'bookWas', FieldValue.delete()); // ROUND 175 -- the Challan books the order in OMS
+    else await ref.update(new FieldPath('billDone', type), rec);
     return { status: 200, json: { ok: true } };
   }
 

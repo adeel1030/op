@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-20-firestore-preview199">
+<meta name="app-build" content="2026-12-20-firestore-preview200">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5104,6 +5104,9 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
 .chk-bm{ flex:1; margin-left:6px; font-size:.8125rem; padding:4px 6px; min-width:0; }
 .chk-bm-none{ margin-top:3px; font-size:.6875rem; font-weight:700; color:#b45309; }
 .chk-bm-d{ font-family:var(--font-mono, monospace); font-weight:700; text-decoration:none; display:inline-block; }
+/* ROUND 175 -- GST bill line on the bill chip */
+.ot-bill .ot-bill-gst{ font-size:.75rem; font-weight:700; color:var(--ink-soft); }
+.ot-bill .ot-bill-gst.ok{ color:var(--success); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5197,7 +5200,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-20-firestore-preview199"; // ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-20-firestore-preview200"; // ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5412,6 +5415,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview200', date:'2026-12-20', items:[
+    { ico:'doc', t:"GST bill only after the Challan and Ready to Dispatch: at Ready to Dispatch the office software is told it can make the GST bill, with the final batch numbers." },
+    { ico:'check', t:"When the office software makes the Challan, the order is booked in OMS by itself." },
+  ] },
   { build:'preview199', date:'2026-12-20', items:[
     { ico:'batch', t:"Packing: pick the batch month (this month, last month or next month); the batch number is written by itself." },
     { ico:'check', t:"Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch." },
@@ -6659,6 +6666,11 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "GST bill: after Ready to Dispatch": "GST बिल: रेडी टू डिस्पैच के बाद",
+    "GST bill: make the Challan first": "GST बिल: पहले चालान बनाएँ",
+    "GST bill: can be made now": "GST बिल: अब बन सकता है",
+    "GST bill only after the Challan and Ready to Dispatch: at Ready to Dispatch the office software is told it can make the GST bill, with the final batch numbers.": "GST बिल सिर्फ़ चालान और रेडी टू डिस्पैच के बाद: रेडी टू डिस्पैच होते ही ऑफ़िस सॉफ़्टवेयर को पक्के बैच नंबर के साथ बताया जाता है कि GST बिल बन सकता है।",
+    "When the office software makes the Challan, the order is booked in OMS by itself.": "ऑफ़िस सॉफ़्टवेयर चालान बनाते ही ऑर्डर OMS में अपने-आप बुक हो जाता है।",
     "Pick the batch month of each item.": "हर आइटम का बैच महीना चुनें।",
     "Change the month only when these goods are for another month.": "महीना तभी बदलें जब यह माल किसी और महीने का हो।",
     "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "पैकिंग: बैच का महीना चुनें (इस महीने, पिछला या अगला महीना); बैच नंबर अपने-आप लिखा जाता है।",
@@ -8792,6 +8804,11 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "GST bill: after Ready to Dispatch": "GST بل: ریڈی ٹو ڈسپیچ کے بعد",
+    "GST bill: make the Challan first": "GST بل: پہلے چالان بنائیں",
+    "GST bill: can be made now": "GST بل: اب بن سکتا ہے",
+    "GST bill only after the Challan and Ready to Dispatch: at Ready to Dispatch the office software is told it can make the GST bill, with the final batch numbers.": "GST بل صرف چالان اور ریڈی ٹو ڈسپیچ کے بعد: ریڈی ٹو ڈسپیچ ہوتے ہی آفس سافٹ ویئر کو پکے بیچ نمبر کے ساتھ بتایا جاتا ہے کہ GST بل بن سکتا ہے۔",
+    "When the office software makes the Challan, the order is booked in OMS by itself.": "آفس سافٹ ویئر چالان بناتے ہی آرڈر OMS میں خود بک ہو جاتا ہے۔",
     "Pick the batch month of each item.": "ہر آئٹم کا بیچ مہینہ چنیں۔",
     "Change the month only when these goods are for another month.": "مہینہ تبھی بدلیں جب یہ مال کسی اور مہینے کا ہو۔",
     "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "پیکنگ: بیچ کا مہینہ چنیں (اس مہینے، پچھلا یا اگلا مہینہ)؛ بیچ نمبر خود لکھا جاتا ہے۔",
@@ -19595,8 +19612,11 @@ function markOrderPacked(orderId, onDone, cartonsDone){
   if(!orderNeedsChecklist(o) && Array.isArray(o.packChecked) && o.packChecked.length) stage.packChecked = o.packChecked; // ROUND 174 -- the months picked
   // ROUND 168/169 -- Tally bills: sent by itself (not again when unchanged), in the SAME write as the
   // packing fields, so the order changes once (every phone listening reads it once, not twice).
-  let bf = null; try{ if(billOn() && billAutoOn() && billCanSend(o)){ bf = billFields(o, false);
-    if(!bf && billBatchStale(o)){ bf = billFields(o, true); if(bf) bf.billSent.rev += 1; } } }catch(e){ bf = null; } // ROUND 174 -- the batch month changed: a new version
+  // ROUND 175 -- "Ready to Dispatch hote hi office pro ko signal jaye k ab GST bill bn skta hai": an order already sent goes
+  // again (new rev) with gstReady + the final batches, unless its GST bill is made; a first send still follows billAuto.
+  let bf = null; try{ if(billOn() && billCanSend(o)){
+    if(billGstSignal(o)) bf = billFields(o, true, true);
+    else if(billAutoOn()) bf = billFields(o, false); } }catch(e){ bf = null; }
   if(bf && !(typeof orderCommitInFlight === 'function' && orderCommitInFlight(o.id))){
     (S._partitionKeysSeen.orders = S._partitionKeysSeen.orders || new Set()).add(localDateKey(o[PARTITIONED_TS_FIELD.orders]));
     fsDb.collection('orders').doc(String(o.id)).set(Object.assign({}, stage, bf), { merge:true })
@@ -19625,7 +19645,11 @@ function undoMarkOrderPacked(orderId, onDone){
   o.status = 'ready';
   delete o.packedAt; delete o.packedBy;
   o.updatedByUsername = S.currentUser.username;
-  saveOrderStageFields(o, { status:o.status, updatedByUsername:o.updatedByUsername }, ['packedAt','packedBy']); // ROUND 91
+  const stage = { status:o.status, updatedByUsername:o.updatedByUsername };
+  // ROUND 175 -- the GST "go" goes back too (a new rev with gstReady false), in the same write, unless the GST bill is made
+  let bf = null; try{ if(billOn() && billCanSend(o) && billGstSignal(o)) bf = billFields(o, true, true); }catch(e){ bf = null; }
+  if(bf){ Object.assign(o, bf); saveOrderStageFields(o, Object.assign({}, stage, bf), ['packedAt','packedBy']).catch(()=>saveOrderStageFields(o, stage, ['packedAt','packedBy'])); }
+  else saveOrderStageFields(o, stage, ['packedAt','packedBy']); // ROUND 91
   render();
   showToast('Undone — back to In packing');
   if(onDone) onDone();
@@ -27057,7 +27081,7 @@ function billPayFor(o){
   });
   return { party:{ name:String(c.name || o.customerName || ''), gstin:String(c.gstin || ''), city:String(c.city || o.customerCity || ''), address:String(c.address || ''),
     phone:String(c.phone || ''), transport:String(o.transportName || c.transport || ''), omsDiscountPct:Number(c.discountPercent) || 0 },
-    items, note:String(orderNoteText(o.id) || '') };
+    items, note:String(orderNoteText(o.id) || ''), gstReady: o.status === 'packed' || o.status === 'processed' }; // ROUND 175 -- not in billSig
 }
 // what makes a new version: the party and the items (not the note, transport or MRP)
 function billSig(pay){
@@ -27065,12 +27089,12 @@ function billSig(pay){
   let h = 5381; for(let i = 0; i < src.length; i++) h = ((h << 5) + h + src.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36) + '.' + src.length;
 }
-function billFields(o, force){
+function billFields(o, force, bump){ // bump (ROUND 175): a new rev even when the sig is the same (the GST signal / batch)
   const pay = billPayFor(o); if(!pay.items.length) return null;
   const sig = billSig(pay), prev = o.billSent || null, prevRev = prev ? (Number(prev.rev) || 1) : 0;
   if(!force && prev && prev.sig === sig) return null; // sent already and nothing changed
   const u = S.currentUser || {};
-  return { billWant:true, billSent:{ at:Date.now(), by:u.username || '', byName:u.name || u.username || '', rev: prev ? (prev.sig === sig ? prevRev : prevRev + 1) : 1, sig }, billPay:pay };
+  return { billWant:true, billSent:{ at:Date.now(), by:u.username || '', byName:u.name || u.username || '', rev: prev ? (prev.sig === sig && !bump ? prevRev : prevRev + 1) : 1, sig }, billPay:pay };
 }
 // state for the chip: null / wait / took / billed, + changed (items or party edited after sending)
 function billState(o){
@@ -27091,7 +27115,10 @@ function orderBillHtml(o){
   else if(b.st === 'billed') main = `${esc(t('Billed'))}: <b>${esc(billed)}</b>`;
   else main = `${esc(t('Bill: taken by the office software'))} ✓`;
   const extra = o.billWant && billed ? `<span>${esc(t('Billed'))}: ${esc(billed)}</span>` : '';
-  return `<div class="ot-bill ot-bill-${b.st}${b.changed ? ' chg' : ''}">${oi('doc')}<span class="ot-eta-lines"><span>${main}</span>${extra}${b.changed ? `<span class="ot-bill-chg">⚠ ${esc(t('Changed after sending — send again'))}</span>` : ''}</span></div>`;
+  // ROUND 175 -- the GST bill: only after the Challan and Ready to Dispatch
+  const ready = o.status === 'packed' || o.status === 'processed';
+  const gst = done.gst ? '' : `<span class="ot-bill-gst${ready && done.challan ? ' ok' : ''}">${esc(t(!ready ? 'GST bill: after Ready to Dispatch' : done.challan ? 'GST bill: can be made now' : 'GST bill: make the Challan first'))}</span>`;
+  return `<div class="ot-bill ot-bill-${b.st}${b.changed ? ' chg' : ''}">${oi('doc')}<span class="ot-eta-lines"><span>${main}</span>${extra}${gst}${b.changed ? `<span class="ot-bill-chg">⚠ ${esc(t('Changed after sending — send again'))}</span>` : ''}</span></div>`;
 }
 function sendOrderForBill(orderId, auto){
   const o = (S.orders || []).find(x=>x.id === orderId);
@@ -33946,9 +33973,18 @@ function orderBatchText(o, key){ const at = orderBatchAt(o); return at ? batchTe
 // a bill already sent whose items' batches changed at Ready to dispatch (and not billed yet) goes again
 function billBatchStale(o){
   if(!o || !o.billSent || !o.billPay || !Array.isArray(o.billPay.items)) return false;
-  const d = o.billDone || {}; if(d.gst || d.challan) return false;
+  const d = o.billDone || {}; if(d.gst) return false; // ROUND 175: a Challan has no batch, only the GST bill
   const now = billPayFor(o).items, was = o.billPay.items;
   return now.some(it=>{ const w = was.find(x=>x && x.sku === it.sku); return !w || String(w.batch || '') !== String(it.batch || ''); });
+}
+// ROUND 175 -- an order already sent must tell the office software that its GST bill may (Ready to Dispatch) or may not
+// (back in packing) be made now, or that its batches changed; never once the GST bill is made
+function billGstSignal(o){
+  if(!o || !o.billSent) return false;
+  const d = o.billDone || {}; if(d.gst) return false;
+  const ready = o.status === 'packed' || o.status === 'processed', was = o.billPay || {};
+  if(!!was.gstReady !== ready) return true;
+  return ready && billBatchStale(o);
 }
 // products with no starting number yet (their items get no batch number)
 function batchMissingCats(){ const seen = new Map(); CATALOG_FLAT.forEach(it=>{ if(it && it.cat != null && !seen.has(it.cat)) seen.set(it.cat, it); }); return [...seen.values()].filter(it=>{ const r = (S.batchReferences || {})[it.cat]; return r == null || r === ''; }).sort((a,b)=>String(a.name).localeCompare(String(b.name))); }
