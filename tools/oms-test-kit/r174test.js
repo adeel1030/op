@@ -39,7 +39,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
     const m = new Map(); S.orders.forEach(x=>m.set(x.id, JSON.parse(JSON.stringify(x)))); __db.set('orders', m); S.view='orders'; lastRenderedHtml = null; render(); markOrderPacked('k3'); })()`); await o.page.waitForTimeout(500);
   const CK = await ev(`(()=>{ const s = [...document.querySelectorAll('#chkBody [data-chk-bm]')]; return s.map(x=>({ k:x.dataset.chkBm, v:x.value, o:[...x.options].map(y=>y.value) })); })()`);
   ok('checklist: a month dropdown on every item shown', CK.length === 3, CK);
-  ok('checklist: this month by default + the 4 before (21st: no next month yet)', CK.length && CK.every(x=>x.v === '2026-12' && x.o.join() === '2026-12,2026-11,2026-10,2026-09,2026-08'), CK);
+  ok('checklist: this month by default + the 4 before (no next month)', CK.length && CK.every(x=>x.v === '2026-12' && x.o.join() === '2026-12,2026-11,2026-10,2026-09,2026-08'), CK);
   ok('checklist: the box shows the full batch, the list months only', await ev(`[...document.querySelector('#chkBody [data-chk-bm]').options].map(x=>x.textContent).join('|') === '045 / Dec 2026|Nov 2026|Oct 2026|Sep 2026|Aug 2026'`));
   ok('checklist: a product with no number says so', await ev(`(()=>{ const s = document.querySelector('#chkBody [data-chk-bm="Castor Oil__100ml"]'); const r = s.closest('.chk-row'); return s.options[s.selectedIndex].textContent === 'Dec 2026' && /No batch number set/.test(r.innerText); })()`));
   ok('checklist: the add button is still there for each item', await ev(`document.querySelectorAll('#chkBody [data-chk-tick]').length === 3`));
@@ -87,9 +87,27 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('already billed: not sent again', R.b.rev === 1 && R.b.want === false && R.b.bt === '045 / Dec 2026', R);
   // ---- the book checklist has no month ----
   ok('billing (book) checklist has no month dropdown', await ev(`(()=>{ const o = { id:'z', items:[{key:'Olife__1L',name:'Olife',size:'1L',qty:1},{key:'Olife__500ml',name:'Olife',size:'500ml',qty:1},{key:'Mustard Oil__1L',name:'Mustard Oil',size:'1L',qty:1}] }; return checklistBodyHtml(o, 'book', {}).indexOf('data-chk-bm') < 0 && checklistBodyHtml(o, 'pack', {}).indexOf('data-chk-bm') >= 0; })()`));
-  // ---- last week of the month: next month too ----
-  await o.page.clock.setSystemTime(new Date(2026, 11, 26, 12));
-  ok('from the 24th: next month is offered at Ready to dispatch too', await ev(`batchDispatchOffs().join() === '0,-1,-2,-3,-4,1' && batchMonthOptsHtml('Olife__1L', batchDispatchOffs(), '2026-12').indexOf('data-full="046 / Jan 2027"') >= 0`));
+  // ---- a 1-2 item order: a small Batch window first ----
+  await ev(`(()=>{ const n = Date.now(); const it = (k, q)=>{ const x = findItem(k); return { key:k, name:x.name, size:x.size, qty:q }; };
+    const a = { id:'k6', orderNumber:'K6', customerId:'c2', customerName:'Gupta Stores', status:'ready', stockDeducted:true, createdAt:n - 864e5, items:[it('Olife__1L', 12), it('Mustard Oil__1L', 12)] };
+    const b = { id:'k7', orderNumber:'K7', customerId:'c3', customerName:'Verma & Sons', status:'ready', stockDeducted:true, createdAt:n - 864e5, items:[it('Mustard Oil__1L', 12), it('Castor Oil__100ml', 72)] };
+    S.orders.push(a, b); __db.get('orders').set('k6', JSON.parse(JSON.stringify(a))); __db.get('orders').set('k7', JSON.parse(JSON.stringify(b))); markOrderPacked('k6'); })()`); await o.page.waitForTimeout(400);
+  const PB = await ev(`(()=>{ const s = [...document.querySelectorAll('[data-pb-bm]')]; return { n:s.length, v:s.map(x=>x.value), go:!!document.getElementById('pbGoBtn'), st:S.orders.find(x=>x.id==='k6').status, opts:s[0] ? s[0].options.length : 0 }; })()`);
+  ok('2-item order: Batch window opens first (a month per item, this month by default, 5 months)', PB.n === 2 && PB.go && PB.v.join() === '2026-12,2026-12' && PB.opts === 5 && PB.st === 'ready', PB);
+  await ev(`(()=>{ const s = document.querySelector('[data-pb-bm="Olife__1L"]'); s.value = '2026-11'; s.dispatchEvent(new Event('change')); })()`);
+  if(SHOT){ await o.page.waitForTimeout(200); await o.page.screenshot({ path: SHOT + '_small.png' }); }
+  const w0 = await ev(`__dbStats.writes`);
+  await ev(`document.getElementById('pbGoBtn').click()`); await o.page.waitForTimeout(300);
+  ok('then the cartons window as before (nothing written yet)', await ev(`!!document.querySelector('.modal') && S.orders.find(x=>x.id==='k6').status === 'ready'`) && (await ev(`__dbStats.writes`)) === w0);
+  await ev(`closeModal && closeModal(); markOrderPacked('k6', null, true)`); await o.page.waitForTimeout(500);
+  const D6 = await ev(`(()=>{ const d = __db.get('orders').get('k6'); return { st:d.status, pc:d.packChecked }; })()`);
+  ok('2-item order packed; the months saved with the packing write', D6.st === 'packed' && Array.isArray(D6.pc) && D6.pc.find(x=>x.k==='Olife__1L').m === '2026-11' && D6.pc.find(x=>x.k==='Mustard Oil__1L').m === '2026-12', D6);
+  ok('2-item order shows the picked batch (044 / Nov 2026)', await ev(`orderBatchText(S.orders.find(x=>x.id==='k6'), 'Olife__1L') === '044 / Nov 2026'`));
+  await ev(`markOrderPacked('k7', null, true)`); await o.page.waitForTimeout(400);
+  ok('no product with a number: no Batch window, packed straight away', await ev(`S.orders.find(x=>x.id==='k7').status === 'packed' && !document.getElementById('pbGoBtn')`));
+  // ---- no next month at Ready to dispatch, even at the month end ----
+  await o.page.clock.setSystemTime(new Date(2026, 11, 28, 12));
+  ok('month end: still this month + the 4 before (no next month)', await ev(`batchDispatchOffs().join() === '0,-1,-2,-3,-4'`));
   const errs = o.errs.filter(e=>!/not-found/.test(e));
   ok('no page errors', errs.length === 0, errs);
   console.log(`RESULT ${fail ? 'FAIL' : 'PASS'} ${pass}/${pass+fail}`); await o.b.close(); process.exit(fail ? 1 : 0);

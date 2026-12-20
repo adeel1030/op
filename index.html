@@ -5197,7 +5197,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-20-firestore-preview199"; // ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; in the last week of a month also the next one); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-20-firestore-preview199"; // ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -6659,6 +6659,7 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Pick the batch month of each item.": "हर आइटम का बैच महीना चुनें।",
     "Change the month only when these goods are for another month.": "महीना तभी बदलें जब यह माल किसी और महीने का हो।",
     "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "पैकिंग: बैच का महीना चुनें (इस महीने, पिछला या अगला महीना); बैच नंबर अपने-आप लिखा जाता है।",
     "Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch.": "रेडी टू डिस्पैच: हर आइटम का बैच महीना चुनें (इस महीने या पिछले 4); बिल में भी वही बैच जाता है।",
@@ -8791,6 +8792,7 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Pick the batch month of each item.": "ہر آئٹم کا بیچ مہینہ چنیں۔",
     "Change the month only when these goods are for another month.": "مہینہ تبھی بدلیں جب یہ مال کسی اور مہینے کا ہو۔",
     "Packing: pick the batch month (this month, last month or next month); the batch number is written by itself.": "پیکنگ: بیچ کا مہینہ چنیں (اس مہینے، پچھلا یا اگلا مہینہ)؛ بیچ نمبر خود لکھا جاتا ہے۔",
     "Ready to dispatch: pick each item's batch month (this month or the 4 before); the bill gets the same batch.": "ریڈی ٹو ڈسپیچ: ہر آئٹم کا بیچ مہینہ چنیں (اس مہینے یا پچھلے 4)؛ بل میں بھی وہی بیچ جاتا ہے۔",
@@ -19574,6 +19576,12 @@ function markOrderPacked(orderId, onDone, cartonsDone){
     openItemChecklistModal(orderId, 'pack', ()=>markOrderPacked(orderId, onDone));
     return;
   }
+  // ROUND 174 -- "1-2 item wale order ka b batch select ho": they have no checklist, so a small window picks each item's month
+  // first (kept on the order in memory, saved with the packing write below: no extra write)
+  if(packBatchNeeded(o)){
+    openPackBatchModal(orderId, ()=>markOrderPacked(orderId, onDone));
+    return;
+  }
   // ROUND 92 -- then the cartons & loose boxes window, every time (skippable).
   if(!cartonsDone && canScanCartons(S.currentUser.role)){
     openCartonScanModal(orderId, { flow:'pack', onContinue: ()=>markOrderPacked(orderId, onDone, true) });
@@ -19584,6 +19592,7 @@ function markOrderPacked(orderId, onDone, cartonsDone){
   o.packedBy = S.currentUser.name;
   o.updatedByUsername = S.currentUser.username;
   const stage = { status:o.status, packedAt:o.packedAt, packedBy:o.packedBy, updatedByUsername:o.updatedByUsername }; // ROUND 91
+  if(!orderNeedsChecklist(o) && Array.isArray(o.packChecked) && o.packChecked.length) stage.packChecked = o.packChecked; // ROUND 174 -- the months picked
   // ROUND 168/169 -- Tally bills: sent by itself (not again when unchanged), in the SAME write as the
   // packing fields, so the order changes once (every phone listening reads it once, not twice).
   let bf = null; try{ if(billOn() && billAutoOn() && billCanSend(o)){ bf = billFields(o, false);
@@ -19806,6 +19815,36 @@ function openItemChecklistModal(orderId, mode, onComplete){
   paint();
 }
 
+// ROUND 174 -- a 1-2 item order: pick each item's batch month before Ready to dispatch (only when a product has a number)
+function packBatchNeeded(o){
+  if(!o || orderNeedsChecklist(o) || checklistState(o, 'pack').complete) return false;
+  return checklistItemsOf(o).some(i=>!!batchTextFor(i.key, Date.now()));
+}
+function openPackBatchModal(orderId, onGo){
+  const o = S.orders.find(x=>x.id===orderId); if(!o) return;
+  const cfg = checklistModeCfg('pack'), items = checklistItemsOf(o), nowMk = batchMonthKey(Date.now()), offs = batchDispatchOffs();
+  showModal(`
+    <h3>🏷 ${esc(t('Batch'))}</h3>
+    <p class="desc" style="margin-top:-6px;">${esc(orderDisplayLabel(o))} — ${esc(t('Pick the batch month of each item.'))}</p>
+    ${items.map(i=>`<div class="chk-row"><div class="chk-txt">
+        <div class="chk-name">${esc(t(i.name))} ${esc(translateSizeUnit(i.size))}</div>
+        <div class="chk-qty mono">${checklistLineDetail(i, cfg)}</div>
+        <label class="chk-bm-l">🏷 ${esc(t('Batch'))} <select class="chk-bm" data-idd-enhanced="1" data-pb-bm="${esc(String(i.key))}">${batchMonthOptsHtml(i.key, offs, nowMk)}</select></label>
+        ${batchTextFor(i.key, Date.now()) ? '' : `<div class="chk-bm-none">${esc(t('No batch number set for this product yet'))}</div>`}
+      </div></div>`).join('')}
+    <button type="button" class="btn btn-success chk-go" id="pbGoBtn">${esc(t(cfg.doneLabel))}</button>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>
+  `);
+  document.querySelectorAll('[data-pb-bm]').forEach(batchSelWire);
+  const go = document.getElementById('pbGoBtn');
+  if(go) go.addEventListener('click', ()=>{
+    const cur = S.orders.find(x=>x.id===orderId); if(!cur){ closeModal(); return; }
+    const pick = {}; document.querySelectorAll('[data-pb-bm]').forEach(sel=>{ pick[sel.dataset.pbBm] = sel.value; });
+    cur.packChecked = checklistItemsOf(cur).map(i=>({ k:i.key, q:i.qty, m:pick[i.key] || nowMk }));
+    closeModal();
+    if(onGo) onGo();
+  });
+}
 function openDispatchModal(orderId){
   // ROUND 102 -- where the order's tile is on screen right now: the dispatch
   // film starts from it (it is gone from the list once dispatched).
@@ -33884,9 +33923,9 @@ function orderBatchAt(o){ if(!o || (o.status !== 'packed' && o.status !== 'proce
 function batchMonthKey(ts){ const d = new Date(ts || Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function batchMonthTs(mk){ const m = /^(\d{4})-(\d{2})$/.exec(String(mk || '')); return m ? new Date(+m[1], +m[2] - 1, 15, 12).getTime() : 0; }
 function batchMonthShift(n, ts){ const d = new Date(ts || Date.now()); return new Date(d.getFullYear(), d.getMonth() + n, 15, 12).getTime(); }
-// the months at Ready to dispatch: this month and the 4 before; in the last week of a month also the next one
-// (goods made early for next month's batch)
-function batchDispatchOffs(){ const offs = [0, -1, -2, -3, -4]; if(new Date().getDate() >= 24) offs.push(1); return offs; }
+// the months at Ready to dispatch: this month and the 4 before (owner: next month's goods are made early but go out
+// in their own month, so no next month here)
+function batchDispatchOffs(){ return [0, -1, -2, -3, -4]; }
 // owner: "drop-down me sirf month dikhao, select kre to complete batch aaye (band hone ke baad)": the list shows months only,
 // the closed box shows the picked month's full batch (batchSelWire swaps the text)
 function batchMonthOptsHtml(key, offs, sel){
