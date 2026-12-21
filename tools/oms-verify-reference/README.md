@@ -26,6 +26,17 @@ The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `De
   (backup `_purani-files\oms-verify-backup-2026-12-21-before-mirror\`). The contract given to Office Pro: `office-software-mirror-answers.md`
   (copy here; the owner's copy is in `D:\OMS\OMS User Files\`). Emulator test `mirror-test.js` (copy it to `t/mirror.js`): 39 checks, passed 21/12/2026.
 
+- ROUND 182 (preview207): `work.js` = `oms-verify/functions/work.js`, Cloud Function `workPull` (Tally: Filling / Packing). Registered in
+  `functions/index.js`: `exports.workPull = require('./work')(db, core).workPull;`. Same sync key as `billPull`. POST
+  `list` (activityLog filling / packaging with `tallyWant == true`, oldest first, max 200, `more`; sets `verifyMeta/status.workPull`),
+  `ack {ids, revs}`, `booked {ids, no, revs}` (one Stock Journal for several entries; `tally.n` = how many), `undone {ids, revs}`, `note {ids, text}`.
+  Fields on the activityLog entry: `tallyWant`, `tallySent {at, by, byName, rev, op:'book'|'undo', how}` (admin phone), `tallyTook`,
+  `tally {no, at, n, rev}`, `tallyMsg` (function). Rules: `match /activityLog/{id}` -- non-admins may not create / change the tally
+  fields, and may not edit or delete an entry once `tallySent` is on it (`activitylog-rule.test.rules` is a compact copy).
+  Deploy: `WORK-DEPLOY.bat` (backup `_purani-files\oms-verify-backup-2026-12-21-before-work\`). Office Pro prompt:
+  `office-software-stock-journal.md`. Emulator tests: `work-test.js` (copy to `t/work.js`, work.js in functions/): 32 checks;
+  `activitylog-rules-test.js` (copy to `t/al.js`, rules `t/al.rules`, project `demo-oms-al`): 10 checks. Both passed 21/12/2026.
+
 ## Tests (Firestore emulator, Java needed)
 Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-functions@6.6.0 firebase-tools @firebase/rules-unit-testing@3 firebase@10`,
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:
@@ -34,5 +45,6 @@ and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rule
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node run.js"   # rules-test.js: 10 checks
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node fn.js"    # billpull-test.js: 32 checks
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node mirror.js" # mirror-test.js: 39 checks (mirror.js in functions/)
+../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node work.js"   # work-test.js: 32 checks (work.js in functions/)
 ```
 (The test files were named `run.js` / `fn.js` / `test.rules` there.) Both passed on 19/12/2026.

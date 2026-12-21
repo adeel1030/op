@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-21-firestore-preview206">
+<meta name="app-build" content="2026-12-21-firestore-preview207">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5133,6 +5133,13 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
   html.tv-lite.tv-mode .tvm-full{ margin-top:.45em; padding-top:0; border-top:0; font-size:2.6em; -webkit-line-clamp:4; }
 /* ROUND 179 -- a Save button while its save is running */
 .btn.is-saving{ opacity:.75; cursor:progress; }
+/* ROUND 182 -- Tally: Filling / Packing chips in Daily Work */
+.dwr-tally{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.6875rem;font-weight:600;border:1px solid var(--line, rgba(127,127,127,.35));background:rgba(37,99,235,.10);color:var(--text, inherit);}
+.dwr-tally.is-took,.dwr-tally.is-undoTook{background:rgba(217,119,6,.14);}
+.dwr-tally.is-booked{background:rgba(22,163,74,.14);}
+.dwr-tally.is-undo{background:rgba(217,119,6,.14);}
+.dwr-tally.is-msg{background:rgba(220,38,38,.12);color:var(--danger, #b91c1c);}
+html.no-fgap .dwr-meta .dwr-tally{margin-right:6px;}
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5226,7 +5233,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-21-firestore-preview206"; // ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-21-firestore-preview207"; // ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5441,6 +5448,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview207', date:'2026-12-21', items:[
+    { ico:'filling', t:"Tally: Filling / Packing. With the switch on (More → Document Verification), Book in Daily Work sends a filling or packing entry to Office Pro, which makes the Tally Stock Journal after your approval and shows its number here." },
+  ] },
   { build:'preview206', date:'2026-12-21', items:[
     { ico:'check', t:"Pressing Enter in an entry never reloads the page now. A new version waits until your entry is saved." },
   ] },
@@ -6712,6 +6722,33 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Tally: Filling / Packing. With the switch on (More → Document Verification), Book in Daily Work sends a filling or packing entry to Office Pro, which makes the Tally Stock Journal after your approval and shows its number here.": "Tally: फिलिंग / पैकिंग। स्विच चालू हो (More → Document Verification) तो डेली वर्क में Book दबाने पर फिलिंग या पैकिंग की एंट्री ऑफिस प्रो को जाती है; आपकी मंज़ूरी के बाद वह Tally में स्टॉक जर्नल बनाता है और उसका नंबर यहाँ दिखता है।",
+    "Sent to Office Pro": "ऑफिस प्रो को भेजा",
+    "In Office Pro — approval pending": "ऑफिस प्रो में — मंज़ूरी बाकी",
+    "Tally voucher": "Tally वाउचर",
+    "entries together": "एंट्री एक साथ",
+    "Undo sent to Office Pro": "ऑफिस प्रो को Undo भेजा",
+    "Undo in Office Pro — approval pending": "ऑफिस प्रो में Undo — मंज़ूरी बाकी",
+    "Sent to Office Pro ✅": "ऑफिस प्रो को भेजा ✅",
+    "Take this entry back from Office Pro?": "यह एंट्री ऑफिस प्रो से वापस लें?",
+    "Taken back — the entry is open again.": "वापस ले ली — एंट्री फिर से खुली है।",
+    "Office Pro has already taken it. Use Undo to take it out.": "ऑफिस प्रो इसे ले चुका है। निकालने के लिए Undo दबाएँ।",
+    "Could not take it back — check the internet and try again.": "वापस नहीं ली जा सकी — इंटरनेट देखकर फिर कोशिश करें।",
+    "Undo this entry in Tally? Office Pro will change the voucher after your approval.": "Tally में यह एंट्री Undo करें? आपकी मंज़ूरी के बाद ऑफिस प्रो वाउचर बदलेगा।",
+    "Take this entry out of Office Pro? Office Pro will drop it after your approval.": "यह एंट्री ऑफिस प्रो से निकालें? आपकी मंज़ूरी के बाद ऑफिस प्रो इसे हटा देगा।",
+    "Undo already sent to Office Pro — waiting for its approval.": "Undo ऑफिस प्रो को जा चुका है — मंज़ूरी का इंतज़ार।",
+    "sent to Office Pro": "ऑफिस प्रो को भेजी",
+    "⏳ Undo sent": "⏳ Undo भेजा",
+    "↩ Take back": "↩ वापस लें",
+    "This entry has gone to Office Pro / Tally. Undo it in Daily Work first, then change it.": "यह एंट्री ऑफिस प्रो / Tally में जा चुकी है। पहले डेली वर्क में Undo करें, फिर बदलें।",
+    "Tally: Filling / Packing": "Tally: फिलिंग / पैकिंग",
+    "With this on, Book in Daily Work sends a filling / packing entry to Office Pro, which makes the Tally Stock Journal after your approval.": "यह चालू हो तो डेली वर्क में Book दबाने पर फिलिंग / पैकिंग की एंट्री ऑफिस प्रो को जाती है, जो आपकी मंज़ूरी के बाद Tally में स्टॉक जर्नल बनाता है।",
+    "Run WORK-DEPLOY.bat on the office PC once before turning this on.": "इसे चालू करने से पहले ऑफिस PC पर एक बार WORK-DEPLOY.bat चलाएँ।",
+    "Last fetch by Office Pro": "ऑफिस प्रो ने आखिरी बार कब लिया",
+    "Office Pro uses the same sync key as above.": "ऑफिस प्रो ऊपर वाली ही सिंक की इस्तेमाल करता है।",
+    "Tally Filling / Packing: On": "Tally फिलिंग / पैकिंग: चालू",
+    "Tally Filling / Packing: Off": "Tally फिलिंग / पैकिंग: बंद",
+    "Office Pro": "ऑफिस प्रो",
     "Pressing Enter in an entry never reloads the page now. A new version waits until your entry is saved.": "एंट्री में Enter दबाने से अब पेज रीलोड नहीं होता। नया वर्ज़न आपकी एंट्री सेव होने तक रुकता है।",
     "Address for Office Pro": "ऑफिस प्रो के लिए पता",
     "Office Pro copy: the office software can keep a read-only copy of orders, parties and products and check the stock against Tally (admin: More → Document Verification).": "ऑफिस प्रो कॉपी: ऑफिस सॉफ्टवेयर अब ऑर्डर, पार्टी और प्रोडक्ट की सिर्फ़-पढ़ने वाली कॉपी रख सकता है और स्टॉक को टैली से मिला सकता है (एडमिन: More → Document Verification)।",
@@ -8883,6 +8920,33 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Tally: Filling / Packing. With the switch on (More → Document Verification), Book in Daily Work sends a filling or packing entry to Office Pro, which makes the Tally Stock Journal after your approval and shows its number here.": "Tally: فلنگ / پیکنگ۔ سوئچ چالو ہو (More → Document Verification) تو ڈیلی ورک میں Book دبانے پر فلنگ یا پیکنگ کی اینٹری آفس پرو کو جاتی ہے؛ آپ کی منظوری کے بعد وہ Tally میں اسٹاک جرنل بناتا ہے اور اس کا نمبر یہاں دکھتا ہے۔",
+    "Sent to Office Pro": "آفس پرو کو بھیجا",
+    "In Office Pro — approval pending": "آفس پرو میں — منظوری باقی",
+    "Tally voucher": "Tally واؤچر",
+    "entries together": "اینٹریاں ایک ساتھ",
+    "Undo sent to Office Pro": "آفس پرو کو Undo بھیجا",
+    "Undo in Office Pro — approval pending": "آفس پرو میں Undo — منظوری باقی",
+    "Sent to Office Pro ✅": "آفس پرو کو بھیجا ✅",
+    "Take this entry back from Office Pro?": "یہ اینٹری آفس پرو سے واپس لیں؟",
+    "Taken back — the entry is open again.": "واپس لے لی — اینٹری پھر سے کھلی ہے۔",
+    "Office Pro has already taken it. Use Undo to take it out.": "آفس پرو اسے لے چکا ہے۔ نکالنے کے لیے Undo دبائیں۔",
+    "Could not take it back — check the internet and try again.": "واپس نہیں لی جا سکی — انٹرنیٹ دیکھ کر پھر کوشش کریں۔",
+    "Undo this entry in Tally? Office Pro will change the voucher after your approval.": "Tally میں یہ اینٹری Undo کریں؟ آپ کی منظوری کے بعد آفس پرو واؤچر بدلے گا۔",
+    "Take this entry out of Office Pro? Office Pro will drop it after your approval.": "یہ اینٹری آفس پرو سے نکالیں؟ آپ کی منظوری کے بعد آفس پرو اسے ہٹا دے گا۔",
+    "Undo already sent to Office Pro — waiting for its approval.": "Undo آفس پرو کو جا چکا ہے — منظوری کا انتظار۔",
+    "sent to Office Pro": "آفس پرو کو بھیجی",
+    "⏳ Undo sent": "⏳ Undo بھیجا",
+    "↩ Take back": "↩ واپس لیں",
+    "This entry has gone to Office Pro / Tally. Undo it in Daily Work first, then change it.": "یہ اینٹری آفس پرو / Tally میں جا چکی ہے۔ پہلے ڈیلی ورک میں Undo کریں، پھر بدلیں۔",
+    "Tally: Filling / Packing": "Tally: فلنگ / پیکنگ",
+    "With this on, Book in Daily Work sends a filling / packing entry to Office Pro, which makes the Tally Stock Journal after your approval.": "یہ چالو ہو تو ڈیلی ورک میں Book دبانے پر فلنگ / پیکنگ کی اینٹری آفس پرو کو جاتی ہے، جو آپ کی منظوری کے بعد Tally میں اسٹاک جرنل بناتا ہے۔",
+    "Run WORK-DEPLOY.bat on the office PC once before turning this on.": "اسے چالو کرنے سے پہلے آفس PC پر ایک بار WORK-DEPLOY.bat چلائیں۔",
+    "Last fetch by Office Pro": "آفس پرو نے آخری بار کب لیا",
+    "Office Pro uses the same sync key as above.": "آفس پرو اوپر والی ہی سنک کی استعمال کرتا ہے۔",
+    "Tally Filling / Packing: On": "Tally فلنگ / پیکنگ: چالو",
+    "Tally Filling / Packing: Off": "Tally فلنگ / پیکنگ: بند",
+    "Office Pro": "آفس پرو",
     "Pressing Enter in an entry never reloads the page now. A new version waits until your entry is saved.": "اینٹری میں Enter دبانے سے اب صفحہ ری لوڈ نہیں ہوتا۔ نیا ورژن آپ کی اینٹری سیو ہونے تک رکتا ہے۔",
     "Address for Office Pro": "آفس پرو کے لیے پتہ",
     "Office Pro copy: the office software can keep a read-only copy of orders, parties and products and check the stock against Tally (admin: More → Document Verification).": "آفس پرو کاپی: آفس سافٹ ویئر اب آرڈر، پارٹی اور پروڈکٹ کی صرف پڑھنے والی کاپی رکھ سکتا ہے اور اسٹاک کو ٹیلی سے ملا سکتا ہے (ایڈمن: More → Document Verification)۔",
@@ -17608,6 +17672,7 @@ function openEditLogModal(e, opts){
     const isAdmin = S.currentUser.role==='admin';
     const isOwner = e.byUsername===S.currentUser.username;
     const windowOk = allowUntilBooked || withinSelfEditWindow(e); // withinSelfEditWindow already always true for admin
+    if(e.tallySent){ showAlert(t('This entry has gone to Office Pro / Tally. Undo it in Daily Work first, then change it.')); closeModal(); render(); return; } // ROUND 182
     if(e.booked || (!isAdmin && !isOwner) || (!isAdmin && !windowOk)){
       showAlert(e.booked ? t('This entry has already been booked and can no longer be edited.') : t('This entry has already been booked and can no longer be edited.'));
       closeModal(); render(); return;
@@ -20808,7 +20873,7 @@ function renderDailyWork(){
   const rcEntries = returnsToday.length + countsToday.length;
   const rcBooked = returnsToday.filter(r=>r.booked).length + countsToday.filter(c=>c.booked).length;
 
-  const bookedCount = allEntries.filter(e=>e.booked).length + (attendanceIsBooked ? 1 : 0) + salaryBooked + rcBooked;
+  const bookedCount = allEntries.filter(e=>dwDone(e)).length + (attendanceIsBooked ? 1 : 0) + salaryBooked + rcBooked; // ROUND 182 -- with Office Pro counts as done
   const totalCount = allEntries.length + attendanceEntryCount + salaryEntries + rcEntries;
 
   // Backlog check: does any day BEFORE the one currently shown here still
@@ -20833,7 +20898,7 @@ function renderDailyWork(){
        ...(isAdmin ? (S.goodsReturns || []).map(r=>({ at: r.at, booked: !!r.booked })) : []),
        ...(isAdmin ? (S.stockCounts || []).filter(c=>c.status === 'applied').map(c=>({ at: c.at, booked: !!c.booked })) : [])];
   const prevUnbookedDates = [...new Set(
-    backlogSource.filter(e => !e.booked && entryDateKey(e) < date).map(entryDateKey)
+    backlogSource.filter(e => !dwDone(e) && entryDateKey(e) < date).map(entryDateKey)
   )].sort();
 
   // Action cell, role-aware:
@@ -20848,6 +20913,13 @@ function renderDailyWork(){
     // ROUND 89 -- a manager's view of everybody else stays view-only, but his
     // OWN entries are his to take back until booked, like everyone's.
     if(isManager && e.byUsername !== myUsername) return e.booked ? `<span class="mono" style="font-size:0.6875rem;opacity:0.7;">${esc(t('✅ Booked'))}</span>` : '';
+    // ROUND 182 -- with Office Pro: no Edit / Delete; the admin's one button takes it back / undoes it
+    if(source === 'activityLog' && e.tallySent){
+      if(!isAdmin) return '';
+      const ts = tallyState(e);
+      if(ts === 'undo' || ts === 'undoTook') return `<button type="button" class="btn btn-sm btn-outline" data-tally-wait="${esc(e.id)}" disabled>${esc(t('⏳ Undo sent'))}</button>`;
+      return `<button type="button" class="btn btn-sm btn-outline" data-book="${source}|${e.id}">${esc(t(ts === 'sent' ? '↩ Take back' : '↩ Undo'))}</button>`;
+    }
     if(isAdmin){
       // ROUND 74 -- Book leads the row now. It is what this screen exists for
       // ("book each as you update your accounting software"), it was being
@@ -20916,7 +20988,7 @@ function renderDailyWork(){
     <div class="dwr-list">${fillingEntries.map(e=>{
       const it = findItem(e.key);
       const q = qtySplit(it && it.caseSize ? fmtCase(e.qty, it.caseSize) : `${e.qty} pc`);
-      return dwRow({ title: esc(e.itemLabel), fig: q.fig, figNote: q.note, by: mineOnly ? '' : e.by, at: e.at, booked: e.booked, actions: actionCell(e,'activityLog',true) });
+      return dwRow({ title: esc(e.itemLabel), fig: q.fig, figNote: q.note, by: mineOnly ? '' : e.by, at: e.at, tags: tallyChipHtml(e) /* ROUND 182 */, booked: e.booked, actions: actionCell(e,'activityLog',true) });
     }).join('')}</div>`}
   </div>`;
 
@@ -20935,7 +21007,7 @@ function renderDailyWork(){
       const totalDisplay = e.totalAfter!=null ? (it && it.caseSize ? fmtCase(e.totalAfter, it.caseSize) : `${e.totalAfter} pc`) : null;
       const q = qtySplit(qtyDisplay);
       return dwRow({ title: esc(e.itemLabel), sub: totalDisplay ? `${esc(t('Stock after:'))} ${esc(String(totalDisplay).replace(/<[^>]*>/g, ''))}` : '', fig: q.fig, figNote: q.note,
-        by: mineOnly ? '' : e.by, at: e.at, tags: (e.batch ? `<span class="dwr-tag dwr-batch">🏷 ${esc(t('Batch no-'))} ${esc(e.batch)}</span>` : '') + (e.note ? `<span class="dwr-tag">${e.batch ? '' : esc(t('Batch no-')) + ' '}${esc(e.note)}</span>` : ''), booked: e.booked, actions: actionCell(e,'activityLog',true) });
+        by: mineOnly ? '' : e.by, at: e.at, tags: (e.batch ? `<span class="dwr-tag dwr-batch">🏷 ${esc(t('Batch no-'))} ${esc(e.batch)}</span>` : '') + (e.note ? `<span class="dwr-tag">${e.batch ? '' : esc(t('Batch no-')) + ' '}${esc(e.note)}</span>` : '') + tallyChipHtml(e) /* ROUND 182 */, booked: e.booked, actions: actionCell(e,'activityLog',true) });
     }).join('')}</div>`}
   </div>`;
 
@@ -21026,13 +21098,13 @@ function renderDailyWork(){
   // the Filling + Packing cards -- see restrictedToProduction above.
   const sections = restrictedToProduction
     ? [
-        { key:'filling', ico:'🧴', label:'Filling', count: fillingEntries.length, open: fillingEntries.filter(e=>!e.booked).length, html: fillingHtml },
-        { key:'packing', ico:'📦', label:'Packing', count: packagingEntries.length, open: packagingEntries.filter(e=>!e.booked).length, html: packagingHtml },
+        { key:'filling', ico:'🧴', label:'Filling', count: fillingEntries.length, open: fillingEntries.filter(e=>!dwDone(e)).length, html: fillingHtml },
+        { key:'packing', ico:'📦', label:'Packing', count: packagingEntries.length, open: packagingEntries.filter(e=>!dwDone(e)).length, html: packagingHtml },
       ]
     : [
         { key:'purchase', ico:'🛢️', label:'Purchase', count: purchaseEntries.length, open: purchaseEntries.filter(e=>!e.booked).length, html: purchaseHtml },
-        { key:'filling', ico:'🧴', label:'Filling', count: fillingEntries.length, open: fillingEntries.filter(e=>!e.booked).length, html: fillingHtml },
-        { key:'packing', ico:'📦', label:'Packing', count: packagingEntries.length, open: packagingEntries.filter(e=>!e.booked).length, html: packagingHtml },
+        { key:'filling', ico:'🧴', label:'Filling', count: fillingEntries.length, open: fillingEntries.filter(e=>!dwDone(e)).length, html: fillingHtml },
+        { key:'packing', ico:'📦', label:'Packing', count: packagingEntries.length, open: packagingEntries.filter(e=>!dwDone(e)).length, html: packagingHtml },
         { key:'expenses', ico:'💰', label:'Expenses', count: expenseEntries.length, open: expenseEntries.filter(e=>!e.booked).length, html: expensesHtml },
         { key:'retail', ico:'💵', label:'Retail', count: retailEntries.length, open: retailEntries.filter(e=>!e.booked).length, html: retailHtml },
         { key:'orders', ico:'🛍️', label:'Orders', count: newOrderEntries.length, open: newOrderEntries.filter(o=>!o.booked).length, html: newOrdersHtml },
@@ -21124,7 +21196,7 @@ function canDeleteOrder(o){
   return o.createdByUsername === S.currentUser.username && (o.status === 'pending' || o.status === 'processing');
 }
 function canEditDailyEntry(e){
-  if(!e || e.booked) return false;
+  if(!e || e.booked || e.tallySent) return false; // ROUND 182 -- with Office Pro / in Tally
   if(S.currentUser.role==='admin') return true;
   return e.byUsername===S.currentUser.username;
 }
@@ -21151,7 +21223,7 @@ function deleteDailyEntry(source, id){
       // ROUND 90: the confirm box may have sat open -- work on what is there now.
       const liveE = S.activityLog.find(x=>x.id===id);
       if(!liveE){ render(); return; }
-      if(liveE.booked){ showAlert(t('This entry has already been booked and can no longer be edited.')); render(); return; }
+      if(liveE.booked || liveE.tallySent){ showAlert(t('This entry has already been booked and can no longer be edited.')); render(); return; }
       e = liveE;
       // ROUND 90: same guard as the edit window -- see stockShortfallSince.
       const _beforePools = snapshotStockPools();
@@ -21216,6 +21288,87 @@ function bookDiffTagHtml(o){
   const bd = bookDiff(o);
   return bd ? `<span class="dwr-chgtag">✏️ ${esc(t('Changed after booking'))}${bd.n ? ' (' + bd.n + ')' : ''}</span>` : '';
 }
+/* ROUND 182 -- Tally: Filling / Packing ("Hath se Book wahi rhne do or vo book hi button hoga us chiz ko Office pro
+   me bhejne ka"). With workOn() the admin's Book sends a filling / packing entry to Office Pro instead of marking it
+   booked. Fields on the activityLog entry: tallyWant (true = waiting for Office Pro), tallySent {at, by, byName, rev,
+   op:'book'|'undo', how} -- written here, admin only (rules); tallyTook {at, rev}, tally {no, at, n, rev}, booked and
+   tallyMsg {text, at} -- written only by the Cloud Function workPull (owner's oms-verify/functions/work.js).
+   Each change is its OWN field write (tallyWrite): a full set from this phone could wipe what Office Pro wrote a
+   moment earlier. While tallySent is on an entry it cannot be edited or deleted (here and in the rules). */
+const WORK_PULL_URL = 'https://asia-south2-oms-m-a-products-india.cloudfunctions.net/workPull';
+function workOn(){ return !!(S.attendanceSettings || {}).workOn; }
+function tallyKind(e){ return !!(e && (e.kind === 'filling' || e.kind === 'packaging')); }
+// '' (not with Office Pro) | sent (waiting) | took (in Office Pro, approval pending) | booked (in Tally) | undo | undoTook
+function tallyState(e){
+  if(!e || !e.tallySent) return '';
+  if(e.tallySent.op === 'undo') return e.tallyWant === true ? 'undo' : 'undoTook';
+  if(e.tally && e.tally.no) return 'booked';
+  return e.tallyWant === true ? 'sent' : 'took';
+}
+// counts as done in Daily Work's "N of M booked", the jump chips and the "Previous Entry Not Booked" banner
+function dwDone(e){ return !!(e && (e.booked || e.tallySent)); }
+function tallyChipHtml(e){
+  const s = tallyState(e); if(!s) return '';
+  const tl = e.tally || {};
+  const txt = s === 'sent' ? '📤 ' + t('Sent to Office Pro')
+    : s === 'took' ? '🕒 ' + t('In Office Pro — approval pending')
+    : s === 'booked' ? '🧾 ' + t('Tally voucher') + ' ' + tl.no + (Number(tl.n) > 1 ? ' (' + tl.n + ' ' + t('entries together') + ')' : '')
+    : s === 'undo' ? '↩ ' + t('Undo sent to Office Pro')
+    : '↩ ' + t('Undo in Office Pro — approval pending');
+  const msg = e.tallyMsg && e.tallyMsg.text ? `<span class="dwr-tally is-msg">⚠️ ${esc(t('Office Pro'))}: <span data-no-i18n>${esc(e.tallyMsg.text)}</span></span>` : '';
+  return `<span class="dwr-tally is-${s}">${esc(txt)}</span>${msg}`;
+}
+function tallySentFor(e, op){
+  const u = S.currentUser || {};
+  // rev: whole seconds -- every send (book or undo) gets a bigger one, also after a take back or an undo
+  return { at: Date.now(), by: u.username || '', byName: u.name || u.username || '', rev: Math.floor(Date.now() / 1000), op,
+    how: e.kind === 'filling' && e.method ? String(fillMethodLabel(e.method) || '') : '' };
+}
+function tallyWrite(e, patch){
+  const FV = firebase.firestore.FieldValue, out = {};
+  Object.keys(patch).forEach(k=>{
+    if(patch[k] === undefined){ out[k] = FV.delete(); delete e[k]; }
+    else { out[k] = patch[k]; e[k] = patch[k]; }
+  });
+  fsMeterWrite('activityLog');
+  return fsDb.collection('activityLog').doc(e.id).update(out).catch(err=>{ fsReportWriteError(err, 'activityLog'); throw err; });
+}
+function tallySend(e){
+  return tallyWrite(e, { tallyWant: true, tallySent: tallySentFor(e, 'book'), tallyTook: undefined, tally: undefined, tallyMsg: undefined });
+}
+// Take back before Office Pro took it: a transaction, so an entry Office Pro took a moment ago is never pulled from under it.
+function tallyWithdraw(e){
+  const ref = fsDb.collection('activityLog').doc(e.id), FV = firebase.firestore.FieldValue;
+  return fsDb.runTransaction(tx=>tx.get(ref).then(snap=>{
+    const d = snap && snap.exists ? (snap.data() || {}) : null;
+    if(!d || tallyState(d) !== 'sent') return false;
+    tx.update(ref, { tallyWant: FV.delete(), tallySent: FV.delete(), tallyMsg: FV.delete() });
+    return true;
+  })).then(ok=>{ fsMeterWrite('activityLog'); if(ok){ delete e.tallyWant; delete e.tallySent; delete e.tallyMsg; } return ok; });
+}
+function tallyUndo(e){
+  return tallyWrite(e, { tallyWant: true, tallySent: tallySentFor(e, 'undo'), tallyMsg: undefined });
+}
+// the admin's Book / Take back / Undo on a filling / packing entry that goes (or went) to Office Pro
+function tallyBookClick(e){
+  const s = tallyState(e);
+  if(!s){ tallySend(e).catch(()=>{}); render(); showToast(t('Sent to Office Pro ✅')); return; }
+  if(s === 'sent'){
+    showConfirm(t('Take this entry back from Office Pro?'), ()=>{
+      tallyWithdraw(e).then(ok=>{ render(); showToast(t(ok ? 'Taken back — the entry is open again.' : 'Office Pro has already taken it. Use Undo to take it out.')); })
+        .catch(()=>{ render(); showToast(t('Could not take it back — check the internet and try again.'), true); });
+    });
+    return;
+  }
+  if(s === 'took' || s === 'booked'){
+    showConfirm(t(s === 'booked' ? 'Undo this entry in Tally? Office Pro will change the voucher after your approval.' : 'Take this entry out of Office Pro? Office Pro will drop it after your approval.'), ()=>{
+      const live = S.activityLog.find(x=>x.id === e.id) || e;
+      tallyUndo(live).catch(()=>{}); render(); showToast(t('Undo sent to Office Pro'));
+    });
+    return;
+  }
+  showToast(t('Undo already sent to Office Pro — waiting for its approval.'));
+}
 function toggleEntryBooked(source, id){
   // Booking/unbooking marks an entry as reflected in the external
   // accounting software -- that's an admin-only accounting action, not
@@ -21223,6 +21376,8 @@ function toggleEntryBooked(source, id){
   if(S.currentUser.role!=='admin') return;
   const list = source==='expenses' ? S.expenses : source==='retailSales' ? S.retailSales : source==='orders' ? S.orders : S.activityLog;
   const e = list.find(x=>x.id===id); if(!e) return;
+  // ROUND 182 -- a filling / packing entry goes to Office Pro (switch on), or is already with it
+  if(source === 'activityLog' && tallyKind(e) && (e.tallySent || (!e.booked && workOn()))){ tallyBookClick(e); return; }
   // ROUND 65: booking an order with 3+ items means its bill has been typed
   // into the accounting software line by line, so the billing checklist has
   // to be finished first. Deliberately only on the way IN -- UNDOING a book
@@ -21452,7 +21607,12 @@ function bindDailyWork(){
   if(bookAllBtn) bookAllBtn.addEventListener('click', ()=>{
     if(S.currentUser.role!=='admin') return; // booking is an admin-only accounting action -- see toggleEntryBooked
     const date = S.dailyWorkDate || localDateKey(Date.now());
-    S.activityLog.filter(e=>(e.kind==='purchase'||e.kind==='filling'||e.kind==='packaging') && localDateKey(e.at)===date && !e.booked).forEach(e=>{ e.booked = true; savePartitionForItem('activityLog', e); });
+    // ROUND 182 -- with the Tally switch on, the day's filling / packing go to Office Pro (one field write each)
+    let tallyN = 0;
+    S.activityLog.filter(e=>(e.kind==='purchase'||e.kind==='filling'||e.kind==='packaging') && localDateKey(e.at)===date && !dwDone(e)).forEach(e=>{
+      if(tallyKind(e) && workOn()){ tallySend(e).catch(()=>{}); tallyN++; return; }
+      e.booked = true; savePartitionForItem('activityLog', e);
+    });
     S.expenses.filter(e=>localDateKey(e.at)===date && !e.booked).forEach(e=>{ e.booked = true; savePartitionForItem('expenses', e); });
     S.retailSales.filter(e=>localDateKey(e.at)===date && !e.booked).forEach(e=>{ e.booked = true; savePartitionForItem('retailSales', e); });
     // ROUND 80 -- "remaining" includes the day's attendance, which is one of
@@ -21477,7 +21637,7 @@ function bindDailyWork(){
     render();
     showToast(heldBack
       ? `${heldBack} ${t(heldBack===1 ? 'order still needs its billing checklist' : 'orders still need their billing checklist')}`
-      : 'All entries booked ✅');
+      : t('All entries booked ✅') + (tallyN ? ' · ' + tallyN + ' ' + t('sent to Office Pro') : ''));
   });
 }
 
@@ -23608,7 +23768,7 @@ function bindHomeGeneric(){
 function openSelfEditModal(refType, refId){
   if(refType==='activityLog'){
     const e = S.activityLog.find(x=>x.id===refId); if(!e) return;
-    if(e.byUsername!==S.currentUser.username || !withinSelfEditWindow(e)){ showAlert(t('This entry has already been booked and can no longer be edited.')); render(); return; }
+    if(e.byUsername!==S.currentUser.username || !withinSelfEditWindow(e) || e.tallySent){ showAlert(t('This entry has already been booked and can no longer be edited.')); render(); return; }
     openEditLogModal(e);
   } else if(refType==='retailSales'){
     const e = S.retailSales.find(x=>x.id===refId); if(!e) return;
@@ -27315,6 +27475,25 @@ function billCardHtml(st){
       <div><span>${esc(t('Bill address'))}</span><b class="mono vt-url">${esc(BILL_PULL_URL)}</b></div>
     </div>
     <p class="note" style="margin-top:6px;">${esc(t('The office software uses the same sync key as above.'))}</p>
+  </div>`;
+}
+// ROUND 182 -- Tally: Filling / Packing switch + Office Pro's last fetch (verifyMeta/status.workPull, already read here)
+function workCardHtml(st){
+  const on = workOn(), wp = st && st.workPull;
+  const waiting = (S.activityLog || []).filter(e=>e && e.tallyWant === true).length;
+  return `<div class="card" id="vtWorkCard">
+    <h3>${oi('filling')} ${esc(t('Tally: Filling / Packing'))}</h3>
+    <p class="desc">${esc(t('With this on, Book in Daily Work sends a filling / packing entry to Office Pro, which makes the Tally Stock Journal after your approval.'))}</p>
+    <div class="vt-public">
+      <label class="vt-switch"><input type="checkbox" id="vtWorkOn"${on ? ' checked' : ''}> <span>${esc(t('Tally: Filling / Packing'))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>
+      ${on ? '' : `<div class="note">${esc(t('Run WORK-DEPLOY.bat on the office PC once before turning this on.'))}</div>`}
+    </div>
+    <div class="vt-kv" style="margin-top:8px;">
+      <div><span>${esc(t('Waiting now'))}</span><b>${waiting}</b></div>
+      <div><span>${esc(t('Last fetch by Office Pro'))}</span><b>${wp && wp.at ? `${esc(fmtAgo(wp.at))} · ${Number(wp.n) || 0} ${esc(t('entries'))}` : esc(t('Never'))}</b></div>
+      <div><span>${esc(t('Address for Office Pro'))}</span><b class="mono vt-url">${esc(WORK_PULL_URL)}</b></div>
+    </div>
+    <p class="note" style="margin-top:6px;">${esc(t('Office Pro uses the same sync key as above.'))}</p>
   </div>`;
 }
 // ROUND 180 -- Office Pro copy: the office software reads a copy of orders / parties / products + stock through the
@@ -31832,7 +32011,7 @@ function openUserModal(id){
 function getMyEntries(username){
   const items = [];
   S.orders.forEach(o=>{ if(o.createdByUsername===username) items.push({label:`Order — ${o.customerName}`, detail:o.items.map(i=>`${i.name} ${i.size} ×${i.qty}`).join(', '), at:o.createdAt, tag:ORDER_STAGE_LABEL[o.status]||o.status}); });
-  S.activityLog.forEach(e=>{ if(e.byUsername===username) items.push({label:activityLabel(e), detail:activityAmount(e), at:e.at, tag:e.kind, refType:'activityLog', refId:e.id, booked:!!e.booked}); });
+  S.activityLog.forEach(e=>{ if(e.byUsername===username) items.push({label:activityLabel(e), detail:activityAmount(e), at:e.at, tag:e.kind, refType:'activityLog', refId:e.id, booked:!!(e.booked || e.tallySent)}); }); // ROUND 182
   S.expenses.forEach(x=>{ if(x.byUsername===username || x.enteredByUsername===username) items.push({label:x.description||(isOpeningBalanceEntry(x)?'Opening Balance':x.type==='settlement'?'Settlement paid':'Expense'), detail:expenseEntryAmountText(x), at:x.at, tag:x.type||'expense'}); });
   S.customers.forEach(c=>{ if(c.addedByUsername===username) items.push({label:`New party — ${c.name}`, detail:c.phone||'', at:c.addedAt, tag:'party'}); });
   S.dominoPrints.forEach(x=>{ if(x.byUsername===username) items.push({label:'Domino printing', detail:`${x.impressions.toLocaleString('en-IN')} impressions`, at:x.at, tag:'domino'}); });
@@ -32254,6 +32433,7 @@ function renderVerifyTab(){
     </div>
   </div>
   ${billCardHtml(st) /* ROUND 168 */}
+  ${workCardHtml(st) /* ROUND 182 */}
   ${mirrorCardHtml(st) /* ROUND 180 */}`;
 }
 
@@ -32354,6 +32534,8 @@ function bindVerifyTab(){
     saveMachineSettings({ billOn:v }).then(ok=>{ showToast(ok ? t(v ? 'Tally bills: On' : 'Tally bills: Off') : t('Something went wrong. Please try again.')); render(); });
   });
   if(bAuto) bAuto.addEventListener('change', ()=>{ saveMachineSettings({ billAuto:bAuto.checked }).then(ok=>{ if(!ok) showToast(t('Something went wrong. Please try again.')); render(); }); });
+  { const wo = $('vtWorkOn'); if(wo) wo.addEventListener('change', ()=>{ const v = wo.checked; // ROUND 182
+      saveMachineSettings({ workOn:v }).then(ok=>{ showToast(ok ? t(v ? 'Tally Filling / Packing: On' : 'Tally Filling / Packing: Off') : t('Something went wrong. Please try again.')); render(); }); }); }
   { const mk = $('vtMirrorKey'), mf = $('vtMirrorOff'); if(mk) mk.addEventListener('click', vtMirrorKeyFlow); if(mf) mf.addEventListener('click', vtMirrorOffFlow); } // ROUND 180
   const pub = $('vtPublic');
   if(pub) pub.addEventListener('change', ()=>{

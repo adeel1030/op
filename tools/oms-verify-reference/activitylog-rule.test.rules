@@ -1,0 +1,32 @@
+rules_version = '2';
+// ROUND 182 -- compact copy of the activityLog block of the owner's firestore.rules, for the emulator test (activitylog-rules-test.js)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn(){ return request.auth != null; }
+    function myRole(){ return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isAdmin(){ return signedIn() && myRole() == 'admin'; }
+    match /users/{u} { allow read: if true; }
+    match /activityLog/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (
+        signedIn() && request.resource.data.byUsername == request.auth.token.username &&
+        !request.resource.data.keys().hasAny(['tallyWant','tallySent','tallyTook','tally','tallyMsg'])
+      );
+      allow update: if isAdmin() || (
+        signedIn() &&
+        resource.data.byUsername == request.auth.token.username &&
+        resource.data.get('booked', false) != true &&
+        request.resource.data.byUsername == resource.data.byUsername &&
+        request.resource.data.get('booked', false) != true &&
+        resource.data.get('tallySent', null) == null &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['tallyWant','tallySent','tallyTook','tally','tallyMsg'])
+      );
+      allow delete: if isAdmin() || (
+        signedIn() &&
+        resource.data.byUsername == request.auth.token.username &&
+        resource.data.get('booked', false) != true &&
+        resource.data.get('tallySent', null) == null
+      );
+    }
+  }
+}
