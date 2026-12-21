@@ -1,6 +1,6 @@
 # oms-verify reference (read-only copy)
 
-The live code is on the owner's PC: `Desktop\OMS\oms-verify\` (deployed by the owner, never from here).
+The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `Desktop\OMS\oms-verify\` until 21/12/2026; deployed by the owner, never from here).
 
 - `bill.js` = `oms-verify/functions/bill.js` (ROUND 168, Cloud Function `billPull`). Registered in `functions/index.js`:
   `exports.billPull = require('./bill')(db, core).billPull;`
@@ -18,6 +18,14 @@ The live code is on the owner's PC: `Desktop\OMS\oms-verify\` (deployed by the o
   and deletes `bookWas` (the Challan books the order in OMS). Deployed 21/12/2026 with ROUND 173 (`BATCH-GST-DEPLOY.bat`).
 - Backup of the files before ROUND 168: `Desktop\OMS\_purani-files\oms-verify-backup-2026-12-19-before-billPull\`.
 
+- ROUND 180 (preview205): `mirror.js` = `oms-verify/functions/mirror.js`, the read-only copy for Office Pro. Registered in `functions/index.js`
+  as `mirrorOrders` / `mirrorCustomers` / `mirrorItems` (Firestore triggers → `mirrorLog/{col}_{id}` = {col, id, at, del}, written only
+  when a field of the copy changed), `officeMirror` (POST, `Bearer <read key>`: ping / stock [withItems] / full / changes) and
+  `mirrorNewKey` (admin callable; `mapr_` key, hash in `verifyServer/secret.mirrorKeyHash`; `{off:true}` turns it off).
+  `makeMirror(db, core, requireAdmin)`. Rules: `match /mirrorLog/{id} { allow read, write: if false; }`. Deploy: `MIRROR-DEPLOY.bat`
+  (backup `_purani-files\oms-verify-backup-2026-12-21-before-mirror\`). The contract given to Office Pro: `office-software-mirror-answers.md`
+  (copy here; the owner's copy is in `D:\OMS\OMS User Files\`). Emulator test `mirror-test.js` (copy it to `t/mirror.js`): 39 checks, passed 21/12/2026.
+
 ## Tests (Firestore emulator, Java needed)
 Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-functions@6.6.0 firebase-tools @firebase/rules-unit-testing@3 firebase@10`,
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:
@@ -25,5 +33,6 @@ and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rule
 ```bash
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node run.js"   # rules-test.js: 10 checks
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node fn.js"    # billpull-test.js: 32 checks
+../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node mirror.js" # mirror-test.js: 39 checks (mirror.js in functions/)
 ```
 (The test files were named `run.js` / `fn.js` / `test.rules` there.) Both passed on 19/12/2026.

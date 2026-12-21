@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-21-firestore-preview204">
+<meta name="app-build" content="2026-12-21-firestore-preview205">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5226,7 +5226,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-21-firestore-preview204"; // ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-21-firestore-preview205"; // ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5441,6 +5441,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview205', date:'2026-12-21', items:[
+    { ico:'archive', t:"Office Pro copy: the office software can keep a read-only copy of orders, parties and products and check the stock against Tally (admin: More → Document Verification)." },
+  ] },
   { build:'preview204', date:'2026-12-21', items:[
     { ico:'filling', t:"Filling and packing entries close at once, even on a slow network (no more waiting, no double entry)." },
     { ico:'check', t:"A Save button shows \"Saving…\" while it works and cannot be tapped twice." },
@@ -6706,6 +6709,26 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Address for Office Pro": "ऑफिस प्रो के लिए पता",
+    "Office Pro copy: the office software can keep a read-only copy of orders, parties and products and check the stock against Tally (admin: More → Document Verification).": "ऑफिस प्रो कॉपी: ऑफिस सॉफ्टवेयर अब ऑर्डर, पार्टी और प्रोडक्ट की सिर्फ़-पढ़ने वाली कॉपी रख सकता है और स्टॉक को टैली से मिला सकता है (एडमिन: More → Document Verification)।",
+    "Office Pro copy": "ऑफिस प्रो कॉपी",
+    "Office Pro keeps a read-only copy of the orders, parties and products, and checks the OMS stock against Tally. It never changes anything in OMS.": "ऑफिस प्रो ऑर्डर, पार्टी और प्रोडक्ट की सिर्फ़-पढ़ने वाली कॉपी रखता है और OMS का स्टॉक टैली से मिलाता है। यह OMS में कभी कुछ नहीं बदलता।",
+    "Read key": "रीड की",
+    "Last copy by Office Pro": "ऑफिस प्रो ने आखिरी कॉपी ली",
+    "connection test": "कनेक्शन टेस्ट",
+    "stock check": "स्टॉक चेक",
+    "full copy": "पूरी कॉपी",
+    "new changes": "नए बदलाव",
+    "New read key for Office Pro": "ऑफिस प्रो के लिए नई रीड की",
+    "Turn off": "बंद करें",
+    "Copy": "कॉपी",
+    "This key only reads. It is not the sync key, and the sync key does not open the copy.": "यह की सिर्फ़ पढ़ती है। यह सिंक की नहीं है, और सिंक की से कॉपी नहीं खुलती।",
+    "Run MIRROR-DEPLOY.bat on the office PC once, then make the read key here.": "ऑफिस PC पर एक बार MIRROR-DEPLOY.bat चलाएँ, फिर यहाँ रीड की बनाएँ।",
+    "Read key for Office Pro": "ऑफिस प्रो के लिए रीड की",
+    "Paste this key into Office Pro (Settings > OMS copy). It is shown only this once -- keep it secret.": "यह की ऑफिस प्रो में डालें (Settings > OMS copy)। यह सिर्फ़ एक बार दिखेगी -- इसे किसी को न दें।",
+    "Make a new read key? The old key stops working at once -- paste the new one into Office Pro.": "नई रीड की बनाएँ? पुरानी की तुरंत बंद हो जाएगी -- नई की ऑफिस प्रो में डालें।",
+    "Turn off the Office Pro copy? Office Pro can read nothing until you make a new read key.": "ऑफिस प्रो कॉपी बंद करें? नई रीड की बनाने तक ऑफिस प्रो कुछ नहीं पढ़ पाएगा।",
+    "Office Pro copy: Off": "ऑफिस प्रो कॉपी: बंद",
     "Filling and packing entries close at once, even on a slow network (no more waiting, no double entry).": "फिलिंग और पैकिंग की एंट्री अब तुरंत बंद होती है, धीमे नेटवर्क पर भी (इंतज़ार नहीं, डबल एंट्री नहीं)।",
     "A Save button shows \"Saving…\" while it works and cannot be tapped twice.": "सेव बटन काम करते समय \"सेव हो रहा है…\" दिखाता है और दो बार नहीं दबता।",
     "Saving…": "सेव हो रहा है…",
@@ -8856,6 +8879,26 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Address for Office Pro": "آفس پرو کے لیے پتہ",
+    "Office Pro copy: the office software can keep a read-only copy of orders, parties and products and check the stock against Tally (admin: More → Document Verification).": "آفس پرو کاپی: آفس سافٹ ویئر اب آرڈر، پارٹی اور پروڈکٹ کی صرف پڑھنے والی کاپی رکھ سکتا ہے اور اسٹاک کو ٹیلی سے ملا سکتا ہے (ایڈمن: More → Document Verification)۔",
+    "Office Pro copy": "آفس پرو کاپی",
+    "Office Pro keeps a read-only copy of the orders, parties and products, and checks the OMS stock against Tally. It never changes anything in OMS.": "آفس پرو آرڈر، پارٹی اور پروڈکٹ کی صرف پڑھنے والی کاپی رکھتا ہے اور OMS کا اسٹاک ٹیلی سے ملاتا ہے۔ یہ OMS میں کبھی کچھ نہیں بدلتا۔",
+    "Read key": "ریڈ کی",
+    "Last copy by Office Pro": "آفس پرو نے آخری کاپی لی",
+    "connection test": "کنکشن ٹیسٹ",
+    "stock check": "اسٹاک چیک",
+    "full copy": "پوری کاپی",
+    "new changes": "نئی تبدیلیاں",
+    "New read key for Office Pro": "آفس پرو کے لیے نئی ریڈ کی",
+    "Turn off": "بند کریں",
+    "Copy": "کاپی",
+    "This key only reads. It is not the sync key, and the sync key does not open the copy.": "یہ کی صرف پڑھتی ہے۔ یہ سنک کی نہیں ہے، اور سنک کی سے کاپی نہیں کھلتی۔",
+    "Run MIRROR-DEPLOY.bat on the office PC once, then make the read key here.": "آفس PC پر ایک بار MIRROR-DEPLOY.bat چلائیں، پھر یہاں ریڈ کی بنائیں۔",
+    "Read key for Office Pro": "آفس پرو کے لیے ریڈ کی",
+    "Paste this key into Office Pro (Settings > OMS copy). It is shown only this once -- keep it secret.": "یہ کی آفس پرو میں ڈالیں (Settings > OMS copy)۔ یہ صرف ایک بار دکھے گی -- اسے کسی کو نہ دیں۔",
+    "Make a new read key? The old key stops working at once -- paste the new one into Office Pro.": "نئی ریڈ کی بنائیں؟ پرانی کی فوراً بند ہو جائے گی -- نئی کی آفس پرو میں ڈالیں۔",
+    "Turn off the Office Pro copy? Office Pro can read nothing until you make a new read key.": "آفس پرو کاپی بند کریں؟ نئی ریڈ کی بنانے تک آفس پرو کچھ نہیں پڑھ سکے گا۔",
+    "Office Pro copy: Off": "آفس پرو کاپی: بند",
     "Filling and packing entries close at once, even on a slow network (no more waiting, no double entry).": "فلنگ اور پیکنگ کی انٹری اب فوراً بند ہوتی ہے، سست نیٹ ورک پر بھی (انتظار نہیں، ڈبل انٹری نہیں)۔",
     "A Save button shows \"Saving…\" while it works and cannot be tapped twice.": "سیو بٹن کام کرتے وقت \"سیو ہو رہا ہے…\" دکھاتا ہے اور دو بار نہیں دبتا۔",
     "Saving…": "سیو ہو رہا ہے…",
@@ -27269,6 +27312,48 @@ function billCardHtml(st){
     <p class="note" style="margin-top:6px;">${esc(t('The office software uses the same sync key as above.'))}</p>
   </div>`;
 }
+// ROUND 180 -- Office Pro copy: the office software reads a copy of orders / parties / products + stock through the
+// Cloud Function officeMirror with its OWN read key (mirrorNewKey; only the hash is kept). Office Pro never writes to OMS.
+const MIRROR_URL = 'https://asia-south2-oms-m-a-products-india.cloudfunctions.net/officeMirror';
+function mirrorCardHtml(st){
+  st = st || {}; const m = st.mirror, on = !!st.mirrorKeySet;
+  const act = { ping:'connection test', stock:'stock check', full:'full copy', changes:'new changes' };
+  return `<div class="card" id="vtMirrorCard">
+    <h3>${oi('archive')} ${esc(t('Office Pro copy'))}</h3>
+    <p class="desc">${esc(t('Office Pro keeps a read-only copy of the orders, parties and products, and checks the OMS stock against Tally. It never changes anything in OMS.'))}</p>
+    <div class="vt-kv">
+      <div><span>${esc(t('Read key'))}</span><b>${on ? esc(t('Set')) + (st.mirrorKeyAt ? ' · ' + esc(fmtDate(st.mirrorKeyAt)) : '') : esc(t('Off'))}</b></div>
+      <div><span>${esc(t('Last copy by Office Pro'))}</span><b>${m && m.at ? `${esc(fmtAgo(m.at))} · ${esc(t(act[m.action] || m.action || ''))}${m.n ? ` · ${Number(m.n) || 0}` : ''}` : esc(t('Never'))}</b></div>
+      <div><span>${esc(t('Address for Office Pro'))}</span><b class="mono vt-url">${esc(MIRROR_URL)}</b></div>
+    </div>
+    <div class="row-actions" style="flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" id="vtMirrorKey">${oi('key')} ${esc(t('New read key for Office Pro'))}</button>
+      ${on ? `<button type="button" class="btn btn-outline btn-sm" id="vtMirrorOff">${esc(t('Turn off'))}</button>` : ''}
+    </div>
+    <p class="note" style="margin-top:6px;">${esc(on ? t('This key only reads. It is not the sync key, and the sync key does not open the copy.') : t('Run MIRROR-DEPLOY.bat on the office PC once, then make the read key here.'))}</p>
+  </div>`;
+}
+function vtMirrorKeyFlow(){
+  const had = !!(_vt.status && _vt.status.mirrorKeySet);
+  const go = ()=>vtCall('mirrorNewKey').then(r=>{
+    _vt.status = Object.assign({}, _vt.status, { mirrorKeySet:true, mirrorKeyAt:r.at });
+    render();
+    showModal(`<h3>${oi('key')} ${esc(t('Read key for Office Pro'))}</h3>
+      <p class="desc">${esc(t('Paste this key into Office Pro (Settings > OMS copy). It is shown only this once -- keep it secret.'))}</p>
+      <div class="vt-keybox"><span>${esc(t('Read key'))}</span><code class="mono" id="vtMKeyTxt" data-no-i18n>${esc(r.key)}</code><button type="button" class="btn btn-sm btn-outline" id="vtMKeyCopy">${esc(t('Copy'))}</button></div>
+      <div class="vt-keybox"><span>${esc(t('Address for Office Pro'))}</span><code class="mono" data-no-i18n>${esc(MIRROR_URL)}</code><button type="button" class="btn btn-sm btn-outline" id="vtMUrlCopy">${esc(t('Copy'))}</button></div>
+      <div class="modal-actions"><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Done'))}</button></div>`, 'vt-key-modal');
+    const kc = document.getElementById('vtMKeyCopy'); if(kc) kc.addEventListener('click', ()=>vtCopy(r.key));
+    const uc = document.getElementById('vtMUrlCopy'); if(uc) uc.addEventListener('click', ()=>vtCopy(MIRROR_URL));
+  }).catch(err=>showAlert(vtErrText(err)));
+  if(had) showConfirm(t('Make a new read key? The old key stops working at once -- paste the new one into Office Pro.'), go);
+  else go();
+}
+function vtMirrorOffFlow(){
+  showConfirm(t('Turn off the Office Pro copy? Office Pro can read nothing until you make a new read key.'), ()=>vtCall('mirrorNewKey', { off:true }).then(r=>{
+    _vt.status = Object.assign({}, _vt.status, { mirrorKeySet:false, mirrorKeyAt:(r && r.at) || Date.now() }); render(); showToast(t('Office Pro copy: Off'));
+  }).catch(err=>showAlert(vtErrText(err))));
+}
 function fsSaveOrderNote(orderId, text){
   const entry = {
     id: String(orderId), orderId: String(orderId), text: String(text||''),
@@ -32163,7 +32248,8 @@ function renderVerifyTab(){
       <div class="note">${esc(t('The page for parties (order.maproductsindia.com/verify) comes later. When it is on, anyone with a document can check it there.'))}</div>
     </div>
   </div>
-  ${billCardHtml(st) /* ROUND 168 */}`;
+  ${billCardHtml(st) /* ROUND 168 */}
+  ${mirrorCardHtml(st) /* ROUND 180 */}`;
 }
 
 function vtApplyFilter(){
@@ -32263,6 +32349,7 @@ function bindVerifyTab(){
     saveMachineSettings({ billOn:v }).then(ok=>{ showToast(ok ? t(v ? 'Tally bills: On' : 'Tally bills: Off') : t('Something went wrong. Please try again.')); render(); });
   });
   if(bAuto) bAuto.addEventListener('change', ()=>{ saveMachineSettings({ billAuto:bAuto.checked }).then(ok=>{ if(!ok) showToast(t('Something went wrong. Please try again.')); render(); }); });
+  { const mk = $('vtMirrorKey'), mf = $('vtMirrorOff'); if(mk) mk.addEventListener('click', vtMirrorKeyFlow); if(mf) mf.addEventListener('click', vtMirrorOffFlow); } // ROUND 180
   const pub = $('vtPublic');
   if(pub) pub.addEventListener('change', ()=>{
     const on = pub.checked;
