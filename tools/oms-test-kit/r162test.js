@@ -53,7 +53,7 @@ const setPrefs = p=>`(()=>{ const c = Object.assign({}, __db.get('attendanceSett
   const a = await openOms(FILE, { viewport:{ width:390, height:844 } }); await a.ev(`__seed('users','tv1',{ id:'tv1', username:'tv1', name:'Factory TV', role:'factory_tv', tvScreen:true })`);
   await a.login('a1'); await sleep(500); await a.ev(`openTvPrefs('tv1')`); await sleep(300);
   const row = await a.ev(`(()=>{ const g = document.querySelector('.tvp-seg[data-tvp="anim"]'); return g ? { n: g.querySelectorAll('button').length, on: g.querySelector('.btn-primary').dataset.v } : null; })()`);
-  ok('TV settings: Animations Auto / Smooth / Light, Auto by default', row && row.n === 3 && row.on === 'auto', row);
+  ok('TV settings: Animations Auto / Smooth / (Balanced) / Light, Auto by default', row && (row.n === 3 || row.n === 4) && row.on === 'auto', row); // ROUND 177 added Balanced
   await a.ev(`document.querySelector('.tvp-seg[data-tvp="anim"] button[data-v="lite"]').click(); document.getElementById('tvpSave').click()`); await sleep(600);
   ok('admin saves Light', await a.ev(`(S.attendanceSettings.tvPrefs.tv1 || {}).anim === 'lite'`));
   const tr = await a.ev(`(()=>{ const o={}; ['hi','ur'].forEach(l=>{ S.language=l; o[l]=['Animations','Auto','Smooth','Light','Auto: light motion on a slow or old TV, smooth on a good one.'].concat(WHATS_NEW.find(e=>e.build==='preview187').items.map(i=>i.t)).filter(k=>t(k)===k); }); S.language='en'; return o; })()`);

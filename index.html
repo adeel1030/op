@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-21-firestore-preview201">
+<meta name="app-build" content="2026-12-21-firestore-preview202">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5107,6 +5107,15 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
 /* ROUND 175 -- GST bill line on the bill chip */
 .ot-bill .ot-bill-gst{ font-size:.75rem; font-weight:700; color:var(--ink-soft); }
 .ot-bill .ot-bill-gst.ok{ color:var(--success); }
+  /* ROUND 177 -- "Balanced" TV motion (html.tv-bal): slides and the Made-today line stay; nothing pulses / glows for ever, no grid or
+     glow background, no corner lines, no glow on the dots. Lighter for a PC that draws without its graphics card. */
+  html.tv-bal .tv-live, html.tv-bal .tv-live::after, html.tv-bal .tv-star, html.tv-bal .tv-new, html.tv-bal.tv-needs-tap .tv-snd, html.tv-bal .tvn::before, html.tv-bal .tvm-card, html.tv-bal .tvm-card::before{ animation:none !important; }
+  html.tv-bal .tvn{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html.tv-bal .tvn-bar{ display:none; }
+  html.tv-bal .tv.tv-dark, html.tv-bal .tv.tv-light{ background-image:none !important; }
+  html.tv-bal .tv .tv-kpi::after, html.tv-bal .tv .tv-col::after, html.tv-bal .tv .tv-made::after, html.tv-bal .tv .tv-mach::after, html.tv-bal .tvm-card::after{ display:none !important; }
+  html.tv-bal .tv-dots i.on{ box-shadow:none; }
+  html.tv-bal .tv-scroll{ will-change:auto; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5200,7 +5209,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-21-firestore-preview201"; // ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-21-firestore-preview202"; // ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5415,6 +5424,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview202', date:'2026-12-21', items:[
+    { ico:'signal', t:"TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself." },
+  ] },
   { build:'preview201', date:'2026-12-21', items:[
     { ico:'doc', t:"Send for bill: anyone can send an order the first time; sending it again (a changed order) is for the admin only." },
   ] },
@@ -6669,6 +6681,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Balanced": "संतुलित",
+    "Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.": "ऑटो: पुराने टीवी पर हल्का, बिना ग्राफ़िक्स कार्ड वाले पीसी पर संतुलित, अच्छे पर स्मूथ।",
+    "TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself.": "टीवी: नया संतुलित एनिमेशन, बिना ग्राफ़िक्स कार्ड वाले पीसी पर भी स्मूथ (यूज़र्स → टीवी सेटिंग्स → एनिमेशन)। ऑटो इसे खुद चुन लेता है।",
     "Only the admin can send this order for bill again.": "इस ऑर्डर को बिल के लिए फिर से सिर्फ एडमिन भेज सकता है।",
     "Changed after sending — the admin will send it again": "भेजने के बाद बदला — एडमिन फिर भेजेगा",
     "Send for bill: anyone can send an order the first time; sending it again (a changed order) is for the admin only.": "बिल के लिए भेजें: पहली बार कोई भी भेज सकता है; दोबारा भेजना (बदला हुआ ऑर्डर) सिर्फ एडमिन करेगा।",
@@ -8810,6 +8825,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Balanced": "متوازن",
+    "Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.": "آٹو: پرانے ٹی وی پر ہلکا، بغیر گرافکس کارڈ والے پی سی پر متوازن، اچھے پر اسموتھ۔",
+    "TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself.": "ٹی وی: نیا متوازن اینیمیشن، بغیر گرافکس کارڈ والے پی سی پر بھی اسموتھ (یوزرز → ٹی وی سیٹنگز → اینیمیشن)۔ آٹو اسے خود چن لیتا ہے۔",
     "Only the admin can send this order for bill again.": "اس آرڈر کو بل کے لیے دوبارہ صرف ایڈمن بھیج سکتا ہے۔",
     "Changed after sending — the admin will send it again": "بھیجنے کے بعد بدلا — ایڈمن دوبارہ بھیجے گا",
     "Send for bill: anyone can send an order the first time; sending it again (a changed order) is for the admin only.": "بل کے لیے بھیجیں: پہلی بار کوئی بھی بھیج سکتا ہے؛ دوبارہ بھیجنا (بدلا ہوا آرڈر) صرف ایڈمن کرے گا۔",
@@ -26547,11 +26565,13 @@ function tvAutoScroll(){
       const max = el.scrollHeight - el.clientHeight; if(max <= 4){ el.scrollTop = 0; return; }
       let s = state.get(el); if(!s){ s = { wait: 60 }; state.set(el, s); }
       if(s.wait > 0){ s.wait--; return; }
-      if(document.documentElement.classList.contains('tv-lite')){ // ROUND 162 -- light motion: one row every 4 s, no 1-pixel creep
+      const _bal = document.documentElement.classList.contains('tv-bal'); // ROUND 177 -- balanced: the same row steps, but gliding
+      if(_bal || document.documentElement.classList.contains('tv-lite')){ // ROUND 162 -- light motion: one row every 4 s, no 1-pixel creep
         s.wait = 80; if(el.scrollTop >= max - 1){ el.scrollTop = 0; return; }
         const kids = el.children, base = kids[0] ? kids[0].offsetTop : 0; let nx = max;
         for(let i = 0; i < kids.length; i++){ const y = kids[i].offsetTop - base; if(y > el.scrollTop + 2){ nx = Math.min(max, y); break; } }
-        el.scrollTop = nx; return;
+        if(_bal && el.scrollTo) el.scrollTo({ top:nx, behavior:'smooth' }); else el.scrollTop = nx;
+        return;
       }
       if(el.scrollTop >= max - 1){ s.wait = 60; setTimeout(()=>{ el.scrollTop = 0; }, 2500); return; }
       el.scrollTop = Math.min(max, el.scrollTop + 1);
@@ -26766,7 +26786,7 @@ function openTvPrefs(id){
   const p = Object.assign(tvPrefDefaults(), { lang: LANG_OPTIONS.some(o=>o.code === u.language) ? u.language : 'en' }, tvPrefsOf(u.id) || {});
   const v = { theme: p.theme === 'light' ? 'light' : 'dark', lang: LANG_OPTIONS.some(o=>o.code === p.lang) ? p.lang : 'en', snd: p.snd !== false, size: TV_SIZES.some(z=>z.code === p.size) ? p.size : 'n',
     dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false,
-    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT, anim: p.anim === 'full' || p.anim === 'lite' ? p.anim : 'auto' };
+    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT, anim: p.anim === 'full' || p.anim === 'lite' || p.anim === 'bal' ? p.anim : 'auto' };
   const seg = (key, list)=>`<div class="tvp-seg" role="group" data-tvp="${key}">${list.map(o=>`<button type="button" class="btn btn-sm ${String(o.code) === String(v[key]) ? 'btn-primary' : 'btn-outline'}" data-v="${o.code}" aria-pressed="${String(o.code) === String(v[key])}">${o.label}</button>`).join('')}</div>`;
   const onOff = key=>seg(key, [{ code:"1", label:esc(t("On")) }, { code:"0", label:esc(t("Off")) }]);
   const row = (label, hint, inner)=>`<div class="tvp-row"><b>${esc(t(label))}</b>${hint ? `<span class="tvp-hint">${esc(t(hint))}</span>` : ''}${inner}</div>`;
@@ -26782,7 +26802,7 @@ function openTvPrefs(id){
     ${row('Night screen', 'From 30 min after the shift until 30 min before it: only the clock and tomorrow\'s plan.', onOff('night'))}
     ${row('Each Today order stays for', '', seg('dy', TV_DWELL_Y.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
     ${row('Each Tomorrow / Later order stays for', '', seg('dx', TV_DWELL_X.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
-    ${row('Animations', 'Auto: light motion on a slow or old TV, smooth on a good one.', seg('anim', [{ code:'auto', label:esc(t('Auto')) }, { code:'full', label:esc(t('Smooth')) }, { code:'lite', label:esc(t('Light')) }]))}
+    ${row('Animations', 'Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.', seg('anim', [{ code:'auto', label:esc(t('Auto')) }, { code:'full', label:esc(t('Smooth')) }, { code:'bal', label:esc(t('Balanced')) }, { code:'lite', label:esc(t('Light')) }]))}
     ${row('Screens on this login at once', 'How many TVs can stay signed in with this one ID. One more signs out the oldest.', seg('dev', TV_DEV_OPTS.map(n=>({ code:n, label:String(n) }))))}
     ${p.at ? `<p class="note">${esc(t('Last changed'))}: ${esc(fmtDate(p.at))} ${esc(fmtTime(p.at))}${p.by ? ' · ' + esc(p.by) : ''}</p>` : ''}
     <div class="modal-actions">
@@ -26822,14 +26842,30 @@ function tvApplyAdminPrefs(){
   }
 }
 // ROUND 162 -- light motion on a weak / old TV (old browser, a device the app found slow, or 2 GB memory or less); the admin can force Smooth or Light
-function tvLiteMode(){
-  const p = tvMyPrefs() || {}; if(p.anim === 'full') return false; if(p.anim === 'lite') return true;
-  const h = document.documentElement; return h.classList.contains('no-fgap') || h.classList.contains('fm-lite') || !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+// ROUND 177 -- "Balanced": the cards still slide and the Made-today line still runs, but nothing glows / pulses for ever, no grid
+// background, no corner lines, and the plan boxes glide one row at a time (no 1-pixel creep). For a PC whose browser draws without
+// the graphics card (the factory's Windows 7 PC: chrome://gpu "Software only"); Auto picks it there by itself.
+let _tvSoftGpu = null;
+function tvSoftGpu(){ // true when the browser has no hardware graphics (checked once: a WebGL context that refuses a slow software renderer)
+  if(_tvSoftGpu !== null) return _tvSoftGpu;
+  let soft = false;
+  try{ const c = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat:true }; const gl = c.getContext('webgl', o) || c.getContext('experimental-webgl', o);
+    soft = !gl; if(gl){ const x = gl.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); } }catch(e){ soft = true; }
+  _tvSoftGpu = soft; return soft;
 }
+function tvAnimMode(){ // 'full' | 'bal' | 'lite'
+  const p = tvMyPrefs() || {}; if(p.anim === 'full' || p.anim === 'lite' || p.anim === 'bal') return p.anim;
+  const h = document.documentElement;
+  if(h.classList.contains('no-fgap')) return 'lite'; // an old browser (the Android TV): light
+  if(tvSoftGpu()) return 'bal'; // ROUND 177: a newer browser without the graphics card: balanced
+  return h.classList.contains('fm-lite') || !!(navigator.deviceMemory && navigator.deviceMemory <= 2) ? 'lite' : 'full';
+}
+function tvLiteMode(){ return tvAnimMode() === 'lite'; }
 function renderTvMode(root){
   tvApplyAdminPrefs(); // ROUND 154
-  const _wasLite = document.documentElement.classList.contains('tv-lite'), _isLite = tvLiteMode();
+  const _am = tvAnimMode(), _wasLite = document.documentElement.classList.contains('tv-lite'), _isLite = _am === 'lite';
   document.documentElement.classList.toggle('tv-lite', _isLite); // ROUND 162
+  document.documentElement.classList.toggle('tv-bal', _am === 'bal'); // ROUND 177
   if(_wasLite !== _isLite) setTimeout(tvBindMadeLine, 0);
   tvDetectChanges(); // ROUND 141 -- before the "nothing changed" shortcut below
   try{ tvMsgSync(); }catch(e){ console.error('tv msg', e); } // ROUND 143
