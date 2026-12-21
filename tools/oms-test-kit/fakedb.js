@@ -13,11 +13,13 @@ module.exports = `(function(){ if(window.__fakeDbInstalled) return; window.__fak
   const listeners = new Set(); let pending = new Set(), flushT = null;
   function touched(c){ pending.add(c); if(flushT) return; flushT = setTimeout(()=>{ flushT = null; const cs = pending; pending = new Set(); listeners.forEach(l=>{ if(cs.has(l.coll)) fire(l); }); }, 0); }
   function write(c, id, fn){ const m = coll(c); const cur = m.has(id) ? clone(m.get(id)) : undefined; const next = fn(cur); if(next === undefined) m.delete(id); else m.set(id, next); __dbStats.writes++; touched(c); }
+  // window.__ackDelay: ms until a write's promise resolves (the server's answer on a slow network); -1 = never (no network). The write itself shows at once, like real Firestore.
+  function ack(){ const d = window.__ackDelay; if(!d) return Promise.resolve(); return new Promise(r=>{ if(d > 0) setTimeout(r, d); }); }
   function docRef(c, id){
     return { id, path: c + '/' + id, parent:{ id:c },
       get: ()=>{ __dbStats.reads++; return Promise.resolve(docSnap(c, id)); },
-      set: (d, o)=>{ write(c, id, cur=> (o && (o.merge || o.mergeFields)) ? deepMerge(cur || {}, d) : deepMerge({}, d)); return Promise.resolve(); },
-      update: (d)=>{ if(!coll(c).has(id)) return Promise.reject(Object.assign(new Error('not-found'), { code:'not-found' })); write(c, id, cur=>{ Object.keys(d).forEach(k=>setPath(cur, k, d[k])); return cur; }); return Promise.resolve(); },
+      set: (d, o)=>{ write(c, id, cur=> (o && (o.merge || o.mergeFields)) ? deepMerge(cur || {}, d) : deepMerge({}, d)); return ack(); },
+      update: (d)=>{ if(!coll(c).has(id)) return Promise.reject(Object.assign(new Error('not-found'), { code:'not-found' })); write(c, id, cur=>{ Object.keys(d).forEach(k=>setPath(cur, k, d[k])); return cur; }); return ack(); },
       delete: ()=>{ write(c, id, ()=>undefined); return Promise.resolve(); },
       onSnapshot: (a, b, cErr)=>{ const cb = typeof a === 'function' ? a : b; const err = typeof a === 'function' ? b : cErr; return listen({ coll:c, docId:id, cb, err }); },
       collection: sub => collRef(c + '/' + id + '/' + sub) };

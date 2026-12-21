@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-21-firestore-preview203">
+<meta name="app-build" content="2026-12-21-firestore-preview204">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5131,6 +5131,8 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
   /* the app's emoji icons (.oe, e.g. ✅) inside the moving line took the line's own span rules (5x font, 80vw wide): text size there */
   .tv-mode .tvm-track > span span, .tvm-track > span .oe{ font-size:1em; min-width:0; padding-right:0; flex:none; }
   html.tv-lite.tv-mode .tvm-full{ margin-top:.45em; padding-top:0; border-top:0; font-size:2.6em; -webkit-line-clamp:4; }
+/* ROUND 179 -- a Save button while its save is running */
+.btn.is-saving{ opacity:.75; cursor:progress; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5224,7 +5226,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-21-firestore-preview203"; // ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-21-firestore-preview204"; // ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5439,6 +5441,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview204', date:'2026-12-21', items:[
+    { ico:'filling', t:"Filling and packing entries close at once, even on a slow network (no more waiting, no double entry)." },
+    { ico:'check', t:"A Save button shows \"Saving…\" while it works and cannot be tapped twice." },
+  ] },
   { build:'preview203', date:'2026-12-21', items:[
     { ico:'chat', t:"TV message: a wide card in the middle with the big moving line, and the full message below it." },
     { ico:'signal', t:"Emojis now show on an old computer (Windows 7) too, as small pictures." },
@@ -6700,6 +6706,10 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Filling and packing entries close at once, even on a slow network (no more waiting, no double entry).": "फिलिंग और पैकिंग की एंट्री अब तुरंत बंद होती है, धीमे नेटवर्क पर भी (इंतज़ार नहीं, डबल एंट्री नहीं)।",
+    "A Save button shows \"Saving…\" while it works and cannot be tapped twice.": "सेव बटन काम करते समय \"सेव हो रहा है…\" दिखाता है और दो बार नहीं दबता।",
+    "Saving…": "सेव हो रहा है…",
+    "Saved on this phone. Slow network — it will reach the server by itself. Do not enter it again.": "इस फ़ोन पर सेव हो गया। नेटवर्क धीमा है — सर्वर पर अपने आप पहुँच जाएगा। दोबारा एंट्री न करें।",
     "TV message: a wide card in the middle with the big moving line, and the full message below it.": "टीवी मैसेज: बीच में चौड़ा कार्ड, बड़ी चलती लाइन के साथ, और नीचे पूरा मैसेज।",
     "Emojis now show on an old computer (Windows 7) too, as small pictures.": "अब पुराने कंप्यूटर (Windows 7) पर भी इमोजी दिखते हैं, छोटी तस्वीरों के रूप में।",
     "Balanced": "संतुलित",
@@ -8846,6 +8856,10 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Filling and packing entries close at once, even on a slow network (no more waiting, no double entry).": "فلنگ اور پیکنگ کی انٹری اب فوراً بند ہوتی ہے، سست نیٹ ورک پر بھی (انتظار نہیں، ڈبل انٹری نہیں)۔",
+    "A Save button shows \"Saving…\" while it works and cannot be tapped twice.": "سیو بٹن کام کرتے وقت \"سیو ہو رہا ہے…\" دکھاتا ہے اور دو بار نہیں دبتا۔",
+    "Saving…": "سیو ہو رہا ہے…",
+    "Saved on this phone. Slow network — it will reach the server by itself. Do not enter it again.": "اس فون پر سیو ہو گیا۔ نیٹ ورک سست ہے — سرور پر خود پہنچ جائے گا۔ دوبارہ انٹری نہ کریں۔",
     "TV message: a wide card in the middle with the big moving line, and the full message below it.": "ٹی وی میسج: بیچ میں چوڑا کارڈ، بڑی چلتی لائن کے ساتھ، اور نیچے پورا میسج۔",
     "Emojis now show on an old computer (Windows 7) too, as small pictures.": "اب پرانے کمپیوٹر (Windows 7) پر بھی ایموجی دکھتے ہیں، چھوٹی تصویروں کی صورت میں۔",
     "Balanced": "متوازن",
@@ -11624,6 +11638,9 @@ function withSubmitGuard(handler){
     if(e && typeof e.preventDefault === 'function') e.preventDefault();
     if(running) return;
     running = true;
+    // ROUND 179 -- a save that takes a moment shows it: the button says "Saving…" and cannot be tapped again
+    const _tg = e && e.currentTarget, _btn = !_tg ? null : _tg.tagName === 'FORM' ? _tg.querySelector('button[type=submit]') : _tg.tagName === 'BUTTON' ? _tg : null;
+    let _was = null; const _st = _btn ? setTimeout(()=>{ if(!_btn.isConnected || _btn.disabled) return; _was = _btn.innerHTML; _btn.disabled = true; _btn.classList.add('is-saving'); _btn.textContent = t('Saving…'); }, 250) : 0;
     // ROUND 28: this used to be try/finally with NO catch, so any throw
     // inside a guarded submit handler became an unhandled promise rejection.
     // The handler's own closeModal()/render()/showToast() never ran, so from
@@ -11637,8 +11654,25 @@ function withSubmitGuard(handler){
       console.error('Submit handler threw', err);
       showToast(t('Something went wrong — nothing was saved. Please try again.'), true);
     }
-    finally{ running = false; }
+    finally{ running = false; clearTimeout(_st); if(_was !== null && _btn.isConnected){ _btn.innerHTML = _was; _btn.disabled = false; _btn.classList.remove('is-saving'); } }
   };
+}
+// ROUND 179 -- owner: "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)".
+// A Firestore write is on this phone at once (and kept until it reaches the server), but its promise only settles when
+// the server answers: on a slow factory network that took seconds, with no network never, and the entry window waited
+// for it, so people closed it and typed the entry again. Wait for the server at most `ms`; a refusal inside that time
+// still stops the save as before; a later one is still shown by fsReportWriteError. Resolves true when it timed out.
+function ackSoon(writes, ms){
+  const all = Promise.all(writes); all.catch(()=>{}); // a late refusal is reported by the write itself
+  let tm = 0; const late = new Promise(r=>{ tm = setTimeout(()=>r(true), ms || 1200); });
+  return Promise.race([all.then(()=>false), late]).then(v=>{ clearTimeout(tm); return v; }, err=>{ clearTimeout(tm); throw err; });
+}
+// the entry was saved on this phone but the server has not answered yet: say so, so nobody types it again
+function entrySavedNote(slow){
+  if(!slow) return; let n = 0; // after the success window / work film, which would cover it; kept 5 s
+  const go = ()=>{ if(document.querySelector('.fm.fm-full, .success-dialog-overlay') && ++n < 30){ setTimeout(go, 300); return; }
+    showToast(t('Saved on this phone. Slow network — it will reach the server by itself. Do not enter it again.')); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(); }, 5000); };
+  setTimeout(go, 900);
 }
 // ROUND 91: month and day names follow the app's language (they were always
 // English -- "हाज़िरी नहीं लगी: Nov 2, Nov 3"). Digits stay 0-9 in every
@@ -33779,6 +33813,7 @@ function openFillingModal(prefillKey, prefillQty){
   { const fi = document.getElementById('fillItem'); if(fi){ fi.addEventListener('input', fmRefresh); fi.addEventListener('change', fmRefresh); } }
   document.getElementById('fillForm').addEventListener('submit', withSubmitGuard(async e=>{
     e.preventDefault();
+    const _form = document.getElementById('fillForm'); // ROUND 179
     if(blockIfOutsideEntryWindow()) return;
     const key = prefillKey || (resolveItemFromText(document.getElementById('fillItem').value)||{}).key;
     const it = findItem(key);
@@ -33834,9 +33869,10 @@ function openFillingModal(prefillKey, prefillQty){
     // post-deduction raw figure, matching how every other call site behaves.
     logStockMovement(it.rawCat, it.rawCat, 'filling', -mlNeeded, `Filling — raw material consumed (${qty} × ${it.ml}mL)`, 'raw');
     logStockMovement(key, `${it.name} ${it.size}`, 'filling', qty, 'Filling recorded');
-    await Promise.all(_stockWrites); // ROUND 31 -- collect, do not suspend before recording
+    const _slow = await ackSoon(_stockWrites); // ROUND 31 -- collect, do not suspend before recording; ROUND 179 -- at most 1.2 s
     completeStockTasksForItem('filled', key);
     syncStockTasksFromAlerts();
+    entrySavedNote(_slow); if(!_form.isConnected){ render(); showToast(t('Filling recorded')); return; } // ROUND 179 -- the window was closed meanwhile: never close another one
     render(); celebrateEntrySaved('Filling recorded', { kind:'fill', data:{ key, qty, label: it ? `${it.name} ${it.size}` : key } }); // Round 15 follow-up: paper-airplane + green success dialog for a new entry
   }));
 }
@@ -33915,6 +33951,7 @@ function openPackagingModal(prefillKey, prefillQty){
   refreshCaseRow();
   document.getElementById('packForm').addEventListener('submit', withSubmitGuard(async e=>{
     e.preventDefault();
+    const _form = document.getElementById('packForm'); // ROUND 179
     if(blockIfOutsideEntryWindow()) return;
     const key = currentKey();
     const it = findItem(key);
@@ -33975,7 +34012,7 @@ function openPackagingModal(prefillKey, prefillQty){
     // its `totalAfter` snapshot is the post-deduction number.
     logStockMovement(key, it?`${it.name} ${it.size}`:key, 'packaging', -qty, 'Packaging — filled stock consumed', 'filled');
     logStockMovement(key, it?`${it.name} ${it.size}`:key, 'packaging', qty, 'Packaging recorded');
-    await Promise.all(_stockWrites); // ROUND 31 -- collect AFTER both records exist, never suspend between them
+    const _slow = await ackSoon(_stockWrites); // ROUND 31 -- collect AFTER both records exist, never suspend between them; ROUND 179 -- at most 1.2 s
     completeStockTasksForItem('ready', key);
     // ROUND 90: tasks first, THEN the order status -- the order every other
     // call site uses (see commitAcceptedOrderCreation). The other way round
@@ -33983,6 +34020,7 @@ function openPackagingModal(prefillKey, prefillQty){
     // step still marked "pending".
     syncStockTasksFromAlerts();
     autoAdvanceOrders();
+    entrySavedNote(_slow); if(!_form.isConnected){ render(); showToast(t('Packaging recorded')); return; } // ROUND 179
     render(); celebrateEntrySaved('Packaging recorded', { kind:'pack', data:{ key, qty, label: it ? `${it.name} ${it.size}` : key } }); // Round 15 follow-up: paper-airplane + green success dialog for a new entry
   }));
 }
