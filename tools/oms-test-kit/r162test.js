@@ -45,9 +45,17 @@ const setPrefs = p=>`(()=>{ const c = Object.assign({}, __db.get('attendanceSett
   await sleep(2500);
   const M = await ev(`(()=>{ const m = document.querySelector('.tvm'), c = document.querySelector('.tvm-card'); if(!m || !c) return null; const r = c.getBoundingClientRect(); const v = document.querySelector('.tvm-v');
     return { bg: getComputedStyle(m).backgroundImage + '|' + getComputedStyle(m).backgroundColor, w: r.width / innerWidth, top: r.top / innerHeight, marquee: v ? getComputedStyle(v).display : 'none', text: (document.querySelector('.tvm-full') || {}).textContent }; })()`);
+  // ROUND 178 (owner: "beech ka, chalti line ke sath") changed the ROUND 162 card: a wide card in the middle, light shade, moving line + full text
+  const B178 = await ev(`Number((/preview(\\d+)$/.exec(APP_BUILD) || [])[1]) >= 203`);
+  if(!B178){
   ok('message: a card near the top, not the whole screen', M && M.w > 0.5 && M.w < 0.7 && M.top < 0.3, M);
   ok('message: screen behind stays clear (no dark layer)', M && /none\|rgba\(0, 0, 0, 0\)/.test(M.bg), M && M.bg);
   ok('message: the text once (no sliding line)', M && M.marquee === 'none' && /Maryam Traders/.test(M.text || ''), M);
+  } else {
+  ok('message (ROUND 178): a wide card in the middle, not the whole screen', M && M.w > 0.75 && M.w < 0.9 && M.top > 0.15 && M.top < 0.5, M);
+  ok('message (ROUND 178): only a light shade behind', M && /rgba\(0, 0, 0, 0\.(2|35)\)/.test(M.bg), M && M.bg);
+  ok('message (ROUND 178): moving line + the full text', M && M.marquee === 'block' && /Maryam Traders/.test(M.text || ''), M);
+  }
   await o.b.close();
   // admin side: Animations row
   const a = await openOms(FILE, { viewport:{ width:390, height:844 } }); await a.ev(`__seed('users','tv1',{ id:'tv1', username:'tv1', name:'Factory TV', role:'factory_tv', tvScreen:true })`);

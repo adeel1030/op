@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-21-firestore-preview202">
+<meta name="app-build" content="2026-12-21-firestore-preview203">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5116,6 +5116,21 @@ html.no-cmix .pk-batch{ background:#eef3ef; } html.no-cmix .pk-batch-no{ backgro
   html.tv-bal .tv .tv-kpi::after, html.tv-bal .tv .tv-col::after, html.tv-bal .tv .tv-made::after, html.tv-bal .tv .tv-mach::after, html.tv-bal .tvm-card::after{ display:none !important; }
   html.tv-bal .tv-dots i.on{ box-shadow:none; }
   html.tv-bal .tv-scroll{ will-change:auto; }
+  /* ROUND 178 -- emojis as small pictures on a browser without colour emojis (html.no-emoji, the Windows 7 TV PC) */
+  img.emj{ display:inline-block; width:1.15em; height:1.15em; margin:0 .06em; vertical-align:-.2em; border:0; }
+  /* ROUND 178 -- "Beech ka, chalti line ke sath": the TV message is a wide card in the middle with the big moving line and the full text
+     below it (2 lines), a light shade behind (not the old heavy dark). Light motion: no moving line, the text alone, bigger. */
+  .tv-mode .tvm{ background:rgba(0,0,0,.35) !important; align-items:center; padding-top:0; }
+  html.tv-light.tv-mode .tvm{ background:rgba(0,0,0,.2) !important; }
+  .tv-mode .tvm-card{ width:84vw; max-width:84vw; }
+  .tv-mode .tvm-v{ display:block; margin-top:.3em; }
+  .tv-mode .tvm-track span{ font-size:4.4em; }
+  .tv-mode .tvm-full{ margin-top:.4em; padding-top:.4em; border-top:1px solid rgba(255,176,32,.35); font-size:1.9em; -webkit-line-clamp:2; }
+  html.tv-light.tv-mode .tvm-full{ border-top-color:rgba(160,100,0,.3); }
+  html.tv-lite.tv-mode .tvm-v{ display:none; }
+  /* the app's emoji icons (.oe, e.g. ✅) inside the moving line took the line's own span rules (5x font, 80vw wide): text size there */
+  .tv-mode .tvm-track > span span, .tvm-track > span .oe{ font-size:1em; min-width:0; padding-right:0; flex:none; }
+  html.tv-lite.tv-mode .tvm-full{ margin-top:.45em; padding-top:0; border-top:0; font-size:2.6em; -webkit-line-clamp:4; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5209,7 +5224,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-21-firestore-preview202"; // ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-21-firestore-preview203"; // ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5424,6 +5439,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview203', date:'2026-12-21', items:[
+    { ico:'chat', t:"TV message: a wide card in the middle with the big moving line, and the full message below it." },
+    { ico:'signal', t:"Emojis now show on an old computer (Windows 7) too, as small pictures." },
+  ] },
   { build:'preview202', date:'2026-12-21', items:[
     { ico:'signal', t:"TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself." },
   ] },
@@ -6681,6 +6700,8 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "TV message: a wide card in the middle with the big moving line, and the full message below it.": "टीवी मैसेज: बीच में चौड़ा कार्ड, बड़ी चलती लाइन के साथ, और नीचे पूरा मैसेज।",
+    "Emojis now show on an old computer (Windows 7) too, as small pictures.": "अब पुराने कंप्यूटर (Windows 7) पर भी इमोजी दिखते हैं, छोटी तस्वीरों के रूप में।",
     "Balanced": "संतुलित",
     "Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.": "ऑटो: पुराने टीवी पर हल्का, बिना ग्राफ़िक्स कार्ड वाले पीसी पर संतुलित, अच्छे पर स्मूथ।",
     "TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself.": "टीवी: नया संतुलित एनिमेशन, बिना ग्राफ़िक्स कार्ड वाले पीसी पर भी स्मूथ (यूज़र्स → टीवी सेटिंग्स → एनिमेशन)। ऑटो इसे खुद चुन लेता है।",
@@ -8825,6 +8846,8 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "TV message: a wide card in the middle with the big moving line, and the full message below it.": "ٹی وی میسج: بیچ میں چوڑا کارڈ، بڑی چلتی لائن کے ساتھ، اور نیچے پورا میسج۔",
+    "Emojis now show on an old computer (Windows 7) too, as small pictures.": "اب پرانے کمپیوٹر (Windows 7) پر بھی ایموجی دکھتے ہیں، چھوٹی تصویروں کی صورت میں۔",
     "Balanced": "متوازن",
     "Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.": "آٹو: پرانے ٹی وی پر ہلکا، بغیر گرافکس کارڈ والے پی سی پر متوازن، اچھے پر اسموتھ۔",
     "TV: new Balanced animations, smooth on a PC without a graphics card (Users → TV settings → Animations). Auto picks it by itself.": "ٹی وی: نیا متوازن اینیمیشن، بغیر گرافکس کارڈ والے پی سی پر بھی اسموتھ (یوزرز → ٹی وی سیٹنگز → اینیمیشن)۔ آٹو اسے خود چن لیتا ہے۔",
@@ -39911,6 +39934,73 @@ function startUpdateChecks(){
 // left alone the app would never have checked even once. Started here instead,
 // at top level, because it needs nothing but location, history and a timer.
 startUpdateChecks();
+// ROUND 178 -- "TV me emojis nahi aa rahe, kuch alternative socho (dikhne chahiye)". The factory TV is an old Windows 7 PC
+// (Chrome 109): Windows 7 has no colour emoji font, so emojis came out as empty boxes. When this browser cannot draw a colour
+// emoji (emojiOk: one canvas test, once), every emoji on screen is swapped for the same emoji as a small picture (Twemoji SVG,
+// jsDelivr, cdnjs as the second source; 0 Firebase reads). Plain symbols that Windows 7 draws itself (★ ✓ ⚙ → ▶ © …) stay text.
+// A MutationObserver keeps doing it as the screen changes (TV parts, change cards, the message). Phones with emojis: nothing runs.
+const EMO_CDN = ['https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/', 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/'];
+// Built with new RegExp, not a /literal/: only ES2018 properties (Emoji, Emoji_Presentation; Extended_Pictographic needs Chrome 74),
+// and inside try, so an old browser (the Android TV, Chrome 64+) can never fail to start because of it.
+const EMO_RE = (()=>{ try{ return new RegExp('[\\u{1F1E6}-\\u{1F1FF}]{2}|[#*0-9]\\uFE0F\\u20E3|(?:\\p{Emoji_Presentation}|[\\u{1F000}-\\u{1FAFF}]|\\p{Emoji}\\uFE0F)(?:\\uFE0F|[\\u{1F3FB}-\\u{1F3FF}])*(?:\\u200D\\p{Emoji}\\uFE0F?[\\u{1F3FB}-\\u{1F3FF}]?)*', 'gu'); }catch(e){ return null; } })();
+let _emojiOk = null, _emoObs = null;
+function emojiOk(){
+  if(_emojiOk !== null) return _emojiOk;
+  let ok = true;
+  try{
+    if(localStorage.getItem('oms:noEmoji') === '1') ok = false;
+    else {
+      const c = document.createElement('canvas'); c.width = c.height = 28; const x = c.getContext('2d');
+      x.textBaseline = 'top'; x.font = '22px sans-serif'; x.fillText('\u{1F69A}', 2, 2);
+      const d = x.getImageData(0, 0, 28, 28).data; ok = false;
+      for(let i = 0; i < d.length; i += 4){ if(d[i + 3] > 120 && (Math.abs(d[i] - d[i + 1]) > 40 || Math.abs(d[i + 1] - d[i + 2]) > 40)){ ok = true; break; } }
+    }
+  }catch(e){ ok = true; }
+  _emojiOk = ok; return ok;
+}
+function emoCode(e){ const zwj = e.indexOf('\u200D') >= 0, out = []; for(const ch of e){ const cp = ch.codePointAt(0); if(cp === 0xFE0F && !zwj) continue; out.push(cp.toString(16)); } return out.join('-'); }
+function emojiImg(e){
+  const i = document.createElement('img'), code = emoCode(e);
+  i.className = 'emj'; i.alt = e; i.draggable = false; i.setAttribute('data-emo', code);
+  i.onerror = function(){
+    if(!this.dataset.f){ this.dataset.f = '1'; this.src = EMO_CDN[1] + code + '.svg'; return; }
+    const sp = document.createElement('span'); sp.setAttribute('data-emo-skip', ''); sp.textContent = e; if(this.parentNode) this.parentNode.replaceChild(sp, this);
+  };
+  i.src = EMO_CDN[0] + code + '.svg';
+  return i;
+}
+function emojiFix(root){
+  if(!root || !EMO_RE || emojiOk()) return;
+  if(root.nodeType === 3) root = root.parentNode; if(!root || root.nodeType !== 1) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n=>{
+    const p = n.parentNode; if(!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|TITLE)$/.test(p.nodeName) || (p.closest && p.closest('[data-emo-skip],[contenteditable="true"]'))) return NodeFilter.FILTER_REJECT;
+    EMO_RE.lastIndex = 0; return EMO_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } }, false);
+  const list = []; let n; while((n = tw.nextNode())) list.push(n);
+  list.forEach(t=>{
+    const str = t.nodeValue, f = document.createDocumentFragment(); let last = 0, m; EMO_RE.lastIndex = 0;
+    // the app's own emojis (EMOJI_ICON: ✅ ⏳ 🛢 🚚 …) are turned into its SVG icons by installDomTranslator -- leave those to it,
+    // except where it does not go (EMOJI_SKIP_SEL: chat bubbles, kept emojis)
+    const own = !(t.parentNode && t.parentNode.closest && t.parentNode.closest(EMOJI_SKIP_SEL));
+    let did = false;
+    while((m = EMO_RE.exec(str))){
+      if(own && Object.prototype.hasOwnProperty.call(EMOJI_ICON, m[0].replace(/\uFE0F/g, ''))) continue;
+      if(m.index > last) f.appendChild(document.createTextNode(str.slice(last, m.index))); f.appendChild(emojiImg(m[0])); last = m.index + m[0].length; did = true; }
+    if(!did) return;
+    if(last < str.length) f.appendChild(document.createTextNode(str.slice(last)));
+    if(t.parentNode) t.parentNode.replaceChild(f, t);
+  });
+}
+function emojiWatch(){
+  if(_emoObs || !EMO_RE || !window.MutationObserver || !document.body || emojiOk()) return;
+  document.documentElement.classList.add('no-emoji');
+  emojiFix(document.body);
+  _emoObs = new MutationObserver(ms=>{ ms.forEach(m=>{
+    if(m.type === 'characterData') emojiFix(m.target);
+    else for(let k = 0; k < m.addedNodes.length; k++){ const a = m.addedNodes[k]; if(a.nodeType === 1 || a.nodeType === 3) emojiFix(a); }
+  }); });
+  _emoObs.observe(document.body, { childList:true, subtree:true, characterData:true });
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ()=>{ try{ emojiWatch(); }catch(e){} }); else { try{ emojiWatch(); }catch(e){} }
 // ROUND 106 -- "app turant khule, net na ho tab bhi". The app page and its
 // libraries are kept on the phone by the service worker in
 // OneSignalSDKWorker.js (one file, because a page gets ONE worker -- the push
