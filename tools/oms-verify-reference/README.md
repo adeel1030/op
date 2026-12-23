@@ -37,6 +37,12 @@ The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `De
   `office-software-stock-journal.md`. Emulator tests: `work-test.js` (copy to `t/work.js`, work.js in functions/): 32 checks;
   `activitylog-rules-test.js` (copy to `t/al.js`, rules `t/al.rules`, project `demo-oms-al`): 10 checks. Both passed 21/12/2026.
 
+- ROUND 186 (preview211, order form round134): `form.js` = `oms-verify/functions/form.js` (its read-only copy is the ORDER repo's
+  `reference-functions-form.js`). `formCatalog` leaves out catalog items with `webHide: true` (OMS Catalog: "Don't show on the order
+  website") and sends no hide field; `formLastOrder` skips them; `formTrack` is unchanged (the customer's own order shows every item).
+  Deploy: `FORM-HIDE-DEPLOY.bat` (`functions:verify:formCatalog,functions:verify:formLastOrder`; backup
+  `_purani-files\oms-verify-backup-2026-12-23-before-webHide\`). Emulator test `form-test.js`: 6 checks, passed 23/12/2026.
+
 ## Tests (Firestore emulator, Java needed)
 Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-functions@6.6.0 firebase-tools @firebase/rules-unit-testing@3 firebase@10`,
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:
