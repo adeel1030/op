@@ -6,7 +6,7 @@ const SHOT = process.argv[3];
 let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,700):''));} };
 const ROWS = d=>`(()=>{ const p = buildProductionPlan(); const all = []; p.days.forEach((x, i)=>x.fill.forEach(r=>all.push({ d:i, k:r.key, q:r.qty, v:r.via||'', pin:!!r.pinned, fresh:!!r.fresh, bulk:!!r.bulk, extra:!!r.extra }))); return { all, d0:p.days[0].fill.map(r=>({ k:r.key, q:r.qty, v:r.via||'', pin:!!r.pinned, fresh:!!r.fresh })), cuts:p.cuts, wd:p.workDays, h:p.totals[0].fillH }; })()`;
 (async()=>{ const o = await openOms(process.argv[2], { dpr: SHOT ? 2 : 1 }); const ev=o.ev;
-  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRegOrders:0 }))`); // R187: every item gets stock work, as before
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRegOrders:0, planOrderFirst:false }))`); // R187: every item gets stock work, as before
   await o.login('a1'); await o.page.waitForTimeout(400);
   ok('approve-by time: 7 PM by default', await ev(`planRules().planApproveHour === 19`));
   await ev(SETUP(`{ planPins:[], planApproveHour:23.5 }`)); await ev(`saveMachineSettings(Object.assign({}, S.attendanceSettings))`); await o.page.waitForTimeout(300);
