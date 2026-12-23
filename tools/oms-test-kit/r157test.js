@@ -6,7 +6,7 @@ const SHOT = process.argv[3];
 let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,700):''));} };
 const ROWS = d=>`(()=>{ const p = buildProductionPlan(); const all = []; p.days.forEach((x, i)=>x.fill.forEach(r=>all.push({ d:i, k:r.key, q:r.qty, v:r.via||'', pin:!!r.pinned, fresh:!!r.fresh, bulk:!!r.bulk, extra:!!r.extra }))); return { all, d0:p.days[0].fill.map(r=>({ k:r.key, q:r.qty, v:r.via||'', pin:!!r.pinned, fresh:!!r.fresh })), cuts:p.cuts, wd:p.workDays, h:p.totals[0].fillH }; })()`;
 (async()=>{ const o = await openOms(process.argv[2], { dpr: SHOT ? 2 : 1 }); const ev=o.ev;
-  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0 }))`);
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRegOrders:0 }))`); // R187: every item gets stock work, as before
   await o.login('a1'); await o.page.waitForTimeout(400);
   ok('approve-by time: 7 PM by default', await ev(`planRules().planApproveHour === 19`));
   await ev(SETUP(`{ planPins:[], planApproveHour:23.5 }`)); await ev(`saveMachineSettings(Object.assign({}, S.attendanceSettings))`); await o.page.waitForTimeout(300);
@@ -82,7 +82,7 @@ const ROWS = d=>`(()=>{ const p = buildProductionPlan(); const all = []; p.days.
   await ev(`(()=>{ render(); })()`); await o.page.waitForTimeout(200);
   ok('card says it went ahead as it was', await ev(`/went ahead as it was/.test(document.querySelector('.prp-appr').innerText)`));
   // a kept row for TODAY counts what was filled since it was saved
-  await ev(`(()=>{ const td = localDateKey(Date.now()); ppSavePinDay(td, { rows:[{ k:'Almond Oil__50ml', q:100, v:'', b:1, t:0 }], off:[] }); S.activityLog = [{ id:'z1', kind:'filling', key:'Almond Oil__50ml', qty:30, at:Date.now()-60e3, method:'manual' }]; _ppMemo={key:null}; _ppRateMemo={key:null,val:null}; })()`); await o.page.waitForTimeout(200);
+  await ev(`(()=>{ const td = localDateKey(Date.now()); ppSavePinDay(td, { rows:[{ k:'Almond Oil__50ml', q:100, v:'', b:1, t:0 }], off:[] }); S.activityLog = [{ id:'z1', kind:'filling', key:'Almond Oil__50ml', qty:30, at:Date.now()+1000, method:'manual' }]; /* R187: a filling AFTER the row was saved (at) */ _ppMemo={key:null}; _ppRateMemo={key:null,val:null}; })()`); await o.page.waitForTimeout(200);
   const td = await ev(`(()=>{ const td = localDateKey(Date.now()); if(!isWorkingDay(td)) return null; const p = buildProductionPlan(td); return p.days[0].fill.filter(r=>r.key==='Almond Oil__50ml').map(r=>({ q:r.qty, pin:!!r.pinned })); })()`);
   ok('today\'s kept row: 100 kept, 30 already filled -> 70 left', td === null || (td.length && td.reduce((s,r)=>s+r.q,0) === 70 && td.every(r=>r.pin)), td);
   // rules: approval time setting

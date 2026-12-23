@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-23-firestore-preview211">
+<meta name="app-build" content="2026-12-23-firestore-preview212">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5153,6 +5153,16 @@ html[dir="rtl"] .tv-gst-ok{ margin-left:0; margin-right:auto; } html[dir="rtl"] 
 .ci-hide-tag{ display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:2px 8px; border-radius:999px; font-size:.6875rem; font-weight:700; background:#FEF3C7; color:#92400E; } .ci-hide-tag .oi{ width:12px; height:12px; }
 html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,191,36,.16); color:#FCD34D; }
 .update-gate .ug-count{ display:inline-block; min-width:1.6em; padding:0 .25em; font-size:1.6em; font-weight:800; color:var(--accent, #1E8E4E); vertical-align:-.12em; }
+  /* ROUND 187 -- plan change note + items not planned ahead */
+  .prp-chg{ background:rgba(59,130,246,.08); border-color:rgba(59,130,246,.28); }
+  .prp-chg .prp-chg-w{ color:var(--text-2, #4B5563); }
+  .prp-noreg{ background:rgba(245,158,11,.08); border-color:rgba(245,158,11,.3); }
+  .tv-side .tv-pchg{ display:flex; align-items:center; gap:.4em; margin:0 0 .45em; padding:.35em .6em; border-radius:.5em; font-size:.82em; line-height:1.25;
+    background:rgba(59,130,246,.16); border:1px solid rgba(59,130,246,.4); color:inherit; overflow:hidden; }
+  .tv-side .tv-pchg > span{ overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .tv-side .tv-pchg b{ color:#60A5FA; }
+  html.no-fgap .tv-side .tv-pchg > * + *{ margin-left:.4em; }
+  .tv.tv-light .tv-side .tv-pchg b{ color:#1D4ED8; } .tv.tv-light .tv-side .tv-pchg{ background:rgba(59,130,246,.1); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5246,7 +5256,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-23-firestore-preview211"; // ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-23-firestore-preview212"; // ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5462,6 +5472,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview212', date:'2026-12-23', items:[
+    { ico:'filling', t:"Production plan: what is already filled leaves the plan, even when it was filled before its day (an approved day's row is cut by every filling since approval)." },
+    { ico:'stock', t:"Production plan: stock is planned ahead only for regular items (3+ orders in 60 days; Planning rules). Others are made only when an order comes. Their low-stock alert stays." },
+    { ico:'announce', t:"Production plan: a \"Plan updated\" note on the plan and the TV says what changed and why (new order, filling, packing) for an hour." },
+  ] },
   { build:'preview211', date:'2026-12-23', items:[
     { ico:'stock', t:"Catalog: an item can be kept off the order website (tick \"Don't show on the order website\"). It still works everywhere in OMS and in billing." },
     { ico:'clock', t:"Factory TV: a new version installs 10 seconds after its window shows, with the seconds counting down." },
@@ -6749,6 +6764,23 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    'Production plan: what is already filled leaves the plan, even when it was filled before its day (an approved day\'s row is cut by every filling since approval).':'प्रोडक्शन प्लान: जो भर चुका है वह प्लान से हट जाता है, चाहे वह अपने दिन से पहले भरा गया हो (मंज़ूर दिन की लाइन मंज़ूरी के बाद की हर फ़िलिंग से घटती है)।',
+    'Production plan: stock is planned ahead only for regular items (3+ orders in 60 days; Planning rules). Others are made only when an order comes. Their low-stock alert stays.':'प्रोडक्शन प्लान: स्टॉक पहले से सिर्फ़ रेगुलर आइटम का बनता है (60 दिन में 3+ ऑर्डर; Planning rules)। बाक़ी तभी बनते हैं जब ऑर्डर आए। उनका लो-स्टॉक अलर्ट चलता रहेगा।',
+    'Production plan: a \"Plan updated\" note on the plan and the TV says what changed and why (new order, filling, packing) for an hour.':'प्रोडक्शन प्लान: प्लान और टीवी पर \"प्लान बदला\" नोट एक घंटे तक बताता है कि क्या बदला और क्यों (नया ऑर्डर, फ़िलिंग, पैकिंग)।',
+    'Plan stock ahead only for regular items':'स्टॉक पहले से सिर्फ़ रेगुलर आइटम का प्लान करें',
+    'at least':'कम से कम',
+    'orders in 60 days (0 = every item)':'ऑर्डर 60 दिन में (0 = हर आइटम)',
+    'An item with fewer orders is made only when an order needs it, and only that much. Its low-stock alert still shows.':'इससे कम ऑर्डर वाला आइटम तभी बनेगा जब ऑर्डर में चाहिए, और उतना ही। उसका लो-स्टॉक अलर्ट दिखता रहेगा।',
+    'Order accepted':'ऑर्डर मंज़ूर हुआ',
+    'Order changed':'ऑर्डर बदला',
+    'Order closed':'ऑर्डर बंद हुआ',
+    'filling done':'फ़िलिंग हो गई',
+    'packing done':'पैकिंग हो गई',
+    'not needed now':'अब ज़रूरत नहीं','moved to a later day':'आगे के दिन गया',
+    'Plan updated':'प्लान बदला',
+    'Not planned ahead':'पहले से प्लान नहीं',
+    'fewer than {n} orders in 60 days, so only what an order needs is made:':'60 दिन में {n} से कम ऑर्डर, इसलिए सिर्फ़ ऑर्डर जितना बनेगा:',
+    'Their low-stock alert still shows.':'इनका लो-स्टॉक अलर्ट दिखता रहेगा।',
     "Catalog: an item can be kept off the order website (tick \"Don't show on the order website\"). It still works everywhere in OMS and in billing.":"कैटलॉग: कोई आइटम ऑर्डर वेबसाइट से छुपाया जा सकता है (\"Don't show on the order website\" पर टिक)। OMS और बिलिंग में वह पहले जैसा चलता है।",
     "Factory TV: a new version installs 10 seconds after its window shows, with the seconds counting down.":"फ़ैक्टरी TV: नया वर्ज़न विंडो दिखने के 10 सेकंड बाद अपने आप लगता है, सेकंड उल्टे गिनते दिखते हैं।",
     "Don't show on the order website":"ऑर्डर वेबसाइट पर न दिखाएँ",
@@ -8963,6 +8995,23 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    'Production plan: what is already filled leaves the plan, even when it was filled before its day (an approved day\'s row is cut by every filling since approval).':'پروڈکشن پلان: جو بھر چکا ہے وہ پلان سے ہٹ جاتا ہے، چاہے وہ اپنے دن سے پہلے بھرا گیا ہو (منظور دن کی لائن منظوری کے بعد کی ہر فلنگ سے گھٹتی ہے)۔',
+    'Production plan: stock is planned ahead only for regular items (3+ orders in 60 days; Planning rules). Others are made only when an order comes. Their low-stock alert stays.':'پروڈکشن پلان: اسٹاک پہلے سے صرف ریگولر آئٹم کا بنتا ہے (60 دن میں 3+ آرڈر؛ Planning rules)۔ باقی تبھی بنتے ہیں جب آرڈر آئے۔ ان کا لو اسٹاک الرٹ چلتا رہے گا۔',
+    'Production plan: a \"Plan updated\" note on the plan and the TV says what changed and why (new order, filling, packing) for an hour.':'پروڈکشن پلان: پلان اور ٹی وی پر \"پلان بدلا\" نوٹ ایک گھنٹے تک بتاتا ہے کہ کیا بدلا اور کیوں (نیا آرڈر، فلنگ، پیکنگ)۔',
+    'Plan stock ahead only for regular items':'اسٹاک پہلے سے صرف ریگولر آئٹم کا پلان کریں',
+    'at least':'کم از کم',
+    'orders in 60 days (0 = every item)':'آرڈر 60 دن میں (0 = ہر آئٹم)',
+    'An item with fewer orders is made only when an order needs it, and only that much. Its low-stock alert still shows.':'اس سے کم آرڈر والا آئٹم تبھی بنے گا جب آرڈر میں چاہیے، اور اتنا ہی۔ اس کا لو اسٹاک الرٹ دکھتا رہے گا۔',
+    'Order accepted':'آرڈر منظور ہوا',
+    'Order changed':'آرڈر بدلا',
+    'Order closed':'آرڈر بند ہوا',
+    'filling done':'فلنگ ہو گئی',
+    'packing done':'پیکنگ ہو گئی',
+    'not needed now':'اب ضرورت نہیں','moved to a later day':'آگے کے دن گیا',
+    'Plan updated':'پلان بدلا',
+    'Not planned ahead':'پہلے سے پلان نہیں',
+    'fewer than {n} orders in 60 days, so only what an order needs is made:':'60 دن میں {n} سے کم آرڈر، اس لیے صرف آرڈر جتنا بنے گا:',
+    'Their low-stock alert still shows.':'ان کا لو اسٹاک الرٹ دکھتا رہے گا۔',
     "Catalog: an item can be kept off the order website (tick \"Don't show on the order website\"). It still works everywhere in OMS and in billing.":"کیٹلاگ: کوئی آئٹم آرڈر ویب سائٹ سے چھپایا جا سکتا ہے (\"Don't show on the order website\" پر ٹک)۔ OMS اور بلنگ میں وہ پہلے جیسا چلتا ہے۔",
     "Factory TV: a new version installs 10 seconds after its window shows, with the seconds counting down.":"فیکٹری TV: نیا ورژن ونڈو دکھنے کے 10 سیکنڈ بعد خود لگتا ہے، سیکنڈ الٹے گنتے دکھتے ہیں۔",
     "Don't show on the order website":"آرڈر ویب سائٹ پر نہ دکھائیں",
@@ -24505,7 +24554,7 @@ function ppNextWorkingDay(dk){
 // Before 2 pm on a working day the plan is for today; after that, for the next working day.
 // ROUND 137 -- "Admin ko Planning rules ka option dedo": the plan's rules, changeable by the admin, shared through attendanceSettings/current
 const PLAN_DEFAULTS = { planSwitchHour:14, planSameDayHour:18, planCapDays:7, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRates:{}, planPending:true, planLowStock:true,
-  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85, planDispatchCut:19, planMinFast:7, planMinNormal:4, planMinSlow:2 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
+  planBulk:true, planFastDays:1, planSlowDays:0.25, planFastOrders:4, planSlowOrders:1, planBulkFast:1, planBulkNormal:0.5, planCoverDays:60, planCrewOne:true, planMachWeek:2, planChangeMin:15, planApproveHour:19, planStaffAdj:true, planChgSize:10, planChgOil:30, planEffMode:'auto', planEffFix:85, planDispatchCut:19, planMinFast:7, planMinNormal:4, planMinSlow:2, planRegOrders:3 }; // ROUND 156; ROUND 157 -- approve tomorrow's plan by
 const PLAN_KEYS = Object.keys(PLAN_DEFAULTS);
 function planRules(){
   let loc = {}; try{ loc = JSON.parse(localStorage.getItem('oms:planSet') || '{}') || {}; }catch(e){}
@@ -24528,6 +24577,7 @@ function planRules(){
   r.planStaffAdj = r.planStaffAdj !== false; // ROUND 163
   r.planFastDays = hr(r.planFastDays, 1, 0.1, 10); r.planSlowDays = hr(r.planSlowDays, 0.25, 0, 5);
   r.planFastOrders = Math.round(hr(r.planFastOrders, 4, 1, 50)); r.planSlowOrders = Math.round(hr(r.planSlowOrders, 1, 0, 20));
+  r.planRegOrders = Math.round(hr(r.planRegOrders, 3, 0, 30)); // ROUND 187 -- advance (stock) planning only for items with this many orders in 60 days; 0 = every item
   r.planBulkFast = hr(r.planBulkFast, 1, 0.25, 3); r.planBulkNormal = hr(r.planBulkNormal, 0.5, 0.25, 3);
   r.planCoverDays = hr(r.planCoverDays, 60, 7, 180); r.planMachWeek = Math.round(hr(r.planMachWeek, 2, 1, 7)); r.planChangeMin = hr(r.planChangeMin, 15, 0, 120);
   r.planApproveHour = hr(r.planApproveHour, 19, 0, 23.5); // ROUND 157
@@ -25115,6 +25165,22 @@ function ppEffQty(s){
   const others = s.qty - s.maxQ, avg = others / (s.n - 1);
   return Math.round(others + Math.min(s.maxQ, avg * 3));
 }
+// ROUND 187 -- "Agr kisi chiz ka Order once ik few months ata h, uski planning q arhi h. Planning sirf regular items ki rkho advance me":
+// how many orders of the last 60 days bought each item (S.orders already holds 60 days: 0 reads). An item with fewer than
+// planRegOrders gets no low-stock / batch work in the plan (only what its orders need); its low-stock alert stays as it is.
+let _ppO60Memo = { key:null, val:null };
+function ppOrders60(){
+  if(_ppO60Memo.val && _ppO60Memo.key === S.orders) return _ppO60Memo.val;
+  const since = Date.now() - 60 * 864e5, out = {};
+  (S.orders || []).forEach(o=>{
+    if(!o || o.status === 'rejected' || !(Number(o.createdAt) >= since)) return;
+    const seen = {};
+    (o.items || []).forEach(i=>{ if(!i || i.cancelled || !i.key || !(Number(i.qty) > 0) || seen[i.key]) return; seen[i.key] = 1; out[i.key] = (out[i.key] || 0) + 1; });
+  });
+  _ppO60Memo = { key:S.orders, val:out };
+  return out;
+}
+function ppRegular(key, PR){ const n = (PR || planRules()).planRegOrders; return !(n > 0) || (ppOrders60()[key] || 0) >= n; }
 // fast: a lot of work a month AND bought often; slow: little work OR hardly any orders
 function ppClassOf(s, monthDays, PR){
   if(!s || !s.n) return 'slow';
@@ -25142,7 +25208,7 @@ function ppPinDay(day){ return ppPinsAll().find(p=>p.day === day) || null; }
 function ppSavePinDay(day, obj){
   const today = localDateKey(Date.now());
   const list = ppPinsAll().filter(p=>p.day !== day && p.day >= today);
-  if(obj) list.push(Object.assign({ day }, obj));
+  if(obj) list.push(Object.assign({ day, at:Date.now() }, obj)); // ROUND 187 -- at: fillings after this cut the kept rows
   list.sort((a, b)=>a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
   return saveMachineSettings({ planPins: list.slice(-6) });
 }
@@ -25155,7 +25221,9 @@ function ppPlanRowsForDay(day){
 }
 function ppRowPin(r, day){
   const done = day === localDateKey(Date.now()) ? (ppTodaySums('filling')[r.key] || 0) : 0;
-  return { k:r.key, q:r.qty, v:r.via || '', b:(r.bulk || r.extra || (r.low && !r.parties.length) || r.pinB) ? 1 : 0, t:done };
+  const pin = { k:r.key, q:r.qty, v:r.via || '', b:(r.bulk || r.extra || (r.low && !r.parties.length) || r.pinB) ? 1 : 0, t:done };
+  if(r.man) pin.m = 1; // ROUND 187 -- a row the admin added by hand stays added by hand
+  return pin;
 }
 function ppApproveDay(day, auto){
   const { rows } = ppPlanRowsForDay(day), old = ppPinDay(day) || {};
@@ -25281,6 +25349,7 @@ function buildProductionPlan(forDay, opts){
   const day0 = forDay || ppPlanDay(), day1 = ppNextWorkingDay(day0); // ROUND 134 -- the TV asks for today's plan
   const PR = planRules();
   const units = [];
+  const notReg = [], regOk = k=>ppRegular(k, PR), noReg = (k, need)=>{ if(need > 0 && !notReg.some(x=>x.key === k)) notReg.push({ key:k, n:ppOrders60()[k] || 0, need }); }; // ROUND 187
   const short = computeFifoShortages(); // orderId::key -> pieces the ready stock cannot give
   const prioOf = o=>(o.dispatchOn && o.dispatchOn <= day0) ? 1 : (o.dispatchOn === day1 ? 2 : 3);
   (S.orders || []).forEach(o=>{
@@ -25332,7 +25401,7 @@ function buildProductionPlan(forDay, opts){
   };
   if(PR.planLowStock && !PR.planBulk) CATALOG_FLAT.forEach(it=>{
     const th = Number(((S.lowStock || {}).ready || {})[it.key]) || 0;
-    if(th > 0 && (freeReady[it.key] || 0) < th) units.push({ prio:5, key:it.key, qty: th - (freeReady[it.key] || 0), low:true });
+    if(th > 0 && (freeReady[it.key] || 0) < th){ if(!regOk(it.key)){ noReg(it.key, th - (freeReady[it.key] || 0)); return; } units.push({ prio:5, key:it.key, qty: th - (freeReady[it.key] || 0), low:true }); }
   });
   units.sort((a,b)=>(a.prio - b.prio) || (((a.o && a.o.createdAt) || 0) - ((b.o && b.o.createdAt) || 0)));
   // filled stock goes to the most urgent first; the rest has to be filled
@@ -25341,7 +25410,7 @@ function buildProductionPlan(forDay, opts){
   units.forEach(u=>{ const a = Math.min(u.qty, freeFilled[u.key] || 0); freeFilled[u.key] = (freeFilled[u.key] || 0) - a; u.packNow = a; u.fill = u.qty - a; });
   if(PR.planLowStock && !PR.planBulk) CATALOG_FLAT.forEach(it=>{
     const th = Number(((S.lowStock || {}).filled || {})[it.key]) || 0;
-    if(th > 0 && (freeFilled[it.key] || 0) < th) units.push({ prio:5, key:it.key, qty:0, packNow:0, fill: th - (freeFilled[it.key] || 0), low:true, fillOnly:true });
+    if(th > 0 && (freeFilled[it.key] || 0) < th){ if(!regOk(it.key)){ noReg(it.key, th - (freeFilled[it.key] || 0)); return; } units.push({ prio:5, key:it.key, qty:0, packNow:0, fill: th - (freeFilled[it.key] || 0), low:true, fillOnly:true }); }
   });
   // ROUND 156 -- "agar Sirf low stock ki wja se krrhe ho To Uska Bulk manufacturing: half Day per Item, zyada chlne wla item Full Day.
   // Jo zyada nikalta h usko High Priority". An item some order needs is filled to the need only; an item that only the low-stock
@@ -25352,6 +25421,7 @@ function buildProductionPlan(forDay, opts){
       const k = it.key, thR = Number(((S.lowStock || {}).ready || {})[k]) || 0, thF = Number(((S.lowStock || {}).filled || {})[k]) || 0;
       const fr = freeReady[k] || 0, ff0 = freeFilled[k] || 0, needR = thR > 0 ? Math.max(0, thR - fr) : 0;
       if(!(needR > 0) && !(thF > 0 && ff0 < thF)) return;
+      if(!regOk(k)){ noReg(k, needR + (thF > 0 ? Math.max(0, thF - ff0) : 0)); return; } // ROUND 187 -- not a regular item: no stock work ahead
       const packNow = Math.min(needR, ff0), r1 = needR - packNow, ffl = ff0 - packNow;
       const need = r1 + (thF > 0 ? Math.max(0, thF - ffl) : 0); // the least that has to be filled
       freeFilled[k] = ffl;
@@ -25541,13 +25611,24 @@ function buildProductionPlan(forDay, opts){
   const keyRank = {};
   units.forEach(u=>{ if(u.hidden || u.low || !u.o) return; const r = [u.prio, u.o.dispatchOn || '9999-99-99'], o = keyRank[u.key]; if(!o || r[0] < o[0] || (r[0] === o[0] && r[1] < o[1])) keyRank[u.key] = r; });
   const pinRank = x=>{ const o = keyRank[x.key]; return [o ? 0 : 1, x.r.b ? 1 : 0, o ? o[0] : 9, o ? o[1] : '9999-99-99']; };
+  // ROUND 187 -- "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m": a kept row is cut by EVERY filling of its item since
+  // the day was saved (p.at), on any day -- before, only by today's filling, so an item filled the evening before (or a day early)
+  // stayed on the approved day as "kept from the approved plan". Each filling is used once (earlier days first). Old pins (no at)
+  // keep the old rule (today's filling less t).
+  const fillEv = {};
+  (S.activityLog || []).forEach(e=>{ if(e && e.kind === 'filling' && e.key && Number(e.at) > 0 && Number(e.qty) > 0) (fillEv[e.key] = fillEv[e.key] || []).push({ at:Number(e.at), q:Number(e.qty) }); });
+  Object.keys(fillEv).forEach(k=>fillEv[k].sort((a, b)=>a.at - b.at));
+  const takeDone = (key, since, q)=>{ let got = 0; (fillEv[key] || []).forEach(f=>{ if(got >= q || f.at <= since || f.q <= 0) return; const c = Math.min(f.q, q - got); f.q -= c; got += c; }); return got; };
+  const ordKeys = new Set(units.filter(u=>!u.low && !u.hidden).map(u=>u.key));
   pinD.forEach((p, d)=>{
     if(!p) return;
-    const isT = workDays[d] === todayKey, rows = [];
+    const isT = workDays[d] === todayKey, rows = [], since = Number(p.at) || 0;
     (p.rows || []).forEach(r=>{
       const key = r.k; if(!findItem(key)) return;
+      if(r.b && !r.m && !regOk(key) && !ordKeys.has(key)) return; // ROUND 187 -- a stock batch of an item that is not regular is not kept (a row the admin added by hand is)
       let q = Math.max(0, Math.round(Number(r.q) || 0));
-      if(isT){ if(!(key in doneLeft)) doneLeft[key] = Math.max(0, (doneT[key] || 0) - (Number(r.t) || 0)); const tk = Math.min(q, doneLeft[key]); q -= tk; doneLeft[key] -= tk; }
+      if(since > 0) q -= takeDone(key, since, q);
+      else if(isT){ if(!(key in doneLeft)) doneLeft[key] = Math.max(0, (doneT[key] || 0) - (Number(r.t) || 0)); const tk = Math.min(q, doneLeft[key]); q -= tk; doneLeft[key] -= tk; }
       if(q > 0) rows.push({ r, key, q });
     });
     rows.sort((a, b)=>{ const A = pinRank(a), B = pinRank(b); for(let i = 0; i < A.length; i++){ if(A[i] < B[i]) return -1; if(A[i] > B[i]) return 1; } return 0; });
@@ -25564,7 +25645,7 @@ function buildProductionPlan(forDay, opts){
       if(fit <= 0) return;
       chgMark(trk, d, key);
       pool[d] = (pool[d] || 0) - (rate > 0 ? fit / rate : 0) - ch;
-      buckets.push({ d, key, rem:fit, via, pool, rate, ch, b: !!r.b, cut:0 });
+      buckets.push({ d, key, rem:fit, via, pool, rate, ch, b: !!r.b, man: !!r.m, cut:0 });
       homeSet(d, key, via); // ROUND 172 -- a kept row is the item's line that day
     });
   });
@@ -25621,7 +25702,7 @@ function buildProductionPlan(forDay, opts){
     if(u.fill > 0 && pa > 0) take('pack', pa, lastFill, u.key).forEach(([d, c])=>{ lanes.pack[d].push({ u, qty:c, afterFill:true }); u.readyIdx = Math.max(u.readyIdx, d); });
   });
   // ROUND 157 -- kept rows nobody needs now (the admin added them, or the batch goes on) stay in the plan as they are
-  buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
+  buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b, man:b.man }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
   const cuts = [0, 1].map(d=>buckets.filter(b=>b.d === d && b.cut > 0).map(b=>({ key:b.key, q:b.cut })));
   // one row per item per day
   const group = (list, lane, d0, byKey)=>{
@@ -25638,7 +25719,7 @@ function buildProductionPlan(forDay, opts){
       if(x.chg) r.chgH = (r.chgH || 0) + x.chg / (sk > 0 ? sk : 1); // ROUND 164 -- shown apart from the speed
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
       if(x.u.low && x.u.cls) r.cls = x.u.cls;
-      if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; } // ROUND 157
+      if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; if(x.u.man) r.man = true; } // ROUND 157
       if(x.afterFill) r.afterFill += x.qty;
       if(x.oilWait) r.oilWait = true; // ROUND 141
       if(x.u.pending) r.pending = true;
@@ -25769,6 +25850,7 @@ function buildProductionPlan(forDay, opts){
   return { day0, day1, capF, capP, days, oil: oilRows, totals: days.map(d=>({ fill: sum(d.fill), pack: d.pack.reduce((s,r)=>s + r.qty - (r.waitFill || 0), 0), packWait: d.packWait, fillH: hsumT(d.fill), machH: hsumM(d.fill), packH: hsum(d.pack) })),
     hoursAvail: [h0, dayHours], dayHours, workDays, readyIdx, workIds,
     pins: [pinD[0] || null, pinD[1] || null], cuts, moved, // ROUND 157; ROUND 164 -- moved
+    notReg, // ROUND 187 -- low stock left out: not a regular item
     staff: SA, // ROUND 163
     cut, oUnits, // ROUND 166
     eff: EF, free: { f: left0.f > 0.01 ? Math.max(0, left.fill[0]) / left0.f : 0, p: left0.p > 0.01 ? Math.max(0, left.pack[0]) / left0.p : 0 }, // ROUND 165
@@ -25835,10 +25917,107 @@ function ppSlotHtml(r){
   const chm = Math.round((r.chgH || 0) * (r.sk > 0 ? r.sk : 1) * 60); // ROUND 165 -- the set minutes (the row's hours are stretched by the work factor / attendance)
   return `<div class="prp-time">${oi('clock')}<span>${r.slot ? `<b>${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}</b> · ` : ''}~${esc(ppHrs(r.hours))}${sp ? ` · ${sp.toLocaleString('en-IN')} ${esc(t('pc'))}/${esc(t('h'))}` : ''}${chm > 0 ? ` · +${chm} ${esc(t('min'))} ${esc(t(r.chgOil ? 'oil change' : 'changeover'))}` : ''}</span></div>`;
 }
+// ROUND 187 -- "Plan ki update kese kese or kb kb hti h ... Random filling ho gyi, ya Naya Order aya, Plan kese kese bdlta h":
+// every device keeps a short note of what changed the plan it shows (its day 0) and why -- a new / accepted / changed / closed order,
+// a filling or packing entry -- shown for 1 hour on the plan card and the TV. A change by the clock alone (time running out) is
+// not noted. Local only (localStorage oms:planChg / oms:planChgSnap): 0 reads, 0 writes.
+const PP_CHG_KEEP = 60 * 60 * 1000;
+let _ppChgSnap = null;
+function ppChgOrdSig(){
+  const m = {};
+  (S.orders || []).forEach(o=>{
+    if(!o || !o.id || ['processed','rejected'].includes(o.status)) return;
+    m[o.id] = { s: o.status || '', i: (o.items || []).filter(i=>i && !i.cancelled).map(i=>i.key + ':' + (Number(i.qty) || 0)).join(','), n: String(o.customerName || '').slice(0, 60) };
+  });
+  return m;
+}
+function ppChgRows(plan){
+  const m = {};
+  ['fill', 'pack'].forEach(l=>((plan.days[0] || {})[l] || []).forEach(r=>{ const k = l + '|' + r.key; m[k] = (m[k] || 0) + (Number(r.qty) || 0) - (l === 'pack' ? (Number(r.waitFill) || 0) : 0); }));
+  return m;
+}
+function ppChgEvIds(){
+  const today = localDateKey(Date.now()), ids = [];
+  (S.activityLog || []).forEach(e=>{ if(e && (e.kind === 'filling' || e.kind === 'packaging') && localDateKey(e.at) === today) ids.push(String(e.id || (e.at + '_' + e.key))); });
+  return ids;
+}
+function ppChgLog(){ try{ const a = JSON.parse(localStorage.getItem('oms:planChg') || '[]'); return Array.isArray(a) ? a.filter(x=>x && Date.now() - x.at < PP_CHG_KEEP) : []; }catch(e){ return []; } }
+function ppChgTrack(plan){
+  try{
+    if(!plan || !plan.days || !plan.day0) return;
+    const now = Date.now(), rows = ppChgRows(plan), osig = ppChgOrdSig(), ev = ppChgEvIds();
+    let prev = _ppChgSnap;
+    if(!prev){ try{ prev = JSON.parse(localStorage.getItem('oms:planChgSnap') || 'null'); }catch(e){ prev = null; } }
+    const save = ()=>{ _ppChgSnap = { day:plan.day0, at:now, rows, osig, ev }; try{ localStorage.setItem('oms:planChgSnap', JSON.stringify(_ppChgSnap)); }catch(e){} };
+    if(!prev || prev.day !== plan.day0 || !prev.rows || !prev.osig || !Array.isArray(prev.ev)){ save(); return; }
+    const causes = [], rel = new Set(), fillK = new Set(), packK = new Set();
+    const relSig = sig=>String(sig || '').split(',').forEach(x=>{ const k = x.slice(0, x.lastIndexOf(':')); if(k) rel.add(k); });
+    Object.keys(osig).forEach(id=>{
+      const a = prev.osig[id], b = osig[id];
+      if(a && a.s === b.s && a.i === b.i) return;
+      const k = !a ? 'new' : (a.s === 'pending' && b.s !== 'pending') ? 'acc' : (a.i !== b.i) ? 'edit' : null;
+      if(!k) return; // only a stage change (ready / packed): the rows below show it
+      causes.push({ k, n:b.n });
+      if(a && a.i !== b.i && k === 'edit'){ const x = new Set(a.i.split(',')); b.i.split(',').forEach(y=>{ if(!x.has(y)) relSig(y); }); const y2 = new Set(b.i.split(',')); a.i.split(',').forEach(y=>{ if(!y2.has(y)) relSig(y); }); }
+      else relSig(b.i);
+    });
+    Object.keys(prev.osig).forEach(id=>{ if(osig[id]) return; const a = prev.osig[id]; causes.push({ k:'gone', n:a.n }); relSig(a.i); });
+    const seen = new Set(prev.ev), today = localDateKey(now), byKey = {};
+    (S.activityLog || []).forEach(e=>{
+      if(!e || (e.kind !== 'filling' && e.kind !== 'packaging') || localDateKey(e.at) !== today || seen.has(String(e.id || (e.at + '_' + e.key)))) return;
+      const k = e.kind === 'filling' ? 'fill' : 'pack', bk = k + '|' + e.key;
+      if(!byKey[bk]){ byKey[bk] = { k, key:e.key, q:0 }; causes.push(byKey[bk]); }
+      byKey[bk].q += Number(e.qty) || 0; rel.add(e.key); (k === 'fill' ? fillK : packK).add(e.key);
+    });
+    const same = JSON.stringify(rows) === JSON.stringify(prev.rows);
+    if(!causes.length){ if(!same) save(); return; } // the clock alone moved the plan: no note
+    const add = [], rem = [], chg = [], fresh = now - prev.at < 10 * 60 * 1000;
+    new Set(Object.keys(rows).concat(Object.keys(prev.rows))).forEach(lk=>{
+      const a = Math.round(prev.rows[lk] || 0), b = Math.round(rows[lk] || 0); if(a === b) return;
+      const i = lk.indexOf('|'), l = lk.slice(0, i), key = lk.slice(i + 1), near = rel.has(key);
+      if(!near && !fresh) return; // after a long gap only the items the causes touched
+      if(a <= 0) add.push({ l, k:key, q:b });
+      else if(b <= 0) rem.push({ l, k:key, q:a, done: (l === 'fill' ? fillK : packK).has(key) ? 1 : 0, rel: near ? 1 : 0 });
+      else if(near) chg.push({ l, k:key, a, b });
+    });
+    if(add.length || rem.length || chg.length){
+      const log = ppChgLog().filter(x=>x.day === plan.day0 || now - x.at < PP_CHG_KEEP);
+      log.unshift({ at:now, day:plan.day0, c:causes.slice(0, 6), cn:causes.length, add:add.slice(0, 8), rem:rem.slice(0, 8), chg:chg.slice(0, 8) });
+      try{ localStorage.setItem('oms:planChg', JSON.stringify(log.slice(0, 8))); }catch(e){}
+    }
+    save();
+  }catch(e){ console.warn('plan change note', e); }
+}
+function ppChgItem(k){ const it = findItem(k); return it ? `${it.name} ${it.size}` : k; }
+// {when, why, what}: plain text (translated)
+function ppChgParts(n){
+  const lane = l=>t(l === 'fill' ? 'Filling' : 'Packing'), pc = q=>`${Number(q).toLocaleString('en-IN')} ${t('pc')}`;
+  const why = (n.c || []).slice(0, 2).map(c=>{
+    if(c.k === 'fill' || c.k === 'pack') return `${t(c.k === 'fill' ? 'Filling' : 'Packing')}: ${ppChgItem(c.key)} ×${Number(c.q || 0).toLocaleString('en-IN')}`;
+    return `${t(({ new:'New order', acc:'Order accepted', edit:'Order changed', gone:'Order closed' })[c.k] || 'Order changed')}: ${c.n || ''}`;
+  });
+  if((n.cn || 0) > 2) why.push(`+${n.cn - 2} ${t('more')}`);
+  const what = [];
+  (n.rem || []).forEach(r=>what.push(r.done ? `✓ ${ppChgItem(r.k)} — ${t(r.l === 'fill' ? 'filling done' : 'packing done')}` : `− ${ppChgItem(r.k)} (${lane(r.l)}) — ${t(r.rel ? 'not needed now' : 'moved to a later day')}`));
+  (n.add || []).forEach(r=>what.push(`+ ${ppChgItem(r.k)} (${lane(r.l)}) ${pc(r.q)}`));
+  (n.chg || []).forEach(r=>what.push(`${ppChgItem(r.k)} (${lane(r.l)}) ${Number(r.a).toLocaleString('en-IN')} → ${pc(r.b)}`));
+  return { when: fmtAmPm(new Date(n.at), true), why: why.join(' · '), what: what.slice(0, 3).join(' · ') + (what.length > 3 ? ` · +${what.length - 3} ${t('more')}` : '') };
+}
+function ppChgNotesFor(day){ return ppChgLog().filter(x=>x.day === day); }
+function ppChgHtml(day, max){
+  return ppChgNotesFor(day).slice(0, max || 3).map(n=>{ const p = ppChgParts(n);
+    return `<div class="prp-cap prp-chg">${oi('announce')}<span><b>${esc(t('Plan updated'))} ${esc(p.when)}</b> — ${esc(p.why)}${p.what ? ` <span class="prp-chg-w">→ ${esc(p.what)}</span>` : ''}</span></div>`; }).join('');
+}
+function ppNotRegHtml(plan){
+  const L = (plan && plan.notReg) || []; if(!L.length) return '';
+  const PR = planRules(), names = L.slice(0, 5).map(x=>`${ppChgItem(x.key)} (${x.n})`).join(', ') + (L.length > 5 ? ` +${L.length - 5}` : '');
+  return `<div class="prp-cap prp-noreg">${oi('bulb')}<span><b>${esc(t('Not planned ahead'))}</b> — ${esc(t('fewer than {n} orders in 60 days, so only what an order needs is made:').replace('{n}', PR.planRegOrders))} ${esc(names)}. ${esc(t('Their low-stock alert still shows.'))}</span></div>`;
+}
 function renderProductionPlan(){
   const role = S.currentUser.role, lanes = ppLanesFor(role);
   if(!lanes.length) return `<div class="card"><div class="empty">${esc(t('Only admin, manager and the filling / packing teams can open this.'))}</div></div>`;
   const plan = buildProductionPlan();
+  ppChgTrack(plan); // ROUND 187
   const d = [0,1,2].includes(S.ppDay) ? S.ppDay : 0;
   const day = plan.days[d];
   const boss = lanes.length === 2;
@@ -25852,6 +26031,8 @@ function renderProductionPlan(){
     ${(()=>{ const f = tvTodaySum('filling'), pk = tvTodaySum('packaging'); return (f || pk) ? `<div class="prp-cap prp-done">${oi('check')}<span>${esc(t('Today so far'))}: ${lanes.includes('fill') ? `${esc(t('filled'))} <b>${f.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}${lanes.length === 2 ? ' · ' : ''}${lanes.includes('pack') ? `${esc(t('packed'))} <b>${pk.toLocaleString('en-IN')}</b> ${esc(t('pc'))}` : ''}</span></div>` : ''; })() /* ROUND 141 */}
     ${(()=>{ const ef = plan.eff, tx = ppEffNoteText(ef); if(!tx || (ef.mode === 'auto' && ef.f >= 1 && ef.p >= 1 && !boss)) return ''; return `<div class="prp-cap prp-eff">${oi('chart')}<span><b>${esc(t('Work factor'))}</b> — ${esc(tx)}</span></div>`; })() /* ROUND 165 */}
     ${plan.staff && plan.staff.on ? `<div class="prp-cap prp-staff">${oi('team')}<span><b>${esc(t('Attendance today'))}</b> — ${ppStaffNoteText(plan.staff).map(esc).join(' · ')}</span></div>` : '' /* ROUND 163 */}
+    ${ppChgHtml(plan.day0, 3) /* ROUND 187 */}
+    ${boss && S.currentUser.role === 'admin' ? ppNotRegHtml(plan) : '' /* ROUND 187 */}
     ${machineCfg().list.filter(m=>m.down).map(m=>`<div class="prp-cap prp-mdown">${oi('warn')}<span><b>${esc(t(m.name))}</b> ${esc(t('is down'))} (${esc(t('since'))} ${esc(fmtAmPm(new Date(m.down.at), true))}) — ${esc(t('its work is with the team'))}</span></div>`).join('') /* ROUND 142 */}
     <div class="prp-actions">
       <button type="button" class="btn btn-outline btn-sm" id="ppShare">${oi('send')} ${esc(t('Send on WhatsApp'))}</button>
@@ -25950,7 +26131,7 @@ function openPlanEdit(dk){
       const pin = ppRowPin(r, dk); pin.q = q; pin.v = v; pin.t = done[r.key] || 0; out.push(pin);
     });
     const ak = itSel.value, aq = Math.max(0, Math.round(Number(box.querySelector('#peQty').value) || 0));
-    if(ak && aq > 0) out.push({ k:ak, q:aq, v:lnSel.value || '', b:1, t:done[ak] || 0 });
+    if(ak && aq > 0) out.push({ k:ak, q:aq, v:lnSel.value || '', b:1, m:1, t:done[ak] || 0 }); // ROUND 187 -- m: added by hand
     const bIds = new Set(out.map(r=>r.v).filter(v=>{ const m = machineCfg().list.find(x=>'m:' + x.id === v); return m && m.shared; }));
     if(bIds.size > 1){ showAlert(t('Automatic and Pneumatic: only one of them on a day.')); return null; }
     return { rows: out, off: off.filter(k=>!out.some(r=>r.k === k)) };
@@ -26108,6 +26289,9 @@ function ppBulkRulesHtml(r){
       <div class="prp-shift prp-wrap">${sel('prFastDays', [0.5, 1, 2, 3, 5], r.planFastDays)}<span>${esc(t('days of work or more, and'))}</span>${sel('prFastOrders', [2, 3, 4, 5, 6, 8, 10, 15], r.planFastOrders)}<span>${esc(t('orders or more'))}</span></div>
       <div class="prp-tl">${esc(t('Slow seller when, in 30 days'))}</div>
       <div class="prp-shift prp-wrap"><span>${esc(t('less than'))}</span>${sel('prSlowDays', [0.1, 0.25, 0.5, 1], r.planSlowDays)}<span>${esc(t('day of work, or'))}</span>${sel('prSlowOrders', [0, 1, 2, 3], r.planSlowOrders)}<span>${esc(t('orders or fewer'))}</span></div>
+      <div class="prp-tl">${esc(t('Plan stock ahead only for regular items'))}</div>
+      <div class="prp-shift prp-wrap"><span>${esc(t('at least'))}</span>${sel('prRegOrders', [0, 2, 3, 4, 5, 6, 8, 10], r.planRegOrders)}<span>${esc(t('orders in 60 days (0 = every item)'))}</span></div>
+      <small>${esc(t('An item with fewer orders is made only when an order needs it, and only that much. Its low-stock alert still shows.'))}</small>
       <div class="prp-tl">${esc(t('Stock a batch may make, at most'))}</div>
       <div class="prp-shift prp-wrap">${sel('prCover', [15, 30, 45, 60, 90, 120], r.planCoverDays)}<span>${esc(t('days of sales'))}</span></div>
       <small>${esc(t('One very big order counts at most 3 times the item\'s usual order, so it does not make the item a fast seller.'))}</small>
@@ -26157,7 +26341,7 @@ function bindPlanRules(){
     box.querySelectorAll('input[data-rate]').forEach(inp=>{ const k = inp.dataset.rate; rates[k] = rates[k] || { f:0, p:0 }; rates[k][inp.dataset.lane] = Math.max(0, Math.round(Number(inp.value) || 0)); });
     sv.disabled = true;
     const ok = await savePlanRules({ planSwitchHour:Number(v('prSwitch').value), planSameDayHour:Number(v('prSame').value), planCapDays:Number(v('prDays').value), planShiftStart:st, planShiftEnd:en, planBreakMin:Number(v('prBreak').value), planLunchAt:Number(v('prLunchAt').value), planRestMin:Number(v('prRest').value), planRates:rates, planPending:v('prPending').checked, planLowStock:v('prLow').checked,
-      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChgSize:Number(v('prChgSize').value), planChgOil:Number(v('prChgOil').value), planEffMode:v('prEffMode').value, planEffFix:Number(v('prEffFix').value), planApproveHour:Number(v('prApprove').value), planDispatchCut: v('prCut') ? Number(v('prCut').value) : 19 }); // ROUND 156 / 157
+      planBulk:v('prBulk').checked, planStaffAdj: v('prStaffAdj') ? v('prStaffAdj').checked : true, planBulkFast:Number(v('prBulkFast').value), planBulkNormal:Number(v('prBulkNormal').value), planFastDays:Number(v('prFastDays').value), planFastOrders:Number(v('prFastOrders').value), planSlowDays:Number(v('prSlowDays').value), planSlowOrders:Number(v('prSlowOrders').value), planCoverDays:Number(v('prCover').value), planCrewOne:v('prCrewOne').checked, planMachWeek:Number(v('prMachWeek').value), planChgSize:Number(v('prChgSize').value), planChgOil:Number(v('prChgOil').value), planEffMode:v('prEffMode').value, planEffFix:Number(v('prEffFix').value), planApproveHour:Number(v('prApprove').value), planDispatchCut: v('prCut') ? Number(v('prCut').value) : 19, planRegOrders: v('prRegOrders') ? Number(v('prRegOrders').value) : 3 }); // ROUND 156 / 157
     showToast(t(ok ? 'Rules saved' : 'Saved on this device'));
     ppToolDone();
   });
@@ -26685,6 +26869,7 @@ function tvPlanToday(){
   const key = [S.orders, S.readyStock, S.filledStock, S.rawMaterial, S.lowStock, S.activityLog, day, S.attendanceSettings];
   if(_tvPlanMemo.plan && Date.now() - _tvPlanMemo.at < 4000 && key.every((v, i)=>v === _tvPlanMemo.key[i])) return _tvPlanMemo.plan;
   let plan = null; try{ plan = buildProductionPlan(day); }catch(e){ console.error('tv plan', e); }
+  ppChgTrack(plan); // ROUND 187
   _tvPlanMemo = { key, at:Date.now(), plan };
   return plan;
 }
@@ -26938,6 +27123,7 @@ function tvHtml(){
     </section>
       <div class="tv-col tv-side" data-tvpart="side">
         <h2>${oi('factory')} ${esc(t('Production plan'))} <em>${plan ? esc(dispatchPlanDayLabel(plan.day0)) : ''}</em></h2>
+        ${(()=>{ const n = plan ? ppChgNotesFor(plan.day0)[0] : null; if(!n) return ''; const p = ppChgParts(n); return `<div class="tv-pchg">${oi('announce')}<span><b>${esc(t('Plan updated'))} ${esc(p.when)}</b> ${esc(p.why)}${p.what ? ` → ${esc(p.what)}` : ''}</span></div>`; })() /* ROUND 187 */}
         ${/* ROUND 159 -- "Filling or Packing k hisab se segregate": two boxes, each with its own total and its own scroll */''}
         <div class="tv-pbox tv-pfill">
           <h3>${oi('filling')} ${esc(t('Filling'))} <span>${plan ? `${plan.totals[0].fill.toLocaleString('en-IN')} ${esc(t('pc'))}${plan.totals[0].fillH ? ` · ${esc(ppHrs(plan.totals[0].fillH))}` : ''}` : ''}</span></h3>

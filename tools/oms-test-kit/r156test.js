@@ -28,7 +28,7 @@ const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); cons
   const rows = (l, lane)=>l.map(r=>({ k:r.key, q:r.qty, v:r.via || '', h:Math.round(r.hours*1000)/1000, bulk:!!r.bulk, b:r.batch||0, cls:r.cls||'', from:r.slot ? new Date(r.slot.from).getHours() + new Date(r.slot.from).getMinutes()/60 : null, to:r.slot ? new Date(r.slot.to).getHours() + new Date(r.slot.to).getMinutes()/60 : null }));
   return { dm:p.dayMach, wd:p.workDays, bw:p.bWeek, f0:rows(p.days[0].fill), f1:rows(p.days[1].fill), fl:rows(p.days[2].fill), p0:rows(p.days[0].pack), p1:rows(p.days[1].pack), pl:rows(p.days[2].pack), dayH:p.dayHours }; })()`;
 (async()=>{ const o = await openOms(process.argv[2], { dpr: SHOT ? 2 : 1 }); const ev=o.ev;
-  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0 }))`);
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:18, planBreakMin:60, planLunchAt:13, planRestMin:0, planRegOrders:0 }))`); // R187: every item gets stock work, as before
   await o.login('a1'); await o.page.waitForTimeout(400);
   const R = await ev(`planRules()`);
   ok('new rules with their defaults (bulk on, fast 1 day + 4 orders, slow 0.25 day / 1 order, batch 1 / 0.5 day, 60 days cover, one crew, 2 days a week, 15 min)',

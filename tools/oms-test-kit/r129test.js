@@ -23,7 +23,7 @@ const SCEN = `(()=>{
 })()`;
 (async()=>{
   const o = await openOms(FILE, { dpr: SHOT ? 2 : 1 }); const ev = o.ev;
-  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:10, planBreakMin:0, planChgSize:15, planChgOil:15 }))`); // R138: a 1-hour day = the old 150 / 200 pieces a day
+  await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:9, planShiftEnd:10, planBreakMin:0, planChgSize:15, planChgOil:15, planRegOrders:0 }))`); // R187: planRegOrders 0 = every item gets stock work, as before (this scenario has few orders) // R138: a 1-hour day = the old 150 / 200 pieces a day
   await ev(SCEN); await o.login('a1'); await o.page.waitForTimeout(400);
   const P = await ev(`(()=>{ const p = buildProductionPlan(); const sh = l=>l.map(r=>[r.key, r.qty, r.prio, r.parties.join('|'), r.pending, r.low, r.afterFill, r.late]); return { capF:p.capF, capP:p.capP, d0f: sh(p.days[0].fill), d0p: sh(p.days[0].pack), d1f: sh(p.days[1].fill), d1p: sh(p.days[1].pack), lf: sh(p.days[2].fill), lp: sh(p.days[2].pack), oil: p.oil.map(x=>[x.cat, x.total, x.shortAll, x.shortDay0, x.stock, x.shortFull]), totals:p.totals }; })()`);
   ok('speed from the last 7 days: filling 150, packing 200 pc/hour', P.capF === 150 && P.capP === 200, P);
