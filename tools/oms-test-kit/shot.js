@@ -12,6 +12,7 @@ const SCEN = fs.readFileSync(__dirname + '/r129test.js', 'utf8').match(/const SC
    __seed('activityLog','m2',{ id:'m2', kind:'packaging', key:'Olife__500ml', itemLabel:'Olife 500ml', qty:96, at:n-1200e3 }); })()`);
  const MODE=(process.argv[7]||'');
  if(MODE.includes('night')) await o.ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planShiftStart:6, planShiftEnd:8, planBreakMin:0 }))`);
+ if(MODE.includes('gst')) await o.ev(`(()=>{ const n=Date.now(); const vs=[...__db.get('orders').values()].find(x=>x.customerName==='Verma & Sons'); [['z1','G-1287'],[vs && vs.id,'G-1290']].filter(x=>x[0]).forEach(([id,no])=>{ const d=JSON.parse(JSON.stringify(__db.get('orders').get(id))); d.billDone={ challan:{ no:'C-45', at:n, rev:1 }, gst:{ no, at:n, rev:1 } }; __seed('orders', id, d); }); })()`); // ROUND 185
  await o.login('tv1'); await o.page.waitForTimeout(2500);
  if(process.argv[6]==='light') { await o.ev(`(()=>{ localStorage.setItem(TV_THEME_KEY,'light'); lastRenderedHtml=null; render(); })()`); await o.page.waitForTimeout(1500); }
  if(MODE.includes('down')){ await o.ev(`saveMachineSettings({ machineDown:{ pneu:{ at:Date.now(), note:'Belt toota' } } })`); await o.page.waitForTimeout(1500); }
