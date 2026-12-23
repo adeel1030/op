@@ -60,7 +60,14 @@ module.exports = `(function(){ if(window.__fakeDbInstalled) return; window.__fak
   window.__calls = [];
   const firestore = Object.assign(()=>db, { FieldValue: FV, FieldPath:{ documentId:()=>({ __docId:1 }) }, Timestamp:{ now:()=>({ toMillis:()=>Date.now() }), fromMillis:n=>({ toMillis:()=>n }) } });
   const functionsObj = { httpsCallable: name=>async data=>{ __calls.push({ name, data }); const h = (window.__fnHandlers || {})[name]; if(h) return { data: await h(data) }; return { data:{} }; }, useEmulator:()=>{} };
-  const authObj = new Proxy(auto('auth'), { get(t,k){ if(k==='onAuthStateChanged') return cb=>{ setTimeout(()=>cb(null), 0); return ()=>{}; }; if(k==='currentUser') return null; if(k==='setPersistence') return ()=>Promise.resolve(); if(k==='signOut') return ()=>Promise.resolve(); return t[k]; } });
+  // Optional real sign-in for login tests (off unless set): localStorage 'fake:pw' = JSON {username: password};
+  // localStorage 'fake:authUid' = a uid already signed in when the page loads (a reload with a live session).
+  const fakeUser = uid=>({ uid, email: uid + '@fake', getIdToken: ()=>Promise.resolve('tok'), getIdTokenResult: ()=>Promise.resolve({ claims:{ username: uid } }) });
+  let _authUser = null; try{ const a = localStorage.getItem('fake:authUid'); if(a) _authUser = fakeUser(a); }catch(e){}
+  const authObj = new Proxy(auto('auth'), { get(t,k){ if(k==='onAuthStateChanged') return cb=>{ setTimeout(()=>cb(_authUser), _authUser ? 600 : 0); return ()=>{}; }; if(k==='currentUser') return _authUser; if(k==='setPersistence') return ()=>Promise.resolve();
+    if(k==='signOut') return ()=>{ _authUser = null; try{ localStorage.removeItem('fake:authUid'); }catch(e){} return Promise.resolve(); };
+    if(k==='signInWithEmailAndPassword'){ let pw = null; try{ pw = JSON.parse(localStorage.getItem('fake:pw') || 'null'); }catch(e){} if(pw) return (email, p)=>{ const un = String(email).split('@')[0]; if(!(un in pw)) return Promise.reject({ code:'auth/user-not-found' }); if(pw[un] !== p) return Promise.reject({ code:'auth/wrong-password' }); _authUser = fakeUser(un); try{ localStorage.setItem('fake:authUid', un); }catch(e){} return Promise.resolve({ user:_authUser }); }; }
+    return t[k]; } });
   const appObj = { functions:()=>functionsObj, firestore:()=>db, auth:()=>authObj, storage:()=>auto('storage') };
   const base = auto('firebase');
   window.firebase = new Proxy(base, { get(t,k){ if(k==='auth') return Object.assign(()=>authObj, { Auth:{ Persistence:{ LOCAL:'local', SESSION:'session' } } }); if(k==='firestore') return firestore; if(k==='initializeApp') return ()=>appObj; if(k==='app') return ()=>appObj; if(k==='functions') return ()=>functionsObj; if(k==='apps') return [appObj]; return t[k]; } });
