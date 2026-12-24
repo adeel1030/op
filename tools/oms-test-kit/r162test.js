@@ -14,7 +14,7 @@ const setPrefs = p=>`(()=>{ const c = Object.assign({}, __db.get('attendanceSett
   const o = await openOms(FILE, { viewport:{ width:1280, height:720 } }); const ev = o.ev;
   await ev(`localStorage.setItem('oms:planSet', JSON.stringify({ planSwitchHour:0, planShiftStart:0, planShiftEnd:24, planBreakMin:0 }))`);
   await ev(TVSEED); await ev(setPrefs({ anim:'full' })); await o.login('tv1'); await sleep(1500);
-  const head = ()=>ev(`(()=>{ const t = document.querySelector('.tv-top').getBoundingClientRect(), w = document.querySelector('.tv-when').getBoundingClientRect(), b = [...document.querySelectorAll('.tv-top .tv-btn')].map(x=>x.getBoundingClientRect()); return { whenLeft: w.left / t.width, btnsRight: b.length === 2 && b.every(r=>r.left > w.right - 2) && t.right - b[1].right < 30 }; })()`);
+  const head = ()=>ev(`(()=>{ const t = document.querySelector('.tv-top').getBoundingClientRect(), w = document.querySelector('.tv-when').getBoundingClientRect(), b = [...document.querySelectorAll('.tv-top .tv-btn')].map(x=>x.getBoundingClientRect()); return { whenLeft: w.left / t.width, btnsRight: (b.length === 2 || (b.length === 3 && !!document.getElementById('tvLogo'))) /* ROUND 192: + the logo button */ && b.every(r=>r.left > w.right - 2) && t.right - b[b.length - 1].right < 30 }; })()`);
   let h = await head();
   ok('header: time, then the two buttons, at the top right', h.whenLeft > 0.5 && h.btnsRight, h);
   await ev(`document.documentElement.classList.add('no-fgap')`); await sleep(100); h = await head();

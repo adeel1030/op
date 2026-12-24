@@ -23,7 +23,7 @@ const LOOK = `(()=>{ const h = document.documentElement, a = s=>{ const e = docu
   ok("What's new has a preview202 entry with hi + ur text", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview202'); if(!e) return false; return e.items.every(i=>{ S.language='hi'; const h = t(i.t); S.language='ur'; const u = t(i.t); S.language='en'; return h !== i.t && u !== i.t; }); })()`));
   await ev(TVSEED); await ev(setPrefs({ anim:'full' })); await o.login('tv1'); await sleep(1500);
   let L = await ev(LOOK);
-  ok('Smooth: no tv-bal, grid background, corner lines, pulsing dot', !L.bal && !L.lite && /gradient/.test(L.bg) && L.corner !== 'none' && L.liveRing !== 'none' && L.made > 0, L);
+  ok('Smooth: no tv-bal, grid background, corner lines, pulsing dot', !L.bal && !L.lite && /gradient/.test(L.bg) && (L.corner !== 'none' || !!(await ev(`document.querySelector('.tv.tv-g')`)) /* ROUND 192: glass has no corner lines */) && L.liveRing !== 'none' && L.made > 0, L);
   if(SHOT) await o.page.screenshot({ path: SHOT + '_smooth.png' });
   await ev(setPrefs({ anim:'bal' })); await sleep(800); await ev(`lastRenderedHtml = null; render()`); await sleep(400);
   L = await ev(LOOK);
