@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-23-firestore-preview216">
+<meta name="app-build" content="2026-12-24-firestore-preview217">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5169,6 +5169,123 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .pk-r .pk-q{ display:flex; align-items:center; gap:6px; font-size:.8125rem; color:var(--ink-soft); } .pk-box .pk-q input[type=number]{ flex:0 0 4.6em; width:4.6em; }
   .pk-mv{ display:flex; gap:6px; margin-left:auto; } .pk-mv button{ width:40px; height:40px; border:1.5px solid var(--border); border-radius:10px; background:var(--surface); color:var(--ink); font-size:15px; }
   .pk-warn{ flex:1 1 100%; color:#9a5b00; font-weight:600; } .pk-warn[hidden], .pk-none[hidden]{ display:none; } html[data-theme="dark"] .pk-warn{ color:#f0b54a; }
+  /* ROUND 192 -- the TV look "Rangoli" (tnHtml). Blue = to fill, orange = to pack, green = packed / gone, red = a problem. Grid gaps only (old TV browsers) */
+  .tv.tn{ --tx:#EAF6FF; --mu:rgba(214,232,247,.78); --ln:rgba(160,205,240,.24); --hr:rgba(160,205,240,.2); --ltx:#FFB0B3; --gx:#6FF5CA; --trh:rgba(255,255,255,.045);
+    display:block; padding:0; color:var(--tx); font-family:Inter,'Noto Sans Devanagari','Noto Nastaliq Urdu',system-ui,sans-serif; font-variant-numeric:tabular-nums; overflow:hidden; font-size:19px; }
+  .tv.tn.tv-light{ --tx:#0E1C2A; --mu:rgba(14,28,42,.74); --ln:rgba(20,80,130,.2); --hr:rgba(20,80,130,.15); --ltx:#A81E1E; --gx:#0A6447; --trh:rgba(20,80,130,.045); }
+  .tn .tn-f{ --c:#C4ECFF; --cb:rgba(92,200,255,.17); --cl:rgba(92,200,255,.6); --gc:rgba(92,200,255,.13); } .tn .tn-p{ --c:#FFE1BC; --cb:rgba(255,180,94,.17); --cl:rgba(255,180,94,.6); --gc:rgba(255,180,94,.13); } .tn .tn-k{ --c:#B8FCE6; --cb:rgba(59,240,181,.14); --cl:rgba(59,240,181,.55); --gc:rgba(59,240,181,.1); } .tn .tn-r{ --c:#FFD9DB; --cb:rgba(255,110,118,.24); --cl:rgba(255,138,143,.7); --gc:rgba(255,90,98,.24); }
+  .tn .tn-n{ --c:#EBE1FF; --cb:rgba(195,161,255,.19); --cl:rgba(195,161,255,.6); --gc:rgba(195,161,255,.14); } .tn .tn-t{ --c:#D6E6FF; --cb:rgba(127,178,255,.19); --cl:rgba(127,178,255,.6); --gc:rgba(127,178,255,.14); } .tn .tn-m{ --c:#C2F8EE; --cb:rgba(79,227,201,.15); --cl:rgba(79,227,201,.55); --gc:rgba(79,227,201,.12); }
+  .tn.tv-light .tn-f{ --c:#07517F; --cb:rgba(27,143,203,.2); --cl:rgba(27,143,203,.55); --gc:rgba(27,143,203,.1); } .tn.tv-light .tn-p{ --c:#7A3E00; --cb:rgba(236,146,32,.26); --cl:rgba(217,130,28,.65); --gc:rgba(236,146,32,.13); } .tn.tv-light .tn-k{ --c:#085A40; --cb:rgba(20,170,115,.2); --cl:rgba(11,143,106,.5); --gc:rgba(20,170,115,.09); } .tn.tv-light .tn-r{ --c:#A01A1A; --cb:rgba(226,64,64,.18); --cl:rgba(210,58,58,.6); --gc:rgba(232,70,70,.17); }
+  .tn.tv-light .tn-n{ --c:#4E2A9E; --cb:rgba(123,79,214,.18); --cl:rgba(123,79,214,.5); --gc:rgba(123,79,214,.1); } .tn.tv-light .tn-t{ --c:#184A9B; --cb:rgba(42,111,214,.18); --cl:rgba(42,111,214,.5); --gc:rgba(42,111,214,.1); } .tn.tv-light .tn-m{ --c:#085C4F; --cb:rgba(20,163,139,.2); --cl:rgba(20,163,139,.5); --gc:rgba(20,163,139,.1); }
+  .tn .tn-kp i, .tn .tn-av, .tn .tn-tg, .tn .tn-sum b, .tn .tn-pt > b, .tn .tn-kp u, .tn .tn-tr u, .tn .tn-tr.th, .tn .tn-new{ color:var(--c); background:var(--cb); box-shadow:inset 0 0 0 1.5px var(--cl); } .tn .tn-tr.th{ box-shadow:none; border-bottom:1.5px solid var(--cl); }
+  .tn .tn-kp > div, .tn .tn-cd, .tn .tn-tb, .tn .tn-pn{ --gt:var(--gc); --gl:var(--cl); color:var(--tx); } .tn .tn-al{ --gt:var(--cb); --gl:var(--cl); }
+  .tv.tn::before, .tv.tn::after{ display:none; }
+  .tn *{ box-sizing:border-box; } .tn h2, .tn p{ margin:0; } .tn em, .tn i{ font-style:normal; } .tn svg.oi{ width:1em; height:1em; display:block; }
+  .tn-stage{ position:absolute; top:0; left:0; transform-origin:0 0; display:grid; grid-template-columns:minmax(0,1fr) 480px; grid-template-rows:68px minmax(0,1fr) 120px; }
+  [dir="rtl"] .tn-stage{ left:auto; right:0; transform-origin:100% 0; }
+  .tn-hd{ grid-column:1/3; display:flex; align-items:center; margin:10px 14px 0; padding:0 16px 0 12px; border-radius:16px; }
+  .tn-hd > *{ flex:0 0 auto; } .tn-hd > * + *{ margin-left:14px; } [dir="rtl"] .tn-hd > * + *{ margin-left:0; margin-right:14px; } .tn-hd > .tn-sp{ flex:1 1 0; } .tn-c, .tn-d{ direction:ltr; unicode-bidi:isolate; } .tn-hd > img{ width:48px; height:48px; } .tn-nm{ font-size:27px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; } .tn .tn-hd .tv-shift{ font-size:18px; font-weight:600; color:var(--gx); white-space:nowrap; }
+  .tn-d{ font-size:21px; font-weight:600; white-space:nowrap; } .tn-c{ font-size:42px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+  .tn-b{ width:38px; height:38px; border-radius:10px; border:1px solid var(--ln); background:rgba(150,190,220,.16); color:var(--tx); font-size:20px; line-height:38px; padding:0; cursor:pointer; } .tn-b svg.oi{ margin:0 auto; } .tn-b.off{ opacity:.45; }
+  .tn .tn-hd > .tv-msgpill{ flex:1 1 0; min-width:0; max-width:none; height:46px; background:#fff3d6; border-color:#f0b429; color:#3a2600; font-size:21px; box-shadow:none; } .tn .tn-hd .tv-msgpill span, .tn .tn-hd .tv-msgpill i{ color:#3a2600; } .tn-hd.has-msg .tv-shift{ display:none; }
+  .tn-lf{ position:relative; min-width:0; min-height:0; padding:0 14px 12px; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:88px minmax(0,1fr); }
+  .tn .tn-wm{ width:560px; height:560px; margin:-280px 0 0 -280px; }
+  .tn-kp{ position:relative; display:grid; grid-auto-flow:column; grid-column-gap:8px; column-gap:8px; padding:10px 0 9px; }
+  .tn-kp > div{ display:grid; grid-template-columns:42px auto; grid-column-gap:9px; column-gap:9px; align-content:center; justify-content:start; white-space:nowrap; border-radius:14px; padding:0 8px; }
+  .tn-kp i, .tn-av{ width:46px; height:46px; border-radius:12px; display:grid; align-items:center; justify-items:center; font-size:29px; } .tn .tn-kp i{ width:42px; height:42px; font-size:26px; grid-row:1/3; align-self:center; }
+  .tn-kp span{ font-size:17px; font-weight:600; color:var(--mu); line-height:1.2; } .tn-kp b{ font-size:26px; font-weight:800; line-height:1.1; letter-spacing:-.02em; } .tn-kp .bad b, .tn-kp .bad span{ color:var(--ltx); }
+  .tn-kp u{ text-decoration:none; font-size:16px; font-weight:700; letter-spacing:0; border-radius:6px; padding:2px 6px; margin:0 0 0 7px; display:inline-block; line-height:1.25; vertical-align:4px; }
+  .tn-pgs{ position:relative; min-height:0; overflow:hidden; cursor:pointer; } .tn-pg{ position:absolute; top:0; right:0; bottom:0; left:0; display:none; grid-template-rows:38px minmax(0,1fr); } .tn-pg.on{ display:grid; } .tn-pg.in{ animation:tnIn .5s cubic-bezier(.2,.7,.2,1) both; } .tv-lite .tn-pg.in{ animation:none; }
+  .tn-pg h2{ font-size:23px; font-weight:800; display:flex; justify-content:space-between; align-items:center; color:var(--tx); white-space:nowrap; line-height:1.2; } .tn-pg h2 span{ font-size:18px; font-weight:600; color:var(--mu); }
+  .tn-bar{ position:absolute; left:16px; right:16px; top:86px; height:3px; border-radius:2px; background:var(--gx); transform-origin:0 0; transform:scaleX(0); } [dir="rtl"] .tn-bar{ transform-origin:100% 0; }
+  .tn-cs{ position:relative; min-height:0; } .tn-grid{ height:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-gap:11px; gap:11px; } .tn-list{ display:grid; grid-row-gap:11px; row-gap:11px; }
+  .tn-cd{ border-radius:14px; padding:10px 13px 6px; min-width:0; overflow:hidden; }
+  .tn .tn-cd.is-late{ --gt:rgba(255,80,90,.24); --gl:rgba(255,138,143,.8); } .tn .tn-cd.is-warn{ --gl:rgba(255,138,143,.8); } .tn.tv-light .tn-cd.is-late{ --gt:rgba(232,70,70,.17); --gl:rgba(210,58,58,.7); } .tn.tv-light .tn-cd.is-warn{ --gl:rgba(210,58,58,.7); }
+  .tn-h{ display:grid; grid-template-columns:46px minmax(0,1fr); grid-column-gap:11px; column-gap:11px; align-items:center; margin-bottom:5px; } .tn-h.has-sum{ grid-template-columns:46px minmax(0,1fr) auto auto; grid-column-gap:14px; column-gap:14px; } .is-big .tn-h{ border-bottom:1.5px solid var(--hr); padding-bottom:7px; }
+  .tn-sum{ grid-column:3; grid-row:1; display:grid; grid-auto-flow:column; grid-column-gap:7px; column-gap:7px; } .tn-sum b{ font-size:17px; font-weight:700; border-radius:7px; height:28px; line-height:28px; padding:0 11px; white-space:nowrap; }
+  .tn-h1l{ display:flex; align-items:center; } .tn-h1l b{ flex:0 1 auto; } .tn-h1l i{ flex:0 0 auto; } .tn-h1l em{ flex:0 0 auto; margin-left:auto; } [dir="rtl"] .tn .tn-h1l em{ margin:0 auto 0 0; }
+  .tn-hr{ text-align:right; white-space:nowrap; } [dir="rtl"] .tn-hr{ text-align:left; } .tn-hr em{ display:block; font-size:20px; font-weight:800; line-height:1.2; } .tn-hr em + em{ font-size:17px; font-weight:600; color:var(--mu); line-height:1.25; } .is-late .tn-hr em, .is-warn .tn-hr em + em{ color:var(--ltx); }
+  .tn-h1l b{ font-size:22px; font-weight:800; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; } .tn-h1l em{ font-size:20px; font-weight:800; white-space:nowrap; padding:0 0 0 8px; } [dir="rtl"] .tn-h1l em{ padding:0 8px 0 0; }
+  .tn-new{ margin:0 7px 0 0; font-size:14px; font-weight:800; border-radius:5px; padding:1px 6px; }
+  .tn-h2l{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-column-gap:10px; column-gap:10px; font-size:17px; line-height:1.25; color:var(--mu); font-weight:500; } .tn-h2l span[data-fit]{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tn-h2l em{ font-weight:600; white-space:nowrap; } .tn-gst{ color:var(--gx); font-weight:800; }
+  .is-late .tn-h1l em, .is-late .tn-h2l em, .is-warn .tn-h2l em{ color:var(--ltx); }
+  .tn-it{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(84px,auto); grid-column-gap:12px; column-gap:12px; align-items:center; font-size:19px; font-weight:600; height:31px; white-space:nowrap; } .tn-it span[data-fit]{ overflow:hidden; text-overflow:ellipsis; }
+  .tn-tg{ font-size:17px; font-weight:700; border-radius:7px; height:26px; line-height:26px; text-align:center; padding:0 7px; }
+  .tn-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-flow:column; grid-column-gap:28px; column-gap:28px; } .tn-two .tn-it{ grid-column-gap:9px; column-gap:9px; grid-template-columns:minmax(0,1fr) auto minmax(80px,auto); } .tn-two.sm .tn-it{ font-size:18px; height:30px; }
+  .tn .tn-gone{ --gt:rgba(59,240,181,.34); --gl:rgba(59,240,181,.85); display:grid; grid-template-columns:auto minmax(0,auto); grid-column-gap:16px; column-gap:16px; align-items:center; justify-content:center; font-size:46px; } .tn-gn b{ display:block; font-size:27px; font-weight:800; white-space:nowrap; line-height:1.25; } .tn-gn span{ display:block; font-size:21px; font-weight:600; line-height:1.25; }
+  .tn-empty{ height:100%; display:grid; align-content:center; justify-items:center; grid-row-gap:14px; row-gap:14px; font-size:92px; color:var(--gx); } .tn-empty b{ font-size:32px; font-weight:800; }
+  .tn-tb{ border-radius:14px; overflow:hidden; }
+  .tn-tr{ display:grid; align-items:center; grid-column-gap:14px; column-gap:14px; padding:0 16px; font-size:19px; font-weight:600; border-top:1px solid var(--hr); white-space:nowrap; } .tn-tr:nth-child(odd){ background:var(--trh); } .tn-tr > *{ overflow:hidden; text-overflow:ellipsis; min-width:0; } .tn-tr > span:first-child{ font-size:17px; }
+  .tn-tr b{ font-weight:800; } .tn-tr .q{ text-align:right; } [dir="rtl"] .tn-tr .q{ text-align:left; } .tn-tr .w{ color:var(--mu); font-weight:500; font-size:18px; } .tn-tr u{ text-decoration:none; font-weight:700; border-radius:6px; padding:1px 7px; }
+  .tn-tb-fill .tn-tr{ grid-template-columns:176px minmax(0,1.2fr) 84px 104px minmax(0,1fr); } .tn-tb-pack .tn-tr{ grid-template-columns:176px minmax(0,1fr) 140px minmax(0,1.3fr); }
+  .tn-tb .tn-tr.th{ border-top:0; font-size:18px; font-weight:700; height:36px; }
+  .tn-rt{ display:grid; grid-template-rows:minmax(0,1fr) minmax(0,1fr); min-height:0; grid-gap:10px; gap:10px; padding:10px 14px 12px 0; } [dir="rtl"] .tn-rt{ padding:10px 0 12px 14px; }
+  .tn-pn{ position:relative; min-width:0; min-height:0; padding:8px 18px 4px; display:grid; grid-template-rows:87px minmax(0,1fr); overflow:hidden; border-radius:16px; }
+  .tn-pt > b{ display:inline-grid; grid-auto-flow:column; grid-column-gap:8px; column-gap:8px; align-items:center; font-size:19px; font-weight:800; border-radius:8px; padding:3px 12px 3px 9px; white-space:nowrap; } .tn-pt > b svg.oi{ font-size:23px; } .tn-pt strong{ display:block; font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.1; white-space:nowrap; } .tn-pt > span{ display:block; font-size:17px; font-weight:600; line-height:1.2; white-space:nowrap; }
+  .tn-art{ position:absolute; top:5px; right:14px; width:142px; height:94px; } [dir="rtl"] .tn-art{ right:auto; left:18px; }
+  .tn-ls{ position:relative; min-height:0; border-top:1.5px solid var(--cl); margin-top:3px; padding-top:3px; }
+  .tn-sl{ display:none; } .tn-sl.on{ display:block; animation:tnFade .4s both; } .tv-lite .tn-sl.on{ animation:none; }
+  .tn-ls .tn-sl > div{ display:grid; grid-template-columns:26px minmax(0,1fr) auto auto; grid-column-gap:8px; column-gap:8px; align-items:center; height:26px; font-size:19px; white-space:nowrap; } .tn-ls .tn-sl.seven > div{ height:23px; font-size:18px; } .tn-ls i{ font-size:16px; font-weight:700; opacity:.75; } .tn-ls b{ font-weight:700; overflow:hidden; text-overflow:ellipsis; } .tn-ls .tn-sl span{ font-weight:800; } .tn-ls small{ font-size:16px; font-weight:600; opacity:.85; } .tn-ls p{ font-size:20px; font-weight:700; padding:12px 0; }
+  .tn-dots{ position:absolute; right:0; top:-14px; display:grid; grid-auto-flow:column; grid-column-gap:5px; column-gap:5px; background:inherit; } .tn .tn-dots i{ width:8px; height:8px; border-radius:50%; background:currentColor; opacity:.3; } .tn .tn-dots i.on{ opacity:1; } [dir="rtl"] .tn-dots{ right:auto; left:0; }
+  .tn-ls .tn-dots{ top:auto; bottom:2px; left:0; right:0; justify-content:center; }
+  .tn-road{ min-width:0; overflow:hidden; direction:ltr; margin:0 14px 12px; border-radius:16px; } .tn-road svg{ display:block; } .tn-rt2{ display:flex; justify-content:space-between; align-items:center; height:28px; padding:0 16px; font-size:19px; font-weight:800; white-space:nowrap; }
+  .tn-sky{ fill:rgba(56,150,230,.16); } .tn-h1{ fill:#143B4A; } .tn-h2{ fill:#195060; } .tn-tr1{ fill:#2A8C74; } .tn-tr2{ fill:#1F6E60; } .tn-rd{ fill:#1B2836; } .tn-win{ fill:#FFD76A; } .tn-pole{ stroke:#8FB0C8; stroke-width:2.5; } .tn-fo{ fill:#4B6378; } .tn-fg{ fill:#3BF0B5; }
+  .tv-light .tn-sky{ fill:rgba(120,190,245,.3); } .tv-light .tn-h1{ fill:#A6DCCB; } .tv-light .tn-h2{ fill:#79C7AE; } .tv-light .tn-tr1{ fill:#36A07F; } .tv-light .tn-tr2{ fill:#1F8063; } .tv-light .tn-rd{ fill:#465768; } .tv-light .tn-win{ fill:#8fc4e8; } .tv-light .tn-pole{ stroke:#54708A; } .tv-light .tn-fo{ fill:#AFC2D3; } .tv-light .tn-fg{ fill:#0B9A70; }
+  .tn-trk{ transition:transform 2.4s cubic-bezier(.4,0,.2,1); } .tn-fg.pop{ animation:tnPop .5s 2.1s both; transform-box:fill-box; transform-origin:0 100%; }
+  .tn-al{ position:relative; min-width:0; overflow:hidden; color:var(--tx); margin:0 14px 12px 0; border-radius:16px; } [dir="rtl"] .tn-al{ margin:0 0 12px 14px; } .tn-al .tn-sl.on{ height:100%; display:grid; grid-template-columns:46px minmax(0,1fr); grid-column-gap:16px; column-gap:16px; align-items:center; padding:0 22px; } .tn-al .tn-sl > svg.oi{ font-size:46px; }
+  .tn-al p{ font-size:20px; font-weight:600; line-height:1.3; max-height:2.6em; overflow:hidden; } .tn-al b{ font-weight:800; } .tn-al .tn-sl > svg.oi{ color:var(--c); } .tn-al .tn-al-bad{ --c:#FFB9BC; background:rgba(255,80,90,.3); } .tn-al .tn-al-info{ --c:#B2D0FF; background:rgba(92,160,255,.24); } .tn-al .tn-al-ok{ --c:#7DF7D0; background:rgba(59,240,181,.18); } .tv-light .tn-al .tn-al-bad{ --c:#C42A2A; background:rgba(236,72,72,.24); } .tv-light .tn-al .tn-al-info{ --c:#184A9B; background:rgba(42,111,214,.2); } .tv-light .tn-al .tn-al-ok{ --c:#085A40; background:rgba(20,170,115,.2); } .tn-al .tn-dots{ top:8px; right:12px; } [dir="rtl"] .tn-al .tn-dots{ right:auto; left:12px; } [dir="rtl"] .tn-new{ margin:0 0 0 7px; } [dir="rtl"] .tn-kp u{ margin:0 7px 0 0; } [dir="rtl"] .tn-rt2 b{ direction:rtl; unicode-bidi:isolate; } [dir="rtl"] .tn-pt strong{ line-height:1; font-size:26px; } [dir="rtl"] .tn-pt > span{ line-height:1.05; font-size:16px; }
+  .tn-al-info p{ max-height:3.9em; }
+  /* standing screen: one below the other */
+  .tn-port .tn-stage{ grid-template-columns:minmax(0,1fr); grid-template-rows:68px minmax(0,1fr) 307px 120px 92px; } .tn-port .tn-hd{ grid-column:1; } .tn-port .tn-hd .tv-shift{ display:none; } .tn-port .tn-rt{ grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:0 14px 12px; } .tn-port .tn-al{ margin:0 14px 12px; }
+  .tn-port .tn-nm{ font-size:23px; } .tn-port .tn-d{ font-size:18px; } .tn-port .tn-c{ font-size:34px; }
+  /* big text */
+  .tn-sz-l .tn-it{ height:36px; font-size:22px; } .tn-sz-xl .tn-it{ height:41px; font-size:26px; } .tn-sz-l .tn-tg{ font-size:19px; height:30px; line-height:30px; } .tn-sz-xl .tn-tg{ font-size:22px; height:34px; line-height:34px; } .tn-sz-l .tn-h1l b, .tn-sz-l .tn-h1l em{ font-size:25px; } .tn-sz-xl .tn-h1l b, .tn-sz-xl .tn-h1l em{ font-size:27px; } .tn-sz-xl .tn-h2l{ font-size:18px; } .tn-sz-l .tn-tr{ font-size:21px; } .tn-sz-xl .tn-tr{ font-size:23px; }
+  .tn-pv{ position:absolute; left:0; right:0; bottom:34px; display:flex; justify-content:center; z-index:5; } .tn-pv button{ margin:0 4px; min-height:40px; border:0; border-radius:10px; padding:0 14px; font:700 14px Inter,sans-serif; color:#fff; background:#17251c; box-shadow:0 2px 8px rgba(0,0,0,.4); cursor:pointer; }
+  @keyframes tnIn{ from{ opacity:0; transform:translateX(60px); } to{ opacity:1; transform:none; } } @keyframes tnFade{ from{ opacity:0; } to{ opacity:1; } } @keyframes tnBar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } } @keyframes tnPop{ from{ transform:scale(0); } to{ transform:scale(1); } }
+  @keyframes tnSh{ 0%,72%{ transform:translateX(0); } 100%{ transform:translateX(66px); } } @keyframes tnFl{ 0%{ transform:translateY(80px); } 70%,100%{ transform:translateY(0); } } @keyframes tnSt{ 0%,68%{ opacity:1; } 70%,100%{ opacity:0; } } @keyframes tnDr{ 0%{ transform:translateY(-34px); opacity:0; } 14%{ opacity:1; } 55%,100%{ transform:translateY(10px); opacity:1; } } @keyframes tnBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-1.5px); } } @keyframes tnWh{ to{ transform:rotate(360deg); } }
+  .tn-a-sh{ animation:tnSh 3s infinite cubic-bezier(.5,0,.3,1); } .tn-a-fl{ animation:tnFl 3s infinite linear; } .tn-a-st{ animation:tnSt 3s infinite linear; } .tn-a-dr{ animation:tnDr 3s infinite cubic-bezier(.5,0,.6,1); } .tn-wh{ transform-box:fill-box; transform-origin:center; }
+  .tn-trk.go .tn-wh{ animation:tnWh .8s infinite linear; } .tn-trk.go .tn-bob{ animation:tnBob .4s infinite; }
+  .tv-lite .tn-bar, .tv-lite .tn-fg.pop{ animation:none !important; }
+  .tv-lite .tn-a-sh, .tv-lite .tn-a-fl, .tv-lite .tn-a-st, .tv-lite .tn-a-dr{ animation:none; } .tv-lite .tn-trk{ transition:none; }
+  /* ROUND 192 -- frosted glass on both TV looks (tvGlass draws the blurred picture behind it; no backdrop-filter) */
+  .tv.tv-g.tv-g{ --gs1:rgba(255,255,255,.15); --gs2:rgba(255,255,255,.05); --gs3:rgba(255,255,255,.09); --gb:rgba(255,255,255,.19); --gh:rgba(255,255,255,.3); --gsh:rgba(0,0,0,.34); background-color:#070D18 !important; background-image:var(--gl-bg, none) !important; background-size:100% 100% !important; }
+  .tv.tv-g.tv-g.tv-light{ --gs1:rgba(255,255,255,.74); --gs2:rgba(255,255,255,.46); --gs3:rgba(255,255,255,.6); --gb:rgba(255,255,255,.95); --gh:#fff; --gsh:rgba(38,70,110,.2); background-color:#E6EEF6 !important; }
+  .tv-wm{ position:absolute; pointer-events:none; opacity:.17; border-radius:50%; } .tv-light .tv-wm{ opacity:.28; } .tv .tv-wm.no{ visibility:hidden; }
+  .tv-lg img{ width:1.5em; height:1.5em; display:block; margin:0 auto; } .tv .tv-lg{ position:relative; } .tv .tv-lg.off img{ opacity:.4; } .tv .tv-lg.off::after{ content:''; position:absolute; left:18%; right:18%; top:50%; height:2px; background:currentColor; transform:rotate(-40deg); }
+  .tv-g > .tv-wm{ width:88vh; height:88vh; max-width:none; left:50%; top:50%; margin:-42vh 0 0 -44vh; }
+  .tv-g > .tv-top, .tv-g > .tv-body, .tv-g > .tv-foot, .tv-g > .tv-made{ position:relative; }
+  .tv.tv-g.tv-g .tv-kpi, .tv.tv-g.tv-g .tv-kpi.on.k-late, .tv.tv-g.tv-g .tv-col, .tv.tv-g.tv-g .tv-made, .tv.tv-g.tv-g .tv-btn, .tv.tn.tn .tn-hd, .tv.tn.tn .tn-kp > div, .tv.tn.tn .tn-cd, .tv.tn.tn .tn-tb, .tv.tn.tn .tn-pn, .tv.tn.tn .tn-road, .tv.tn.tn .tn-al{
+    background-color:transparent; background-image:linear-gradient(var(--gt, transparent), var(--gt, transparent)), linear-gradient(155deg, var(--gs1), var(--gs2) 45%, var(--gs3)), var(--gl-img, none); background-position:0 0, 0 0, var(--gx, 0) var(--gy, 0); background-size:100% 100%, 100% 100%, var(--gl-w, 100%) var(--gl-h, 100%); background-repeat:no-repeat; background-origin:border-box; background-clip:border-box;
+    border:1px solid var(--gl, var(--gb)); box-shadow:inset 0 1px 0 var(--gh), 0 6px 18px var(--gsh); }
+  .tv.tv-g.tv-g .tv-kpi, .tv.tv-g.tv-g .tv-btn{ border-radius:.75em; } .tv.tv-g.tv-g .tv-col, .tv.tv-g.tv-g .tv-made{ border-radius:.9em; }
+  .tv.tv-g.tv-g .tv-kpi::after, .tv.tv-g.tv-g .tv-col::after, .tv.tv-g.tv-g .tv-made::after{ display:none; }
+  .tv.tv-g.tv-g .tv-kpi.k-disp{ --gt:rgba(61,220,132,.17); --gl:rgba(61,220,132,.5); } .tv.tv-g.tv-g .tv-kpi.k-late{ --gt:rgba(255,138,143,.12); --gl:rgba(255,138,143,.42); } .tv.tv-g.tv-g .tv-kpi.on.k-late{ --gt:rgba(255,90,98,.34); --gl:rgba(255,138,143,.85); } .tv.tv-g.tv-g .tv-kpi.k-next{ --gt:rgba(127,178,255,.17); --gl:rgba(127,178,255,.5); }
+  .tv.tv-g.tv-g .tv-kpi.k-new{ --gt:rgba(195,161,255,.17); --gl:rgba(195,161,255,.5); } .tv.tv-g.tv-g .tv-kpi.k-fill{ --gt:rgba(92,200,255,.17); --gl:rgba(92,200,255,.5); } .tv.tv-g.tv-g .tv-kpi.k-pack{ --gt:rgba(255,180,94,.17); --gl:rgba(255,180,94,.5); } .tv.tv-g.tv-g .tv-kpi.k-pres{ --gt:rgba(79,227,201,.17); --gl:rgba(79,227,201,.5); }
+  .tv.tv-g.tv-light .tv-kpi.k-late, .tv.tv-g.tv-light .tv-kpi.on.k-late{ --kc:#D23A3A; } .tv.tv-g.tv-g.tv-light .tv-kpi.on.k-late{ --gt:rgba(232,70,70,.24); --gl:rgba(210,58,58,.7); }
+  .tv.tv-g.tv-g .tv-tile{ background:linear-gradient(155deg, color-mix(in srgb, var(--st, #888) 30%, rgba(255,255,255,.1)) 0%, color-mix(in srgb, var(--st, #888) 11%, rgba(255,255,255,.05)) 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.2); border-radius:.8em; }
+  .tv.tv-g.tv-g.tv-light .tv-tile{ background:linear-gradient(155deg, color-mix(in srgb, var(--st, #888) 16%, rgba(255,255,255,.66)) 0%, color-mix(in srgb, var(--st, #888) 6%, rgba(255,255,255,.5)) 100%); box-shadow:inset 0 1px 0 #fff; }
+  .tv.tv-g.tv-g .tv-side .tv-pbox{ background:linear-gradient(155deg, color-mix(in srgb, var(--pb) 20%, transparent), color-mix(in srgb, var(--pb) 8%, transparent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.18); } .tv.tv-g.tv-g.tv-light .tv-side .tv-pbox{ background:linear-gradient(155deg, color-mix(in srgb, var(--pb) 14%, rgba(255,255,255,.5)), color-mix(in srgb, var(--pb) 6%, rgba(255,255,255,.4))); box-shadow:inset 0 1px 0 #fff; }
+  .tv.tv-g.tv-g.tv-dark{ --tv-soft:rgba(214,232,247,.76); --tv-line:rgba(160,205,240,.24); } .tv.tv-g.tv-g.tv-light{ --tv-soft:rgba(14,28,42,.72); }
+  /* Classic on a standing screen: Today, Tomorrow and Later each take the full width, filling and packing side by side */
+  @media (max-aspect-ratio: 1/1){
+    .tv-g > .tv-wm{ width:94vw; height:94vw; margin:-47vw 0 0 -47vw; }
+    .tv.tv-g:not(.tn) .tv-top{ gap:.6em; } .tv.tv-g .tv-top .tv-when b{ font-size:1.75em; } .tv.tv-g .tv-top .tv-brand b{ font-size:1.25em; } .tv.tv-g .tv-top .tv-livel{ display:none; }
+    .tv.tv-g .tv-kpis{ grid-template-columns:repeat(12, minmax(0,1fr)); } .tv.tv-g .tv-kpis > .tv-kpi{ grid-column:span 3; } .tv.tv-g .tv-kpis > .tv-kpi:nth-child(n+5){ grid-column:span 4; } .tv.tv-g .tv-kpis > .tv-kpi:nth-child(5):nth-last-child(2), .tv.tv-g .tv-kpis > .tv-kpi:nth-child(6):last-child{ grid-column:span 6; }
+    .tv.tv-g .tv-body{ grid-template-rows:auto minmax(0,1fr) minmax(0,.33fr); } .tv.tv-g .tv-body > .tv-main{ grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,.62fr) minmax(0,1fr); grid-auto-rows:auto; }
+    .tv.tv-g .tv-c-ahead{ grid-column:1; gap:.25em; padding-top:.4em; padding-bottom:.2em; } .tv.tv-g .tv-c-ahead .tv-hsec{ gap:.25em; } .tv.tv-g .tv-c-ahead .tv-sec{ font-size:1em; padding:.1em .5em; } .tv.tv-g .tv-c-ahead .tv-dots{ height:.7em; min-height:.7em; }
+    .tv.tv-g .tv-tbl2.n3{ column-count:3; } .tv.tv-g .tv-i2{ grid-template-columns:minmax(0,1fr) auto auto; } .tv.tv-g .tv-i2 .tv-sh2{ grid-column:2; grid-row:1; justify-self:end; white-space:nowrap; } .tv.tv-g .tv-i2 .tv-iq{ grid-column:3; grid-row:1; }
+    .tv.tv-g .tv-tile.tv-fit1 .tv-railrow{ display:none; } .tv.tv-g .tv-tile.tv-fit1 .tv-eta-l{ display:block; } .tv.tv-g .tv-tile.tv-fit1 .tv-eta-p{ margin:0 1.2em; } .tv.tv-g .tv-tile .tv-th b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+    .tv.tv-g .tv-side{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto; grid-column-gap:.7em; column-gap:.7em; row-gap:0; } .tv.tv-g .tv-side > h2{ grid-column:1 / 3; grid-row:1; } .tv.tv-g .tv-side > .tv-pchg{ grid-column:1 / 3; grid-row:2; } .tv.tv-g .tv-side > .tv-pfill{ grid-column:1; grid-row:3; } .tv.tv-g .tv-side > .tv-ppack{ grid-column:2; grid-row:3; } .tv.tv-g .tv-side > .tv-pshort{ grid-column:1 / 3; grid-row:4; }
+  }
+  /* a phone (the admin's preview): the page scrolls, so every part keeps a readable height */
+  @media (max-width: 560px) and (max-aspect-ratio: 1/1){ .tv.tv-g:not(.tn){ overflow-y:auto; } .tv.tv-g .tv-top{ flex-wrap:wrap; } .tv.tv-g .tv-top .tv-livel{ display:none; } .tv.tv-g .tv-tbl2.n3{ column-count:2; } .tv.tv-g .tv-kpi .tv-batt{ display:none; }
+    .tv.tv-g:not(.tn) .tv-body{ flex:0 0 auto; grid-template-rows:auto 760px 300px; } }
+  /* 5:4 and 4:3 monitors: the wide layout (the stacked one left no room for Tomorrow, Later and the plan) */
+  @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){
+    .tv.tv-g{ font-size:1.32vw; } .tv.tv-g.tv-sz-l{ font-size:1.45vw; } .tv.tv-g.tv-sz-xl{ font-size:1.6vw; }
+    .tv.tv-g .tv-c-big .tv-tile{ font-size:1em; } .tv.tv-g .tv-tile .tv-in{ white-space:normal; overflow:visible; }
+    .tv.tv-g .tv-kpis{ grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(0,1fr); } .tv.tv-g .tv-body{ grid-template-columns:minmax(0,2.1fr) minmax(0,.9fr); grid-template-rows:auto minmax(0,1fr); } .tv.tv-g .tv-body > .tv-side{ grid-column:2; grid-row:1 / 3; } .tv.tv-g .tv-foot{ flex-direction:row; }
+  }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5262,7 +5379,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-23-firestore-preview216"; // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-24-firestore-preview217"; // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5478,6 +5595,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview217', date:'2026-12-24', items:[
+    { ico:'orders', t:"Factory TV: a second design, Rangoli (light and dark). Big colourful cards show every item of an order, one page after another, with today's filling and packing plan always on the side." },
+    { ico:'star', t:"Factory TV: both designs now look like frosted glass with the logo in the background. The logo button on the TV shows or hides it. A standing TV shows every part in full size." },
+    { ico:'gear', t:"Admin: Users > TV settings > Design. The TV stays on Classic until you change it." },
+  ] },
   { build:'preview216', date:'2026-12-23', items:[
     { ico:'packing', t:"Production plan: the packing list can be edited too (admin: Edit packing). Change cases and pieces, take a row off, add an item, move rows up or down." },
   ] },
@@ -6784,6 +6906,41 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Factory TV: both designs now look like frosted glass with the logo in the background. The logo button on the TV shows or hides it. A standing TV shows every part in full size.": "फैक्ट्री टीवी: दोनों डिज़ाइन अब फ्रॉस्टेड ग्लास जैसे, पीछे लोगो के साथ। टीवी के लोगो बटन से लोगो लगाएँ या हटाएँ। खड़े टीवी पर हर हिस्सा पूरा और बड़ा दिखता है।",
+    "Background logo": "पीछे का लोगो",
+    "Background logo on / off": "पीछे का लोगो चालू / बंद",
+    "Filling plan today": "आज की भराई की योजना",
+    "Packing plan today": "आज की पैकिंग की योजना",
+    "Buy oil": "तेल खरीदना है",
+    "To fill": "भरना है",
+    "To pack": "पैक करना है",
+    "to fill": "भरने हैं",
+    "to pack": "पैक करने हैं",
+    "filling left": "भरना बाकी",
+    "packing left": "पैकिंग बाकी",
+    "all packed": "सब पैक",
+    "left to fill": "भरना बाकी",
+    "left to pack": "पैक करना बाकी",
+    "Filling plan": "भराई की योजना",
+    "Packing plan": "पैकिंग की योजना",
+    "Design": "डिज़ाइन",
+    "Classic": "क्लासिक",
+    "Rangoli": "रंगोली",
+    "New today": "आज नए",
+    "No orders for today": "आज का कोई ऑर्डर नहीं",
+    "All orders of today are gone": "आज के सब ऑर्डर निकल गए",
+    "Orders to dispatch today": "आज भेजने वाले ऑर्डर",
+    "Orders for": "ऑर्डर:",
+    "Orders for later": "बाद के ऑर्डर",
+    "Page": "पेज",
+    "Stock, no order": "स्टॉक, ऑर्डर नहीं",
+    "Truck": "ट्रक",
+    "Truck time was": "ट्रक का समय था",
+    "orders gone": "ऑर्डर निकल गए",
+    "was due": "तय दिन था",
+    "Classic: every column at once. Rangoli: big colourful cards, one page after another.": "क्लासिक: सब कॉलम एक साथ। रंगोली: बड़े रंगीन कार्ड, एक के बाद एक पेज।",
+    "Factory TV: a second design, Rangoli (light and dark). Big colourful cards show every item of an order, one page after another, with today's filling and packing plan always on the side.": "फैक्ट्री टीवी: दूसरा डिज़ाइन, रंगोली (लाइट और डार्क)। बड़े रंगीन कार्ड में ऑर्डर का हर आइटम, एक के बाद एक पेज, और आज की भराई व पैकिंग की योजना हमेशा साइड में।",
+    "Admin: Users > TV settings > Design. The TV stays on Classic until you change it.": "एडमिन: यूज़र्स > टीवी सेटिंग्स > डिज़ाइन। जब तक आप न बदलें, टीवी क्लासिक पर रहेगा।",
     "Edit filling":"फिलिंग बदलें",
     "Edit packing":"पैकिंग बदलें",
     "Set by the admin":"एडमिन ने तय किया",
@@ -9040,6 +9197,41 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Factory TV: both designs now look like frosted glass with the logo in the background. The logo button on the TV shows or hides it. A standing TV shows every part in full size.": "فیکٹری ٹی وی: دونوں ڈیزائن اب فراسٹڈ گلاس جیسے، پیچھے لوگو کے ساتھ۔ ٹی وی کے لوگو بٹن سے لوگو لگائیں یا ہٹائیں۔ کھڑے ٹی وی پر ہر حصہ پورا اور بڑا دکھتا ہے۔",
+    "Background logo": "پیچھے کا لوگو",
+    "Background logo on / off": "پیچھے کا لوگو آن / آف",
+    "Filling plan today": "آج کا بھرائی کا پلان",
+    "Packing plan today": "آج کا پیکنگ کا پلان",
+    "Buy oil": "تیل خریدنا ہے",
+    "To fill": "بھرنا ہے",
+    "To pack": "پیک کرنا ہے",
+    "to fill": "بھرنے ہیں",
+    "to pack": "پیک کرنے ہیں",
+    "filling left": "بھرنا باقی",
+    "packing left": "پیکنگ باقی",
+    "all packed": "سب پیک",
+    "left to fill": "بھرنا باقی",
+    "left to pack": "پیک کرنا باقی",
+    "Filling plan": "بھرائی کا پلان",
+    "Packing plan": "پیکنگ کا پلان",
+    "Design": "ڈیزائن",
+    "Classic": "کلاسک",
+    "Rangoli": "رنگولی",
+    "New today": "آج نئے",
+    "No orders for today": "آج کا کوئی آرڈر نہیں",
+    "All orders of today are gone": "آج کے سب آرڈر نکل گئے",
+    "Orders to dispatch today": "آج بھیجنے والے آرڈر",
+    "Orders for": "آرڈر:",
+    "Orders for later": "بعد کے آرڈر",
+    "Page": "صفحہ",
+    "Stock, no order": "اسٹاک، آرڈر نہیں",
+    "Truck": "ٹرک",
+    "Truck time was": "ٹرک کا وقت تھا",
+    "orders gone": "آرڈر نکل گئے",
+    "was due": "طے دن تھا",
+    "Classic: every column at once. Rangoli: big colourful cards, one page after another.": "کلاسک: سب کالم ایک ساتھ۔ رنگولی: بڑے رنگین کارڈ، ایک کے بعد ایک صفحہ۔",
+    "Factory TV: a second design, Rangoli (light and dark). Big colourful cards show every item of an order, one page after another, with today's filling and packing plan always on the side.": "فیکٹری ٹی وی: دوسرا ڈیزائن، رنگولی (لائٹ اور ڈارک)۔ بڑے رنگین کارڈ میں آرڈر کا ہر آئٹم، ایک کے بعد ایک صفحہ، اور آج کی بھرائی اور پیکنگ کا پلان ہمیشہ سائیڈ میں۔",
+    "Admin: Users > TV settings > Design. The TV stays on Classic until you change it.": "ایڈمن: یوزرز > ٹی وی سیٹنگز > ڈیزائن۔ جب تک آپ نہ بدلیں، ٹی وی کلاسک پر رہے گا۔",
     "Edit filling":"فلنگ بدلیں",
     "Edit packing":"پیکنگ بدلیں",
     "Set by the admin":"ایڈمن نے طے کیا",
@@ -26001,7 +26193,7 @@ function buildProductionPlan(forDay, opts){
   const readyIdx = new Map();
   units.forEach(u=>{ if(u.o) readyIdx.set(u.o.id, Math.max(readyIdx.get(u.o.id) || 0, u.readyIdx || 0)); });
   const workIds = new Set(units.filter(u=>u.o && u.qty > 0).map(u=>u.o.id)); // ROUND 136 -- orders that still need filling / packing
-  const oUnits = new Map(); units.forEach(u=>{ if(!u.o) return; const l = oUnits.get(u.o.id) || oUnits.set(u.o.id, []).get(u.o.id); l.push({ key:u.key, r:u.readyIdx || 0, oil:!!u.oilWait, via:u.lastVia || '' }); }); // ROUND 166 -- why an order is late
+  const oUnits = new Map(); units.forEach(u=>{ if(!u.o) return; const l = oUnits.get(u.o.id) || oUnits.set(u.o.id, []).get(u.o.id); l.push({ key:u.key, r:u.readyIdx || 0, oil:!!u.oilWait, via:u.lastVia || '', fill:u.fill > 0 }); }); // ROUND 166 -- why an order is late
   const hsum = list=>list.reduce((s,r)=>s + (r.hours || 0), 0);
   const capF = auto.filling.all, capP = auto.packaging.all; // pieces an hour, all sizes together (for the header line)
   const hsumT = list=>hsum(list.filter(r=>!r.via)), hsumM = list=>hsum(list.filter(r=>r.via)); // ROUND 139 -- team hours / machine hours
@@ -27096,7 +27288,7 @@ function tvTileHtml(o, short, today){
     ${o.source === 'website' ? `<div class="tv-src">${esc(t('Website'))}</div>` : ''}
     ${rail ? `<div class="tv-railrow">${rail}${o.status !== 'processed' && totQ ? `<span class="tv-pct${pct >= 100 ? ' full' : ''}"><b>${pct}%</b> ${esc(t('ready'))}</span>` : ''}</div>` : ''}
     <div class="tv-tm">${meta.map(x=>`<span>${x}</span>`).join('<span class="tv-dot">·</span>')}${o.orderNumber ? `<i>#${esc(o.orderNumber)}</i>` : ''}</div>
-    <div class="tv-tbl"><div class="tv-tr tv-thd"><span>${esc(t('Item'))}</span><span>${esc(t('Status'))}</span><span>${esc(t('Qty'))}</span></div>${rows}</div>${lines.length >= 6 ? `<div class="tv-tbl2">${rows2.join('')}</div>` : ''}
+    <div class="tv-tbl"><div class="tv-tr tv-thd"><span>${esc(t('Item'))}</span><span>${esc(t('Status'))}</span><span>${esc(t('Qty'))}</span></div>${rows}</div>${lines.length >= 4 ? `<div class="tv-tbl2${lines.length > 15 ? ' n3' : ''}">${rows2.join('')}</div>` : ''}
     ${eta}
     ${tvGstHtml(o)}
   </div>`;
@@ -27246,6 +27438,9 @@ function tvSizeAhead(){
     const b0 = parseFloat(getComputedStyle(c).fontSize) || 16; c.style.fontSize = (b0 * 0.36).toFixed(2) + 'px'; const H = c.offsetHeight;
     c.classList.remove('tv-fit1', 'tv-2col'); c.style.fontSize = ''; return info[k].over + H + 2; };
   const m0 = least(0), m1 = least(1); if(m0 + m1 <= total){ a = Math.max(a, m0); a = Math.min(a, total - m1); }
+  // ROUND 192 -- what one card leaves empty goes to the other one when that had to shrink
+  { const fit = (k, av)=>{ const c = info[k].big; if(!c || av <= 0) return { sl:0, small:false }; tvFitTile(c, av); const r = { sl:av - c.offsetHeight, small:!!c.style.fontSize }; c.classList.remove('tv-fit1', 'tv-2col'); c.style.fontSize = ''; return r; };
+    const f0 = fit(0, a - info[0].over), f1 = fit(1, total - a - info[1].over); if(f0.small && f1.sl > total * 0.04) a += f1.sl * 0.92; else if(f1.small && f0.sl > total * 0.04) a -= f0.sl * 0.92; }
   if(_tvAheadMemo.size > 20) _tvAheadMemo.clear(); _tvAheadMemo.set(key, a);
   put(a);
 }
@@ -27287,9 +27482,303 @@ function tvCarTick(){
   });
 }
 function tvBindFlows(){ tvBindCarousels(); } // older name, still called on resize
+// ROUND 192 -- frosted glass for both TV looks, without a live blur (a PC with no graphics card cannot carry backdrop-filter):
+// the background (soft colours + the logo) is drawn once, blurred, on a small canvas; every glass box shows its own piece of that picture.
+const TV_GLASS = {
+  dark:{ base:'#070D18', wm:.27, blobs:[[8,4,58,62,'24,150,120',.55],[96,96,60,66,'38,104,214',.55],[88,0,44,50,'112,74,206',.42],[4,104,50,56,'18,120,176',.45],[50,54,40,46,'16,84,116',.38]] },
+  light:{ base:'#E6EEF6', wm:.4, blobs:[[8,4,58,62,'126,222,190',.6],[96,96,60,66,'138,186,250',.75],[88,0,44,50,'196,174,250',.65],[4,104,50,56,'255,208,150',.6],[50,54,40,46,'190,226,248',.6]] }
+};
+const TV_GLASS_SEL = '.tv-kpi, .tv-col, .tv-made, .tv-btn, .tn-hd, .tn-kp > div, .tn-pg.on .tn-cd, .tn-pg.on .tn-tb, .tn-pn, .tn-road, .tn-al';
+function tvLogoOn(){ try{ return localStorage.getItem('oms:tvLogo') !== '0'; }catch(e){ return true; } } // the logo in the background: the TV's own button, or TV settings
+function tvToggleLogo(){ try{ localStorage.setItem('oms:tvLogo', tvLogoOn() ? '0' : '1'); }catch(e){} lastRenderedHtml = null; render(); }
+function tvLogoBtn(cls){ return `<button type="button" class="${cls} tv-lg${tvLogoOn() ? '' : ' off'}" id="tvLogo" title="${esc(t('Background logo on / off'))}" aria-label="${esc(t('Background logo on / off'))}" aria-pressed="${tvLogoOn()}"><img src="${COMPANY_LOGO}" alt=""></button>`; }
+let _tvGl = { key:'', img:null };
+function tvGlassCss(th){ const g = TV_GLASS[th]; return g.blobs.map(b=>`radial-gradient(ellipse ${b[2]}% ${b[3]}% at ${b[0]}% ${b[1]}%, rgba(${b[4]},${b[5]}), rgba(${b[4]},0) 100%)`).join(', '); }
+function tvGlassDraw(th, W, H, wm, img){
+  const g = TV_GLASS[th], k = Math.min(0.5, 760 / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+  const x = c.getContext('2d'); x.fillStyle = g.base; x.fillRect(0, 0, c.width, c.height);
+  g.blobs.slice().reverse().forEach(b=>{ const rx = b[2] / 100 * c.width, ry = b[3] / 100 * c.height; x.save(); x.translate(b[0] / 100 * c.width, b[1] / 100 * c.height); x.scale(1, ry / rx);
+    const r = x.createRadialGradient(0, 0, 0, 0, 0, rx); r.addColorStop(0, `rgba(${b[4]},${b[5]})`); r.addColorStop(1, `rgba(${b[4]},0)`); x.fillStyle = r; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); });
+  if(img && wm.w > 0 && tvLogoOn()){ // blurred by drawing it small first (works on every browser)
+    const s = document.createElement('canvas'), n = 130; s.width = s.height = n; const y = s.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(img, 3, 3, n - 6, n - 6);
+    const e = 3 / (n - 6) * wm.w; x.globalAlpha = g.wm; x.imageSmoothingQuality = 'high'; x.drawImage(s, (wm.x - e) * k, (wm.y - e) * k, (wm.w + e * 2) * k, (wm.h + e * 2) * k); x.globalAlpha = 1; }
+  return c.toDataURL('image/png');
+}
+function tvGlass(only){
+  const tv = document.querySelector('#root > .tv.tv-g'); if(!tv) return;
+  const box = tv.querySelector('.tn-stage') || tv, wmE = box.querySelector('.tv-wm'), th = tvTheme(), W = box.offsetWidth, H = box === tv ? Math.max(tv.offsetHeight, tv.scrollHeight) : box.offsetHeight, R = document.documentElement; if(!W || !H || !wmE) return;
+  wmE.classList.toggle('no', !tvLogoOn());
+  const wm = { x:wmE.offsetLeft, y:wmE.offsetTop, w:wmE.offsetWidth, h:wmE.offsetHeight }, ready = wmE.complete && wmE.naturalWidth > 0, key = [th, W, H, wm.x, wm.y, wm.w, ready, tvLogoOn()].join('|');
+  if(_tvGl.key !== key){
+    _tvGl.key = key; let u = 'none'; try{ u = `url(${tvGlassDraw(th, W, H, wm, ready ? wmE : null)})`; }catch(e){ console.warn('tv glass', e); }
+    R.style.setProperty('--gl-bg', tvGlassCss(th)); R.style.setProperty('--gl-img', u); R.style.setProperty('--gl-w', W + 'px'); R.style.setProperty('--gl-h', H + 'px');
+    if(!ready) wmE.addEventListener('load', ()=>tvGlass(), { once:true });
+  }
+  const at = [...(only || box).querySelectorAll(TV_GLASS_SEL)].map(e=>{ let x = 0, y = 0, p = e; while(p && p !== box && p !== tv){ x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; if(p && p !== box && p !== tv){ x += p.clientLeft; y += p.clientTop; } } return [e, x, y]; });
+  at.forEach(a=>{ a[0].style.setProperty('--gx', -a[1] + 'px'); a[0].style.setProperty('--gy', -a[2] + 'px'); });
+}
+// ROUND 192 -- the second TV look, "Rangoli" (owner: "jo abhi h Default use hi rkhna, iska koi nam rkh k additional theme bna dena").
+// Classic stays the default; the admin picks the look per TV (tvPrefs[uid].look). Same data, same plan, 0 extra reads.
+//   Left: whole orders on cards, page after page (late first), then today's filling / packing plan, then the next day and later.
+//   Right: always today's filling and packing plan (never "now": nobody enters what runs this minute). Bottom: one flag per order, the truck
+//   moves on when one goes; the alert box. Drawn on a stage 1366 wide (886 on a standing screen) scaled to the screen.
+const TV_LOOKS = [{ code:'classic', label:'Classic' }, { code:'rangoli', label:'Rangoli' }];
+function tvLook(){
+  let v = ''; if(_tvPreview){ try{ v = localStorage.getItem('oms:tvLookPv') || ''; }catch(e){} } else { const p = tvMyPrefs(); v = p ? p.look : ''; }
+  return v === 'rangoli' ? 'rangoli' : 'classic';
+}
+function tvToggleLook(){ try{ localStorage.setItem('oms:tvLookPv', tvLook() === 'rangoli' ? 'classic' : 'rangoli'); }catch(e){} lastRenderedHtml = null; render(); } // the admin's preview only
+const TN_SIZE = { n:{ rh:31, cols:2 }, l:{ rh:36, cols:1 }, xl:{ rh:41, cols:1 } };
+function tnSize(){ const p = tvMyPrefs(); return p && (p.size === 'l' || p.size === 'xl') ? p.size : 'n'; }
+function tnGeo(){
+  const vw = window.innerWidth || 1366, vh = window.innerHeight || 768, port = vw / vh < 1.15;
+  const w0 = port ? 886 : 1366, h0 = port ? 1180 : 768, k = Math.min(vw / w0, vh / h0);
+  const W = Math.round(vw / k), H = Math.round(vh / k), LW = port ? W : W - 480;
+  const leftH = port ? H - 68 - 307 - 120 - 92 : H - 68 - 120;
+  return { vw, vh, port, k, W, H, LW, ch: leftH - 88 - 38 - 12 };
+}
+const TN_GAP = 11, TN_WORD = { f:'To fill', p:'To pack', k:'Packed' };
+function tnDefs(){
+  const g = (id, dir, st)=>`<linearGradient id="${id}" ${dir}>${st.map(x=>`<stop offset="${x[0]}" stop-color="${x[1]}"/>`).join('')}</linearGradient>`, h = 'x1="0" x2="1"', v = 'x1="0" y1="0" x2="0" y2="1"';
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${g('tnOil', h, [[0,'#ffd24d'],[.55,'#f5b51d'],[1,'#d68f06']])}${g('tnGls', h, [[0,'#ffffff'],[1,'#c3dcf5']])}${g('tnStl', v, [[0,'#f7fafc'],[.5,'#b9c7d3'],[1,'#8597a6']])}${g('tnCtn', h, [[0,'#e9b878'],[1,'#d79f59']])}${g('tnCab', v, [[0,'#2f9a52'],[1,'#17703a']])}</defs></svg>`;
+}
+function tnBottle(x, m, id){
+  const p = `M${x-21} 134q0 4 4 4h34q4 0 4 -4v-52q0 -12 -9 -18q-5 -4 -5 -10v-6h-14v6q0 6 -5 10q-9 6 -9 18z`;
+  return `<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="url(#tnGls)"/><g clip-path="url(#${id})">${m === 'e' ? '' : `<g class="${m === 'f' ? 'tn-a-fl' : ''}"><rect x="${x-22}" y="62" width="44" height="80" fill="url(#tnOil)"/><rect x="${x-22}" y="62" width="44" height="4" fill="#ffe79c"/></g>`}${m === 'u' ? `<rect x="${x-22}" y="88" width="44" height="32" fill="#fff"/><rect x="${x-22}" y="88" width="44" height="4" fill="#17803f"/><rect x="${x-22}" y="116" width="44" height="4" fill="#17803f"/><image href="icon-192.png" x="${x-11}" y="93" width="22" height="22"/>` : ''}<rect x="${x-16}" y="72" width="5" height="60" rx="2.5" fill="#fff" opacity=".6"/></g><path d="${p}" fill="none" stroke="#5f7f9e" stroke-width="2"/>${m === 'u' ? `<rect x="${x-10}" y="36" width="20" height="14" rx="3" fill="#17803f"/><rect x="${x-10}" y="36" width="7" height="14" rx="3" fill="#35a862"/>` : ''}`;
+}
+function tnFillArt(){
+  return `<svg class="tn-art" width="166" height="110" viewBox="0 0 250 166" aria-hidden="true"><rect x="0" y="142" width="250" height="16" rx="8" fill="#3f5263"/><rect x="0" y="142" width="250" height="5" rx="2.5" fill="#6d8396"/>${[14,45,76,107,138,169,200,231].map(x=>`<circle cx="${x}" cy="151" r="5" fill="url(#tnStl)"/>`).join('')}
+    <rect class="tn-a-st" x="106.5" y="24" width="5" height="108" rx="2" fill="#f5b51d"/><g class="tn-a-sh">${tnBottle(-23,'e','tnb1')}${tnBottle(43,'e','tnb2')}${tnBottle(109,'f','tnb3')}${tnBottle(175,'u','tnb4')}${tnBottle(241,'u','tnb5')}</g>
+    <rect x="72" y="0" width="74" height="22" rx="6" fill="url(#tnStl)"/><circle cx="131" cy="11" r="5" fill="#2fb765"/><path d="M99 22h20l-4 14h-12z" fill="#6d8396"/></svg>`;
+}
+function tnPackArt(){
+  const box = (x, y, w, h, d)=>`<path d="M${x} ${y}l${d} -${d}h${w}l-${d} ${d}z" fill="#f6d3a0"/><path d="M${x+w} ${y}l${d} -${d}v${h}l-${d} ${d}z" fill="#b57c38"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#tnCtn)"/><path d="M${x+w/2-6} ${y}h12v${h}h-12z" fill="#f8e2bd"/><path d="M${x+w/2-6} ${y}l${d} -${d}h12l-${d} ${d}z" fill="#fff0d6"/><image href="icon-192.png" x="${x+6}" y="${y+h-26}" width="21" height="21"/>`;
+  const mini = (x, id)=>`<g transform="translate(${x-13} 46) scale(.62) translate(21 -36)">${tnBottle(0, 'u', id)}</g>`;
+  return `<svg class="tn-art" width="166" height="110" viewBox="0 0 250 166" aria-hidden="true">${box(160,102,70,50,12)}${box(160,50,70,50,12)}<path d="M10 96l14 -12h110l-14 12z" fill="#8f5d22"/>${mini(40,'tnm1')}<g class="tn-a-dr">${mini(66,'tnm2')}</g>${mini(98,'tnm3')}
+    <path d="M10 96l-12 -14l14 -8l12 10z" fill="#e2ad6a"/><path d="M134 84l12 -12l-4 20l-22 4z" fill="#c98f49"/><path d="M120 96l14 -12v56l-14 14z" fill="#b57c38"/><rect x="10" y="96" width="110" height="58" fill="url(#tnCtn)"/><rect x="10" y="96" width="110" height="3" fill="#f8e2bd"/><rect x="58" y="110" width="50" height="30" rx="2" fill="#fff"/><path d="M64 118h38M64 125h38M64 132h22" stroke="#8a6a45" stroke-width="2.5"/><image href="icon-192.png" x="20" y="109" width="32" height="32"/></svg>`;
+}
+// one flag per order of today; flags turn green as orders go and the truck stands at the last green one
+function tnRoadX(LW, n, i){ const a = 236, b = LW - 34; return n <= 1 ? (a + b) / 2 : a + (b - a) * i / (n - 1); }
+function tnRoadHtml(LW, all, gone){
+  const n = Math.min(40, all), g = all ? Math.min(n, Math.round(gone / all * n)) : 0, sp = n > 1 ? tnRoadX(LW, n, 1) - tnRoadX(LW, n, 0) : 99, z = Math.min(1, sp / 34);
+  const tree = (x, s)=>`<g transform="translate(${x} 47) scale(${s})"><rect x="-2" y="-9" width="4" height="10" fill="#7c5a34"/><circle cy="-18" r="12" class="tn-tr1"/><path d="M0 -30a12 12 0 0 1 0 24a14 14 0 0 0 0 -24" class="tn-tr2"/></g>`;
+  const wheel = x=>`<g class="tn-wh"><circle cx="${x}" cy="74" r="10.5" fill="#20282c"/><circle cx="${x}" cy="74" r="5" fill="url(#tnStl)"/><path d="M${x-5} 74h10M${x} 69v10" stroke="#5c6a70" stroke-width="1.6"/></g>`;
+  const fx = g > 0 ? tnRoadX(LW, n, g - 1) + 16 : 214;
+  return `<svg width="${LW}" height="80" viewBox="0 0 ${LW} 80" data-gone="${g}" aria-hidden="true"><rect width="${LW}" height="80" class="tn-sky"/><path d="M0 40q120 -26 260 -6t300 -4t${LW-560} 2v20h-${LW}z" class="tn-h1"/><path d="M0 44q200 -14 420 -2t${LW-420} -4v16h-${LW}z" class="tn-h2"/>
+    ${[.13,.31,.51,.61,.81,.93].map((f, i)=>tree(Math.round(f * LW), i % 2 ? .62 : .82)).join('')}
+    <path d="M18 46v-26l16 -9v9l16 -9v9l16 -9v9h26v26z" fill="#fff"/><path d="M18 46v-26l16 -9v9l16 -9v9l16 -9v9h26v5h-74v21z" fill="#17803f"/><rect x="26" y="30" width="9" height="8" class="tn-win"/><rect x="40" y="30" width="9" height="8" class="tn-win"/><rect x="60" y="28" width="22" height="18" fill="#c9d6cd"/>
+    <rect y="46" width="${LW}" height="34" class="tn-rd"/><rect y="46" width="${LW}" height="2.5" fill="#e8eef0" opacity=".8"/><rect y="77.5" width="${LW}" height="2.5" fill="#e8eef0" opacity=".8"/><path d="M0 63h${LW}" stroke="#fff" stroke-width="2.5" stroke-dasharray="22 18" opacity=".85"/>
+    ${Array.from({ length:n }, (_, i)=>`<g transform="translate(${tnRoadX(LW, n, i).toFixed(1)} 46) scale(${z.toFixed(2)})"><path d="M0 0V-35" class="tn-pole"/><path d="M0 -33q7 -4 13 0t13 0v15q-7 4 -13 0t-13 0z" class="${i < g ? 'tn-fg' : 'tn-fo'}"/></g>`).join('')}
+    <g class="tn-trk" style="transform:translateX(${fx.toFixed(1)}px)"><g transform="translate(0 -5)"><ellipse cx="-52" cy="84" rx="62" ry="3" fill="#000" opacity=".25"/><g class="tn-bob"><rect x="-114" y="33" width="78" height="39" rx="3" fill="#fff" stroke="#c7d3cb" stroke-width="1.5"/><rect x="-114" y="62" width="78" height="10" fill="#e3b22c"/><image href="icon-192.png" x="-89" y="34" width="28" height="28"/><path d="M-33 42h16q6 0 9 5l8 12q1 2 1 4v9h-34z" fill="url(#tnCab)"/><path d="M-28 47h11q2 0 4 3l6 10h-21z" fill="#cfe9f7"/><rect x="-4" y="62" width="5" height="5" rx="1.5" fill="#ffe08a"/></g>${wheel(-96)}${wheel(-54)}${wheel(-15)}</g></g></svg>`;
+}
+// what is left for one line of an order: 'f' to fill, 'p' to pack, 'k' packed (the plan's own units say which)
+function tnItemState(o, i, short, plan){
+  if(o.status === 'packed' || o.status === 'processed') return 'k';
+  const q = Number(i.qty) || 0, sh = !o.stockDeducted ? Math.max(0, q - Math.max(0, Number(S.readyStock[i.key]) || 0)) : (short.get(o.id + '::' + i.key) || 0);
+  const us = (plan && plan.oUnits && plan.oUnits.get(o.id) || []).filter(u=>u.key === i.key);
+  if(us.length) return us.some(u=>u.fill) ? 'f' : 'p';
+  if(!(sh > 0)) return 'k';
+  return (Number(S.filledStock && S.filledStock[i.key]) || 0) >= sh ? 'p' : 'f';
+}
+function tnItemName(key, name, size){ const it = findItem(key); return `${esc(t(name || (it && it.name) || ''))} ${esc(translateSizeUnit(size || (it && it.size) || ''))}`; }
+const TN_GONE_MS = 60000; // a dispatched order stays on its page as a green card for a minute
+function tnOrderData(o, when, short, plan, today){
+  const cust = (typeof liveCustomerFor === 'function') ? liveCustomerFor(o) : null;
+  const city = (cust && cust.city) || o.customerCity || dispatchItemCity(o) || '', tr = (cust && cust.transport) || o.transportName || '';
+  const rk = { f:0, p:1, k:2 };
+  const items = (o.items || []).filter(i=>!i.cancelled).map((i, n)=>{ const it = findItem(i.key), cs = it ? Number(it.caseSize) || 0 : 0; return { n, st:tnItemState(o, i, short, plan), nm:tnItemName(i.key, i.name, i.size), q:casesPcsText(Number(i.qty) || 0, cs) }; }).sort((a, b)=>(rk[a.st] - rk[b.st]) || (a.n - b.n));
+  const cnt = { f:0, p:0, k:0 }; items.forEach(i=>cnt[i.st]++);
+  const e = (typeof orderDispatchEstimate === 'function') ? orderDispatchEstimate(o) : null, st = cnt.f ? 'f' : cnt.p ? 'p' : 'k';
+  const dl = k=>dispatchPlanDayLabel(k);
+  let day = when === 'late' ? t('Late') : when === 'today' ? t('Today') : when === 'next' ? dl(ppNextWorkingDay(today)) : (o.status !== 'pending' && o.dispatchOn) ? dl(o.dispatchOn) : e && e.day ? dl(e.day) : t('Later');
+  if(o.status === 'hold') day = t('On hold');
+  const g = o.billDone && o.billDone.gst;
+  let sub = when === 'late' ? `${t('was due')} ${dl(o.dispatchOn)}` : o.status === 'pending' ? t('To accept') : o.status === 'packed' ? t('Ready to Dispatch') : (when === 'today' && e && e.late) ? t('may be late') : st === 'k' ? t('all packed') : t(st === 'f' ? 'filling left' : 'packing left');
+  return { o, items, cnt, st, day, sub: g && g.no ? `<span class="tn-gst">${esc(t('GST Invoice'))}: ${esc(String(g.no))} ✓</span>` : esc(sub), late: when === 'late', warn: when === 'today' && e && e.late && o.status !== 'packed', isNew: tvIsNewOrder(o), meta:[city, tr].filter(Boolean).join(', '),
+    ic: when === 'done' ? 'truck' : o.status === 'hold' ? 'pause' : o.status === 'pending' ? 'orders' : st === 'f' ? 'filling' : st === 'p' ? 'packing' : 'truck', av: o.status === 'pending' ? 'n' : st, gone: when === 'done' };
+}
+function tnRow(i){ return `<div class="tn-it"><span data-fit>${i.nm}</span><span>${esc(i.q)}</span><span class="tn-tg tn-${i.st}">${esc(t(TN_WORD[i.st]))}</span></div>`; }
+// c = { d, from, to, of, wide, two, sm, span } -- a card (or a part of a very long order)
+function tnCard(c){
+  const d = c.d, n = d.items.length, its = d.items.slice(c.from, c.to), L = Math.ceil(its.length / 2);
+  const st = c.cols === 2 ? `grid-row:span ${c.span};${c.wide ? 'grid-column:1/3;' : ''}` : '';
+  if(d.gone) return `<div class="tn-cd tn-k tn-gone" style="${st}" data-oid="${esc(d.o.id)}"><div>${oi('truck')}</div><div class="tn-gn"><b data-fit>${esc(d.o.customerName || '')}</b><span>${esc(t('Dispatched'))}</span></div></div>`;
+  const part = c.to - c.from < n ? `${t('Items')} ${c.from + 1} ${t('to')} ${c.to} / ${n}` : n > 2 ? `${n} ${t('items')}` : '';
+  const sum = c.wide && n > 7 ? `<div class="tn-sum">${[['k','packed'],['p','to pack'],['f','to fill']].filter(x=>d.cnt[x[0]]).map(x=>`<b class="tn-${x[0]}">${d.cnt[x[0]]} ${esc(t(x[1]))}</b>`).join('')}</div>` : '';
+  return `<div class="tn-cd tn-${d.av}${d.late ? ' is-late' : ''}${d.warn ? ' is-warn' : ''}${n > 2 || c.wide ? ' is-big' : ''}" style="${st}" data-oid="${esc(d.o.id)}">
+    <div class="tn-h${sum ? ' has-sum' : ''}"><div class="tn-av tn-${d.av}">${oi(d.ic)}</div>
+      <div class="tn-hx"><div class="tn-h1l"><b data-fit>${esc(d.o.customerName || '')}</b>${sum ? '' : `<em>${esc(d.day)}</em>`}</div><div class="tn-h2l"><span data-fit>${d.isNew ? `<i class="tn-new tn-r">${esc(t('NEW'))}</i>` : ''}${esc([d.meta, part].filter(Boolean).join(', '))}</span>${sum ? '' : `<em>${d.sub}</em>`}</div></div>${sum ? `${sum}<div class="tn-hr"><em>${esc(d.day)}</em><em>${d.sub}</em></div>` : ''}</div>
+    ${c.two ? `<div class="tn-two${c.sm ? ' sm' : ''}" style="grid-template-rows:repeat(${L}, ${c.sm ? 30 : 31}px)">${its.map(tnRow).join('')}</div>` : its.map(tnRow).join('')}</div>`;
+}
+// cards -> pages. Two columns of equal rows: 1-2 items = one box, 3-7 = tall, 8 or more = full width in two columns; the order of urgency is kept
+function tnPack(list, G, sz){
+  const Z = TN_SIZE[sz], pages = [], fresh = ()=>{ const p = { cards:[], col:[0, 0], used:0, lines:0 }; pages.push(p); return p; };
+  if(Z.cols === 1){ // big text: one card below the other
+    const cap = Math.max(3, Math.floor((G.ch - 86) / Z.rh));
+    list.forEach(d=>{ for(let a = 0; a < Math.max(1, d.items.length); a += cap){ const b = d.gone ? d.items.length : Math.min(d.items.length, a + cap), h = d.gone ? 110 : 86 + (b - a) * Z.rh;
+      const last = pages[pages.length - 1], fits = p=>p.used + TN_GAP + h <= G.ch, p = (a > 0 ? (last && fits(last) ? last : null) : pages.find(fits)) || fresh();
+      p.cards.push({ d, from:a, to:b, cols:1, wide:true }); p.used += (p.used ? TN_GAP : 0) + h; p.lines += b - a + 1; if(d.gone) break; } });
+    return { pages, R:0 };
+  }
+  const R = Math.max(2, Math.floor((G.ch + TN_GAP) / 145)), u = (G.ch - TN_GAP * (R - 1)) / R, room = s=>s * u + TN_GAP * (s - 1);
+  const spanFor = (px)=>{ for(let s = 1; s <= R; s++) if(room(s) >= px) return s; return R + 1; };
+  const put = (c, tight)=>{ // first page that still has a hole for it
+    for(let i = tight ? Math.max(0, pages.length - 1) : 0; i <= pages.length; i++){
+      const p = pages[i] || fresh();
+      if(c.wide){ const y = Math.max(p.col[0], p.col[1]); if(y + c.span > R) continue; if(p.col[0] !== p.col[1]) p.holes = true; c.y = y; c.x = 0; p.col = [y + c.span, y + c.span]; }
+      else { const x = p.col[0] <= p.col[1] ? 0 : 1; if(p.col[x] + c.span > R){ if(p.col[1 - x] + c.span > R) continue; c.x = 1 - x; } else c.x = x; c.y = p.col[c.x]; p.col[c.x] += c.span; }
+      p.cards.push(c); p.lines += c.to - c.from + 1; return;
+    }
+  };
+  const capL = Math.floor((room(R) - 82) / 30), cap = Math.max(8, capL * 2);
+  list.forEach(d=>{
+    const n = d.items.length;
+    if(d.gone) return put({ d, from:0, to:n, cols:2, span:1 });
+    if(n <= 7){ const s = spanFor(n <= 2 ? 70 + n * 31 : 79 + n * 31); if(s <= R) return put({ d, from:0, to:n, cols:2, span:s }); }
+    for(let a = 0; a < n; a += cap){ const b = Math.min(n, a + cap), L = Math.ceil((b - a) / 2), sm = 82 + L * 31 > room(R); put({ d, from:a, to:b, cols:2, wide:true, two:true, sm, span:Math.min(R, spanFor(82 + L * (sm ? 30 : 31))) }, a > 0); }
+  });
+  return { pages, R };
+}
+function tnCardsHtml(p, R){
+  if(!R) return `<div class="tn-list">${p.cards.map(tnCard).join('')}</div>`;
+  return `<div class="tn-grid" style="grid-template-rows:repeat(${R}, minmax(0, 1fr))">${p.cards.map(c=>tnCard(c).replace('style="', `style="grid-area:${c.y + 1} / ${c.x + 1} / span ${c.span} / span ${c.wide ? 2 : 1};`).replace(/grid-row:span \d+;(grid-column:1\/3;)?/, '')).join('')}</div>`;
+}
+function tnSlotText(s){ if(!s) return ''; const a = ppClock(s.from), b = ppClock(s.to), z = / [AP]M$/i; return `${z.test(a) && a.slice(-2) === b.slice(-2) ? a.replace(z, '') : a} - ${b}`; }
+function tnPlanPages(plan, G, sz){
+  if(!plan) return [];
+  const d0 = plan.days[0], min = sz === 'n' ? 29 : sz === 'l' ? 34 : 39, cap = Math.max(4, Math.floor((G.ch - 38) / min)), out = [];
+  const who = r=>r.parties.length ? (r.parties.length > 2 || (r.parties.length > 1 && r.parties.join(', ').length > 27) ? `${r.parties.length} ${t('orders')}` : r.parties.join(', ')) : t('Stock, no order');
+  [['fill', d0.fill], ['pack', d0.pack]].forEach(([lane, rows])=>{
+    const N = Math.ceil(rows.length / cap);
+    for(let i = 0; i < N; i++){
+      const part = rows.slice(i * cap, i * cap + cap), h = Math.min(46, Math.floor((G.ch - 38) / part.length)), f = lane === 'fill';
+      const body = part.map(r=>`<div class="tn-tr" style="height:${h}px"><span><bdi dir="ltr">${esc(tnSlotText(r.slot))}</bdi></span><b data-fit>${tnItemName(r.key, r.item.name, r.item.size)}</b><b class="q">${esc(f ? `${(Number(r.qty) || 0).toLocaleString('en-IN')} ${t('pc')}` : casesPcsText(r.qty, Number(r.item.caseSize) || 0))}</b>${f ? `<span class="w" data-fit>${esc(r.via ? t(tvMachShort(fillMethodLabel(r.via))) : '')}</span>` : ''}<span class="w" data-fit>${!f && r.waitFill > 0 ? `<u>${esc(t('after filling'))}</u> ` : ''}${esc(who(r))}</span></div>`).join('');
+      out.push({ k:lane + i, title:tnPlanTitle(plan, lane), note:`${rows.length} ${t(rows.length === 1 ? 'item' : 'items')}${N > 1 ? ` · ${i + 1}/${N}` : ''}`, lines:part.length, dir:'y',
+        html:`<div class="tn-tb tn-tb-${lane} tn-${f ? 'f' : 'p'}"><div class="tn-tr th"><span>${esc(t('Time'))}</span><span>${esc(t('Item'))}</span><span class="q">${esc(t(f ? 'Pieces' : 'Qty'))}</span>${f ? `<span>${esc(t('Line'))}</span>` : ''}<span>${esc(t('For'))}</span></div>${body}</div>` });
+    }
+  });
+  return out;
+}
+function tnPlanTitle(plan, lane){ const f = lane === 'fill'; return !plan || plan.day0 === localDateKey(Date.now()) ? t(f ? 'Filling plan today' : 'Packing plan today') : `${t(f ? 'Filling plan' : 'Packing plan')} · ${dispatchPlanDayLabel(plan.day0)}`; }
+const TN_SIDE = 6; // rows of a side panel; more = the next slide
+function tnSideHtml(plan, lane){
+  const rows = plan ? plan.days[0][lane] : [], f = lane === 'fill';
+  if(!rows.length) return `<div class="tn-sl on"><p>${esc(t(f ? 'Nothing to fill.' : 'Nothing to pack.'))}</p></div>`;
+  const n = rows.length <= 7 ? 1 : Math.ceil(rows.length / TN_SIDE), per = n === 1 ? 7 : Math.min(TN_SIDE, Math.ceil(rows.length / n));
+  return Array.from({ length:n }, (_, i)=>`<div class="tn-sl${rows.length === 7 ? ' seven' : ''}">${rows.slice(i * per, i * per + per).map((r, j)=>`<div><i>${i * per + j + 1}</i><b data-fit>${tnItemName(r.key, r.item.name, r.item.size)}</b>${!f && r.waitFill > 0 ? `<small>${esc(t('after filling'))}</small>` : '<small></small>'}<span>${esc(f ? `${(Number(r.qty) || 0).toLocaleString('en-IN')} ${t('pc')}` : casesPcsText(r.qty, Number(r.item.caseSize) || 0))}</span></div>`).join('')}</div>`).join('') + (n > 1 ? `<div class="tn-dots">${Array.from({ length:n }, ()=>'<i></i>').join('')}</div>` : '');
+}
+function tnAlertsHtml(plan, filled, packed){
+  const bad = [], info = [];
+  let lateN = 0; try{ lateN = ppLateList().length; }catch(e){}
+  let al = null; try{ al = getStockAlerts(); }catch(e){}
+  const shortN = al ? al.ready.filter(a=>a.level === 'critical').length : 0;
+  try{ machineCfg().list.forEach(m=>{ if(m.down) bad.push(`<b>${esc(t('Machine down'))}:</b> ${esc(t(m.name))}`); }); }catch(e){}
+  (plan ? plan.oil.filter(x=>x.shortDay0 > 0) : []).forEach(x=>bad.push(`<b>${esc(t('Buy oil'))}:</b> ${esc(t(x.cat))}, ${esc(buyCansText(x.shortDay0, x.cat).replace(/\s*\(.*\)\s*$/, ''))}`));
+  if(lateN) bad.push(`<b>${lateN} ${esc(t(lateN === 1 ? 'order' : 'orders'))}</b> ${esc(t('may be late'))}`);
+  if(shortN) bad.push(`<b>${shortN} ${esc(t(shortN === 1 ? 'item' : 'items'))}</b> ${esc(t('short in ready stock'))}`);
+  const n = plan ? ppChgNotesFor(plan.day0)[0] : null;
+  if(n){ const p = ppChgParts(n); info.push(`<b>${esc(t('Plan updated'))} ${esc(p.when)}</b> ${esc(p.why)}${p.what ? ` → ${esc(p.what)}` : ''}`); }
+  const sl = []; for(let i = 0; i < bad.length; i += 2) sl.push(['bad', 'warn', bad.slice(i, i + 2)]);
+  info.forEach(x=>sl.push(['info', 'announce', [x]]));
+  if(!sl.length) sl.push(['ok', 'check', [`<b>${esc(t('Made today'))}</b>`, `${filled.toLocaleString('en-IN')} ${esc(t('pc'))} ${esc(t('filled'))}, ${packed.toLocaleString('en-IN')} ${esc(t('pc'))} ${esc(t('packed'))}`]]);
+  return sl.map(s=>`<div class="tn-sl tn-al-${s[0]}">${oi(s[1])}<div>${s[2].map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('') + (sl.length > 1 ? `<div class="tn-dots">${sl.map(()=>'<i></i>').join('')}</div>` : '');
+}
+function tnHtml(now, today, next){
+  const G = tnGeo(), sz = tnSize(), at = o=>o.dispatchedAt || o.processedAt;
+  const orders = (S.orders || []).filter(o=>o && o.status !== 'rejected' && (o.status !== 'processed' || (at(o) && localDateKey(at(o)) === today)));
+  let short; try{ short = computeFifoShortages(); }catch(e){ short = new Map(); }
+  const rank = { packed:0, ready:1, processing:2, pending:3, hold:4 }, cols = { late:[], today:[], next:[], later:[], done:[] };
+  orders.forEach(o=>cols[tvOrderWhen(o, today, next)].push(o));
+  const by = (a, b)=>((rank[a.status] != null ? rank[a.status] : 5) - (rank[b.status] != null ? rank[b.status] : 5)) || ((a.createdAt || 0) - (b.createdAt || 0));
+  ['late','today','next'].forEach(k=>cols[k].sort(by));
+  const dayOf = o=>{ if(o.status === 'hold') return 'z'; if(o.dispatchOn && o.status !== 'pending') return o.dispatchOn; const e = orderDispatchEstimate(o); return (e && e.day) || '9999'; };
+  cols.later.sort((a, b)=>dayOf(a).localeCompare(dayOf(b)) || by(a, b));
+  const plan = tvPlanToday(), all = cols.late.length + cols.today.length + cols.done.length, left = cols.late.length + cols.today.length;
+  const filled = tvTodaySum('filling'), packed = tvTodaySum('packaging'), pres = tvPresent(), P = tvMsgPhase();
+  const pendN = orders.filter(o=>o.status === 'pending').length, newN = (S.orders || []).filter(o=>o && o.status !== 'rejected' && o.createdAt && localDateKey(o.createdAt) === today).length;
+  const ordN = n=>`${n} ${t(n === 1 ? 'order' : 'orders')}`;
+  // pages
+  const pages = [], cards = (k, list, when, title, note, dir)=>{
+    const D = list.map(o=>tnOrderData(o, typeof when === 'function' ? when(o) : when, short, plan, today)), K = tnPack(D, G, sz);
+    K.pages.forEach((p, i)=>pages.push({ k:k + i, title, note:(K.pages.length > 1 ? `${t('Page')} ${i + 1} / ${K.pages.length}, ` : '') + note, lines:p.lines, dir, html:tnCardsHtml(p, K.R) }));
+  };
+  const fresh = cols.done.filter(o=>Date.now() - at(o) < TN_GONE_MS), W = new Map(); ['late','today','done'].forEach(k=>cols[k].forEach(o=>W.set(o.id, k)));
+  if(left || fresh.length) cards('t', cols.late.concat(fresh, cols.today), o=>W.get(o.id), t('Orders to dispatch today'), `${ordN(left)} ${t('left')}`, 'y');
+  else pages.push({ k:'t0', title:t('Orders to dispatch today'), note:'', lines:4, dir:'y', html:`<div class="tn-empty">${oi(all ? 'check' : 'truck')}<b>${esc(t(all ? 'All orders of today are gone' : 'No orders for today'))}</b></div>` });
+  tnPlanPages(plan, G, sz).forEach(p=>pages.push(p));
+  const nl = dispatchPlanDayLabel(next), nd = fmtDDMMYYYY(new Date(next + 'T12:00:00'));
+  if(cols.next.length) cards('n', cols.next, 'next', `${t('Orders for')} ${nl === nd ? nd : `${nl}, ${nd}`}`, ordN(cols.next.length), 'x');
+  if(cols.later.length) cards('l', cols.later, 'later', t('Orders for later'), ordN(cols.later.length), 'x');
+  const kpi = (c, ic, l, v, cl)=>`<div class="tn-${c} ${cl || ''}"><i>${oi(ic)}</i><span>${esc(l)}</span><b>${v}</b></div>`;
+  const pcs = n=>`${n.toLocaleString('en-IN')} ${esc(t('pc'))}`;
+  const side = (lane, done, tot)=>`<section class="tn-pn tn-p${lane} tn-${lane === 'fill' ? 'f' : 'p'}"><div class="tn-pt" data-tvpart="t${lane}"><b>${oi(lane === 'fill' ? 'filling' : 'packing')}${esc(tnPlanTitle(plan, lane))}</b><strong>${pcs(tot)}</strong><span>${esc(t(lane === 'fill' ? 'left to fill' : 'left to pack'))} · ${pcs(done)} ${esc(t('done'))}</span></div>${lane === 'fill' ? tnFillArt() : tnPackArt()}<div class="tn-ls" data-tvpart="l${lane}" data-tn-sl>${tnSideHtml(plan, lane)}</div></section>`;
+  return `<div class="tv tn tv-g tv-${tvTheme()} tn-sz-${sz}${G.port ? ' tn-port' : ''}">${tnDefs()}<div class="tn-stage"><img class="tv-wm tn-wm${tvLogoOn() ? '' : ' no'}" src="${COMPANY_LOGO}" alt="" style="left:${G.port ? G.W / 2 : S.language === 'ur' ? G.W - G.LW / 2 : G.LW / 2}px;top:${G.port ? Math.round((G.H - 520) / 2 + 40) : Math.round((G.H - 52) / 2 + 20)}px">
+    <header class="tn-hd${P.m && !P.big ? ' has-msg' : ''}" data-tvpart="head"><img src="${COMPANY_LOGO}" alt=""><b class="tn-nm">M A Products INDIA</b><span class="tv-shift" id="tvShift"></span>
+      ${P.m && !P.big ? `<div class="tv-msgpill" title="${esc(P.m.text)}"><span class="tv-mp-ic">${oi('chat')}</span><div class="tv-mp-v"><div class="tv-mp-t"><span>${esc(P.m.text)} <i>— ${esc(P.m.from || '')}</i></span><span aria-hidden="true">${esc(P.m.text)} <i>— ${esc(P.m.from || '')}</i></span></div></div></div>` : '<span class="tn-sp"></span>'}
+      ${_tvPreview ? '' : `${tvLogoBtn('tn-b')}<button type="button" id="tvSound" class="tn-b${tvSoundOn() ? '' : ' off'}" title="${esc(t('Sound on / off'))}" aria-pressed="${tvSoundOn()}">${oi('bell')}</button><button type="button" id="tvTheme" class="tn-b" title="${esc(t('Light / dark'))}">${tvTheme() === 'light' ? '<svg class="oi" viewBox="0 0 32 32"><path d="M20 4a12.5 12.5 0 1 0 8 17a10.5 10.5 0 0 1 -8 -17z" fill="currentColor"/></svg>' : '<svg class="oi" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="currentColor"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.5 3.5M22.5 22.5l3.5 3.5M6 26l3.5 -3.5M22.5 9.5l3.5 -3.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'}</button>`}
+      <span class="tn-d">${esc(fmtDDMMYYYY(now))}</span><b id="tvClock" class="tn-c"></b></header>
+    <section class="tn-lf">
+      <div class="tn-kp" data-tvpart="kpis">${kpi('k', 'truck', t('Dispatched'), `<bdi dir="ltr">${cols.done.length} / ${all}</bdi>`)}${kpi('r', 'clock', t('Late'), cols.late.length ? ordN(cols.late.length) : '0', cols.late.length ? 'bad' : '')}${kpi('n', 'orders', t('New today'), `${newN}${pendN ? `<u class="tn-n">${pendN} ${esc(t('to accept'))}</u>` : ''}`)}${kpi('t', 'calendar', nl === nd ? t('Next day') : nl, ordN(cols.next.length))}${pres ? kpi('m', 'team', t('Present'), `<bdi dir="ltr">${pres.n} / ${pres.of}</bdi>`) : ''}</div>
+      <div class="tn-pgs" data-tvpart="pages">${pages.map(p=>`<div class="tn-pg" data-k="${p.k}" data-lines="${p.lines}" data-dir="${p.dir}"><h2>${esc(p.title)}<span>${esc(p.note)}</span></h2><div class="tn-cs">${p.html}</div></div>`).join('')}</div><s class="tn-bar"></s></section>
+    <aside class="tn-rt">${side('fill', filled, plan ? plan.totals[0].fill : 0)}${side('pack', packed, plan ? plan.totals[0].pack : 0)}</aside>
+    <section class="tn-road"><div class="tn-rs" data-tvpart="road">${tnRoadHtml(G.LW - 30, all, cols.done.length)}<div class="tn-rt2"><b>${all ? `<bdi dir="ltr">${cols.done.length} / ${all}</bdi> ${esc(t('orders gone'))}` : esc(t('No orders for today'))}</b><b id="tnCut"></b></div></div></section>
+    <section class="tn-al" data-tvpart="alert" data-tn-sl>${tnAlertsHtml(plan, filled, packed)}</section>
+  </div>${_tvPreview ? `<div class="tn-pv"><button type="button" id="tvLook">${esc(t('Design'))}: Rangoli ⇄</button>${tvLogoBtn('')}<button type="button" id="tvTheme">${tvTheme() === 'light' ? '☾ ' + esc(t('Dark')) : '☀ ' + esc(t('Light'))}</button><button type="button" id="tvExit">${esc(t('Exit TV'))}</button></div>` : ''}</div>`;
+}
+// the running part: which page / slide shows, how long, text that fits, the truck
+const _tn = { k:null, until:0, gone:null, seen:{}, sl:{}, timer:null, vp:'' };
+function tnPageMs(pg){ const base = Math.max(8, 4 + (Number(pg.dataset.lines) || 0) * 0.62) * 1000, dir = pg.dataset.dir === 'x' ? 'x' : 'y'; return Math.round(base * tvDwell(dir) / TV_DWELL[dir]); } // the admin's "stays for" setting stretches it
+function tnFit(root){
+  root.querySelectorAll('[data-fit]').forEach(e=>{ if(e.dataset.fitok || !e.clientWidth) return; e.dataset.fitok = 1; const a = e.scrollWidth, b = e.clientWidth; if(a > b + 1){ const fs = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = (fs * Math.max(0.7, b / a - 0.01)).toFixed(1) + 'px'; } });
+}
+function tnShow(k, slide){
+  const pgs = [...document.querySelectorAll('.tn-pg')]; if(!pgs.length) return;
+  let i = pgs.findIndex(p=>p.dataset.k === k); if(i < 0) i = 0;
+  const pg = pgs[i]; pgs.forEach(p=>{ if(p !== pg) p.classList.remove('on', 'in'); }); pg.classList.add('on'); pg.classList.toggle('in', !!slide);
+  _tn.k = pg.dataset.k; tnFit(pg); tvGlass(pg.parentNode);
+  if(slide){ const ms = tnPageMs(pg); _tn.until = Date.now() + ms; const bar = document.querySelector('.tn-bar'); if(bar){ bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = document.documentElement.classList.contains('tv-lite') || pgs.length < 2 ? 'none' : `tnBar ${ms}ms linear both`; } }
+}
+function tnNext(){ const pgs = [...document.querySelectorAll('.tn-pg')], i = pgs.findIndex(p=>p.dataset.k === _tn.k); if(pgs.length) tnShow(pgs[(i + 1) % pgs.length].dataset.k, true); }
+function tnSlide(el, step){
+  const s = [...el.querySelectorAll('.tn-sl')], id = el.dataset.tvpart; if(!s.length) return;
+  const i = _tn.sl[id] = ((_tn.sl[id] || 0) + (step || 0)) % s.length;
+  s.forEach((x, j)=>x.classList.toggle('on', j === i)); el.querySelectorAll('.tn-dots i').forEach((x, j)=>x.classList.toggle('on', j === i)); tnFit(s[i]);
+}
+function tnCutText(){
+  const e = document.getElementById('tnCut'); if(!e) return; const now = new Date(), h = Number(planRules().planDispatchCut) || 19, m = (h - now.getHours()) * 60 - now.getMinutes();
+  const v = !isWorkingDay(localDateKey(now.getTime())) ? '' : m > 0 ? `${t('Truck')} \u2066${tvHm(h)}\u2069 · \u2068${tvDur(m)} ${t('left')}\u2069` : `${t('Truck time was')} \u2066${tvHm(h)}\u2069`; if(e.textContent !== v) e.textContent = v;
+}
+function tnTick(){
+  if(!tvModeActive() || !document.querySelector('.tn')){ clearInterval(_tn.timer); _tn.timer = null; return; }
+  if(_tn.vp !== window.innerWidth + 'x' + window.innerHeight){ lastRenderedHtml = null; scheduleRender(); }
+  if(Date.now() >= _tn.until) tnNext();
+  if(++_tn.n % 8 === 0) document.querySelectorAll('.tn [data-tn-sl]').forEach(el=>tnSlide(el, 1));
+  if(_tn.n % 10 === 0) tnCutText();
+}
+function tnBind(changed){
+  const tv = document.querySelector('#root > .tn'); if(!tv) return;
+  const G = tnGeo(), st = tv.querySelector('.tn-stage'); _tn.vp = window.innerWidth + 'x' + window.innerHeight;
+  st.style.width = G.W + 'px'; st.style.height = G.H + 'px'; st.style.transform = `scale(${G.k})`;
+  if(changed.has('pages')){
+    const fresh = [...tv.querySelectorAll('.tn-gone')].map(e=>e.dataset.oid).filter(id=>!_tn.seen[id]), first = _tn.gone === null;
+    fresh.forEach(id=>{ _tn.seen[id] = 1; });
+    const pg = fresh.length && !first ? tv.querySelector(`.tn-gone[data-oid="${CSS.escape(fresh[0])}"]`) : null;
+    if(pg) tnShow(pg.closest('.tn-pg').dataset.k, true); // an order just went: show it
+    else tnShow(_tn.k, !document.querySelector(`.tn-pg[data-k="${_tn.k}"]`) || !_tn.until);
+    const box = tv.querySelector('.tn-pgs'); if(box) box.addEventListener('click', tnNext);
+  }
+  tv.querySelectorAll('[data-tn-sl]').forEach(el=>{ if(changed.has(el.dataset.tvpart)) tnSlide(el, 0); });
+  if(changed.has('road')){
+    const s = tv.querySelector('.tn-rs svg'), k = tv.querySelector('.tn-trk'), x = k.style.transform;
+    if(_tn.gone && _tn.gone.x !== x){ const n = +s.dataset.gone; k.classList.add('go'); k.style.transition = 'none'; k.style.transform = _tn.gone.x; void k.getBoundingClientRect(); k.style.transition = ''; k.style.transform = x; setTimeout(()=>k.classList.remove('go'), 2600); if(n > _tn.gone.n){ const f = s.querySelectorAll('.tn-fg'); if(f.length) f[f.length - 1].classList.add('pop'); } }
+    _tn.gone = { x, n:+s.dataset.gone }; tnCutText();
+  }
+  if(!_tn.timer){ _tn.n = 0; _tn.timer = setInterval(tnTick, 1000); }
+}
 function tvHtml(){
   const now = new Date(), today = localDateKey(now.getTime()), next = ppNextWorkingDay(today);
   if(tvIsNight()) return tvNightHtml(now, today, next); // ROUND 151
+  if(tvLook() === 'rangoli') return tnHtml(now, today, next); // ROUND 192
   const orders = (S.orders || []).filter(o=>o && o.status !== 'rejected' && (o.status !== 'processed' || ((o.dispatchedAt || o.processedAt) && localDateKey(o.dispatchedAt || o.processedAt) === today)));
   let short; try{ short = computeFifoShortages(); }catch(e){ short = new Map(); }
   const rank = { packed:0, ready:1, processing:2, pending:3, hold:4, processed:9 };
@@ -27319,16 +27808,18 @@ function tvHtml(){
   const nextDate = fmtDDMMYYYY(new Date(next + 'T12:00:00'));
   const pRows = (list, lane)=>list.slice(0, 14).map(r=>`<div class="tv-row"><div class="tv-rn"><b>${esc(r.item.name)} <span>${esc(r.item.size)}</span></b>${r.slot ? `<span class="tv-slot">${oi('clock')}${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}${r.via ? ` · ⚙ ${esc(fillMethodLabel(r.via))}` : ''}</span>` : ''}${r.parties.length ? `<span>${esc(r.parties.slice(0, 2).join(', '))}${r.parties.length > 2 ? ' +' + (r.parties.length - 2) : ''}</span>` : ''}</div><span class="tv-q">${esc(ppQtyText(r, lane))}${r.waitFill > 0 ? `<small class="tv-wf">⏳ ${esc(t('Waiting for filling'))}</small>` : ''}</span></div>`).join('') || `<div class="tv-none">${esc(t('Nothing pending'))}</div>`;
   const lateTodayList = cols.late.concat(cols.today); // ROUND 136 -- dispatched ones leave the column and go to the line at the bottom
-  return `<div class="tv tv-${tvTheme()}${(()=>{ const p = tvMyPrefs(); return p && (p.size === 'l' || p.size === 'xl') ? ' tv-sz-' + p.size : ''; })()}">
+  return `<div class="tv tv-g tv-${tvTheme()}${(()=>{ const p = tvMyPrefs(); return p && (p.size === 'l' || p.size === 'xl') ? ' tv-sz-' + p.size : ''; })()}">
+    <img class="tv-wm${tvLogoOn() ? '' : ' no'}" src="${COMPANY_LOGO}" alt="">
     <header class="tv-top" data-tvpart="head">
       <img src="${COMPANY_LOGO}" alt="" class="tv-logo">
       <div class="tv-brand"><b>M A Products INDIA</b><span class="tv-shift" id="tvShift">${esc(t('Factory'))} · ${esc(t('Orders and production'))}</span></div>
       ${(()=>{ const P = tvMsgPhase(); return P.m && !P.big ? `<div class="tv-msgpill" title="${esc(P.m.text)}"><span class="tv-mp-ic">${oi('chat')}</span><div class="tv-mp-v"><div class="tv-mp-t"><span>${esc(P.m.text)} <i>— ${esc(P.m.from || '')}</i></span><span aria-hidden="true">${esc(P.m.text)} <i>— ${esc(P.m.from || '')}</i></span></div></div></div>` : ''; })() /* ROUND 143 */}
       <div class="tv-when"><b id="tvClock" class="num"></b><span>${esc(fmtDDMMYYYY(now))}</span></div>
       <span class="tv-livel"><span class="tv-live" title="${esc(t('Live'))}"></span>${esc(t('LIVE'))}</span>
+      ${tvLogoBtn('tv-btn')}
       <button type="button" class="tv-btn tv-snd${tvSoundOn() ? '' : ' off'}" id="tvSound" title="${esc(t('Sound on / off'))}" aria-pressed="${tvSoundOn()}">${oi('bell')}</button>
       <button type="button" class="tv-btn" id="tvTheme" title="${esc(t('Light / dark'))}">${tvTheme() === 'light' ? '☾ ' + esc(t('Dark')) : '☀ ' + esc(t('Light'))}</button>
-      ${_tvPreview ? `<button type="button" class="tv-btn" id="tvExit">${esc(t('Exit TV'))}</button>` : ''}
+      ${_tvPreview ? `<button type="button" class="tv-btn" id="tvLook">${esc(t('Design'))}: Classic ⇄</button><button type="button" class="tv-btn" id="tvExit">${esc(t('Exit TV'))}</button>` : ''}
     </header>
     <div class="tv-body">
     <section class="tv-kpis" data-tvpart="kpis">
@@ -27591,7 +28082,7 @@ const TV_DEV_DEFAULT = 3, TV_DEV_OPTS = [1, 2, 3, 4, 5];
 function tvPrefsOf(id){ const p = ((S.attendanceSettings || {}).tvPrefs || {})[id]; return p && typeof p === 'object' ? p : null; }
 const TV_DWELL_Y = [3, 5, 8, 10, 15], TV_DWELL_X = [5, 7, 10, 15, 20];
 const TV_SIZES = [{ code:'n', label:'Normal' }, { code:'l', label:'Big' }, { code:'xl', label:'Bigger' }];
-function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true, dev:TV_DEV_DEFAULT, anim:'auto' }; }
+function tvPrefDefaults(){ return { theme:'dark', lang:'en', snd:true, size:'n', dy:5, dx:7, notes:true, night:true, dev:TV_DEV_DEFAULT, anim:'auto', look:'classic' }; }
 // ROUND 160 -- "TV users k liye 3 Users ik sath (ik ID) use ho skte h. Admin ko dedo no of Devices edit krne ka option":
 // a TV login may be open on several screens at once (tvPrefs[uid].dev, default 3). Every other login stays one device (ROUND 18).
 // The session doc keeps toks = {token: at}; the newest `dev` tokens (and none from before a Force logout, fl) are valid.
@@ -27610,16 +28101,18 @@ function openTvPrefs(id){
   const u = (S.users || []).find(x=>x && String(x.id) === String(id)); if(!u) return;
   const p = Object.assign(tvPrefDefaults(), { lang: LANG_OPTIONS.some(o=>o.code === u.language) ? u.language : 'en' }, tvPrefsOf(u.id) || {});
   const v = { theme: p.theme === 'light' ? 'light' : 'dark', lang: LANG_OPTIONS.some(o=>o.code === p.lang) ? p.lang : 'en', snd: p.snd !== false, size: TV_SIZES.some(z=>z.code === p.size) ? p.size : 'n',
-    dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false,
-    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT, anim: p.anim === 'full' || p.anim === 'lite' || p.anim === 'bal' ? p.anim : 'auto' };
+    dy: TV_DWELL_Y.includes(Number(p.dy)) ? Number(p.dy) : 5, dx: TV_DWELL_X.includes(Number(p.dx)) ? Number(p.dx) : 7, notes: p.notes !== false, night: p.night !== false, logo: p.logo !== false,
+    dev: TV_DEV_OPTS.indexOf(Number(p.dev)) >= 0 ? Number(p.dev) : TV_DEV_DEFAULT, anim: p.anim === 'full' || p.anim === 'lite' || p.anim === 'bal' ? p.anim : 'auto', look: p.look === 'rangoli' ? 'rangoli' : 'classic' };
   const seg = (key, list)=>`<div class="tvp-seg" role="group" data-tvp="${key}">${list.map(o=>`<button type="button" class="btn btn-sm ${String(o.code) === String(v[key]) ? 'btn-primary' : 'btn-outline'}" data-v="${o.code}" aria-pressed="${String(o.code) === String(v[key])}">${o.label}</button>`).join('')}</div>`;
   const onOff = key=>seg(key, [{ code:"1", label:esc(t("On")) }, { code:"0", label:esc(t("Off")) }]);
   const row = (label, hint, inner)=>`<div class="tvp-row"><b>${esc(t(label))}</b>${hint ? `<span class="tvp-hint">${esc(t(hint))}</span>` : ''}${inner}</div>`;
-  ['snd','notes','night'].forEach(k=>{ v[k] = v[k] ? '1' : '0'; });
+  ['snd','notes','night','logo'].forEach(k=>{ v[k] = v[k] ? '1' : '0'; });
   showModal(`
     <h3>📺 ${esc(t('TV settings'))} — ${esc(u.name || u.username || '')}</h3>
     <p class="desc" style="margin-top:-6px;">${esc(t('The TV changes by itself within a few seconds. Its own Light / Dark and sound buttons keep working.'))}</p>
+    ${row('Design', 'Classic: every column at once. Rangoli: big colourful cards, one page after another.', seg('look', TV_LOOKS.map(o=>({ code:o.code, label:esc(t(o.label)) }))))}
     ${row('Theme', '', seg('theme', [{ code:'dark', label:'☾ ' + esc(t('Dark')) }, { code:'light', label:'☀ ' + esc(t('Light')) }]))}
+    ${row('Background logo', '', onOff('logo'))}
     ${row('Language', '', seg('lang', LANG_OPTIONS.map(o=>({ code:o.code, label:esc(o.label) }))))}
     ${row('Text size', '', seg('size', TV_SIZES.map(z=>({ code:z.code, label:esc(t(z.label)) }))))}
     ${row('Sound (ting-tong)', '', onOff('snd'))}
@@ -27642,7 +28135,7 @@ function openTvPrefs(id){
   document.getElementById('tvpSave').addEventListener('click', async e=>{
     e.currentTarget.disabled = true;
     const all = Object.assign({}, (S.attendanceSettings || {}).tvPrefs || {});
-    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx), dev:Number(v.dev), anim:v.anim,
+    all[u.id] = { theme:v.theme, lang:v.lang, size:v.size, snd:v.snd === '1', notes:v.notes === '1', night:v.night === '1', dy:Number(v.dy), dx:Number(v.dx), dev:Number(v.dev), anim:v.anim, look:v.look, logo:v.logo === '1',
       at:Date.now(), by:(S.currentUser && (S.currentUser.name || S.currentUser.username)) || '' };
     const ok = await saveMachineSettings({ tvPrefs:all });
     closeModal(); render();
@@ -27663,6 +28156,7 @@ function tvApplyAdminPrefs(){
   if(at > seen){
     _tvPrefSeen = at; try{ localStorage.setItem('oms:tvPrefAt', String(at)); }catch(e){}
     if((p.theme === 'dark' || p.theme === 'light') && p.theme !== tvTheme()){ try{ localStorage.setItem(TV_THEME_KEY, p.theme); }catch(e){} lastRenderedHtml = null; }
+    if(typeof p.logo === 'boolean' && p.logo !== tvLogoOn()){ try{ localStorage.setItem('oms:tvLogo', p.logo ? '1' : '0'); }catch(e){} lastRenderedHtml = null; }
     if(typeof p.snd === 'boolean' && p.snd !== tvSoundOn()){ try{ localStorage.setItem('oms:tvSound', p.snd ? '1' : '0'); }catch(e){} lastRenderedHtml = null; }
   }
 }
@@ -27728,24 +28222,29 @@ function renderTvMode(root){
   lastRenderedHtml = html; lastRenderedView = '__tv__';
   setClock();
   if(changed.has('head')){
+    const lk = document.getElementById('tvLook'); if(lk) lk.addEventListener('click', tvToggleLook); // ROUND 192
     const ex = document.getElementById('tvExit'); if(ex) ex.addEventListener('click', exitTvPreview);
+    const lg = document.getElementById('tvLogo'); if(lg) lg.addEventListener('click', tvToggleLogo); // ROUND 192
     const th = document.getElementById('tvTheme'); if(th) th.addEventListener('click', tvToggleTheme);
     const sd = document.getElementById('tvSound'); if(sd) sd.addEventListener('click', tvToggleSound); // ROUND 141
   }
   tvKeepAwake(); tvAutoScroll();
+  if(root.querySelector(':scope > .tn')) tnBind(changed); // ROUND 192
   if(changed.has('made')) tvBindMadeLine();
   if(changed.has('today') || changed.has('ahead')) tvBindFlows();
+  if(changed.size) tvGlass(); // ROUND 192
   if(!_tvClockTimer) _tvClockTimer = setInterval(()=>{
     if(!tvModeActive()){ clearInterval(_tvClockTimer); _tvClockTimer = null; return; }
     tvSetClock(); // ROUND 151
     if(new Date().getSeconds() < 20) scheduleRender(); // a fresh look once a minute (late orders, the plan day)
   }, 20000);
 }
-// TV remote / keyboard: T switches light and dark
+// TV remote / keyboard: T switches light and dark, L the logo in the background
+document.addEventListener('keydown', e=>{ if(tvModeActive() && (e.key === 'l' || e.key === 'L') && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) tvToggleLogo(); });
 document.addEventListener('keydown', e=>{ if(tvModeActive() && (e.key === 't' || e.key === 'T') && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) tvToggleTheme(); });
 document.addEventListener('keydown', e=>{ if(tvModeActive() && (e.key === 's' || e.key === 'S') && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) tvToggleSound(); }); // ROUND 141
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible' && tvModeActive()) tvKeepAwake(); });
-window.addEventListener('resize', ()=>{ if(tvModeActive()){ clearTimeout(window._tvRsz); window._tvRsz = setTimeout(()=>{ tvBindFlows(); tvBindMadeLine(); }, 300); } });
+window.addEventListener('resize', ()=>{ if(tvModeActive()){ clearTimeout(window._tvRsz); window._tvRsz = setTimeout(()=>{ tvBindFlows(); tvBindMadeLine(); tvGlass(); }, 300); } });
 
 // ---------- (8) Nigrani ----------
 const WATCH_DEFAULTS = { watchPc:100, watchL:20, watchExpense:5000, factoryRadiusM:300 };

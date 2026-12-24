@@ -21,7 +21,7 @@ const SEED = `(()=>{
 })()`;
 async function openOms(file, opts){
   opts = opts || {};
-  const b = opts.browser || await chromium.launch();
+  const b = opts.browser || await chromium.launch({ args:['--allow-file-access-from-files'] }); // the flag: a file:// page may read its own logo on a canvas (TV glass), as the real site can
   const ctx = await b.newContext({ viewport: opts.viewport || { width:390, height:844 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
   // OMS_NOW=2026-12-21T12:00:00 (with TZ=Asia/Kolkata) starts the page clock at that time and lets it run on (the tests
   // depend on the shift / entry window / night screen; this runs them in the day whatever the real clock says)

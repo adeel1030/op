@@ -20,7 +20,7 @@ const TVU = `__seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', 
   const r0 = await ev(`__dbStats.reads`);
   await ev(`(()=>{ document.querySelector('[data-tvp="theme"] [data-v="light"]').click(); document.querySelector('[data-tvp="lang"] [data-v="hi"]').click(); ['size:xl','snd:0','notes:0','night:0','dy:8','dx:10'].forEach(x=>{ const [k,v]=x.split(':'); document.querySelector('[data-tvp="'+k+'"] [data-v="'+v+'"]').click(); }); document.getElementById('tvpSave').click(); })()`); await o.page.waitForTimeout(600);
   const saved = await ev(`JSON.stringify(([...__db.get('attendanceSettings').values()][0]||{}).tvPrefs||null)`);
-  ok('saved in attendanceSettings/current.tvPrefs', /"tv1":\{"theme":"light","lang":"hi","size":"xl","snd":false,"notes":false,"night":false,"dy":8,"dx":10,("dev":\d+,)?("anim":"\w+",)?"at":\d+/ /* ROUND 161: dev = screens on one TV login; ROUND 162: anim */.test(saved), saved);
+  ok('saved in attendanceSettings/current.tvPrefs', /"tv1":\{"theme":"light","lang":"hi","size":"xl","snd":false,"notes":false,"night":false,"dy":8,"dx":10,("dev":\d+,)?("anim":"\w+",)?("look":"\w+",)?"at":\d+/ /* ROUND 161: dev = screens on one TV login; ROUND 162: anim, ROUND 192: look */.test(saved), saved);
   ok('dialog closed after save', await ev(`!document.querySelector('.modal-overlay, .overlay.show') || !document.getElementById('tvpSave')`));
   ok('admin\'s own language unchanged', await ev(`S.language === 'en'`));
   ok('no extra reads for the save', (await ev(`__dbStats.reads`)) - r0 <= 1, (await ev(`__dbStats.reads`)) - r0);
