@@ -26,7 +26,7 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   await o.login('tv1'); await o.page.waitForTimeout(2500);
   const T = await ev(FITS);
   const eth = T.find(x=>/Ethical/.test(x.name)), raza = T.find(x=>/Raza/.test(x.name)), daa = T.find(x=>/Daa/.test(x.name));
-  ok('12-item order: every item is on the card (no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="next"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); return t.querySelectorAll('.tv-secs .tv-si').length===12 && !/more items/.test(t.textContent); })()`));
+  ok('12-item order: every item is on the card (no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="next"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); return new Set([...t.querySelectorAll('.tv-secs .tv-si')].map(x=>x.dataset.n)).size===12 && !/more items/.test(t.textContent); })()`));
   ok('long order goes compact + two columns and fits its box, dispatch line inside', eth && eth.fit1 && eth.two && eth.h <= eth.vh + 1 && eth.eta, eth);
   ok('every card fits its box (nothing cut), every dispatch line shows', T.length >= 5 && T.every(x=>x.h <= x.vh + 1 && x.eta), T);
   ok('short items: in the To fill / To pack block, above the packed ones (ROUND 193)', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="next"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); const s=[...t.querySelectorAll('.tv-s3.f .tv-si, .tv-s3.p .tv-si')], b=[...t.querySelectorAll('.tv-s3')].map(x=>'fpk'.indexOf(x.classList[1])); return s.length > 0 && b.every((v,i)=>!i || b[i-1] < v); })()`));

@@ -10,7 +10,7 @@ const sleep = ms=>new Promise(r=>setTimeout(r, ms));
   ok('every inset has top / right / bottom / left before it (old browsers)', insets.length > 20 && insets.length === withFb.length, { insets: insets.length, withFb: withFb.length });
   const clamps = css.match(/[{;]\s*[a-z-]+:\s*clamp\(/g) || [], clampFb = css.match(/([a-z-]+):[^;{}]*;\1:clamp\(/g) || [];
   ok('every clamp() has a plain value before it', clamps.length > 5 && clamps.length === clampFb.length, { clamps: clamps.length, fb: clampFb.length });
-  ok('flex-gap and color-mix fallbacks are in the CSS', /html\.no-fgap \.tv \.tv-mi > \* \+ \*/.test(css) && /html\.no-fgap \.tv > \* \+ \*/.test(css) && /html\.no-cmix \.tv \.tv-kpi\.k-fill/.test(css));
+  ok('flex-gap and color-mix fallbacks are in the CSS', /html\.no-fgap \.tv \.tv-mi > \* \+ \*/.test(css) && /html\.no-fgap \.tv > \* \+ \*/.test(css) && /html\.no-cmix \.tv\.tv-g\.tv-g \.tv-tile\{/.test(css) && /html\.no-cmix \.tv \.tv-batt \.tv-bbody/.test(css));
   const o = await openOms(FILE, { viewport:{ width:1280, height:800 } }); const ev = o.ev;
   ok('a new browser gets neither fallback class', await ev(`!document.documentElement.classList.contains('no-fgap') && !document.documentElement.classList.contains('no-cmix')`));
   await ev(`__seed('users','tv1',{ id:'tv1', username:'tv1', name:'Factory TV', role:'factory_tv', tvScreen:true })`);

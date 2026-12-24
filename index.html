@@ -4999,8 +4999,6 @@
   html.no-fgap .tv .tv-mi > b{ margin-right:.4em; } html.no-fgap[dir="rtl"] .tv .tv-mi > b{ margin-right:0; margin-left:.4em; } /* the word after it is a bare text run, which a margin on it cannot reach */
   /* ROUND 161 -- old browsers without color-mix (Chrome < 111, the factory Android TV): plain colours for the top tiles and the battery */
   html.no-cmix .tv .tv-kpi .tv-kl{ color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bbody{ border-color:var(--kc); } html.no-cmix .tv .tv-batt .tv-bcap{ background:var(--kc); } html.no-cmix .tv .tv-batt em{ color:var(--kc); }
-  html.no-cmix .tv .tv-kpi.k-disp{ background:rgba(61,220,132,.15); border-color:rgba(61,220,132,.55); } html.no-cmix .tv .tv-kpi.k-late{ background:rgba(255,138,143,.15); border-color:rgba(255,138,143,.55); } html.no-cmix .tv .tv-kpi.k-next{ background:rgba(127,178,255,.15); border-color:rgba(127,178,255,.55); } html.no-cmix .tv .tv-kpi.k-new{ background:rgba(195,161,255,.15); border-color:rgba(195,161,255,.55); } html.no-cmix .tv .tv-kpi.k-fill{ background:rgba(92,200,255,.15); border-color:rgba(92,200,255,.55); } html.no-cmix .tv .tv-kpi.k-pack{ background:rgba(255,180,94,.15); border-color:rgba(255,180,94,.55); } html.no-cmix .tv .tv-kpi.k-pres{ background:rgba(79,227,201,.15); border-color:rgba(79,227,201,.55); }
-  html.no-cmix .tv.tv-light .tv-kpi.k-disp{ background:rgba(30,158,87,.1); border-color:rgba(30,158,87,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-late{ background:rgba(210,58,58,.1); border-color:rgba(210,58,58,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-next{ background:rgba(42,111,214,.1); border-color:rgba(42,111,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-new{ background:rgba(123,79,214,.1); border-color:rgba(123,79,214,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-fill{ background:rgba(27,143,203,.1); border-color:rgba(27,143,203,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pack{ background:rgba(217,130,28,.1); border-color:rgba(217,130,28,.45); } html.no-cmix .tv.tv-light .tv-kpi.k-pres{ background:rgba(20,163,139,.1); border-color:rgba(20,163,139,.45); }
   /* ROUND 162 -- TV header: the time and its two buttons sit at the top right on every browser (old ones have no margin-inline-start; the no-fgap margin also took its place) */
   .tv .tv-top > .tv-when{ margin-left:auto; } html[dir="rtl"] .tv .tv-top > .tv-when{ margin-left:0; margin-right:auto; }
   html.no-fgap .tv .tv-top > .tv-when{ margin-left:auto; } html.no-fgap[dir="rtl"] .tv .tv-top > .tv-when{ margin-left:0; margin-right:auto; }
@@ -5298,6 +5296,7 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .oti-tag.f{ color:#0B4F86; background:#DCEEFF; border-color:#9CCBF5; } .oti-tag.p{ color:#7A4300; background:#FFEBCF; border-color:#F2C27C; } .oti-tag.k{ color:#0B5F3C; background:#D8F5E6; border-color:#8FD9B4; }
   html[class*="-dark"] .oti-tag.f{ color:#C4E2FF; background:#173A5C; border-color:#3B78AE; } html[class*="-dark"] .oti-tag.p{ color:#FFDDAF; background:#4A3010; border-color:#A06E26; } html[class*="-dark"] .oti-tag.k{ color:#B4F3D3; background:#124030; border-color:#2F8A64; }
   .oti-stk{ display:flex; flex-direction:column; align-items:center; } .oti-stk small{ margin-top:2px; font-size:.625rem; font-weight:700; color:var(--danger); line-height:1.2; text-align:center; }
+  .oti-stk.is-mix .oti-tag{ margin:1px 0; font-size:.625rem; padding:2px 7px; }
   .ot-stsum{ display:flex; flex-wrap:wrap; margin:6px 0 2px; } .ot-stsum .oti-tag{ margin:0 6px 4px 0; } html[dir="rtl"] .ot-stsum .oti-tag{ margin:0 0 4px 6px; } .ot-stsum b{ font-size:.8125rem; }
   .oti.is-f + .oti.is-p, .oti.is-p + .oti.is-k, .oti.is-f + .oti.is-k{ border-top:2px solid var(--border); }
   /* the TV card: a solid plate per state */
@@ -5310,10 +5309,10 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .tv-s3.one .tv-sb{ flex-direction:row; min-width:6.3em; } .tv-s3.one .tv-sb b{ font-size:1.3em; margin-right:.3em; } html[dir="rtl"] .tv-s3.one .tv-sb b{ margin-right:0; margin-left:.3em; }
   .tv-sl{ min-width:0; padding:.12em .6em; align-self:center; } .tv-s3 .tv-in{ white-space:normal; overflow:visible; } .tv-s3 .tv-in i{ font-style:normal; }
   .tv-s3.f .tv-si, .tv-s3.p .tv-si{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; font-size:1.12em; font-weight:700; line-height:1.2; padding:.16em 0; break-inside:avoid; border-top:1px solid var(--tv-line); } .tv-s3.f .tv-si:first-child, .tv-s3.p .tv-si:first-child{ border-top:0; }
-  .tv-s3 .tv-in{ grid-row:1 / 3; } .tv-s3 .tv-sh2{ grid-column:2; grid-row:2; justify-self:end; font-size:.62em; white-space:nowrap; } .tv-s3 .tv-iq{ grid-column:2; grid-row:1; color:var(--tv-ink); }
+  .tv-pk{ grid-column:1 / -1; grid-row:2; font-size:.66em; font-weight:600; color:var(--tv-ink); } .tv-pk b{ color:var(--sk); } .tv .tv-tile.tv-2col .tv-pk{ display:none; } .tv-s3 .tv-iq{ grid-column:2; grid-row:1; color:var(--tv-ink); }
   .tv-s3.k .tv-sl{ font-size:.74em; line-height:1.45; } .tv-s3.k .tv-si{ display:inline-block; margin-right:.9em; } html[dir="rtl"] .tv-s3.k .tv-si{ margin-right:0; margin-left:1em; } .tv-s3.k .tv-in{ color:var(--tv-ink); }
   .tv-c-today .tv-s3.k .tv-sl{ font-size:.7em; padding-right:.3em; } .tv-c-today .tv-s3.k .tv-si{ margin-right:.7em; }
-  .tv .tv-tile.tv-2col .tv-s3.m .tv-sl{ column-count:2; column-gap:1.2em; column-rule:1px solid var(--tv-line); } .tv .tv-tile.tv-2col .tv-s3.m .tv-sh2{ display:none; }
+  .tv .tv-tile.tv-2col .tv-s3.m .tv-sl{ column-count:2; column-gap:1.2em; column-rule:1px solid var(--tv-line); }
   .tv .tv-tile.tv-fit1 .tv-s3{ margin-top:.25em; } .tv .tv-tile.tv-fit1 .tv-s3.f .tv-si, .tv .tv-tile.tv-fit1 .tv-s3.p .tv-si{ padding:.06em 0; }
   .tv .tv-tile .tv-th b{ font-size:calc(1.25em * var(--ik, 1)); }
   @media (min-aspect-ratio: 1001/1000){ .tv.tv-g .tv-body > .tv-main{ grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); } }
@@ -5321,6 +5320,21 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .tn .tn-it .tn-tg.tn-f, .tn .tn-sum b.tn-f{ color:var(--sfi); background:var(--sf); box-shadow:none; } .tn .tn-it .tn-tg.tn-p, .tn .tn-sum b.tn-p{ color:var(--spi); background:var(--sp); box-shadow:none; } .tn .tn-sum b.tn-k{ color:var(--ski); background:var(--sk); box-shadow:none; }
   html.tv-bal .tv.tn .tn-it .tn-tg.tn-f, html.tv-bal .tv.tn .tn-it .tn-tg.tn-p, html.tv-bal .tv.tn .tn-sum b, html.tv-lite .tv.tn .tn-it .tn-tg.tn-f, html.tv-lite .tv.tn .tn-it .tn-tg.tn-p, html.tv-lite .tv.tn .tn-sum b{ outline:none; }
   .tn .tn-sum b{ font-weight:800; } .tn .tn-it.is-f, .tn .tn-it.is-p{ font-weight:800; border-radius:8px; margin:0 -6px; padding:0 6px; } .tn .tn-it.is-f{ background:rgba(61,180,255,.24); } .tn .tn-it.is-p{ background:rgba(255,176,58,.24); } .tn.tv-light .tn-it.is-f{ background:rgba(11,99,176,.15); } .tn.tv-light .tn-it.is-p{ background:rgba(184,82,0,.16); }
+
+  /* a browser without color-mix (Chrome 109 on the factory's Windows 7 PC): the same colours in plain rgba */
+  html.no-cmix .tv-tile.tvs-pending{ --str:47,111,219; --stl:#A2BEF0; --std:#234E94; } html.no-cmix .tv-tile.tvs-processing{ --str:217,134,11; --stl:#EABC79; --std:#9C6614; } html.no-cmix .tv-tile.tvs-ready{ --str:15,148,136; --stl:#7BC4BE; --std:#0F706C; }
+  html.no-cmix .tv-tile.tvs-packed{ --str:124,77,204; --stl:#B79DE3; --std:#5B3E9C; } html.no-cmix .tv-tile.tvs-processed{ --str:46,158,107; --stl:#8CCAAE; --std:#247757; } html.no-cmix .tv-tile.tvs-hold{ --str:100,116,139; --stl:#A9B3C0; --std:#4A5A6E; }
+  html.no-cmix .tv.tv-g.tv-g .tv-tile{ background:linear-gradient(155deg, rgba(var(--str,136,136,136),.36), rgba(var(--str,136,136,136),.15)); border:1px solid rgba(var(--str,136,136,136),.5); border-left:.32em solid var(--st, #888); }
+  html.no-cmix[dir="rtl"] .tv.tv-g.tv-g .tv-tile{ border-left:1px solid rgba(var(--str,136,136,136),.5); border-right:.32em solid var(--st, #888); }
+  html.no-cmix .tv.tv-g.tv-g.tv-light .tv-tile{ background:linear-gradient(155deg, rgba(var(--str,136,136,136),.16), rgba(var(--str,136,136,136),.06)), rgba(255,255,255,.5); }
+  html.no-cmix .tv.tv-g.tv-g .tv-tile.is-late{ border-color:var(--tv-bad); }
+  html.no-cmix .tv .tv-tile .dt-st{ background:rgba(var(--str,136,136,136),.18); color:var(--stl); box-shadow:inset 0 0 0 1.5px rgba(var(--str,136,136,136),.45); } html.no-cmix .tv.tv-light .tv-tile .dt-st{ color:var(--std); }
+  html.no-cmix .tv .tv-batt .tv-bbody{ border:.14em solid var(--kc); }
+  html.no-cmix .tv-sec{ background:rgba(127,178,255,.16); } html.no-cmix .tv-sec.s-later{ background:rgba(160,180,200,.16); } html.no-cmix .tv-side em, html.no-cmix .tv-col h2 em{ background:rgba(59,240,181,.18); } html.no-cmix .tv-made-l{ background:rgba(59,240,181,.22); }
+  html.no-cmix .tv-light .tv-sec{ background:rgba(42,111,214,.14); } html.no-cmix .tv-light .tv-sec.s-later{ background:rgba(60,80,100,.12); } html.no-cmix .tv-light .tv-side em, html.no-cmix .tv-light .tv-col h2 em{ background:rgba(14,140,95,.16); } html.no-cmix .tv-light .tv-made-l{ background:rgba(14,140,95,.2); }
+  html.no-cmix .tv.tv-g.tv-g .tv-side .tv-pbox{ border:1px solid rgba(127,178,255,.45); border-left:.3em solid var(--pb); background:linear-gradient(155deg, rgba(127,178,255,.2), rgba(127,178,255,.08)); } html.no-cmix .tv.tv-g.tv-g .tv-side .tv-pbox.tv-ppack{ border-color:rgba(255,190,100,.45); border-left-color:var(--pb); background:linear-gradient(155deg, rgba(255,190,100,.2), rgba(255,190,100,.08)); }
+  html.no-cmix[dir="rtl"] .tv.tv-g.tv-g .tv-side .tv-pbox{ border-left:1px solid rgba(127,178,255,.45); border-right:.3em solid var(--pb); } html.no-cmix .tv-pshort{ background:rgba(230,70,80,.13); }
+  html.no-cmix .tvn{ background:#122019 !important; border:2px solid var(--c) !important; } html.no-cmix.tv-light .tvn{ background:#fff !important; } html.no-cmix .tvn-ic, html.no-cmix .tvm-ic{ background:rgba(160,180,200,.22); } html.no-cmix .tv-msgpill{ background:rgba(255,176,32,.2); border:1px solid rgba(255,176,32,.6); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5633,6 +5647,7 @@ const WHATS_NEW = [
   { build:'preview218', date:'2026-12-24', items:[
     { ico:'orders', t:"An order's items now come in the order of work: To fill on top, then To pack, Packed at the bottom. The tile says it in words and counts them. An item moves down by itself after a filling or packing entry." },
     { ico:'packing', t:"Factory TV: every order shows three big colour blocks, blue To fill, orange To pack and green Packed, so it can be read from far." },
+    { ico:'filling', t:"One item can be part filled and part packed: the order shows how much is still to fill, how much is to pack and how much is packed." },
   ] },
   { build:'preview217', date:'2026-12-24', items:[
     { ico:'orders', t:"Factory TV: a second design, Rangoli (light and dark). Big colourful cards show every item of an order, one page after another, with today's filling and packing plan always on the side." },
@@ -6945,6 +6960,7 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "One item can be part filled and part packed: the order shows how much is still to fill, how much is to pack and how much is packed.": "एक ही आइटम थोड़ा भरा और थोड़ा पैक हो सकता है: ऑर्डर में दिखता है कि कितना भरना बाकी है, कितना पैक करना है और कितना पैक हो चुका है।",
     "An order's items now come in the order of work: To fill on top, then To pack, Packed at the bottom. The tile says it in words and counts them. An item moves down by itself after a filling or packing entry.": "ऑर्डर के आइटम अब काम के क्रम में आते हैं: सबसे ऊपर भरना है, फिर पैक करना है, और पैक हुआ सबसे नीचे। कार्ड पर यह शब्दों में लिखा है और गिनती भी है। फिलिंग या पैकिंग की एंट्री होते ही आइटम अपने आप नीचे चला जाता है।",
     "Factory TV: every order shows three big colour blocks, blue To fill, orange To pack and green Packed, so it can be read from far.": "फैक्ट्री टीवी: हर ऑर्डर में तीन बड़े रंगीन हिस्से हैं, नीला भरना है, नारंगी पैक करना है और हरा पैक हुआ, ताकि दूर से पढ़ा जा सके।",
     "Factory TV: both designs now look like frosted glass with the logo in the background. The logo button on the TV shows or hides it. A standing TV shows every part in full size.": "फैक्ट्री टीवी: दोनों डिज़ाइन अब फ्रॉस्टेड ग्लास जैसे, पीछे लोगो के साथ। टीवी के लोगो बटन से लोगो लगाएँ या हटाएँ। खड़े टीवी पर हर हिस्सा पूरा और बड़ा दिखता है।",
@@ -9238,6 +9254,7 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "One item can be part filled and part packed: the order shows how much is still to fill, how much is to pack and how much is packed.": "ایک ہی آئٹم تھوڑا بھرا اور تھوڑا پیک ہو سکتا ہے: آرڈر میں دکھتا ہے کہ کتنا بھرنا باقی ہے، کتنا پیک کرنا ہے اور کتنا پیک ہو چکا ہے۔",
     "An order's items now come in the order of work: To fill on top, then To pack, Packed at the bottom. The tile says it in words and counts them. An item moves down by itself after a filling or packing entry.": "آرڈر کے آئٹم اب کام کی ترتیب میں آتے ہیں: سب سے اوپر بھرنا ہے، پھر پیک کرنا ہے، اور پیک ہوا سب سے نیچے۔ کارڈ پر یہ لفظوں میں لکھا ہے اور گنتی بھی ہے۔ فلنگ یا پیکنگ کی انٹری ہوتے ہی آئٹم خود نیچے چلا جاتا ہے۔",
     "Factory TV: every order shows three big colour blocks, blue To fill, orange To pack and green Packed, so it can be read from far.": "فیکٹری ٹی وی: ہر آرڈر میں تین بڑے رنگین حصے ہیں، نیلا بھرنا ہے، نارنجی پیک کرنا ہے اور ہرا پیک ہوا، تاکہ دور سے پڑھا جا سکے۔",
     "Factory TV: both designs now look like frosted glass with the logo in the background. The logo button on the TV shows or hides it. A standing TV shows every part in full size.": "فیکٹری ٹی وی: دونوں ڈیزائن اب فراسٹڈ گلاس جیسے، پیچھے لوگو کے ساتھ۔ ٹی وی کے لوگو بٹن سے لوگو لگائیں یا ہٹائیں۔ کھڑے ٹی وی پر ہر حصہ پورا اور بڑا دکھتا ہے۔",
@@ -27297,12 +27314,12 @@ function tvGstHtml(o){
 // columns when the card is short of room); what is packed runs on in small text. Every item is there. When a long card has to
 // shrink its text (tvFitTile), the plates and the party name shrink less (--ik).
 function tvSecsHtml(o, short){
-  const by = { f:[], p:[], k:[] }; orderItemStates(o, short).forEach(x=>{ if(by[x.st]) by[x.st].push(x); });
+  const by = { f:[], p:[], k:[] }; orderStateRows(o, short).forEach(x=>by[x.st].push(x));
   return `<div class="tv-secs">${['f','p','k'].filter(k=>by[k].length).map(k=>{
-    const rows = by[k].map(({ i, st, sh })=>{
-      const it = findItem(i.key), cs = it ? Number(it.caseSize) || 0 : 0, q = Number(i.qty) || 0;
+    const rows = by[k].map(({ i, n, st, q, of, pk })=>{
+      const it = findItem(i.key), cs = it ? Number(it.caseSize) || 0 : 0;
       const nm = `${esc(t(i.name || (it && it.name) || ''))} <i>${esc(translateSizeUnit(i.size || (it && it.size) || ''))}</i>`, qt = `<b class="tv-iq">${esc(casesPcsText(q, cs))}</b>`;
-      return st === 'k' ? `<span class="tv-si"><span class="tv-in">${nm}</span> ${qt}</span>` : `<div class="tv-si"><span class="tv-in">${nm}</span>${sh < q ? `<small class="tv-sh2">${esc(t('short by'))} ${esc(casesPcsText(sh, cs))}</small>` : ''}${qt}</div>`;
+      return st === 'k' ? `<span class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span> ${qt}</span>` : `<div class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span>${q < of ? `<small class="tv-pk">${esc(t('Order'))} ${esc(casesPcsText(of, cs))}${pk > 0 ? ` · <b>${esc(casesPcsText(pk, cs))} ${esc(t('packed'))}</b>` : ''}</small>` : ''}${qt}</div>`;
     }).join(k === 'k' ? ' ' : '');
     return `<div class="tv-s3 ${k}${k !== 'k' && by[k].length > 2 ? ' m' : ''}${by[k].length <= (k === 'k' ? 5 : 1) ? ' one' : ''}"><div class="tv-sb"><b>${by[k].length}</b><span>${esc(t(o.status === 'processed' ? 'Dispatched' : TN_WORD[k]))}</span></div><div class="tv-sl">${rows}</div></div>`;
   }).join('')}</div>`;
@@ -27482,7 +27499,7 @@ function tvSizeAhead(){
     c.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(c); return info[k].over + H + 2; };
   const m0 = least(0), m1 = least(1); if(m0 + m1 <= total){ a = Math.max(a, m0); a = Math.min(a, total - m1); } else a = total * m0 / (m0 + m1);
   // ROUND 192 -- what one card leaves empty goes to the other one when that had to shrink
-  { const fit = (k, av)=>{ const c = info[k].big; if(!c || av <= 0) return { sl:0, small:false }; tvFitTile(c, av); const r = { sl:av - c.offsetHeight, small:!!c.style.fontSize }; c.classList.remove('tv-fit1', 'tv-2col'); c.style.fontSize = ''; return r; };
+  { const fit = (k, av)=>{ const c = info[k].big; if(!c || av <= 0) return { sl:0, small:false }; tvFitTile(c, av); const r = { sl:av - c.offsetHeight, small:!!c.style.fontSize }; c.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(c); return r; };
     const f0 = fit(0, a - info[0].over), f1 = fit(1, total - a - info[1].over); if(f0.small && f1.sl > total * 0.04) a += f1.sl * 0.92; else if(f1.small && f0.sl > total * 0.04) a -= f0.sl * 0.92; }
   if(_tvAheadMemo.size > 20) _tvAheadMemo.clear(); _tvAheadMemo.set(key, a);
   put(a);
@@ -27621,25 +27638,32 @@ const _ordFill = new WeakMap();
 function orderFillShares(short){
   let m = _ordFill.get(short); if(m) return m;
   const left = {}, st = new Map();
-  short.forEach((sh, id)=>{ const key = id.slice(id.indexOf('::') + 2); if(!(key in left)) left[key] = Math.max(0, Number((S.filledStock || {})[key]) || 0); const ok = left[key] >= sh; st.set(id, ok ? 'p' : 'f'); left[key] = ok ? left[key] - sh : 0; });
+  short.forEach((sh, id)=>{ const key = id.slice(id.indexOf('::') + 2); if(!(key in left)) left[key] = Math.max(0, Number((S.filledStock || {})[key]) || 0); const p = Math.min(left[key], sh); st.set(id, p); left[key] -= p; });
   m = { st, left }; _ordFill.set(short, m); return m;
 }
 function orderItemShort(o, i, short){
   if(o.status === 'packed' || o.status === 'processed') return 0;
   return o.stockDeducted ? (short.get(o.id + '::' + i.key) || 0) : Math.max(0, (Number(i.qty) || 0) - Math.max(0, Number((S.readyStock || {})[i.key]) || 0));
 }
-function tnItemState(o, i, short){
-  const sh = orderItemShort(o, i, short); if(!(sh > 0)) return 'k';
-  const F = orderFillShares(short); if(o.stockDeducted) return F.st.get(o.id + '::' + i.key) || 'f';
-  return (i.key in F.left ? F.left[i.key] : Number((S.filledStock || {})[i.key]) || 0) >= sh ? 'p' : 'f';
+function orderItemParts(o, i, short){ // the pieces of one line: f still to fill, p filled and waiting to be packed, k packed (an item can be in all three at once)
+  const q = Math.max(0, Number(i.qty) || 0), sh = Math.min(q, orderItemShort(o, i, short)); if(!(sh > 0)) return { f:0, p:0, k:q };
+  const F = orderFillShares(short), p = o.stockDeducted ? F.st.get(o.id + '::' + i.key) || 0 : Math.min(sh, i.key in F.left ? F.left[i.key] : Math.max(0, Number((S.filledStock || {})[i.key]) || 0));
+  return { f:sh - p, p, k:q - sh };
 }
-function orderItemStates(o, short){ // [{ i, n, st, sh }]: what is left comes first; the same state keeps the order's own sequence
+function orderItemStates(o, short){ // [{ i, n, st, sh, pt }]: what is left comes first (st = the first thing still to do); the same state keeps the order's own sequence
   const rk = { f:0, p:1, k:2, x:3 };
-  return (o.items || []).map((i, n)=>({ i, n, st:i.cancelled ? 'x' : tnItemState(o, i, short), sh:i.cancelled ? 0 : orderItemShort(o, i, short) })).sort((a, b)=>(rk[a.st] - rk[b.st]) || (a.n - b.n));
+  return (o.items || []).map((i, n)=>{ const pt = i.cancelled ? { f:0, p:0, k:0 } : orderItemParts(o, i, short); return { i, n, st:i.cancelled ? 'x' : pt.f > 0 ? 'f' : pt.p > 0 ? 'p' : 'k', sh:pt.f + pt.p, pt }; }).sort((a, b)=>(rk[a.st] - rk[b.st]) || (a.n - b.n));
+}
+// the TV's lines: an item part to fill and part to pack has a line in both blocks, each with its own quantity ("2 cases", small under it "Order 4 cases"); what is
+// packed of it (pk, on its first line only) gets no line of its own -- Packed holds the items that are complete
+function orderStateRows(o, short){
+  const l = orderItemStates(o, short).filter(x=>x.st !== 'x').sort((a, b)=>a.n - b.n), out = [];
+  ['f','p','k'].forEach(k=>l.forEach(x=>{ if(k === 'k' ? x.st === 'k' : x.pt[k] > 0) out.push({ i:x.i, n:x.n, st:k, q:x.pt[k], of:x.pt.f + x.pt.p + x.pt.k, pk:k === x.st && k !== 'k' ? x.pt.k : 0 }); }));
+  return out;
 }
 function orderStateSumHtml(o, list){ // "1 To fill · 2 To pack · 21 Packed" on the tile, only when there is something to tell apart
   if(o.status === 'packed' || o.status === 'processed') return '';
-  const c = { f:0, p:0, k:0 }; list.forEach(x=>{ if(x.st in c) c[x.st]++; });
+  const c = { f:0, p:0, k:0 }; list.forEach(x=>{ if(x.st in c) { if(x.st === 'k') c.k++; else { if(x.pt.f > 0) c.f++; if(x.pt.p > 0) c.p++; } } });
   const ks = ['f','p','k'].filter(k=>c[k]); if(ks.length < 2) return '';
   return `<div class="ot-stsum">${ks.map(k=>`<span class="oti-tag ${k}"><b>${c[k]}</b> ${esc(t(TN_WORD[k]))}</span>`).join('')}</div>`;
 }
@@ -27648,15 +27672,17 @@ const TN_GONE_MS = 60000; // a dispatched order stays on its page as a green car
 function tnOrderData(o, when, short, plan, today){
   const cust = (typeof liveCustomerFor === 'function') ? liveCustomerFor(o) : null;
   const city = (cust && cust.city) || o.customerCity || dispatchItemCity(o) || '', tr = (cust && cust.transport) || o.transportName || '';
-  const items = orderItemStates(o, short).filter(x=>x.st !== 'x').map(({ i, n, st })=>{ const it = findItem(i.key), cs = it ? Number(it.caseSize) || 0 : 0; return { n, st, nm:tnItemName(i.key, i.name, i.size), q:casesPcsText(Number(i.qty) || 0, cs) }; });
-  const cnt = { f:0, p:0, k:0 }; items.forEach(i=>cnt[i.st]++);
+  const rows0 = orderStateRows(o, short), part = rows0.filter(x=>x.pk > 0); // the packed part of an unfinished item: its own Packed line, first of the packed ones, while the order still fits one page (24 lines)
+  if(part.length && rows0.length + part.length <= 24) rows0.splice(rows0.filter(x=>x.st !== 'k').length, 0, ...part.map(x=>({ i:x.i, n:x.n, st:'k', q:x.pk, of:x.of, pk:0, part:1 })));
+  const items = rows0.map(({ i, n, st, q, part })=>{ const it = findItem(i.key), cs = it ? Number(it.caseSize) || 0 : 0; return { n, st, nm:tnItemName(i.key, i.name, i.size), q:casesPcsText(q, cs), part }; });
+  const cnt = { f:0, p:0, k:0 }; items.forEach(i=>{ if(!i.part) cnt[i.st]++; }); // Packed counts complete items only
   const e = (typeof orderDispatchEstimate === 'function') ? orderDispatchEstimate(o) : null, st = cnt.f ? 'f' : cnt.p ? 'p' : 'k';
   const dl = k=>dispatchPlanDayLabel(k);
   let day = when === 'late' ? t('Late') : when === 'today' ? t('Today') : when === 'next' ? dl(ppNextWorkingDay(today)) : (o.status !== 'pending' && o.dispatchOn) ? dl(o.dispatchOn) : e && e.day ? dl(e.day) : t('Later');
   if(o.status === 'hold') day = t('On hold');
   const g = o.billDone && o.billDone.gst;
   let sub = when === 'late' ? `${t('was due')} ${dl(o.dispatchOn)}` : o.status === 'pending' ? t('To accept') : o.status === 'packed' ? t('Ready to Dispatch') : (when === 'today' && e && e.late) ? t('may be late') : st === 'k' ? t('all packed') : t(st === 'f' ? 'filling left' : 'packing left');
-  return { o, items, cnt, st, day, sub: g && g.no ? `<span class="tn-gst">${esc(t('GST Invoice'))}: ${esc(String(g.no))} ✓</span>` : esc(sub), late: when === 'late', warn: when === 'today' && e && e.late && o.status !== 'packed', isNew: tvIsNewOrder(o), meta:[city, tr].filter(Boolean).join(', '),
+  return { o, items, ni:(o.items || []).filter(i=>!i.cancelled).length, cnt, st, day, sub: g && g.no ? `<span class="tn-gst">${esc(t('GST Invoice'))}: ${esc(String(g.no))} ✓</span>` : esc(sub), late: when === 'late', warn: when === 'today' && e && e.late && o.status !== 'packed', isNew: tvIsNewOrder(o), meta:[city, tr].filter(Boolean).join(', '),
     ic: when === 'done' ? 'truck' : o.status === 'hold' ? 'pause' : o.status === 'pending' ? 'orders' : st === 'f' ? 'filling' : st === 'p' ? 'packing' : 'truck', av: o.status === 'pending' ? 'n' : st, gone: when === 'done' };
 }
 function tnRow(i){ return `<div class="tn-it is-${i.st}"><span data-fit>${i.nm}</span><span>${esc(i.q)}</span><span class="tn-tg tn-${i.st}">${esc(t(TN_WORD[i.st]))}</span></div>`; }
@@ -27665,7 +27691,7 @@ function tnCard(c){
   const d = c.d, n = d.items.length, its = d.items.slice(c.from, c.to), L = Math.ceil(its.length / 2);
   const st = c.cols === 2 ? `grid-row:span ${c.span};${c.wide ? 'grid-column:1/3;' : ''}` : '';
   if(d.gone) return `<div class="tn-cd tn-k tn-gone" style="${st}" data-oid="${esc(d.o.id)}"><div>${oi('truck')}</div><div class="tn-gn"><b data-fit>${esc(d.o.customerName || '')}</b><span>${esc(t('Dispatched'))}</span></div></div>`;
-  const part = c.to - c.from < n ? `${t('Items')} ${c.from + 1} ${t('to')} ${c.to} / ${n}` : n > 2 ? `${n} ${t('items')}` : '';
+  const part = c.to - c.from < n ? `${t('Items')} ${c.from + 1} ${t('to')} ${c.to} / ${n}` : n > 2 ? `${d.ni} ${t('items')}` : '';
   const sum = c.wide && n > 7 ? `<div class="tn-sum">${[['f','to fill'],['p','to pack'],['k','packed']].filter(x=>d.cnt[x[0]]).map(x=>`<b class="tn-${x[0]}">${d.cnt[x[0]]} ${esc(t(x[1]))}</b>`).join('')}</div>` : '';
   return `<div class="tn-cd tn-${d.av}${d.late ? ' is-late' : ''}${d.warn ? ' is-warn' : ''}${n > 2 || c.wide ? ' is-big' : ''}" style="${st}" data-oid="${esc(d.o.id)}">
     <div class="tn-h${sum ? ' has-sum' : ''}"><div class="tn-av tn-${d.av}">${oi(d.ic)}</div>
@@ -30049,7 +30075,7 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
        bits.push(`<span class="ot-date" title="${esc(t('Order Date'))}">📅 ${esc(fmtDMY(o.createdAt))}</span>`);
        return `<div class="ot-sub">${bits.join('<span class="ot-dot">·</span>')}</div>`; })()}
     ${orderStateSumHtml(o, byState)}
-    <div class="ot-items"><div class="oti-head" aria-hidden="true"><span>${esc(t('Item'))}</span><span>${esc(t('Status'))}</span><span>${esc(t('Qty'))}</span></div>${byState.map(({ i, st, sh })=>{
+    <div class="ot-items"><div class="oti-head" aria-hidden="true"><span>${esc(t('Item'))}</span><span>${esc(t('Status'))}</span><span>${esc(t('Qty'))}</span></div>${byState.map(({ i, st, sh, pt })=>{
       const it = findItem(i.key);
       const caseSize = it ? it.caseSize : null;
       // ROUND 98 (6) -- one row per item: mark, name on the left, quantity
@@ -30075,6 +30101,8 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
       // ROUND 193 -- To fill / To pack / Packed in words, "short by" under it; a packed or dispatched order keeps the plain tick
       const status = o.status === 'packed' || o.status === 'processed'
         ? `<span class="oti-ok success-pop" title="${esc(t('Ready'))}">✔</span>`
+        : ['f','p','k'].filter(k=>pt[k] > 0).length > 1 // part to fill, part to pack, part packed: each with its own quantity
+        ? `<span class="oti-stk is-mix">${['f','p','k'].filter(k=>pt[k] > 0).map(k=>`<span class="oti-tag ${k}">${esc(t(TN_WORD[k]))} <b>${esc(fmtQtyPreferCase(pt[k], caseSize))}</b></span>`).join('')}</span>`
         : `<span class="oti-stk"><span class="oti-tag ${st}">${esc(t(TN_WORD[st]))}</span>${sh > 0 ? `<small>${esc(t('short by'))} ${fmtQtyPreferCase(sh, caseSize)}</small>` : ''}</span>`;
       const btx = orderBatchText(o, i.key); // ROUND 173
       return `<div class="oti is-${st}"><span class="oti-name">${nameHtml}${batchTagHtml(btx, 'oti-batch')}</span><span class="oti-st">${status}</span><span class="oti-qty">${qtyHtml}</span></div>`;
