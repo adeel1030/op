@@ -21,7 +21,7 @@ const SETUP = (extra)=>`(()=>{
   const ms = machineCfg().list.map(m=>({ id:m.id, name:m.name, sizes:m.sizes, names:m.names, shared:m.shared, perDay: m.id==='pneu' ? { '1l':800, '500ml':800 } : m.id==='auto' ? { '200ml':800 } : {}, svcDays:0, svcPcs:0 }));
   S.attendanceSettings = Object.assign({}, S.attendanceSettings, { machines: ms, machineDown:{},
     planRates:{ '100ml':{ f:50, p:200 }, '50ml':{ f:100, p:300 }, '200ml':{ f:40, p:200 }, '1l':{ f:30, p:100 }, '500ml':{ f:40, p:100 } },
-    planBulk:true, planCrewOne:true, planMachWeek:2, planChangeMin:15, planChgSize:15, planChgOil:15, planFastOrders:4 }, ${extra || '{}'});
+    planBulk:true, planIdleFast:false, planCrewOne:true, planMachWeek:2, planChangeMin:15, planChgSize:15, planChgOil:15, planFastOrders:4 }, ${extra || '{}'});
   _ppMemo = { key:null }; _ppRateMemo = { key:null, val:null }; _ppSalesMemo = { key:null, val:null };
 })()`;
 const PLAN = `(()=>{ const nx = ppNextWorkingDay(localDateKey(Date.now())); const p = buildProductionPlan(nx);

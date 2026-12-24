@@ -66,7 +66,7 @@ const SEED = (extra)=>`(()=>{
   await ev(`(()=>{ const n = Date.now(), wd = ${JSON.stringify(D2.wd)};
     const it = findItem('Castor Oil__100ml');
     S.orders = [
-      { id:'p1', orderNumber:'P1', customerName:'New Party', status:'pending', stockDeducted:false, createdAt:n - 48 * 3600e3, items:[{ key:it.key, name:it.name, size:it.size, qty:2800 }] },
+      { id:'p1', orderNumber:'P1', customerName:'New Party', status:'pending', stockDeducted:false, createdAt:n - 48 * 3600e3, dispatchOn:wd[1], items:[{ key:it.key, name:it.name, size:it.size, qty:2800 }] },
       { id:'k1', orderNumber:'K1', customerName:'Kept Party', status:'processing', stockDeducted:true, createdAt:n - 3600e3, dispatchOn:wd[2], items:[{ key:'Castor Oil__200ml', name:'Castor Oil', size:'200ml', qty:200 }] },
     ];
     S.readyStock = { 'Castor Oil__100ml':0, 'Castor Oil__200ml':-200 }; _ppMemo = { key:null }; _ppAccMemo = { key:null, at:0, map:new Map() }; })()`);

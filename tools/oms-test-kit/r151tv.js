@@ -34,7 +34,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('"Made today" line takes the full width', await ev(`(()=>{ const m=document.querySelector('.tv-made'), tv=document.querySelector('#root > .tv'); return m.getBoundingClientRect().width > tv.getBoundingClientRect().width * 0.95; })()`));
   // % ready on tiles
   const pc = await ev(`[...document.querySelectorAll('.tv-tile .tv-sb')].map(x=>x.textContent.trim())`);
-  ok('order tiles show how much is ready (ROUND 193: count per state, in place of the %)', pc.length > 0 && pc.every(x=>/^\d+(To fill|To pack|Packed|Dispatched)$/.test(x)), pc);
+  ok('order tiles show how much is ready (ROUND 193: count per state, in place of the %)', pc.length > 0 && pc.every(x=>/^(\d+ items)?\s*(To fill|To pack|Packed|Dispatched)$/.test(x)), pc);
   // KPI flash
   await ev(`__seed('activityLog','mf2',{ id:'mf2', kind:'filling', key:'Olife__1L', itemLabel:'Olife 1L', qty:12, at:Date.now(), method:'m:new' })`); await o.page.waitForTimeout(2500);
   ok('changed number flashes once (Filled today)', await ev(`!!document.querySelector('.tv-kpi.k-fill.tv-kflash')`));
