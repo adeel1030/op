@@ -20,9 +20,9 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('Later: far-off planned and hold; unplanned / new orders sit on their expected day', ['Aligarh Agencies','Far Party 0'].every(x=>r.later.includes(x)) && ['Meerut General','Hapur Traders'].every(x=>r.today.concat(r.next, r.later).includes(x)), r);
   ok('7 KPI tiles', r.kpis === 7, r.kpis);
   ok('fits 1080p (no page scroll)', r.sw <= 1921 && r.sh <= 1081, r);
-  ok('tile says what goes: items with cases and ready/short marks, EVERY item (R159, no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('.tv-tile')].find(x=>/Bareilly/.test(x.textContent)); const o=S.orders.find(z=>t && t.textContent.includes(z.customerName)); return !!t && !!o && /2 cases/.test(t.textContent) && !/more items/.test(t.textContent) && t.querySelectorAll('.tv-tbl .tv-tr:not(.tv-thd)').length === o.items.filter(i=>!i.cancelled).length; })()`));
+  ok('tile says what goes: items with cases and ready/short marks, EVERY item (R159, no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('.tv-tile')].find(x=>/Bareilly/.test(x.textContent)); const o=S.orders.find(z=>t && t.textContent.includes(z.customerName)); return !!t && !!o && /2 cases/.test(t.textContent) && !/more items/.test(t.textContent) && t.querySelectorAll('.tv-secs .tv-si').length === o.items.filter(i=>!i.cancelled).length; })()`));
   ok('dispatched party rides the bottom line', await ev(`/Rehman & Co goods dispatched 5 cases/.test(document.querySelector('.tv-made-g').innerText.replace(/\\n/g,' '))`));
-  ok('short marks shown on a short order', await ev(`!!document.querySelector('.tv-sh')`));
+  ok('short marks shown on a short order (ROUND 193: To fill / To pack block)', await ev(`!!document.querySelector('.tv-s3.f .tv-si, .tv-s3.p .tv-si')`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tv2_dark.png' });
   await ev(`document.getElementById('tvTheme').click()`); await o.page.waitForTimeout(300);
   ok('Light theme button works and is remembered', await ev(`document.querySelector('.tv').classList.contains('tv-light') && localStorage.getItem('oms:tvTheme')==='light' && document.documentElement.classList.contains('tv-light')`));
