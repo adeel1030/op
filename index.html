@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-25-firestore-preview223">
+<meta name="app-build" content="2026-12-25-firestore-preview224">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1966,37 +1966,11 @@
   .stat{cursor:pointer;}
   .stat:active{transform:scale(0.96);}
 
-  /* ---------- Alert tiles ---------- */
-  .alert-tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .alert-tile-grid.stacked{grid-template-columns:1fr;}
-  .alert-tile{border-radius:17px;padding:11px 12px;border:1.5px solid var(--state-alert-border);background:var(--tile-highlight), var(--state-alert-bg);box-shadow:var(--tile-shadow);}
-  .alert-tile.mild{border-color:var(--state-mild-border);background:var(--tile-highlight), var(--state-mild-bg);}
-  .alert-tile.recommended{border-color:var(--state-rec-border);background:var(--tile-highlight), var(--state-rec-bg);}
-  .alert-tile .at-label{font-weight:800;font-size:0.8125rem;margin-bottom:2px;color:var(--ink);}
-  .alert-tile .at-detail{font-size:0.71875rem;color:var(--ink-soft);margin-bottom:8px;}
   /* ROUND 56 -- only the tiles that actually DO something get the affordance.
      The rest keep the card look without inviting a tap that goes nowhere. */
   .at-actionable{cursor:pointer;}
   .at-actionable:active{transform:scale(0.98);}
   .at-actionable:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
-
-  /* Round 15 follow-up (2026-09-...): "stock wale me low ka bada tile
-     usme har item ke chote chote tiles, aese hi short ka bada tile uske
-     andr chote chote har item ke tiles" -- alertBanner()'s new nested-tile
-     output (see that function's own comment). .alert-banner-tile is the
-     BIG outer group tile (same tile-card language as .alert-tile: rounded,
-     box-shadow:var(--tile-shadow), tinted background) and .alert-item-tile
-     is the SMALL inner tile per item, sitting inside it on a lighter
-     translucent card so it reads as nested, not just another row. */
-  .alert-banner-tile{border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--tile-shadow);border:1.5px solid var(--state-alert-border);background:var(--tile-highlight), var(--state-alert-bg);}
-  .alert-banner-tile.warn-mild{border-color:var(--state-mild-border);background:var(--tile-highlight), var(--state-mild-bg);}
-  .alert-banner-tile .abt-head{font-weight:800;font-size:0.84375rem;margin-bottom:10px;}
-  .alert-banner-items{display:grid;grid-template-columns:1fr;gap:8px;}
-  .alert-item-tile{background:var(--plate-strong);border:1px solid var(--plate-line);border-radius:13px;padding:9px 11px;box-shadow:0 1px 2px rgba(14,36,71,0.06);}
-  .alert-item-tile .ait-label{font-weight:800;font-size:0.84375rem;margin-bottom:2px;color:var(--ink);}
-  .alert-item-tile .ait-detail{font-size:0.75rem;}
-  .alert-item-tile .ait-team{font-size:0.6875rem;opacity:0.75;margin-top:2px;}
-
 
   /* ROUND 72 -- nowrap for the same reason as .btn: a status chip is a single
      label. "OPEN" broken across two lines reads as "OPE N", which is not a
@@ -3245,7 +3219,6 @@
     .stat-card-v2 .sub{font-size:0.78125rem;display:block;}
     .stat-card-v2 .icon-badge{width:34px;height:34px;font-size:1.0625rem;}
     .stat-card-v2 .chev{width:22px;height:22px;font-size:0.875rem;margin-top:8px;}
-    .alert-tile-grid{grid-template-columns:repeat(4,1fr);}
     .checkbox-grid{grid-template-columns:repeat(4,1fr);}
     /* Order tiles (Orders tab + Home's Recent Orders) and people/team
        cards (Customers, Users) used to just stack full-width, one per
@@ -5393,6 +5366,29 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .zb-port .zb-ft{ right:32px; } .zb-port .zb-ft > div{ flex:1 1 auto; justify-content:center; padding:0 8px; margin:0 8px 0 0; font-size:17px; } .zb-port .zb-ft b{ font-size:22px; margin:0 5px; } .zb.zb-port .zb-ft svg.oi{ font-size:25px; } .zb-port .zb-ft .br{ display:none; } .zb-port .zb-ft .zb-tk{ position:static; width:auto; flex-direction:row; } .zb.zb-port .zb-ft .zb-tk svg.oi{ font-size:32px; } .zb-port .zb-ft .zb-tk span{ display:none; } .zb-port .zb-tb u, .zb-port .zb-tb span{ font-size:22px; padding:0 14px; } .zb-port .zb-al{ left:32px !important; right:32px !important; }
   .zb .tn-pv{ bottom:14px; }
   html.tv-mode #root::before{ animation:none !important; } /* the app's own moving backdrop: hidden behind the full-screen TV, but it kept a PC without a graphics card busy all day */
+  /* ROUND 199 -- short / low items as small tiles + the Packing / Filling buttons */
+  .am-g{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
+  .am-t{ display:flex; align-items:center; justify-content:space-between; min-width:0; padding:6px 7px; border-radius:10px; background:var(--plate-strong); border:1px solid var(--plate-line); border-left:3px solid #D9363E; }
+  .am-t.is-low{ border-left-color:#E08A00; } .am-t.is-rec{ border-left-color:#2F7DD1; }
+  .am-n{ min-width:0; font-size:.75rem; font-weight:700; line-height:1.25; color:var(--ink); overflow-wrap:anywhere; } .am-n i{ font-style:normal; font-weight:600; color:var(--ink-soft); white-space:nowrap; }
+  .am-q{ flex:none; text-align:right; margin-left:6px; line-height:1.2; } html[dir="rtl"] .am-q{ text-align:left; margin-left:0; margin-right:6px; }
+  .am-q b{ display:block; font-size:.8125rem; font-weight:800; white-space:nowrap; } .is-short > .am-q b{ color:var(--danger); } .is-low > .am-q b{ color:var(--warning); }
+  .am-q small{ display:block; font-size:.625rem; font-weight:700; color:var(--ink-soft); white-space:nowrap; } .am-q .ok{ color:var(--success); } .am-q .no{ color:var(--danger); }
+  .am-box{ margin:10px 0; padding:7px; border-radius:14px; border:1px solid var(--state-alert-border); background:var(--state-alert-bg); } .am-box.is-low{ border-color:var(--state-mild-border); background:var(--state-mild-bg); }
+  .am-sec .am-t{ background:var(--state-alert-bg); border-color:var(--state-alert-border); border-left-color:#D9363E; } .am-sec .am-t.is-low{ background:var(--state-mild-bg); border-color:var(--state-mild-border); border-left-color:#E08A00; } .am-sec .am-t.is-rec{ background:var(--state-rec-bg); border-color:var(--state-rec-border); border-left-color:#2F7DD1; }
+  html[dir="rtl"] .am-g .am-t{ border-left-width:1px; border-left-color:var(--plate-line); border-right:3px solid #D9363E; } html[dir="rtl"] .am-g .am-t.is-low{ border-right-color:#E08A00; } html[dir="rtl"] .am-g .am-t.is-rec{ border-right-color:#2F7DD1; }
+  .am-bh{ font-size:.8125rem; margin:0 2px 6px; }
+  .am-sec{ margin-bottom:14px; } .am-h{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; } .am-h small{ font-size:.6875rem; font-weight:700; color:var(--ink-soft); }
+  .am-lane{ font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:8px; }
+  .am-lane.p{ color:#7A4300; background:#FFEBCF; } .am-lane.f{ color:#0B4F86; background:#DCEEFF; } .am-lane.r{ color:#5B4A12; background:#F3ECCB; }
+  .am-btns{ display:flex; margin:0 -3px 14px; } .am-b{ flex:1 1 0; min-width:0; margin:0 3px; padding:7px 4px; border-radius:12px; border:1.5px solid; cursor:pointer; font:inherit; line-height:1.2; text-align:center; }
+  .am-b b{ display:block; font-size:1.0625rem; font-weight:800; } .am-b span{ display:block; font-size:.75rem; font-weight:700; }
+  .am-b.a{ color:#334155; background:#F1F5F9; border-color:#CBD5E1; } .am-b.p{ color:#7A4300; background:#FFF4E3; border-color:#F2C27C; } .am-b.f{ color:#0B4F86; background:#EAF5FF; border-color:#9CCBF5; } .am-b.r{ color:#5B4A12; background:#FAF6E1; border-color:#DCCB86; }
+  .am-b.on{ color:#fff; } .am-b.a.on{ background:#334155; border-color:#334155; } .am-b.p.on{ background:#B45F06; border-color:#B45F06; } .am-b.f.on{ background:#1668AF; border-color:#1668AF; } .am-b.r.on{ background:#7A6416; border-color:#7A6416; }
+  html[class*="-dark"] .am-lane.p{ color:#FFDDAF; background:#4A3010; } html[class*="-dark"] .am-lane.f{ color:#C4E2FF; background:#173A5C; } html[class*="-dark"] .am-lane.r{ color:#F0E3A8; background:#3D3512; }
+  html[class*="-dark"] .am-b.a:not(.on){ color:#CBD5E1; background:rgba(148,163,184,.12); border-color:#475569; } html[class*="-dark"] .am-b.p:not(.on){ color:#FFDDAF; background:rgba(224,138,0,.14); border-color:#A06E26; } html[class*="-dark"] .am-b.f:not(.on){ color:#C4E2FF; background:rgba(47,125,209,.16); border-color:#3B78AE; } html[class*="-dark"] .am-b.r:not(.on){ color:#F0E3A8; background:rgba(200,170,60,.13); border-color:#80702B; }
+  .am-b[disabled]{ opacity:.45; cursor:default; }
+  @media (min-width:700px){ .am-g{ grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); } }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5486,7 +5482,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-25-firestore-preview223"; // ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-25-firestore-preview224"; // ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5702,6 +5698,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview224', date:'2026-12-25', items:[
+    { ico:'siren', t:"Short stock and Low stock: buttons on top to see only Packing, Filling or Raw oil, with the number of items on each." },
+    { ico:'stock', t:"Stock: short and low items are small tiles now, so the page is much shorter. On a packing tile, green Filled ✓ means it can be packed now." },
+  ] },
   { build:'preview223', date:'2026-12-25', items:[
     { ico:'factory', t:"Factory TV: a third design, Zaitoon Bagh (day and night). Every order of today is an olive on the branch that ripens as the work goes on and turns into a drop of oil when it is gone, with the time it will be ready. Today's filling and packing plan is on a time line." },
     { ico:'announce', t:"To use it: Users → TV settings → Design → Zaitoon Bagh. The Default design stays as it was." },
@@ -7036,6 +7036,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    'Raw oil':'कच्चा तेल', 'left':'बचे', 'Min':'कम से कम', '{n} item(s) running low':'{n} सामान कम हो रहे हैं',
+    "Short stock and Low stock: buttons on top to see only Packing, Filling or Raw oil, with the number of items on each.":"कम स्टॉक की विंडो: ऊपर बटन हैं, सिर्फ पैकिंग, भरना या कच्चा तेल देखें; हर बटन पर सामान की गिनती है।",
+    "Stock: short and low items are small tiles now, so the page is much shorter. On a packing tile, green Filled ✓ means it can be packed now.":"स्टॉक: कम सामान अब छोटे टाइल में हैं, पेज बहुत छोटा हो गया। पैकिंग वाले टाइल पर हरा भरा हुआ ✓ मतलब अभी पैक हो सकता है।",
     "Factory TV: a third design, Zaitoon Bagh (day and night). Every order of today is an olive on the branch that ripens as the work goes on and turns into a drop of oil when it is gone, with the time it will be ready. Today's filling and packing plan is on a time line.": "फैक्ट्री टीवी: तीसरा डिज़ाइन, ज़ैतून बाग़ (दिन और रात)। आज का हर ऑर्डर डाली पर एक ज़ैतून है जो काम के साथ पकता है और निकलने पर तेल की बूँद बन जाता है, साथ में तैयार होने का समय। आज का भराई और पैकिंग प्लान टाइम लाइन पर।",
     "To use it: Users → TV settings → Design → Zaitoon Bagh. The Default design stays as it was.": "लगाने के लिए: यूज़र → टीवी सेटिंग → डिज़ाइन → ज़ैतून बाग़। डिफ़ॉल्ट डिज़ाइन पहले जैसा ही है।",
     "Classic: every column at once. Rangoli: big colourful cards, one page after another. Zaitoon Bagh: an olive garden, each order an olive that ripens, today's plan on a time line.": "क्लासिक: सब कॉलम एक साथ। रंगोली: बड़े रंगीन कार्ड, एक के बाद एक पेज। ज़ैतून बाग़: हर ऑर्डर एक ज़ैतून जो पकता है, और आज का प्लान टाइम लाइन पर।",
@@ -9355,6 +9358,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    'Raw oil':'خام تیل', 'left':'باقی', 'Min':'کم از کم', '{n} item(s) running low':'{n} چیزیں کم ہو رہی ہیں',
+    "Short stock and Low stock: buttons on top to see only Packing, Filling or Raw oil, with the number of items on each.":"کم اسٹاک کی ونڈو: اوپر بٹن ہیں، صرف پیکنگ، بھرائی یا خام تیل دیکھیں؛ ہر بٹن پر چیزوں کی گنتی ہے۔",
+    "Stock: short and low items are small tiles now, so the page is much shorter. On a packing tile, green Filled ✓ means it can be packed now.":"اسٹاک: کم چیزیں اب چھوٹے ٹائل میں ہیں، صفحہ بہت چھوٹا ہو گیا۔ پیکنگ والے ٹائل پر سبز بھرا ہوا ✓ کا مطلب ہے ابھی پیک ہو سکتا ہے۔",
     "Factory TV: a third design, Zaitoon Bagh (day and night). Every order of today is an olive on the branch that ripens as the work goes on and turns into a drop of oil when it is gone, with the time it will be ready. Today's filling and packing plan is on a time line.": "فیکٹری ٹی وی: تیسرا ڈیزائن، زیتون باغ (دن اور رات)۔ آج کا ہر آرڈر ڈالی پر ایک زیتون ہے جو کام کے ساتھ پکتا ہے اور نکلنے پر تیل کی بوند بن جاتا ہے، ساتھ میں تیار ہونے کا وقت۔ آج کا بھرائی اور پیکنگ پلان ٹائم لائن پر۔",
     "To use it: Users → TV settings → Design → Zaitoon Bagh. The Default design stays as it was.": "لگانے کے لیے: یوزر ← ٹی وی سیٹنگ ← ڈیزائن ← زیتون باغ۔ ڈیفالٹ ڈیزائن پہلے جیسا ہی ہے۔",
     "Classic: every column at once. Rangoli: big colourful cards, one page after another. Zaitoon Bagh: an olive garden, each order an olive that ripens, today's plan on a time line.": "کلاسک: سب کالم ایک ساتھ۔ رنگولی: بڑے رنگین کارڈ، ایک کے بعد ایک صفحہ۔ زیتون باغ: ہر آرڈر ایک زیتون جو پکتا ہے، اور آج کا پلان ٹائم لائن پر۔",
@@ -11715,6 +11721,7 @@ const I18N_PATTERNS = [
   [/^Order — (.+)$/, 'Order — {x}', ['x']],
   [/^([\d,]+) impressions$/, '{n} impressions', ['n']],
   [/^([\d,]+) item\(s\) short$/, '{n} item(s) short', ['n']],
+  [/^([\d,]+) item\(s\) running low$/, '{n} item(s) running low', ['n']],
   [/^short ~(.+)$/, 'short ~{x}', ['x']],
 ];
 function translatePatternText(v, dict){
@@ -17346,7 +17353,7 @@ async function downloadBackupNow(){
    If ready stock is short: check filled stock can cover it -> if not, check raw oil
    can cover the remaining shortfall -> if raw also can't cover it, raise all 3 alerts. */
 function getStockAlerts(){
-  const raw = Object.entries(S.rawMaterial).filter(([c,v])=>v<0).map(([c,v])=>({id:c, label:c, text:fmtMl(v), team:'Owner / Manager — purchase more raw oil', level:'critical'}));
+  const raw = Object.entries(S.rawMaterial).filter(([c,v])=>v<0).map(([c,v])=>({id:c, label:c, text:fmtMl(v), needMl:-v, team:'Owner / Manager — purchase more raw oil', level:'critical'}));
   const filledDirect = Object.entries(S.filledStock).filter(([k,v])=>v<0).map(([k,v])=>{const it=findItem(k); return {id:k, label: it?`${it.name} ${it.size}`:k, text:`${v} pc — need ${-v} pc`, needQty:-v, level:'critical', team:'Filling team — fill more'};});
   const ready = [];
   const filledCascade = [];
@@ -17363,7 +17370,7 @@ function getStockAlerts(){
       const rawAvail = S.rawMaterial[it.rawCat]||0;
       const mlNeeded = stillShort * it.ml;
       if(rawAvail < mlNeeded){
-        rawCascade.push({id:it.rawCat, label:it.rawCat, text:`short ~${fmtMl(mlNeeded-rawAvail)}`, team:'Owner / Manager — purchase more raw oil', level:'critical'});
+        rawCascade.push({id:it.rawCat, label:it.rawCat, text:`short ~${fmtMl(mlNeeded-rawAvail)}`, needMl:mlNeeded-rawAvail, team:'Owner / Manager — purchase more raw oil', level:'critical'});
       }
     }
   });
@@ -17996,66 +18003,58 @@ function assignAllStockTasks(kind){
   showToast(count ? `${count} task(s) assigned to the ${kind==='filled'?'filling':'packaging'} team` : 'Already all assigned');
   render();
 }
-const STOCK_KIND_LABEL = { raw:'Raw material', filled:'Filled stock', ready:'Ready stock' };
-// Shown on every Ready-stock alert tile: how much FILLED stock exists to
-// actually pack this item from, so admin sees the full picture in one
-// place instead of checking a separate Filled-stock tile.
-function renderFilledAvailabilityLine(a){
-  const filledAvail = S.filledStock[a.id]||0;
-  const needQty = a.needQty || 0;
-  const enough = filledAvail >= needQty;
-  const color = enough ? 'var(--success)' : 'var(--danger)';
-  const text = enough
-    ? `✔ Filled: ${filledAvail} pc available`
-    : `⚠ Filled: ${filledAvail} pc available — not enough (need ${needQty})`;
-  return `<div class="at-detail" style="color:${color};font-weight:600;">${text}</div>`;
+// ROUND 199 (owner: "itne bde tile ki zrurt nhi h inko chote chote tiles m krdo jagah bchni chahiye") -- ONE small tile
+// for a short / low item, the same in the Short / Low windows and on the three stock pages. The name on the left, what is
+// needed on the right; the team stands once in the heading, not on every tile. A tap opens that item's entry window
+// (bindAlertTiles), only for somebody who may record it.
+const ALERT_LANES = { ready:['p', 'Packing'], filled:['f', 'Filling'], raw:['r', 'Raw oil'] };
+function alertCanAct(kind){
+  return canDoEntry(S.currentUser.role, kind==='filled' ? 'entry_filling' : kind==='ready' ? 'entry_packing' : 'entry_purchase');
 }
-function renderAlertTiles(alerts, kind, stacked){
-  // kind: 'raw' | 'filled' | 'ready' — filled (->filling team) & ready (->packaging team) auto-create tasks already.
-  if(!alerts.length) return '';
-  const targetRole = kind==='filled' ? 'filling' : kind==='ready' ? 'packaging' : null;
-  return `<div class="alert-tile-grid${stacked?' stacked':''}" style="margin-bottom:12px;">
-    ${alerts.map(a=>{
-      const sendable = kind==='filled' || kind==='ready';
-      const alreadySent = sendable && S.stockTasks.some(t=>t.status==='open' && t.kind===kind && t.itemId===a.id);
-      const badgeCls = a.level==='recommended' ? 'processing' : a.level==='low' ? 'pending' : 'rejected';
-      const badgeText = a.level==='recommended' ? 'Recommended' : a.level==='low' ? 'Low' : 'Short';
-      // ROUND 56 (button audit): every one of these tiles looked exactly like
-      // the tappable tiles beside it -- same rounded card, same shadow, same
-      // press transition -- and bindAlertTiles() was an EMPTY function, so
-      // tapping one did nothing at all, on every screen that shows them.
-      // A tile that names a shortage is the best possible place to record the
-      // work that fixes it, so it now opens that item's own entry sheet. The
-      // kind has to travel with the tile because the binder runs later and
-      // cannot otherwise tell a filled shortage from a ready one.
-      // canAct is a PERMISSION decision, taken here where the role is known:
-      // somebody who may not record filling gets a tile that does not pretend
-      // to be a button, rather than one that refuses them after the tap.
-      const canAct = kind==='filled' ? canDoEntry(S.currentUser.role,'entry_filling')
-                   : kind==='ready'  ? canDoEntry(S.currentUser.role,'entry_packing')
-                   : canDoEntry(S.currentUser.role,'entry_purchase');
-      return `<div class="alert-tile ${a.level==='low'?'mild':''}${a.level==='recommended'?' recommended':''}${canAct?' at-actionable':''}" data-alert-id="${esc(a.id)}" data-alert-kind="${esc(kind)}"${canAct?` role="button" tabindex="0"`:''}>
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:2px;">
-          <span class="mono" style="text-transform:uppercase;letter-spacing:0.03em;font-size:0.6875rem;">${esc(STOCK_KIND_LABEL[kind])}</span>
-          <span class="badge badge-${badgeCls}">${badgeText}</span>
-        </div>
-        <div class="at-label">${esc(a.label)}</div>
-        <div class="at-detail"><b>${esc(a.text)}</b></div>
-        ${kind==='ready' ? renderFilledAvailabilityLine(a) : ''}
-        ${sendable?`<div class="at-detail" style="display:flex;align-items:center;gap:5px;">${alreadySent?`<span style="color:var(--success);font-weight:700;">✅ Assigned to ${targetRole==='filling'?'filling':'packaging'} team</span>`:`→ ${targetRole==='filling'?'Filling':'Packaging'} task`}</div>`:`<div class="at-detail">Owner purchases this</div>`}
-      </div>`;
-    }).join('')}
+function alertMiniHtml(a, kind){
+  const it = kind === 'raw' ? null : findItem(a.id), pc = esc(t('pc'));
+  const have = kind === 'raw' ? (S.rawMaterial[a.id] || 0) : ((kind === 'filled' ? S.filledStock : S.readyStock)[a.id] || 0);
+  const lowSet = ((S.lowStock || {})[kind] || {})[a.id];
+  const fmtN = n => kind === 'raw' ? esc(fmtMl(n)) : `${Number(n).toLocaleString('en-IN')} ${pc}`;
+  let big, sub = '', packable = '';
+  if(kind === 'ready'){ // can it be packed right now?
+    const f = Math.max(S.filledStock[a.id] || 0, 0), ok = f >= (a.needQty || 0);
+    packable = `<small class="${ok ? 'ok' : 'no'}">${esc(t('Filled'))} ${f.toLocaleString('en-IN')}${ok ? ' ✓' : ''}</small>`;
+  }
+  if(a.level === 'critical'){
+    big = kind === 'raw' ? fmtN(a.needMl || 0) : fmtN(a.needQty || 0);
+  } else {
+    big = `${fmtN(have)} ${esc(t('left'))}`;
+    sub = a.level === 'low' && lowSet ? `<small>${esc(t('Min'))} ${fmtN(lowSet)}</small>` : '';
+  }
+  const act = alertCanAct(kind);
+  return `<div class="am-t ${a.level === 'critical' ? 'is-short' : a.level === 'low' ? 'is-low' : 'is-rec'}${act ? ' at-actionable' : ''}" data-alert-id="${esc(a.id)}" data-alert-kind="${esc(kind)}"${act ? ' role="button" tabindex="0"' : ''}>
+    <span class="am-n">${esc(it ? t(it.name) : t(a.label))}${it ? ` <i>${esc(translateSizeUnit(it.size))}</i>` : ''}</span>
+    <span class="am-q"><b>${big}</b>${sub}${packable}</span>
   </div>`;
 }
-function renderAlertSection(kind, list, stacked){
+function alertMiniGrid(list, kind){ return `<div class="am-g">${list.map(a=>alertMiniHtml(a, kind || a.kind)).join('')}</div>`; }
+function renderAlertSection(kind, list){
   if(!list.length) return '';
-  const titleMap = {raw:'🛢️ Purchase (Raw material)', filled:'🧴 Filling', ready:'📦 Packaging'};
-  return `<div style="margin-bottom:16px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-      <div style="font-weight:800;font-size:0.84375rem;">${titleMap[kind]} <span class="mono" style="font-weight:400;">(${list.length})</span></div>
-    </div>
-    ${renderAlertTiles(list, kind, stacked)}
+  const L = ALERT_LANES[kind];
+  const sent = kind === 'raw' ? 0 : list.filter(a=>S.stockTasks.some(x=>x.status === 'open' && x.kind === kind && x.itemId === a.id)).length;
+  const who = kind === 'raw' ? t('Owner purchases this') : sent ? `✓ ${sent === list.length ? '' : sent + '/' + list.length + ' '}${t(kind === 'filled' ? 'Assigned to filling team' : 'Assigned to packaging team')}` : '';
+  return `<div class="am-sec">
+    <div class="am-h"><span class="am-lane ${L[0]}">${esc(t(L[1]))} <b>${list.length}</b></span>${who ? `<small>${esc(who)}</small>` : ''}</div>
+    ${alertMiniGrid(list, kind)}
   </div>`;
+}
+// ROUND 199 (owner: "low and short tiles me, upr buttons dedo, packing requirement dkhna h ya filling") -- the buttons on
+// top of the Short / Low window. The choice stays on this phone. A team with one kind of work gets no buttons.
+function alertLaneNow(kinds, counts){ // the kept choice; a kind with nothing in this window falls back to All
+  let k = S.alertLane; if(!k){ try{ k = localStorage.getItem('oms:alertLane'); }catch(e){} }
+  return kinds.indexOf(k) >= 0 && counts[k] ? k : 'all';
+}
+function alertLaneBtnsHtml(kinds, counts){
+  if(kinds.length < 2) return '';
+  const now = alertLaneNow(kinds, counts);
+  const btn = (k, cls, word, n)=>`<button type="button" class="am-b ${cls}${now === k ? ' on' : ''}" data-alert-lane="${k}" aria-pressed="${now === k}"${n === 0 ? ' disabled' : ''}>${n === null ? '' : `<b>${n}</b>`}<span>${esc(t(word))}</span></button>`;
+  return `<div class="am-btns">${btn('all', 'a', 'All', null)}${['ready', 'filled', 'raw'].filter(k=>kinds.indexOf(k) >= 0).map(k=>btn(k, ALERT_LANES[k][0], ALERT_LANES[k][1], counts[k] || 0)).join('')}</div>`;
 }
 // ROUND 56. This was an empty function with a comment explaining that there
 // was nothing left to bind -- true of the "send to team" button it once had,
@@ -18360,43 +18359,16 @@ function openEditLogModal(e, opts){
     closeModal(); render(); showToast('Entry updated');
   });
 }
-// Round 15 follow-up (2026-09-...): "stock wale me low ka bada tile usme
-// har item ke chote chote tiles, aese hi short ka bada tile uske andr
-// chote chote har item ke tiles" -- ONE BIG outer tile per severity group
-// (Short=red / Low=amber, matching the app's existing tile-card language:
-// box-shadow:var(--tile-shadow), rounded corners, same family as
-// .alert-tile) containing a SMALL inner tile per item, replacing the old
-// plain divider-separated list (`.alert-banner`'s own entryHtml, previously
-// used here -- that class stays in place, still used elsewhere in the file
-// for single-message banners, e.g. the "Last working day of the month"
-// reminder and the GPS/HTTPS warnings -- only THIS function's own output
-// changed). Used on the Raw/Filled/Ready stock pages and the Home "Alerts
-// for you" card, for every role that sees it -- one shared function, one
-// change point.
+// The short / low items of one stock page (Raw / Filled / Ready): a red box and an amber box of small tiles (ROUND 199).
 function alertBanner(list){
   if(!list.length) return '';
   const crit = list.filter(a=>a.level!=='low');
   const low = list.filter(a=>a.level==='low');
-  // ROUND 56: these are the tiles on the Raw/Filled/Ready stock pages and on
-  // the "Alerts for you" card. They looked exactly like the tappable tiles
-  // around them and did nothing at all -- the button audit found them in the
-  // same sweep as .alert-tile, and they are wired by the same binder, keyed on
-  // the alert's own `kind`.
-  const canActOn = a => a.kind==='filled' ? canDoEntry(S.currentUser.role,'entry_filling')
-                      : a.kind==='ready'  ? canDoEntry(S.currentUser.role,'entry_packing')
-                      : canDoEntry(S.currentUser.role,'entry_purchase');
-  const itemTile = (a, isCrit)=>{
-    const canAct = !!a.kind && canActOn(a);
-    return `
-    <div class="alert-item-tile${canAct?' at-actionable':''}" data-alert-id="${esc(a.id)}" data-alert-kind="${esc(a.kind||'')}"${canAct?` role="button" tabindex="0"`:''}>
-      <div class="ait-label">${esc(a.label)}</div>
-      <div class="ait-detail">${isCrit?`<span class="stockneg">${esc(a.text)}</span>`:esc(a.text)}</div>
-      <div class="ait-team">${esc(a.team)}</div>
-    </div>`;
-  };
+  // ROUND 199 -- small tiles (alertMiniHtml), the team once in the heading
+  const box = (list, cls, head)=>`<div class="am-box ${cls}"><div class="am-bh"><b>${head}</b></div>${alertMiniGrid(list)}</div>`;
   let out = '';
-  if(crit.length) out += `<div class="alert-banner-tile"><div class="abt-head">⚠ ${crit.length} item(s) short</div><div class="alert-banner-items">${crit.map(a=>itemTile(a,true)).join('')}</div></div>`;
-  if(low.length) out += `<div class="alert-banner-tile warn-mild"><div class="abt-head">🔔 ${low.length} item(s) running low</div><div class="alert-banner-items">${low.map(a=>itemTile(a,false)).join('')}</div></div>`;
+  if(crit.length) out += box(crit, 'is-short', `⚠ ${crit.length} item(s) short`);
+  if(low.length) out += box(low, 'is-low', `🔔 ${low.length} item(s) running low`);
   return out;
 }
 
@@ -20010,20 +19982,21 @@ function myRoleAlertKinds(role){
 function renderAlertTierPanel(tier, tiers){
   // ROUND 94 -- 'all' is what the single stock bell opens: short first, then
   // low; the recommended list only when there is nothing more pressing.
+  const byOf = { urgent:tiers.urgentByKind, low:tiers.lowByKind, recommended:tiers.recByKind };
+  let show = [tier];
   if(tier === 'all'){
-    const parts = [];
-    if(tiers.urgentCount) parts.push(renderAlertTierPanel('urgent', tiers));
-    if(tiers.lowCount) parts.push(renderAlertTierPanel('low', tiers));
-    if(!parts.length) parts.push(renderAlertTierPanel('recommended', tiers));
-    return parts.join('<div style="height:14px;"></div>');
+    show = []; if(tiers.urgentCount) show.push('urgent'); if(tiers.lowCount) show.push('low');
+    if(!show.length) show.push('recommended');
   }
+  const counts = {}; tiers.kinds.forEach(k=>{ counts[k] = show.reduce((n, x)=>n + (byOf[x][k] || []).length, 0); });
+  const lane = alertLaneNow(tiers.kinds, counts);
+  const kinds = ['ready', 'filled', 'raw'].filter(k=>tiers.kinds.indexOf(k) >= 0 && (lane === 'all' || lane === k));
   const titleMap = { urgent:'🚨 Urgent — Short Stock', low:'⚠️ Low Stock', recommended:'💡 Recommended' };
   const descMap = { urgent:'Needs attention right now.', low:'Getting low — plan ahead before it runs out.', recommended:"Nothing urgent right now — but these are worth getting ahead of." };
-  const byKind = tier==='urgent' ? tiers.urgentByKind : tier==='low' ? tiers.lowByKind : tiers.recByKind;
-  const kinds = tiers.kinds.filter(k=>byKind[k] && byKind[k].length);
-  return `<h3>${titleMap[tier]}</h3>
-    <p class="desc" style="margin-top:-8px;">${descMap[tier]}</p>
-    ${kinds.length===0?`<div class="empty">Nothing here right now.</div>`:kinds.map(k=>renderAlertSection(k, byKind[k], true)).join('')}`;
+  const parts = show.map(x=>({ x, secs:kinds.map(k=>renderAlertSection(k, byOf[x][k] || [])).join('') })).filter(p=>p.secs);
+  const head = x => `<h3>${titleMap[x]}</h3><p class="desc" style="margin-top:-8px;">${descMap[x]}</p>`;
+  if(!parts.length) return `${head(show[0])}${alertLaneBtnsHtml(tiers.kinds, counts)}<div class="empty">Nothing here right now.</div>`;
+  return parts.map((p, i)=>`${i ? '<div style="height:6px;"></div>' : ''}${head(p.x)}${i ? '' : alertLaneBtnsHtml(tiers.kinds, counts)}${p.secs}`).join('');
 }
 function renderNotifPanel(stockAlerts){
   const role = S.currentUser.role;
@@ -20135,6 +20108,7 @@ function bindShell(){
   const lowBell = document.getElementById('lowBellBtn');
   if(lowBell) lowBell.addEventListener('click', ()=>{ S.alertPanelOpen = S.alertPanelOpen==='low'?null:'low'; S.notifOpen=false; S.moreOpen=false; S.profileOpen=false; render(); });
   const recBell = document.getElementById('recBellBtn');
+  document.querySelectorAll('[data-alert-lane]').forEach(b=>b.addEventListener('click', ()=>{ S.alertLane = b.dataset.alertLane; try{ localStorage.setItem('oms:alertLane', S.alertLane); }catch(e){} render(); }));
   if(recBell) recBell.addEventListener('click', ()=>{ S.alertPanelOpen = S.alertPanelOpen==='recommended'?null:'recommended'; S.notifOpen=false; S.moreOpen=false; S.profileOpen=false; render(); });
 
   const moreBtn = document.getElementById('moreNavBtn');
@@ -40288,7 +40262,7 @@ function promptRequiredCityForNewCustomer(onDone, onCancel){
 // a save completes, rather than from a direct click).
 let __lastTapX = null, __lastTapY = null, __lastTapAt = 0, __lastTapRect = null, __lastTapSel = null;
 // ROUND 111 -- "tile se detail tak": every tile-like thing that opens a window
-const TILE_MORPH_SEL = '.order-tile,.stat-card-v2,.alert-tile,.qa-tile,.more-item,.overview-col,.ft-st,.today-cell-btn,.ofilter[data-stat],[data-ft-info]';
+const TILE_MORPH_SEL = '.order-tile,.stat-card-v2,.am-t,.qa-tile,.more-item,.overview-col,.ft-st,.today-cell-btn,.ofilter[data-stat],[data-ft-info]';
 const TILE_MORPH_ATTRS = ['data-stat', 'data-ft-info', 'data-quick-action', 'data-order-id', 'data-more-tab', 'data-alert-id'];
 function tileMorphKey(el){
   try{
