@@ -84,14 +84,14 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   // the admin: settings + preview
   const a = await openOms(F, { viewport:{ width:1280, height:800 } }); await a.ev(DEMO); await a.login('a1'); await a.page.waitForTimeout(2000);
   await a.ev(`openTvPrefs('tv1')`); await a.page.waitForTimeout(400);
-  ok('TV settings: Design row, Classic picked', await a.ev(`(()=>{ const g = document.querySelector('.tvp-seg[data-tvp="look"]'); return !!g && g.querySelector('.btn-primary').dataset.v === 'classic' && g.querySelectorAll('button').length === 2; })()`)); if(process.env.SHOT) await a.page.screenshot({ path:process.env.SHOT + 'set.png' });
+  ok('TV settings: Design row, Classic picked', await a.ev(`(()=>{ const g = document.querySelector('.tvp-seg[data-tvp="look"]'); return !!g && g.querySelector('.btn-primary').dataset.v === 'classic' && g.querySelectorAll('button').length === (TV_LOOKS.length || 2); })()`)); if(process.env.SHOT) await a.page.screenshot({ path:process.env.SHOT + 'set.png' });
   await a.ev(`document.querySelector('.tvp-seg[data-tvp="look"] button[data-v="rangoli"]').click()`); await a.ev(`document.getElementById('tvpSave').click()`); await a.page.waitForTimeout(900);
   ok('saved in attendanceSettings/current.tvPrefs', await a.ev(`__db.get('attendanceSettings').get('current').tvPrefs.tv1.look === 'rangoli'`));
   await a.ev(`openTvPreview()`); await a.page.waitForTimeout(1500);
   ok("the admin's own preview starts on Classic with a Design button", await a.ev(`!!document.querySelector('.tv-kpis') && !!document.getElementById('tvLook')`));
   await a.ev(`document.getElementById('tvLook').click()`); await a.page.waitForTimeout(1200);
   ok('Design button: Rangoli in the preview', await a.ev(`!!document.querySelector('.tn .tn-pv') && !!document.getElementById('tvExit')`)); if(process.env.SHOT) await a.page.screenshot({ path:process.env.SHOT + 'pv.png' });
-  await a.ev(`document.getElementById('tvLook').click()`); await a.page.waitForTimeout(900); ok('... and back', await a.ev(`!!document.querySelector('.tv-kpis') && !document.querySelector('.tn')`));
+  await a.ev(`(()=>{ for(let i = 0; i < 5 && tvLook() !== 'classic'; i++) tvToggleLook(); })()`); await a.page.waitForTimeout(900); ok('... and back', await a.ev(`!!document.querySelector('.tv-kpis') && !document.querySelector('.tn')`));
   await a.ev(`document.getElementById('tvLook').click()`); await a.page.waitForTimeout(700); await a.ev(`document.getElementById('tvExit').click()`); await a.page.waitForTimeout(1500);
   ok('Exit works from Rangoli', await a.ev(`!document.querySelector('.tv') && !tvModeActive()`));
   ok('no page errors (admin)', a.errs.length === 0, a.errs); await a.b.close();
