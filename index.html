@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-25-firestore-preview225">
+<meta name="app-build" content="2026-12-25-firestore-preview226">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5396,6 +5396,21 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .tv .tv-hsec.empty{ padding:0; } .tv .tv-hsec.empty .tv-cv, .tv .tv-hsec.empty .tv-dots{ display:none; } /* the app's own .empty padding made an empty Tomorrow 68px taller; the order below needs that room */
   .tv-side .tv-pbox .tv-row{ display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:baseline; } .tv-side .tv-pbox .tv-rn > b{ flex:1 1 auto; min-width:0; max-width:100%; overflow-wrap:break-word; word-wrap:break-word; }
   .tv-side .tv-pbox .tv-q{ order:1; flex:none; max-width:100%; margin-left:.6em; } html[dir="rtl"] .tv-side .tv-pbox .tv-q{ margin-left:0; margin-right:.6em; } .tv-side .tv-pbox .tv-rn > span{ order:2; flex:0 0 100%; min-width:0; white-space:normal; overflow:visible; }
+  /* ROUND 201 -- order labels (Home, Batch & Labels) */
+  .lb-tabs{ display:flex; margin:0 -3px 9px; } .lb-tab{ flex:1 1 0; min-width:0; margin:0 3px; padding:9px 4px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-size:.8125rem; font-weight:800; cursor:pointer; } .lb-tab.on{ background:#0E7A4B; border-color:#0E7A4B; color:#fff; }
+  .lb-hd{ display:flex; align-items:center; justify-content:space-between; margin:10px 0 7px; font-size:.875rem; font-weight:800; color:var(--ink); } .lb-hd button{ flex:none; margin:0 0 0 8px; font:inherit; font-size:.75rem; font-weight:800; border:0; border-radius:9px; padding:8px 11px; background:#0E7A4B; color:#fff; cursor:pointer; } html[dir="rtl"] .lb-hd button{ margin:0 8px 0 0; }
+  .lb-chips{ display:flex; overflow-x:auto; margin:8px 0 10px; padding-bottom:3px; -webkit-overflow-scrolling:touch; } .lb-chip{ flex:none; margin:0 6px 0 0; padding:7px 11px; border-radius:999px; border:1.5px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-size:.75rem; font-weight:700; cursor:pointer; } html[dir="rtl"] .lb-chip{ margin:0 0 0 6px; } .lb-chip.on{ background:#0E7A4B; border-color:#0E7A4B; color:#fff; }
+  .lb-g{ display:grid; grid-template-columns:minmax(0, 1fr); gap:7px; } @media (min-width:760px){ .modal.lb-m{ max-width:860px; } .lb-g{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; } }
+  .lb-r{ border:1.5px solid var(--border); border-radius:14px; background:var(--surface); padding:8px; min-width:0; } .lb-r.on{ border-color:#0E9F6E; box-shadow:0 0 0 2px rgba(14,159,110,.18); }
+  .lb-l{ display:flex; align-items:center; } .lb-p{ position:relative; flex:none; width:62px; height:50px; padding:0; border:0; border-radius:9px; overflow:hidden; cursor:pointer; color:#fff; font:inherit; font-size:.625rem; font-weight:800; line-height:1.15; text-align:center; } .lb-p img{ position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; background:#fff; }
+  .lb-n{ flex:1 1 auto; min-width:0; margin:0 9px; font-size:.8438rem; font-weight:700; line-height:1.25; color:var(--ink); overflow-wrap:anywhere; } .lb-n small{ display:block; margin-top:2px; font-size:.6875rem; font-weight:600; color:var(--ink-soft); } .lb-n small b{ color:var(--ink); }
+  .lb-q{ flex:none; display:flex; align-items:center; border:1.5px solid var(--border); border-radius:11px; overflow:hidden; direction:ltr; } .lb-q button{ width:34px; height:38px; border:0; background:var(--bg); color:var(--ink); font:inherit; font-size:1.125rem; font-weight:800; cursor:pointer; }
+  .modal .lb-q input{ width:46px; height:38px; min-height:0; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; text-align:center; font-size:1rem; font-weight:800; background:var(--surface); color:var(--ink); -moz-appearance:textfield; } .lb-q input::-webkit-outer-spin-button, .lb-q input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .lb-x{ margin-top:9px; border-top:1px dashed var(--border); padding-top:9px; } .lb-x > img{ display:block; width:100%; max-height:260px; object-fit:contain; border-radius:10px; background:#fff; margin-bottom:8px; } .lb-x .field{ margin-bottom:8px; } .lb-xa{ display:flex; flex-wrap:wrap; } .lb-xa > *{ margin:0 7px 6px 0; }
+  .lb-no{ font-size:.75rem; color:var(--ink-soft); margin:8px 2px; line-height:1.4; } .lb-w{ font-size:.8125rem; font-weight:700; color:var(--warning); margin:8px 2px; }
+  .lb-act #lbFoot:empty{ display:none; } .lb-act #lbFoot{ flex:1 1 100%; min-width:0; } .lb-act.has-bar > .btn{ display:none; }
+  .lb-f{ display:flex; align-items:center; padding:10px 10px 10px 14px; border-radius:14px; background:#173A28; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.25); } .lb-f > span{ flex:1 1 auto; min-width:0; font-size:.875rem; font-weight:800; line-height:1.25; } .lb-f small{ display:block; font-size:.75rem; font-weight:600; opacity:.85; } .lb-f button{ flex:none; margin:0 0 0 8px; font:inherit; font-size:.875rem; font-weight:800; border:0; border-radius:11px; padding:11px 14px; background:#25D366; color:#07351B; cursor:pointer; } html[dir="rtl"] .lb-f button{ margin:0 8px 0 0; }
+  .lb-ad{ display:flex; align-items:center; justify-content:space-between; padding:9px 2px; border-bottom:1px solid var(--border); font-size:.8438rem; font-weight:700; color:var(--ink); } .lb-ad small{ display:block; font-size:.6875rem; font-weight:600; color:var(--ink-soft); } .lb-ad.is-off > span{ opacity:.5; } .lb-ad button{ flex:none; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5489,7 +5504,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-25-firestore-preview225"; // ROUND 200 (2026-12-25): TV cards and plan rows: names and quantities never overlap; one or two columns by what stays larger. ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
+const APP_BUILD = "2026-12-25-firestore-preview226"; // ROUND 201 (2026-12-25): labels are ordered from the printer inside OMS (list = lab.maproductsindia.com), one Home button "Batch & Labels". ROUND 200 (2026-12-25): TV cards and plan rows: names and quantities never overlap; one or two columns by what stays larger. ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
 // ROUND 166 (2026-12-19). Dispatch promise: transport time planDispatchCut (7 PM) -- today's dispatch packed by then or it goes the next working day (plan.cut); "May be late" list with reasons (ppLateList: plan card, admin home, TV strip, Nigrani, a toast once a day per order); a new order shows its real dispatch day if accepted now and which orders it would make late (ppIfAccepted, buildProductionPlan opts.acc).
@@ -5705,6 +5720,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview226', date:'2026-12-25', items:[
+    { ico:'print', t:"Home → Batch & Labels: labels and carton stickers can be ordered from the printer here. Pick the sheets, send the list on WhatsApp." },
+    { ico:'batch', t:"The labels window shows how many sheets the open orders need. The admin can add a new label there too." },
+  ] },
   { build:'preview225', date:'2026-12-25', items:[
     { ico:'factory', t:"Factory TV: a product name and its quantity never lie on top of each other now, on any screen size. The order card picks one or two columns by itself, so the letters stay as large as possible." },
     { ico:'calendar', t:"Factory TV: when nothing goes tomorrow, its box takes only one line and the orders below get the room." },
@@ -6757,13 +6776,14 @@ const DEFAULT_ENTRY_PERMS = {
 ENTRY_MODULES.push(
   {key:'entry_carton_scan', label:'Scan cartons (Ready to Dispatch)'},
   {key:'entry_goods_return', label:'Record goods returns'},
-  {key:'entry_stock_count', label:'Count stock (reconciliation)'}
+  {key:'entry_stock_count', label:'Count stock (reconciliation)'},
+  {key:'entry_labels', label:'Quick Action: Order labels'} // ROUND 201
 );
-Object.assign(DEFAULT_ENTRY_PERMS.admin,     {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true});
-Object.assign(DEFAULT_ENTRY_PERMS.manager,   {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true});
-Object.assign(DEFAULT_ENTRY_PERMS.sales,     {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false});
-Object.assign(DEFAULT_ENTRY_PERMS.filling,   {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false});
-Object.assign(DEFAULT_ENTRY_PERMS.packaging, {entry_carton_scan:true,  entry_goods_return:false, entry_stock_count:false});
+Object.assign(DEFAULT_ENTRY_PERMS.admin,     {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true});
+Object.assign(DEFAULT_ENTRY_PERMS.manager,   {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true});
+Object.assign(DEFAULT_ENTRY_PERMS.sales,     {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false, entry_labels:false});
+Object.assign(DEFAULT_ENTRY_PERMS.filling,   {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false, entry_labels:false});
+Object.assign(DEFAULT_ENTRY_PERMS.packaging, {entry_carton_scan:true,  entry_goods_return:false, entry_stock_count:false, entry_labels:false});
 function canDoEntry(role, key){
   if(role==='admin') return true;
   const perm = S.rolePermissions[role];
@@ -7047,6 +7067,67 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    // ROUND 201
+    "Home → Batch & Labels: labels and carton stickers can be ordered from the printer here. Pick the sheets, send the list on WhatsApp.":"होम → बैच और लेबल: अब लेबल और कार्टन स्टिकर यहीं से प्रिंटर को ऑर्डर कर सकते हैं। शीट चुनें, सूची व्हाट्सऐप पर भेजें।",
+    "The labels window shows how many sheets the open orders need. The admin can add a new label there too.":"लेबल की खिड़की में दिखता है कि चल रहे ऑर्डर के लिए कितनी शीट चाहिए। एडमिन वहीं नया लेबल भी जोड़ सकता है।",
+    "on a sheet":"एक शीट में",
+    "Carton sticker":"कार्टन स्टिकर",
+    "Carton stickers":"कार्टन स्टिकर",
+    "Sheets":"शीट",
+    "sheets":"शीट",
+    "sheet":"शीट",
+    "How many labels (pieces)?":"कितने लेबल (पीस)?",
+    "Open the file":"फ़ाइल खोलें",
+    "label file":"लेबल फ़ाइल",
+    "label files":"लेबल फ़ाइलें",
+    "No label found.":"कोई लेबल नहीं मिला।",
+    "Needed for open orders":"चल रहे ऑर्डर के लिए चाहिए",
+    "Add all":"सब जोड़ें",
+    "No label file here for":"इनकी लेबल फ़ाइल यहाँ नहीं है",
+    "All files":"सभी फ़ाइलें",
+    "Bring back the last list":"पिछली सूची वापस लाएँ",
+    "Search":"खोजें",
+    "Add or change labels, printer number":"लेबल जोड़ें या बदलें, प्रिंटर का नंबर",
+    "Check the list":"सूची जाँचें",
+    "See the list":"सूची देखें",
+    "Add more":"और जोड़ें",
+    "Note for the printer (optional)":"प्रिंटर के लिए नोट (ज़रूरी नहीं)",
+    "Delivery date, paper type…":"कब चाहिए, कौन सा कागज़…",
+    "The printer number is not set: WhatsApp will ask whom to send it to.":"प्रिंटर का नंबर सेट नहीं है: व्हाट्सऐप पूछेगा कि किसे भेजना है।",
+    "Empty the list":"सूची खाली करें",
+    "Press Send in WhatsApp. The list can be brought back in Labels.":"व्हाट्सऐप में Send दबाएँ। सूची लेबल में वापस लाई जा सकती है।",
+    "Printer":"प्रिंटर",
+    "Printer WhatsApp number":"प्रिंटर का व्हाट्सऐप नंबर",
+    "Label files":"लेबल फ़ाइलें",
+    "Add a label":"लेबल जोड़ें",
+    "Labels on a sheet not set":"एक शीट में कितने, सेट नहीं",
+    "Hidden":"छिपा हुआ",
+    "Hide":"छिपाएँ",
+    "Change the label":"लेबल बदलें",
+    "Name of the label":"लेबल का नाम",
+    "Product group":"कौन सा तेल",
+    "Labels on one sheet":"एक शीट में कितने लेबल",
+    "Google Drive link of the print file (CDR)":"प्रिंट फ़ाइल (CDR) का Google Drive लिंक",
+    "Google Drive link of the photo (PNG)":"फ़ोटो (PNG) का Google Drive लिंक",
+    "In Google Drive share both files with \"Anyone with the link\", or the printer cannot open them.":"Google Drive में दोनों फ़ाइलें \"Anyone with the link\" पर शेयर करें, नहीं तो प्रिंटर वाला खोल नहीं पाएगा।",
+    "For which OMS item":"OMS के किस सामान के लिए",
+    "By name":"नाम से",
+    "The label list could not be loaded. Check the internet.":"लेबल की सूची नहीं खुली। इंटरनेट देखें।",
+    "No internet: this is the last list.":"इंटरनेट नहीं है: यह पिछली सूची है।",
+    "Enter the full mobile number.":"पूरा मोबाइल नंबर डालें।",
+    "Delete this label?":"यह लेबल हटाएँ?",
+    "Write the name and the product group.":"नाम और तेल लिखें।",
+    "Paste the Google Drive link of the print file.":"प्रिंट फ़ाइल का Google Drive लिंक डालें।",
+    "This photo link is not a Google Drive file link.":"फ़ोटो का यह लिंक Google Drive फ़ाइल का नहीं है।",
+    "This file is already in the list.":"यह फ़ाइल सूची में पहले से है।",
+    "Order labels":"लेबल ऑर्डर करें",
+    "Labels":"लेबल",
+    "Batch & Labels":"बैच और लेबल",
+    "What do you want to open?":"क्या खोलना है?",
+    "This month's batch number":"इस महीने का बैच नंबर",
+    "Order labels from the printer":"प्रिंटर से लेबल मँगाएँ",
+    "Batch number, order labels":"बैच नंबर, लेबल ऑर्डर",
+    "Quick Action: Order labels":"झटपट काम: लेबल ऑर्डर",
     "Factory TV: a product name and its quantity never lie on top of each other now, on any screen size. The order card picks one or two columns by itself, so the letters stay as large as possible.":"फैक्ट्री टीवी: अब सामान का नाम और मात्रा एक दूसरे के ऊपर नहीं आते, स्क्रीन कितनी भी बड़ी या छोटी हो। ऑर्डर का कार्ड खुद एक या दो कॉलम चुनता है, ताकि अक्षर जितने हो सकें बड़े रहें।",
     "Factory TV: when nothing goes tomorrow, its box takes only one line and the orders below get the room.":"फैक्ट्री टीवी: कल कुछ न जाना हो तो उसका डिब्बा सिर्फ एक लाइन लेता है, जगह नीचे के ऑर्डर को मिलती है।",
     'Raw oil':'कच्चा तेल', 'left':'बचे', 'Min':'कम से कम', '{n} item(s) running low':'{n} सामान कम हो रहे हैं',
@@ -9371,6 +9452,67 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    // ROUND 201
+    "Home → Batch & Labels: labels and carton stickers can be ordered from the printer here. Pick the sheets, send the list on WhatsApp.":"ہوم → بیچ اور لیبل: اب لیبل اور کارٹن اسٹیکر یہیں سے پرنٹر کو آرڈر کر سکتے ہیں۔ شیٹ چنیں، فہرست واٹس ایپ پر بھیجیں۔",
+    "The labels window shows how many sheets the open orders need. The admin can add a new label there too.":"لیبل کی ونڈو میں دکھتا ہے کہ چل رہے آرڈر کے لیے کتنی شیٹ چاہیے۔ ایڈمن وہیں نیا لیبل بھی شامل کر سکتا ہے۔",
+    "on a sheet":"ایک شیٹ میں",
+    "Carton sticker":"کارٹن اسٹیکر",
+    "Carton stickers":"کارٹن اسٹیکر",
+    "Sheets":"شیٹ",
+    "sheets":"شیٹ",
+    "sheet":"شیٹ",
+    "How many labels (pieces)?":"کتنے لیبل (پیس)؟",
+    "Open the file":"فائل کھولیں",
+    "label file":"لیبل فائل",
+    "label files":"لیبل فائلیں",
+    "No label found.":"کوئی لیبل نہیں ملا۔",
+    "Needed for open orders":"چل رہے آرڈر کے لیے چاہیے",
+    "Add all":"سب شامل کریں",
+    "No label file here for":"ان کی لیبل فائل یہاں نہیں ہے",
+    "All files":"تمام فائلیں",
+    "Bring back the last list":"پچھلی فہرست واپس لائیں",
+    "Search":"تلاش",
+    "Add or change labels, printer number":"لیبل شامل کریں یا بدلیں، پرنٹر کا نمبر",
+    "Check the list":"فہرست چیک کریں",
+    "See the list":"فہرست دیکھیں",
+    "Add more":"اور شامل کریں",
+    "Note for the printer (optional)":"پرنٹر کے لیے نوٹ (ضروری نہیں)",
+    "Delivery date, paper type…":"کب چاہیے، کون سا کاغذ…",
+    "The printer number is not set: WhatsApp will ask whom to send it to.":"پرنٹر کا نمبر سیٹ نہیں ہے: واٹس ایپ پوچھے گا کہ کسے بھیجنا ہے۔",
+    "Empty the list":"فہرست خالی کریں",
+    "Press Send in WhatsApp. The list can be brought back in Labels.":"واٹس ایپ میں Send دبائیں۔ فہرست لیبل میں واپس لائی جا سکتی ہے۔",
+    "Printer":"پرنٹر",
+    "Printer WhatsApp number":"پرنٹر کا واٹس ایپ نمبر",
+    "Label files":"لیبل فائلیں",
+    "Add a label":"لیبل شامل کریں",
+    "Labels on a sheet not set":"ایک شیٹ میں کتنے، سیٹ نہیں",
+    "Hidden":"چھپا ہوا",
+    "Hide":"چھپائیں",
+    "Change the label":"لیبل بدلیں",
+    "Name of the label":"لیبل کا نام",
+    "Product group":"کون سا تیل",
+    "Labels on one sheet":"ایک شیٹ میں کتنے لیبل",
+    "Google Drive link of the print file (CDR)":"پرنٹ فائل (CDR) کا Google Drive لنک",
+    "Google Drive link of the photo (PNG)":"تصویر (PNG) کا Google Drive لنک",
+    "In Google Drive share both files with \"Anyone with the link\", or the printer cannot open them.":"Google Drive میں دونوں فائلیں \"Anyone with the link\" پر شیئر کریں، ورنہ پرنٹر والا کھول نہیں پائے گا۔",
+    "For which OMS item":"OMS کے کس سامان کے لیے",
+    "By name":"نام سے",
+    "The label list could not be loaded. Check the internet.":"لیبل کی فہرست نہیں کھلی۔ انٹرنیٹ دیکھیں۔",
+    "No internet: this is the last list.":"انٹرنیٹ نہیں ہے: یہ پچھلی فہرست ہے۔",
+    "Enter the full mobile number.":"پورا موبائل نمبر ڈالیں۔",
+    "Delete this label?":"یہ لیبل ہٹائیں؟",
+    "Write the name and the product group.":"نام اور تیل لکھیں۔",
+    "Paste the Google Drive link of the print file.":"پرنٹ فائل کا Google Drive لنک ڈالیں۔",
+    "This photo link is not a Google Drive file link.":"تصویر کا یہ لنک Google Drive فائل کا نہیں ہے۔",
+    "This file is already in the list.":"یہ فائل فہرست میں پہلے سے ہے۔",
+    "Order labels":"لیبل آرڈر کریں",
+    "Labels":"لیبل",
+    "Batch & Labels":"بیچ اور لیبل",
+    "What do you want to open?":"کیا کھولنا ہے؟",
+    "This month's batch number":"اس مہینے کا بیچ نمبر",
+    "Order labels from the printer":"پرنٹر سے لیبل منگوائیں",
+    "Batch number, order labels":"بیچ نمبر، لیبل آرڈر",
+    "Quick Action: Order labels":"فوری کام: لیبل آرڈر",
     "Factory TV: a product name and its quantity never lie on top of each other now, on any screen size. The order card picks one or two columns by itself, so the letters stay as large as possible.":"فیکٹری ٹی وی: اب چیز کا نام اور مقدار ایک دوسرے کے اوپر نہیں آتے، اسکرین کتنی بھی بڑی یا چھوٹی ہو۔ آرڈر کا کارڈ خود ایک یا دو کالم چنتا ہے، تاکہ حروف جتنے ہو سکیں بڑے رہیں۔",
     "Factory TV: when nothing goes tomorrow, its box takes only one line and the orders below get the room.":"فیکٹری ٹی وی: کل کچھ نہ جانا ہو تو اس کا خانہ صرف ایک لائن لیتا ہے، جگہ نیچے کے آرڈر کو ملتی ہے۔",
     'Raw oil':'خام تیل', 'left':'باقی', 'Min':'کم از کم', '{n} item(s) running low':'{n} چیزیں کم ہو رہی ہیں',
@@ -34579,7 +34721,11 @@ function quickActionIcons(role){
   if(canRetail && canSamples) icons.push({key:'retailsamples', ico:oi('retail'), color:'green', lbl:'Retail / Samples', sub:'Sale or sample from ready stock'});
   else if(canRetail) icons.push({key:'retailsale', ico:oi('retail'), color:'green', lbl:'Retail Sale', sub:'Cash sale from ready stock'});
   else if(canSamples) icons.push({key:'samples', ico:oi('gift'), color:'orange', lbl:'Samples', sub:'Give sample from ready stock'});
-  if(canDoEntry(role, 'entry_batch')) icons.push({key:'batch', ico:oi('batch'), color:'red', lbl:'Batch', sub:"This month's batch number"});
+  // ROUND 201 -- owner: "batch & Labels ko kr dena ik sath. ik button me". Like Retail / Samples: both = one tile with a small chooser
+  const canBatch = canDoEntry(role, 'entry_batch'), canLab = canOrderLabels(role);
+  if(canBatch && canLab) icons.push({key:'batchlabels', ico:oi('batch'), color:'red', lbl:'Batch & Labels', sub:'Batch number, order labels'});
+  else if(canBatch) icons.push({key:'batch', ico:oi('batch'), color:'red', lbl:'Batch', sub:"This month's batch number"});
+  else if(canLab) icons.push({key:'labels', ico:oi('print'), color:'red', lbl:'Labels', sub:'Order labels from the printer'});
   if(role === 'admin') icons.push({key:'cartonscan', ico:oi('scan'), color:'orange', lbl:'Carton scan', sub:'Whose order is this box'}); // ROUND 92
   // ROUND 49: NO badge here any more. The unread count lives on the topbar
   // bell -- and renderShell's own comment records that the bell was added
@@ -35008,6 +35154,8 @@ function bindQuickActionIcons(){
     if(k==='retailsamples') openRetailChooserModal(); // ROUND 92
     if(k==='cartonscan') openCartonLookupModal(); // ROUND 92
     if(k==='batch') openBatchModal();
+    if(k==='batchlabels') openBatchLabelsModal(); // ROUND 201
+    if(k==='labels') openLabelsModal();
   }));
 }
 // An order's fillingStatus/packagingStatus flags are whole-ORDER, but an
@@ -35975,6 +36123,213 @@ function billGstSignal(o){
 // products with no starting number yet (their items get no batch number)
 function batchMissingCats(){ const seen = new Map(); CATALOG_FLAT.forEach(it=>{ if(it && it.cat != null && !seen.has(it.cat)) seen.set(it.cat, it); }); return [...seen.values()].filter(it=>{ const r = (S.batchReferences || {})[it.cat]; return r == null || r === ''; }).sort((a,b)=>String(a.name).localeCompare(String(b.name))); }
 function batchTagHtml(txt, cls){ return txt ? `<span class="${cls || 'bt-tag'}">🏷 ${esc(t('Batch'))} ${esc(txt)}</span>` : ''; }
+/* ============================= LABELS (ROUND 201) =============================
+   The admin / manager orders labels and carton stickers from the printer here. The list is the one of lab.maproductsindia.com (repo `lab`,
+   `const CAT=[...]` in its index.html: id = Drive id of the CDR file, n name, i product, t 'L' label | 'C' carton sticker, s size, p labels
+   on one sheet, im = [[photo name, Drive id]]): a label added there shows here by itself. The admin's own additions / changes are in
+   attendanceSettings/current.labelEdits = [{b: id it belongs to, ...changed fields, k: OMS item key, ph: Drive id of the photo, off: 1 = hidden}]. Nothing is saved about an order
+   (owner: "order kahi save krne ki zrurt nhi h"): the list goes to the printer by WhatsApp, the picked sheets are only on this phone. */
+const LAB_SRC = ['https://lab.maproductsindia.com/index.html', 'https://raw.githubusercontent.com/adeel1030/lab/HEAD/index.html'];
+const LAB_COL = { Alsi:'#5b6fb5', Amla:'#5d8628', Babuna:'#a87c0c', Badam:'#a0642d', Castor:'#b5661f', Chameli:'#c2407a', Clove:'#7a4b3a', Coconut:'#2f7a7a', Kalonji:'#2f2f3a', Mahua:'#96691c', Malkangni:'#8f4fb0', Mustard:'#94730a', Neem:'#2e8b57', Olive:'#5f7a1f', Tarpin:'#3b7fbf', Til:'#8c6b3f' };
+const LAB_OF = { 'castor oil':'castor', 'roghan badam':'badam', 'chameli oil':'chameli', 'chameli hair oil':'chameli', 'neem oil':'neem', 'kalonji oil':'kalonji', 'oliva':'olive', 'til oil':'til', 'tarpin oil':'tarpin', 'roghan amla':'amla', 'alsi oil':'alsi', 'clove oil':'clove', 'zeytin outerbox':'zeytin', 'zeytin green':'zeytin' }; // OMS item name -> the label's name
+let LB = { type:'L', q:'', prod:'', open:'', view:'order', edit:null, base:null, at:0, err:false, cart:null };
+function canOrderLabels(role){ return role === 'admin' || canDoEntry(role, 'entry_labels'); }
+function labClean(list){ // only what the window needs, in a known shape
+  const ok = v=>typeof v === 'string' && /^[\w-]{10,80}$/.test(v), out = [];
+  (Array.isArray(list) ? list : []).forEach(x=>{ if(!x || !ok(x.id) || !x.n) return;
+    out.push({ id:x.id, n:String(x.n).slice(0, 80), i:String(x.i || '').slice(0, 40) || 'Other', t:x.t === 'C' ? 'C' : 'L', s:String(x.s || '').slice(0, 12), p:Math.max(0, Math.round(Number(x.p) || 0)), im:(Array.isArray(x.im) ? x.im : []).filter(m=>m && ok(m[1])).slice(0, 4).map(m=>[String(m[0] || '').slice(0, 90), m[1]]) }); });
+  return out;
+}
+function labParse(html){ // the CAT list out of the page: the text from its first [ to the matching ]
+  const a = html.indexOf('const CAT='), i = a < 0 ? -1 : html.indexOf('[', a); if(i < 0) return [];
+  let d = 0, q = false;
+  for(let j = i; j < html.length; j++){ const c = html[j];
+    if(q){ if(c === '\\') j++; else if(c === '"') q = false; continue; }
+    if(c === '"') q = true; else if(c === '[') d++; else if(c === ']' && --d === 0){ try{ return labClean(JSON.parse(html.slice(i, j + 1))); }catch(e){ return []; } } }
+  return [];
+}
+async function labLoad(){ // the last list is shown at once; a new one is read at most every 5 minutes (no Firebase read)
+  if(!LB.base){ try{ const c = JSON.parse(localStorage.getItem('oms:labCat') || 'null'); if(c && Array.isArray(c.l)) LB.base = labClean(c.l); }catch(e){} }
+  if(LB.at && Date.now() - LB.at < 3e5) return false;
+  for(const u of LAB_SRC){
+    try{ const r = await Promise.race([fetch(u, { cache:'no-cache' }), new Promise((a, b)=>setTimeout(()=>b(new Error('slow')), 9000))]); if(!r.ok) continue;
+      const l = labParse(await r.text()); if(!l.length) continue;
+      const chg = JSON.stringify(l) !== JSON.stringify(LB.base); LB.base = l; LB.at = Date.now(); LB.err = false; try{ localStorage.setItem('oms:labCat', JSON.stringify({ l })); }catch(e){} return chg;
+    }catch(e){}
+  }
+  const was = LB.err; LB.err = true; return !was;
+}
+function labEdits(){ const e = (S.attendanceSettings || {}).labelEdits; return Array.isArray(e) ? e.filter(x=>x && x.b) : []; }
+function labList(all){ // the site's list + the admin's additions and changes; all = hidden ones too
+  const ed = new Map(labEdits().map(e=>[e.b, e])), seen = new Set(), out = [];
+  (LB.base || []).forEach(x=>{ seen.add(x.id); out.push(Object.assign({}, x, ed.get(x.id) || {}, { b:x.id })); });
+  labEdits().forEach(e=>{ if(!seen.has(e.b) && e.n && e.id) out.push(Object.assign({ i:'Other', t:'L', s:'', p:0, im:[], own:1 }, e)); });
+  out.forEach(x=>{ if(x.ph !== undefined) x.im = x.ph ? [['', x.ph]] : []; }); // kept as text: Firestore takes no array inside an array
+  return out.filter(x=>all || !x.off).sort((a, b)=>a.i.localeCompare(b.i) || (a.t === b.t ? 0 : a.t === 'L' ? -1 : 1) || sizeToMl(a.s) - sizeToMl(b.s) || a.n.localeCompare(b.n));
+}
+function labForItem(it, L){ // the bottle label of an OMS item: the admin's choice first, else by name and size
+  if(!it) return null; const own = L.find(x=>x.t === 'L' && x.k === it.key); if(own) return own;
+  const nm = it.name.toLowerCase().trim(), ml = sizeToMl(it.size);
+  if(nm === 'zeytin green' && CATALOG_FLAT.some(c=>c.name.toLowerCase().trim() === 'zeytin outerbox' && sizeToMl(c.size) === ml)) return null; // the paper label of that size is the Outerbox one
+  const want = LAB_OF[nm] || nm; return L.find(x=>x.t === 'L' && !x.k && sizeToMl(x.s) === ml && ml > 0 && x.n.toLowerCase().replace(/\s*[\d.]+\s*m?l\b.*$/, '').trim() === want) || null;
+}
+function labNeeds(L){ // pieces still to fill for the open orders -> sheets; no = items without a label file
+  const by = new Map(), no = [];
+  getStockAlerts().filled.forEach(a=>{ if(a.level !== 'critical' || !(a.needQty > 0)) return; const it = findItem(a.id), x = labForItem(it, L); if(!x){ if(it) no.push(`${it.name} ${it.size}`); return; }
+    by.set(x.b, (by.get(x.b) || 0) + a.needQty); });
+  return { rows:[...by].map(([b, q])=>{ const x = L.find(y=>y.b === b); return { x, q, sh:x.p ? Math.ceil(q / x.p) : 0 }; }).sort((a, b)=>b.q - a.q), no };
+}
+function labCart(){ if(!LB.cart){ let c = null; try{ c = JSON.parse(localStorage.getItem('oms:labCart') || 'null'); }catch(e){} LB.cart = c && typeof c === 'object' && !Array.isArray(c) ? c : {}; } return LB.cart; }
+function labSet(b, n){ const c = labCart(); n = Math.max(0, Math.min(9999, Math.round(Number(n) || 0))); if(n) c[b] = n; else delete c[b]; try{ localStorage.setItem('oms:labCart', JSON.stringify(c)); }catch(e){} return n; }
+function labPicked(L){ const c = labCart(); return L.filter(x=>c[x.b] > 0).map(x=>({ x, n:c[x.b] })); }
+const labImg = (id, w)=>`https://lh3.googleusercontent.com/d/${id}=w${w}`;
+const labNum = n=>(Number(n) || 0).toLocaleString('en-IN');
+function labInfoHtml(x, need){ const n = labCart()[x.b] || 0; // under the name: what one sheet holds, how much is needed, what was picked
+  return `${need ? `<b>${labNum(need)} ${esc(t('pc'))}</b> ${esc(t('to fill'))} · ` : ''}${x.p ? `${x.p} ${esc(t('on a sheet'))}` : esc(t(x.t === 'C' ? 'Carton sticker' : 'Labels on a sheet not set'))}${n && x.p ? ` · <b>${labNum(n * x.p)} ${esc(t('pc'))}</b>` : ''}`; }
+function labRowHtml(x, need){
+  const n = labCart()[x.b] || 0, open = LB.open === (need ? 'n:' : 'a:') + x.b;
+  return `<div class="lb-r${n ? ' on' : ''}" data-lb="${esc(x.b)}" data-need="${need || ''}"><div class="lb-l"><button type="button" class="lb-p" data-lb-open="${esc(x.b)}" style="background:${LAB_COL[x.i] || '#1f6b3a'}" aria-label="${esc(x.n)}">${esc(x.i)}<br>${esc(x.s)}${x.im.length ? `<img loading="lazy" decoding="async" src="${esc(labImg(x.im[0][1], 200))}" alt="" data-lb-img>` : ''}</button>
+    <div class="lb-n"><bdi dir="ltr" data-emo-skip>${esc(x.n)}</bdi><small data-lb-inf>${labInfoHtml(x, need)}</small></div>
+    <div class="lb-q"><button type="button" data-lb-m aria-label="-">−</button><input type="number" inputmode="numeric" min="0" max="9999" data-lb-n value="${n || ''}" placeholder="0" aria-label="${esc(t('Sheets'))}"><button type="button" data-lb-a aria-label="+">+</button></div></div>
+    ${open ? `<div class="lb-x">${x.im.map(m=>`<img src="${esc(labImg(m[1], 1000))}" alt="" data-lb-img>`).join('')}${x.p ? `<div class="field"><label>${esc(t('How many labels (pieces)?'))}</label><input type="number" inputmode="numeric" min="0" data-lb-pc value="${n ? n * x.p : ''}" placeholder="${need || 0}"></div>` : ''}
+      <div class="lb-xa"><a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/${esc(x.id)}/view" target="_blank" rel="noopener">${esc(t('Open the file'))}</a>${S.currentUser.role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" data-lb-edit="${esc(x.b)}">${esc(t('Edit'))}</button>` : ''}</div></div>` : ''}</div>`;
+}
+function labFootHtml(L){ const P = labPicked(L), sh = P.reduce((a, r)=>a + r.n, 0), pc = P.reduce((a, r)=>a + r.n * r.x.p, 0);
+  return P.length ? `<div class="lb-f"><span>${P.length} ${esc(t(P.length === 1 ? 'label file' : 'label files'))} · ${labNum(sh)} ${esc(t(sh === 1 ? 'sheet' : 'sheets'))}${pc ? `<small>${labNum(pc)} ${esc(t('pc'))}</small>` : ''}</span><button type="button" data-lb-go>${esc(t(LB.view === 'check' ? 'Send on WhatsApp' : 'See the list'))}</button></div>` : ''; }
+function labRowsHtml(L){
+  const w = LB.q.trim().toLowerCase().split(/\s+/).filter(Boolean), R = L.filter(x=>x.t === LB.type && (!LB.prod || x.i === LB.prod) && w.every(q=>`${x.n} ${x.i} ${x.s}`.toLowerCase().includes(q)));
+  return R.length ? `<div class="lb-g">${R.map(x=>labRowHtml(x)).join('')}</div>` : `<div class="empty">${esc(t('No label found.'))}</div>`;
+}
+function labOrderHtml(L){
+  const N = labNeeds(L), c = labCart(), miss = N.rows.filter(r=>r.sh && (c[r.x.b] || 0) < r.sh), cnt = k=>L.filter(x=>x.t === k).length, prods = [...new Set(L.filter(x=>x.t === LB.type).map(x=>x.i))]; if(LB.prod && prods.indexOf(LB.prod) < 0) LB.prod = '';
+  const last = !Object.keys(c).length && (()=>{ try{ return localStorage.getItem('oms:labLast'); }catch(e){ return null; } })();
+  return `${N.rows.length || N.no.length ? `<div class="lb-hd"><span>${esc(t('Needed for open orders'))}</span>${miss.length ? `<button type="button" data-lb-all>${esc(t('Add all'))} (${miss.length})</button>` : ''}</div>` : ''}
+    ${N.rows.length ? `<div class="lb-g">${N.rows.map(r=>labRowHtml(r.x, r.q)).join('')}</div>` : ''}${N.no.length ? `<p class="lb-no">${esc(t('No label file here for'))}: <bdi dir="ltr">${esc(N.no.join(', '))}</bdi></p>` : ''}
+    <div class="lb-hd"><span>${esc(t('All files'))}</span>${last ? `<button type="button" data-lb-last>${esc(t('Bring back the last list'))}</button>` : ''}</div>
+    <div class="lb-tabs">${[['L','Labels'],['C','Carton stickers']].map(k=>`<button type="button" class="lb-tab${LB.type === k[0] ? ' on' : ''}" data-lb-type="${k[0]}">${esc(t(k[1]))} ${cnt(k[0])}</button>`).join('')}</div>
+    <div class="search-wrap"><input type="text" id="lbSearch" autocomplete="off" placeholder="${esc(t('Search'))}: castor, 100ml, zeytin" value="${esc(LB.q)}"></div>
+    <div class="lb-chips">${[''].concat(prods).map(i=>`<button type="button" class="lb-chip${LB.prod === i ? ' on' : ''}" data-lb-prod="${esc(i)}">${i ? `<bdi data-emo-skip>${esc(i)}</bdi>` : esc(t('All'))}</button>`).join('')}</div>
+    <div id="lbList">${labRowsHtml(L)}</div>
+    ${S.currentUser.role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" data-lb-view="admin" style="width:100%;margin-top:12px;">${esc(t('Add or change labels, printer number'))}</button>` : ''}`;
+}
+function labCheckHtml(L){ // the picked list once more, with the note
+  let note = ''; try{ note = localStorage.getItem('oms:labNote') || ''; }catch(e){}
+  return `<div class="lb-hd"><span>${esc(t('Check the list'))}</span><button type="button" data-lb-view="order">${esc(t('Add more'))}</button></div><div class="lb-g">${labPicked(L).map(r=>labRowHtml(r.x)).join('')}</div>
+    <div class="field" style="margin-top:12px;"><label>${esc(t('Note for the printer (optional)'))}</label><textarea id="lbNote" rows="2" maxlength="400" placeholder="${esc(t('Delivery date, paper type…'))}">${esc(note)}</textarea></div>
+    ${labPhone() ? '' : `<p class="lb-no">${esc(t('The printer number is not set: WhatsApp will ask whom to send it to.'))}</p>`}
+    <button type="button" class="btn btn-outline btn-sm" data-lb-clear>${esc(t('Empty the list'))}</button>`;
+}
+function labPhone(){ const d = String((S.attendanceSettings || {}).labelPrinter || '').replace(/\D/g, '').replace(/^0+/, ''); return d.length === 10 ? '91' + d : d.length > 10 && d.length < 16 ? d : ''; }
+function labOrderText(P, note, now){ // the message for the printer: English, whatever the app's language
+  const d = new Date(now || Date.now()), z = n=>String(n).padStart(2, '0'), L = []; let i = 0, last = '';
+  P.forEach(r=>{ if(r.x.i !== last){ last = r.x.i; L.push(`\n*${r.x.i.toUpperCase()}*`); } L.push(`${++i}. ${r.x.n} (${r.x.t === 'C' ? 'Carton Sticker' : 'Label'}) - *${r.n} ${r.n === 1 ? 'sheet' : 'sheets'}*${r.x.p ? ` (${r.n * r.x.p} pcs)` : ''}\n   https://drive.google.com/file/d/${r.x.id}/view`); });
+  const sh = P.reduce((a, r)=>a + r.n, 0);
+  return `*M A Products INDIA - Label Print Order*\nOrder: *LO-${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}*\nBy: ${S.currentUser.name || S.currentUser.username}\nDate: ${fmtDDMMYYYY(d.getTime())} ${fmtAmPm(d.getTime())}\n${L.join('\n')}\n\n*Total: ${P.length} ${P.length === 1 ? 'file' : 'files'}, ${sh} ${sh === 1 ? 'sheet' : 'sheets'}*${note ? `\nNote: ${note}` : ''}`;
+}
+function labSend(L){
+  const P = labPicked(L); if(!P.length) return; const el = document.getElementById('lbNote'), note = el ? el.value.trim() : '';
+  window.open(`https://wa.me/${labPhone()}?text=${encodeURIComponent(labOrderText(P, note))}`, '_blank');
+  try{ localStorage.setItem('oms:labLast', JSON.stringify(labCart())); localStorage.removeItem('oms:labCart'); localStorage.removeItem('oms:labNote'); }catch(e){}
+  LB.cart = {}; LB.view = 'order'; closeModal(); showToast(t('Press Send in WhatsApp. The list can be brought back in Labels.'));
+}
+// ---- the admin's part: printer number, add / change / hide a label ----
+function labDriveId(v){ v = String(v || '').trim(); const m = v.match(/\/d\/([\w-]{10,80})/) || v.match(/[?&]id=([\w-]{10,80})/) || v.match(/^([\w-]{20,80})$/); return m ? m[1] : ''; }
+function labAdminHtml(){
+  return `<div class="lb-hd"><span>${esc(t('Printer'))}</span><button type="button" data-lb-view="order">${esc(t('Back'))}</button></div>
+    <div class="field"><label>${esc(t('Printer WhatsApp number'))}</label><input id="lbPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" value="${esc((S.attendanceSettings || {}).labelPrinter || '')}" placeholder="98765 43210"></div>
+    <button type="button" class="btn btn-primary btn-sm" data-lb-phone>${esc(t('Save'))}</button>
+    <div class="lb-hd" style="margin-top:18px;"><span>${esc(t('Label files'))}</span><button type="button" data-lb-edit="">${esc(t('Add a label'))}</button></div>
+    ${labList(true).map(x=>`<div class="lb-ad${x.off ? ' is-off' : ''}"><span><bdi dir="ltr" data-emo-skip>${esc(x.n)}</bdi><small>${esc(t(x.t === 'C' ? 'Carton sticker' : 'Label'))}${x.t === 'L' ? ` · ${x.p ? `${x.p} ${esc(t('on a sheet'))}` : esc(t('Labels on a sheet not set'))}` : ''}${x.off ? ` · ${esc(t('Hidden'))}` : ''}</small></span><button type="button" class="btn btn-outline btn-sm" data-lb-edit="${esc(x.b)}">${esc(t('Edit'))}</button></div>`).join('')}`;
+}
+function labEditHtml(){
+  const x = LB.edit ? labList(true).find(y=>y.b === LB.edit) : null, v = x || { n:'', i:'', t:'L', s:'', p:0, id:'', im:[] }, L = labList(true), auto = x ? CATALOG_FLAT.find(it=>{ const m = labForItem(it, L); return m && m.b === x.b; }) : null, link = id=>id ? `https://drive.google.com/file/d/${id}/view` : '';
+  return `<div class="lb-hd"><span>${esc(t(x ? 'Change the label' : 'Add a label'))}</span><button type="button" data-lb-view="admin">${esc(t('Back'))}</button></div>
+    <form id="lbForm"><div class="field"><label>${esc(t('Type'))}</label><select id="lbT"><option value="L"${v.t === 'L' ? ' selected' : ''}>${esc(t('Label'))}</option><option value="C"${v.t === 'C' ? ' selected' : ''}>${esc(t('Carton sticker'))}</option></select></div>
+      <div class="field"><label>${esc(t('Name of the label'))}</label><input id="lbN" maxlength="80" value="${esc(v.n)}" placeholder="Castor 500ml" required></div>
+      <div class="field"><label>${esc(t('Product group'))}</label><input id="lbI" list="lbIList" maxlength="40" value="${esc(v.i)}" placeholder="Castor" required><datalist id="lbIList">${[...new Set(L.map(y=>y.i))].map(i=>`<option value="${esc(i)}"></option>`).join('')}</datalist></div>
+      <div class="field"><label>${esc(t('Size'))}</label><input id="lbS" maxlength="12" value="${esc(v.s)}" placeholder="500ml"></div>
+      <div class="field"><label>${esc(t('Labels on one sheet'))}</label><input id="lbP" type="number" inputmode="numeric" min="0" max="5000" value="${v.p || ''}" placeholder="0"></div>
+      <div class="field"><label>${esc(t('Google Drive link of the print file (CDR)'))}</label><input id="lbId" value="${esc(link(v.id))}" placeholder="https://drive.google.com/file/d/…" required></div>
+      <div class="field"><label>${esc(t('Google Drive link of the photo (PNG)'))}</label><input id="lbIm" value="${esc(link(v.im.length ? v.im[0][1] : ''))}" placeholder="https://drive.google.com/file/d/…"></div>
+      <p class="lb-no">${esc(t('In Google Drive share both files with "Anyone with the link", or the printer cannot open them.'))}</p>
+      <div class="field"><label>${esc(t('For which OMS item'))}</label><select id="lbK"><option value="">${esc(t('By name'))}${auto ? ` (${esc(auto.name)} ${esc(auto.size)})` : ''}</option>${CATALOG_FLAT.map(it=>`<option value="${esc(it.key)}"${v.k === it.key ? ' selected' : ''}>${esc(it.name)} ${esc(it.size)}</option>`).join('')}</select></div>
+      <div class="modal-actions">${x ? `<button type="button" class="btn btn-outline" data-lb-off>${esc(t(x.own ? 'Delete' : x.off ? 'Show again' : 'Hide'))}</button>` : ''}<button type="submit" class="btn btn-primary">${esc(t('Save'))}</button></div></form>`;
+}
+async function labSaveEdits(list){ // admin only (rules); true = the server took it
+  let ok = true; const slow = await ackSoon([saveMachineSettings({ labelEdits:list }).then(v=>{ ok = v; })], 1500);
+  showToast(t(slow || !ok ? 'Saved on this device' : 'Saved')); return ok;
+}
+function labDraw(){
+  const box = document.getElementById('lbBox'); if(!box) return; const L = labList();
+  if(!L.length && LB.view === 'order'){ box.innerHTML = LB.err ? `<div class="empty">${esc(t('The label list could not be loaded. Check the internet.'))}</div><button type="button" class="btn btn-primary" data-lb-retry style="width:100%;">${esc(t('Try again'))}</button>` : `<div class="empty">${esc(t('Loading…'))}</div>`; labBind(box); return; }
+  if(LB.view === 'check' && !labPicked(L).length) LB.view = 'order';
+  box.innerHTML = LB.view === 'admin' ? labAdminHtml() : LB.view === 'edit' ? labEditHtml() : (LB.err && LB.view === 'order' ? `<p class="lb-w">${esc(t('No internet: this is the last list.'))}</p>` : '') + (LB.view === 'check' ? labCheckHtml(L) : labOrderHtml(L));
+  labBind(box); labFoot(L);
+}
+function labFoot(L){ const f = document.getElementById('lbFoot'); if(!f) return; f.innerHTML = LB.view === 'order' || LB.view === 'check' ? labFootHtml(L) : ''; f.parentElement.classList.toggle('has-bar', !!f.innerHTML); labBindFoot(f); } // the bar takes the place of Close (the red X stays)
+function labTop(){ const m = document.querySelector('#modalOverlay .modal'); if(m) m.scrollTop = 0; }
+function labRowSync(b, from){ // a new number: every row of that label, the bar below; nothing else is drawn again (the keyboard stays)
+  const L = labList(), x = L.find(y=>y.b === b); if(!x) return; const n = labCart()[b] || 0;
+  document.querySelectorAll('#lbBox .lb-r').forEach(r=>{ if(r.dataset.lb !== b) return; r.classList.toggle('on', !!n);
+    const i = r.querySelector('[data-lb-n]'), p = r.querySelector('[data-lb-pc]'); if(i && i !== from) i.value = n || ''; if(p && p !== from) p.value = n ? n * x.p : ''; r.querySelector('[data-lb-inf]').innerHTML = labInfoHtml(x, Number(r.dataset.need) || 0); });
+  labFoot(L);
+}
+function labBindFoot(root){ root.querySelectorAll('[data-lb-go]').forEach(b=>b.addEventListener('click', ()=>{ if(LB.view === 'check'){ labSend(labList()); return; } LB.view = 'check'; LB.open = ''; labDraw(); labTop(); })); }
+function labBindRows(root){
+  root.querySelectorAll('.lb-r').forEach(r=>{ const b = r.dataset.lb, q = k=>r.querySelector(k), step = d=>{ labSet(b, (labCart()[b] || 0) + d); labRowSync(b); };
+    q('[data-lb-m]').addEventListener('click', ()=>step(-1)); q('[data-lb-a]').addEventListener('click', ()=>step(1));
+    q('[data-lb-n]').addEventListener('input', e=>{ labSet(b, e.target.value); labRowSync(b, e.target); });
+    const pc = q('[data-lb-pc]'); if(pc) pc.addEventListener('input', ()=>{ const x = labList().find(y=>y.b === b); labSet(b, x && x.p ? Math.ceil((Number(pc.value) || 0) / x.p) : 0); labRowSync(b, pc); });
+    q('[data-lb-open]').addEventListener('click', ()=>{ const k = (r.dataset.need ? 'n:' : 'a:') + b; LB.open = LB.open === k ? '' : k; const m = document.querySelector('#modalOverlay .modal'), y = m ? m.scrollTop : 0; labDraw(); if(m) m.scrollTop = y; });
+  });
+  root.querySelectorAll('[data-lb-img]').forEach(i=>i.addEventListener('error', ()=>i.remove())); // no photo: the coloured name stays
+  root.querySelectorAll('[data-lb-edit]').forEach(b=>b.addEventListener('click', ()=>{ LB.edit = b.dataset.lbEdit || null; LB.view = 'edit'; labDraw(); labTop(); }));
+}
+function labBind(box){
+  const on = (k, fn)=>box.querySelectorAll(k).forEach(b=>b.addEventListener('click', ()=>fn(b)));
+  labBindRows(box);
+  on('[data-lb-retry]', ()=>{ LB.err = false; labDraw(); labLoad().then(()=>labDraw()); });
+  on('[data-lb-view]', b=>{ LB.view = b.dataset.lbView; LB.open = ''; labDraw(); labTop(); });
+  on('[data-lb-type]', b=>{ LB.type = b.dataset.lbType; labKeep(); });
+  on('[data-lb-prod]', b=>{ LB.prod = b.dataset.lbProd; labKeep(); });
+  on('[data-lb-all]', ()=>{ labNeeds(labList()).rows.forEach(r=>{ if(r.sh > (labCart()[r.x.b] || 0)) labSet(r.x.b, r.sh); }); labKeep(); });
+  on('[data-lb-last]', ()=>{ try{ const c = JSON.parse(localStorage.getItem('oms:labLast') || '{}'); Object.keys(c).forEach(b=>labSet(b, c[b])); }catch(e){} LB.view = 'check'; labDraw(); labTop(); });
+  on('[data-lb-clear]', ()=>{ LB.cart = {}; try{ localStorage.removeItem('oms:labCart'); localStorage.removeItem('oms:labNote'); }catch(e){} LB.view = 'order'; labDraw(); labTop(); });
+  const s = box.querySelector('#lbSearch'); if(s) s.addEventListener('input', ()=>{ LB.q = s.value; const l = document.getElementById('lbList'); l.innerHTML = labRowsHtml(labList()); labBindRows(l); translateTextNodesIn(l); });
+  const nt = box.querySelector('#lbNote'); if(nt) nt.addEventListener('input', ()=>{ try{ localStorage.setItem('oms:labNote', nt.value); }catch(e){} });
+  on('[data-lb-phone]', async ()=>{ const v = document.getElementById('lbPhone').value.trim(), d = v.replace(/\D/g, ''); if(v && (d.length < 10 || d.length > 15)){ showAlert(t('Enter the full mobile number.')); return; }
+    let ok = true; const slow = await ackSoon([saveMachineSettings({ labelPrinter:v }).then(r=>{ ok = r; })], 1500); showToast(t(slow || !ok ? 'Saved on this device' : 'Saved')); });
+  on('[data-lb-off]', async ()=>{ const x = labList(true).find(y=>y.b === LB.edit); if(!x) return; const go = async ()=>{ const E = labEdits(), old = E.find(e=>e.b === x.b);
+      const rest = E.filter(e=>e.b !== x.b), e2 = Object.assign({}, old || { b:x.b }); if(x.off) delete e2.off; else e2.off = 1; if(!x.own && Object.keys(e2).length > 1) rest.push(e2); if(!x.off) labSet(x.b, 0); await labSaveEdits(rest); LB.view = 'admin'; labDraw(); labTop(); };
+    if(x.own) showConfirm(`${t('Delete this label?')} ${x.n}`, go); else go(); });
+  const f = box.querySelector('#lbForm'); if(f){ enhanceFormControls(f); f.addEventListener('submit', withSubmitGuard(async e=>{ e.preventDefault(); const g = k=>document.getElementById(k).value.trim();
+    const id = labDriveId(g('lbId')), im = labDriveId(g('lbIm')), n = g('lbN'), i = g('lbI'), sz = g('lbS').toLowerCase().replace(/\s+/g, ''), p = Math.max(0, Math.round(Number(g('lbP')) || 0));
+    if(!n || !i){ showAlert(t('Write the name and the product group.')); return; } if(!id){ showAlert(t('Paste the Google Drive link of the print file.')); return; } if(g('lbIm') && !im){ showAlert(t('This photo link is not a Google Drive file link.')); return; }
+    const L = labList(true), x = LB.edit ? L.find(y=>y.b === LB.edit) : null; if(!x && L.some(y=>y.id === id || y.b === id)){ showAlert(t('This file is already in the list.')); return; }
+    const base = x && !x.own ? (LB.base || []).find(y=>y.id === x.b) : null, nw = { n, i, t:g('lbT') === 'C' ? 'C' : 'L', s:sz, p, id }, out = { b:x ? x.b : id };
+    Object.keys(nw).forEach(k=>{ if(!base || JSON.stringify(base[k]) !== JSON.stringify(nw[k])) out[k] = nw[k]; }); // a label of the site: only what is different, the rest keeps following the site
+    if(im !== (base && base.im.length ? base.im[0][1] : '')) out.ph = im;
+    if(g('lbK')) out.k = g('lbK'); if(x && x.off) out.off = 1;
+    const rest = labEdits().filter(y=>y.b !== out.b); if(!base || Object.keys(out).length > 1) rest.push(out);
+    await labSaveEdits(rest); LB.view = 'admin'; LB.type = nw.t; labDraw(); labTop(); })); }
+}
+function labKeep(){ const m = document.querySelector('#modalOverlay .modal'), y = m ? m.scrollTop : 0, c = document.querySelector('.lb-chips'), x = c ? c.scrollLeft : 0; labDraw(); if(m) m.scrollTop = y; const c2 = document.querySelector('.lb-chips'); if(c2) c2.scrollLeft = x; }
+function openLabelsModal(){
+  if(!S.currentUser || !canOrderLabels(S.currentUser.role)) return;
+  Object.assign(LB, { q:'', prod:'', open:'', view:'order', edit:null, cart:null });
+  showModal(`<h3>${esc(t('Order labels'))}</h3><div id="lbBox"></div><div class="modal-actions lb-act"><div id="lbFoot"></div><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>`, 'lb-m');
+  const p = labLoad(); labDraw(); // labLoad puts the kept list in place before its first await
+  p.then(chg=>{ if(chg && document.getElementById('lbBox') && LB.view === 'order' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#lbBox input'))) labKeep(); });
+}
+function openBatchLabelsModal(){
+  showModal(`<h3>${esc(t('Batch & Labels'))}</h3><p class="desc" style="margin-top:-6px;">${esc(t('What do you want to open?'))}</p>
+    <div class="chooser-grid">
+      <button type="button" class="chooser-tile" data-choose="batch"><span class="icon-badge red">${oi('batch')}</span><b>${esc(t('Batch'))}</b><span class="note">${esc(t("This month's batch number"))}</span></button>
+      <button type="button" class="chooser-tile" data-choose="labels"><span class="icon-badge green">${oi('print')}</span><b>${esc(t('Labels'))}</b><span class="note">${esc(t('Order labels from the printer'))}</span></button>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button></div>`);
+  document.querySelectorAll('[data-choose]').forEach(b=>b.addEventListener('click', ()=>{ const k = b.dataset.choose; closeModal('instant'); __modalOpenedViaQuickAction = true; if(k === 'batch') openBatchModal(); else openLabelsModal(); }));
+}
 function openBatchModal(){
   // Batch numbers are per PRODUCT (category), shared across all its sizes —
   // so the picker lists each product name once, not once per size.
@@ -40599,7 +40954,9 @@ function closeModal(mode){
   try{ stopCameraScan(); closeCartonListener(); }catch(e){} // ROUND 89 -- never leave the camera on behind a closed window
   const o = document.getElementById('modalOverlay');
   if(!o) return;
-  if(mode===true || mode==='instant'){ o.remove(); syncBackStack(); restoreModalReturnFocus(); return; }
+  // ROUND 201 -- a window closed only to open the next one in the same tap (Retail / Samples, client card -> its orders, ...): the back step is counted
+  // after the tap. Before, history.back() ran after the next window's pushState, so closing THAT window left the app (page went back / loaded again).
+  if(mode===true || mode==='instant'){ o.remove(); Promise.resolve().then(syncBackStack); restoreModalReturnFocus(); return; }
   if(o.classList.contains('closing')) return;
   // BUGFIX (2026-09-..., paired with showModal's FLIP-open fix, same
   // report): a modal that opened via the FLIP transition leaves its
