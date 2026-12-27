@@ -280,6 +280,8 @@ node shot.js $F out.png 1280 800 dark down   # TV screenshot (modes: light / dow
 - In a Claude Code cloud session Playwright + Chromium are already installed: skip `npm i` and `npx playwright install`, just run `node <test>.js ../../index.html`.
 
 ## 6. Open ideas the owner was offered (not done)
+- **Office Pro bell (27/12/2026): built, waiting for the owner.** Office Pro hears at once when an order / entry / change is waiting (Realtime Database, three times only; `tools/oms-verify-reference/bell.js`, README there). Left: the owner creates the Realtime Database (Singapore, locked mode), unzips `OMS-Bell.zip` into `oms-verify`, runs `BELL-DEPLOY.bat`, then gives Office Pro `office-software-bell-answers.md`. Staff app and Firestore rules unchanged.
+- Offered 25–26/12/2026 and declined by the owner (do not offer again): new Home layout with big buttons, Firebase daily backup .bat, removing the old Apps Script key from the code.
 - After ROUND 201 (offered 25/12/2026, "later"): a stock of labels (received adds, filling takes away, alert when low). 9 labels have no "labels on a sheet" yet (Badam 10ml, Clove 3ml, Shifaal 250ml, Mariyam 500ml, Shifaal Olivaal 500ml / 1L / 5L, Zeytin 1L Long, Zeytin EV 1L Long): the admin can fill them in under Labels.
 - After ROUND 187 (not offered yet): the "Plan updated" notes are per device (each phone / TV keeps its own); a shared list would need a write per change.
 - **OMS-only items (ROUND 186, preview211):** left: the owner runs `oms-verify\FORM-HIDE-DEPLOY.bat`, then ticks "Don't show on the order website" on those items in OMS → Catalog.

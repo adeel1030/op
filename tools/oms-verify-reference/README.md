@@ -43,6 +43,13 @@ The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `De
   Deploy: `FORM-HIDE-DEPLOY.bat` (`functions:verify:formCatalog,functions:verify:formLastOrder`; backup
   `_purani-files\oms-verify-backup-2026-12-23-before-webHide\`). Emulator test `form-test.js`: 6 checks, passed 23/12/2026.
 
+- **Office Pro bell (27/12/2026, NOT deployed yet):** `bell.js` = `functions/bell.js` (written by Office Pro's session, 4 weak points fixed here:
+  see `office-software-bell-answers.md`; the original note is `office-software-bell.md`). `officeBell` (POST `where`, sync key) + triggers
+  `bellOrders` / `bellWork` / `bellCopy` write three times {orders, work, copy} to the Realtime Database `bell/{64 hex}`; id in
+  `verifyServer/secret` (`bellId`, `bellFor`). `database.rules.json`: only a known id can be read. `BELL-DEPLOY.bat` runs `BELL-SETUP.js`
+  (checks, backup, adds the bell to `index.js` + `firebase.json`; safe to run again). Emulator test `bell-test.js` (copy to `b/bell.js`, with
+  `test.rules`, `database.rules.json` and a `firebase.json` with firestore 8086 + database 9001; `--only firestore,database`): 37 checks.
+
 ## Tests (Firestore emulator, Java needed)
 Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-functions@6.6.0 firebase-tools @firebase/rules-unit-testing@3 firebase@10`,
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:

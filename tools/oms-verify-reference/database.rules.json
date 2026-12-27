@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bell": {
+      "$id": {
+        ".read": "$id.length === 64"
+      }
+    }
+  }
+}
