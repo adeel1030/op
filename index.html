@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-28-firestore-preview227">
+<meta name="app-build" content="2026-12-28-firestore-preview228">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5411,6 +5411,29 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .lb-act #lbFoot:empty{ display:none; } .lb-act #lbFoot{ flex:1 1 100%; min-width:0; } .lb-act.has-bar > .btn{ display:none; }
   .lb-f{ display:flex; align-items:center; padding:10px 10px 10px 14px; border-radius:14px; background:#173A28; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.25); } .lb-f > span{ flex:1 1 auto; min-width:0; font-size:.875rem; font-weight:800; line-height:1.25; } .lb-f small{ display:block; font-size:.75rem; font-weight:600; opacity:.85; } .lb-f button{ flex:none; margin:0 0 0 8px; font:inherit; font-size:.875rem; font-weight:800; border:0; border-radius:11px; padding:11px 14px; background:#25D366; color:#07351B; cursor:pointer; } html[dir="rtl"] .lb-f button{ margin:0 8px 0 0; }
   .lb-ad{ display:flex; align-items:center; justify-content:space-between; padding:9px 2px; border-bottom:1px solid var(--border); font-size:.8438rem; font-weight:700; color:var(--ink); } .lb-ad small{ display:block; font-size:.6875rem; font-weight:600; color:var(--ink-soft); } .lb-ad.is-off > span{ opacity:.5; } .lb-ad button{ flex:none; }
+  /* ROUND 203 -- work list ("Aaj ka kaam") */
+  .wl-card{ display:flex; flex-direction:column; padding:14px; border-left:4px solid var(--warning); } .wl-card.on{ border-left-color:#1F7A4D; } .wl-card > * + *{ margin-top:7px; }
+  .wl-h{ display:flex; align-items:center; font-size:1.0625rem; } .wl-h > b{ margin:0 0 0 8px; } [dir=rtl] .wl-h > b{ margin:0 8px 0 0; } .wl-by{ color:var(--ink-soft); font-size:.8125rem; line-height:1.45; }
+  .wl-ln{ font-size:.875rem; line-height:1.5; } .wl-ln > .oi, .wl-ln > svg{ vertical-align:-3px; margin:0 5px 0 0; } .wl-ln i{ display:block; height:6px; margin-top:4px; border-radius:6px; background:rgba(120,120,120,.2); overflow:hidden; } .wl-ln u{ display:block; height:100%; background:#1F7A4D; border-radius:6px; }
+  .wl-b{ display:flex; flex-wrap:wrap; margin:4px -4px 0 !important; } .wl-b .btn{ width:auto; margin:4px; }
+  .modal.wl-modal{ max-width:680px; } .wl-box h3{ display:flex; align-items:center; margin:0 0 10px; } .wl-box h3 > :first-child{ margin:0 8px 0 0; }
+  .wl-days, .wl-tabs{ display:flex; margin:0 0 9px; } .wl-days button + button, .wl-tabs button + button{ margin:0 0 0 6px; } .wl-days button, .wl-tabs button{ flex:1 1 0; min-width:0; margin:0; padding:8px 4px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .wl-days b{ display:block; font-size:.875rem; } .wl-days small{ font-size:.75rem; font-weight:500; color:var(--ink-soft); } .wl-days .on{ border-color:#1F7A4D; background:rgba(31,122,77,.12); }
+  .wl-tabs .on{ background:#173A28; border-color:#173A28; color:#fff; } .wl-tabs i{ font-style:normal; display:inline-block; min-width:1.5em; padding:0 .35em; border-radius:9px; background:#C9A227; color:#1b1b1b; font-size:.8125rem; } .wl-tabs i:empty{ display:none; }
+  .wl-sec{ margin:12px 2px 5px; font-size:.75rem; font-weight:800; letter-spacing:.02em; color:var(--ink-soft); } .wl-sec:first-child{ margin-top:2px; }
+  .wl-r{ display:flex; align-items:center; margin:0 0 6px; border:1.5px solid var(--border); border-radius:13px; background:var(--surface); } .wl-r.on{ border-color:#1F7A4D; background:rgba(31,122,77,.1); }
+  .wl-t{ flex:1 1 auto; min-width:0; display:flex; align-items:center; padding:9px 6px 9px 10px; border:0; background:none; color:inherit; font:inherit; text-align:start; cursor:pointer; }
+  .wl-n{ flex:none; width:28px; height:28px; border-radius:9px; border:2px solid var(--border); font-weight:800; line-height:24px; text-align:center; } .wl-r.on .wl-n{ background:#1F7A4D; border-color:#1F7A4D; color:#fff; }
+  .wl-i{ flex:1 1 auto; min-width:0; margin:0 9px; } .wl-i b{ display:block; font-size:.9375rem; line-height:1.3; overflow-wrap:anywhere; } .wl-i b small{ font-weight:600; color:var(--ink-soft); white-space:nowrap; } .wl-i em{ display:block; margin-top:2px; font-style:normal; font-size:.75rem; line-height:1.4; color:var(--ink-soft); overflow-wrap:anywhere; } .wl-i em i{ font-style:normal; font-weight:700; } .wl-i .bad{ color:var(--danger, #C0392B); } .wl-i .ok{ color:#1F7A4D; } .wl-i .wn{ color:#B45309; }
+  .wl-q{ flex:none; display:flex; padding:6px 8px 6px 0; } .wl-q label{ display:block; margin:0 0 0 5px; text-align:center; } .wl-q s{ display:block; text-decoration:none; font-size:.6875rem; color:var(--ink-soft); }
+  .modal .wl-q input::-webkit-inner-spin-button, .modal .wl-q input::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+  .modal .wl-q input{ -moz-appearance:textfield; appearance:textfield; width:3.9em; height:38px; min-height:0; margin:0; padding:0 4px; border:1.5px solid var(--border); border-radius:10px; background:var(--surface); color:var(--ink); text-align:center; font:inherit; font-size:1rem; font-weight:700; box-sizing:border-box; }
+  .wl-add{ margin:12px 0 0; } .wl-mgr{ display:flex; align-items:flex-start; margin:12px 2px 0; font-size:.875rem; font-weight:600; } .wl-mgr input{ width:20px; height:20px; flex:none; margin:1px 9px 0 0; } .wl-mgr small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.75rem; }
+  .wl-foot{ position:sticky; bottom:-20px; z-index:3; margin:12px 0 -20px; padding:10px 0 20px; background:var(--surface); border-top:1px solid var(--border); } .wl-sum{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; font-size:.9375rem; } .wl-sum small{ font-size:.8125rem; color:var(--ink-soft); } .wl-sum .bad{ color:#B45309; font-weight:700; }
+  .wl-warn{ display:flex; align-items:center; justify-content:space-between; margin-top:7px; padding:7px 9px; border-radius:10px; background:rgba(180,83,9,.12); font-size:.8125rem; line-height:1.4; } .wl-warn[hidden]{ display:none; } .wl-warn .btn{ width:auto; flex:none; margin:0 0 0 8px; } .wl-acts{ display:flex; margin:9px 0 0; } .wl-acts .btn{ flex:1 1 0; margin:0; } .wl-acts .btn + .btn{ margin:0 0 0 8px; }
+  .prp-told{ background:rgba(31,122,77,.16); color:#1F7A4D; font-weight:700; } [data-theme=dark] .prp-told, [data-theme=dark] .wl-i .ok{ color:#6FD3A0; } [data-theme=dark] .wl-i .wn, [data-theme=dark] .wl-sum .bad{ color:#F2B266; }
+  .rp-r.extra small{ display:block; font-size:.75rem; color:var(--ink-soft); } .rp-r.tot b, .rp-r.tot span{ font-weight:800; }
+  .tv-side .tv-pby{ padding:.15em 0 .3em; font-size:.82em; font-weight:800; color:var(--tv-ok, #2FBF71); } .tv-side .tv-pbox .tv-row.tv-told{ box-shadow:inset .22em 0 0 var(--tv-ok, #2FBF71); padding-left:.55em; } [dir=rtl] .tv-side .tv-pbox .tv-row.tv-told{ box-shadow:inset -.22em 0 0 var(--tv-ok, #2FBF71); padding-left:0; padding-right:.55em; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5504,7 +5527,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-28-firestore-preview227"; // ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
+const APP_BUILD = "2026-12-28-firestore-preview228"; // ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
 // was: ROUND 201 (2026-12-25): labels are ordered from the printer inside OMS (list = lab.maproductsindia.com), one Home button "Batch & Labels". ROUND 200 (2026-12-25): TV cards and plan rows: names and quantities never overlap; one or two columns by what stays larger. ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
@@ -5721,6 +5744,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview228', date:'2026-12-28', items:[
+    { ico:'orders', t:'Production plan → Choose the work: pick what the team fills and packs today. The TV and the plan show it first, in your order.' },
+    { ico:'chart', t:'The plan is now as big as the work the team really does, so it is no longer three times too long.' },
+    { ico:'flag', t:"Today's report shows the work of the plan and the work made outside it apart." },
+  ]},
   { build:'preview227', date:'2026-12-28', items:[
     { ico:'siren', t:'Nigrani: once one admin has seen a line, it is seen for all admins, with who saw it and when.' },
     { ico:'bell', t:'No more pop-up messages at the bottom when the app opens.' },
@@ -7072,6 +7100,46 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "in the work list; change them there": "काम की लिस्ट में; वहीं बदलें",
+    "about": "लगभग",
+    "In the work list": "काम की लिस्ट में",
+    "chosen for this day; no order waits for it": "इस दिन के लिए चुना गया; कोई ऑर्डर इसका इंतज़ार नहीं कर रहा",
+    "It is in the work list of this day, so it comes first.": "यह इस दिन की काम की लिस्ट में है, इसलिए सबसे पहले है।",
+    "Today's list": "आज की लिस्ट",
+    "Work list": "काम की लिस्ट",
+    "Work for today": "आज का काम",
+    "Work for": "काम:",
+    "items done": "आइटम हुए",
+    "Chosen by": "चुना:",
+    "Not chosen yet: the plan is worked out by itself. Pick the work you tell the team; the TV shows it first.": "अभी नहीं चुना: प्लान अपने आप बना है। टीम को जो काम बताना है वह चुनें; TV पर सबसे पहले वही दिखेगा।",
+    "Change the list": "लिस्ट बदलें",
+    "Choose the work": "काम चुनें",
+    "left from": "बचा हुआ:",
+    "goes out": "जाएगा",
+    "New orders (not accepted yet)": "नए ऑर्डर (अभी मंज़ूर नहीं)",
+    "Added by hand": "हाथ से जोड़ा",
+    "Left from the last list": "पिछली लिस्ट का बचा काम",
+    "Chosen": "चुना हुआ",
+    "Next working day": "अगला काम का दिन",
+    "Tap the items in the order you want them done. Orders are on top.": "जिस क्रम में काम कराना है, उसी क्रम में आइटम दबाएँ। ऑर्डर ऊपर हैं।",
+    "The manager can choose the work too": "मैनेजर भी काम चुन सकता है",
+    "Turn it on after WORKLIST-DEPLOY.bat was run once.": "WORKLIST-DEPLOY.bat एक बार चलाने के बाद चालू करें।",
+    "Remove the list": "लिस्ट हटाएँ",
+    "More than a usual day": "आम दिन से ज़्यादा; आम दिन",
+    "A usual day": "आम दिन",
+    "Goes out by then, not in your list": "तब तक जाना है, लिस्ट में नहीं",
+    "The list is not saved. Leave it?": "लिस्ट सेव नहीं हुई। छोड़ दें?",
+    "Not saved. Please try again.": "सेव नहीं हुआ। दोबारा करें।",
+    "Not saved. Ask the admin to run WORKLIST-DEPLOY.bat once.": "सेव नहीं हुआ। एडमिन से WORKLIST-DEPLOY.bat एक बार चलाने को कहें।",
+    "Tap at least one item first.": "पहले कम से कम एक आइटम दबाएँ।",
+    "Saved — the TV shows it now": "सेव हो गया — TV पर दिख रहा है",
+    "Remove the list of this day? The plan is worked out by itself again.": "इस दिन की लिस्ट हटाएँ? प्लान फिर अपने आप बनेगा।",
+    "outside the plan": "प्लान से अलग",
+    "Made outside the plan": "प्लान से अलग बना",
+    "Made in all": "कुल बना",
+    "Production plan → Choose the work: pick what the team fills and packs today. The TV and the plan show it first, in your order.": "प्रोडक्शन प्लान → काम चुनें: आज टीम क्या भरे और पैक करे, चुनें। TV और प्लान पर आपके क्रम में सबसे पहले वही दिखेगा।",
+    "The plan is now as big as the work the team really does, so it is no longer three times too long.": "प्लान अब उतना ही बड़ा है जितना काम टीम सच में करती है, तीन गुना लंबा नहीं।",
+    "Today's report shows the work of the plan and the work made outside it apart.": "आज की रिपोर्ट में प्लान का काम और प्लान से अलग बना काम अलग-अलग दिखता है।",
     // ROUND 202
     "Seen by": "देखा:",
     "you": "आपने",
@@ -9463,6 +9531,46 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "in the work list; change them there": "کام کی لسٹ میں؛ وہیں بدلیں",
+    "about": "تقریباً",
+    "In the work list": "کام کی لسٹ میں",
+    "chosen for this day; no order waits for it": "اس دن کے لیے چنا گیا؛ کوئی آرڈر اس کا انتظار نہیں کر رہا",
+    "It is in the work list of this day, so it comes first.": "یہ اس دن کی کام کی لسٹ میں ہے، اس لیے سب سے پہلے ہے۔",
+    "Today's list": "آج کی لسٹ",
+    "Work list": "کام کی لسٹ",
+    "Work for today": "آج کا کام",
+    "Work for": "کام:",
+    "items done": "آئٹم ہوئے",
+    "Chosen by": "چنا:",
+    "Not chosen yet: the plan is worked out by itself. Pick the work you tell the team; the TV shows it first.": "ابھی نہیں چنا: پلان خود بنا ہے۔ ٹیم کو جو کام بتانا ہے وہ چنیں؛ TV پر سب سے پہلے وہی دکھے گا۔",
+    "Change the list": "لسٹ بدلیں",
+    "Choose the work": "کام چنیں",
+    "left from": "بچا ہوا:",
+    "goes out": "جائے گا",
+    "New orders (not accepted yet)": "نئے آرڈر (ابھی منظور نہیں)",
+    "Added by hand": "ہاتھ سے جوڑا",
+    "Left from the last list": "پچھلی لسٹ کا بچا کام",
+    "Chosen": "چنا ہوا",
+    "Next working day": "اگلا کام کا دن",
+    "Tap the items in the order you want them done. Orders are on top.": "جس ترتیب میں کام کرانا ہے، اسی ترتیب میں آئٹم دبائیں۔ آرڈر اوپر ہیں۔",
+    "The manager can choose the work too": "مینیجر بھی کام چن سکتا ہے",
+    "Turn it on after WORKLIST-DEPLOY.bat was run once.": "WORKLIST-DEPLOY.bat ایک بار چلانے کے بعد چالو کریں۔",
+    "Remove the list": "لسٹ ہٹائیں",
+    "More than a usual day": "عام دن سے زیادہ؛ عام دن",
+    "A usual day": "عام دن",
+    "Goes out by then, not in your list": "تب تک جانا ہے، لسٹ میں نہیں",
+    "The list is not saved. Leave it?": "لسٹ سیو نہیں ہوئی۔ چھوڑ دیں؟",
+    "Not saved. Please try again.": "سیو نہیں ہوا۔ دوبارہ کریں۔",
+    "Not saved. Ask the admin to run WORKLIST-DEPLOY.bat once.": "سیو نہیں ہوا۔ ایڈمن سے WORKLIST-DEPLOY.bat ایک بار چلانے کو کہیں۔",
+    "Tap at least one item first.": "پہلے کم از کم ایک آئٹم دبائیں۔",
+    "Saved — the TV shows it now": "سیو ہو گیا — TV پر دکھ رہا ہے",
+    "Remove the list of this day? The plan is worked out by itself again.": "اس دن کی لسٹ ہٹائیں؟ پلان پھر خود بنے گا۔",
+    "outside the plan": "پلان سے الگ",
+    "Made outside the plan": "پلان سے الگ بنا",
+    "Made in all": "کل بنا",
+    "Production plan → Choose the work: pick what the team fills and packs today. The TV and the plan show it first, in your order.": "پروڈکشن پلان ← کام چنیں: آج ٹیم کیا بھرے اور پیک کرے، چنیں۔ TV اور پلان پر آپ کی ترتیب میں سب سے پہلے وہی دکھے گا۔",
+    "The plan is now as big as the work the team really does, so it is no longer three times too long.": "پلان اب اتنا ہی بڑا ہے جتنا کام ٹیم سچ میں کرتی ہے، تین گنا لمبا نہیں۔",
+    "Today's report shows the work of the plan and the work made outside it apart.": "آج کی رپورٹ میں پلان کا کام اور پلان سے الگ بنا کام الگ الگ دکھتا ہے۔",
     // ROUND 202
     "Seen by": "دیکھا:",
     "you": "آپ نے",
@@ -25214,7 +25322,7 @@ function planRules(){
   r.planChgSize = hr(r.planChgSize, 10, 0, 120); r.planChgOil = hr(r.planChgOil, 30, 0, 180);
   r.planDispatchCut = hr(r.planDispatchCut, 19, 8, 24); // ROUND 166 -- transport picks up at (7 PM)
   r.planMinFast = hr(r.planMinFast, 7, 0, 30); r.planMinNormal = hr(r.planMinNormal, 4, 0, 30); r.planMinSlow = hr(r.planMinSlow, 2, 0, 30); // ROUND 167 -- min stock = days of sales
-  r.planEffMode = ['auto', 'fix', 'off'].indexOf(r.planEffMode) >= 0 ? r.planEffMode : 'auto'; r.planEffFix = Math.round(hr(r.planEffFix, 85, 50, 100));
+  r.planEffMode = ['auto', 'fix', 'off'].indexOf(r.planEffMode) >= 0 ? r.planEffMode : 'auto'; r.planEffFix = Math.round(hr(r.planEffFix, 85, 20, 100));
   return r;
 }
 function savePlanRules(patch){
@@ -25289,15 +25397,17 @@ function syncPlanSnap(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || !fsLoaded.orders || !fsLoaded.activityLog || !fsLoaded.stock) return false;
   const today = localDateKey(Date.now());
   if(!isWorkingDay(today)) return false;
-  const old = (S.attendanceSettings || {}).planSnap;
-  if(old && old.day === today) return false;
+  const old = (S.attendanceSettings || {}).planSnap, wl = wlOf(today), wlAt = wl ? Number(wl.at) || 0 : 0;
+  const redo = old && old.day === today; // ROUND 203 -- the work list of today came (or changed) after the plan was saved: the day is measured against the new plan
+  if(redo && !(wlAt > (Number(old.wl) || 0))) return false;
   let plan; try{ plan = buildProductionPlan(today); }catch(e){ return false; }
   const f = {}, pk = {}, fm = {};
   plan.days[0].fill.forEach(r=>{ if(r.idleQ >= r.qty) return; f[r.key] = (f[r.key] || 0) + r.qty; // ROUND 194 -- free-time stock is not held against the day
     if(r.via) fm[r.via] = (fm[r.via] || 0) + r.qty; });
   plan.days[0].pack.forEach(r=>{ if(r.idleQ >= r.qty) return; pk[r.key] = (pk[r.key] || 0) + r.qty; });
   const patch = { planSnap: { day:today, at:Date.now(), f, p:pk, fm, fDone:ppTodaySums('filling'), pDone:ppTodaySums('packaging'), go:ppGoTodayIds(),
-    ef:[plan.eff.f, plan.eff.p], sf:plan.staff.fk || 1, sp:plan.staff.pk || 1, ff: plan.free.f < 0.2 ? 1 : 0, fp: plan.free.p < 0.2 ? 1 : 0, dn: machineCfg().list.some(m=>m.down) ? 1 : 0 } }; // ROUND 165
+    ef:[plan.eff.f, plan.eff.p], sf:plan.staff.fk || 1, sp:plan.staff.pk || 1, ff: plan.free.f < 0.2 ? 1 : 0, fp: plan.free.p < 0.2 ? 1 : 0, dn: machineCfg().list.some(m=>m.down) || (redo && old.dn) ? 1 : 0, wl:wlAt, ov:plan.over } }; // ROUND 165; ROUND 203 -- wl, ov
+  if(redo && Array.isArray(old.go)) patch.planSnap.go = old.go.concat(patch.planSnap.go.filter(x=>old.go.indexOf(x) < 0));
   if(old && old.day && old.day < today){ try{ const prev = ppDayLogList().find(x=>x.d === old.day); patch.planDayLog = ppDayLogWith(ppDayLogEntry(old, true, prev)); }catch(e){} } // ROUND 165 -- yesterday's line, final
   saveMachineSettings(patch);
   return true;
@@ -25309,9 +25419,10 @@ function planReport(){
   const lane = (plan, before, done)=>{
     const keys = new Set([...Object.keys(plan || {}), ...Object.keys(done || {})]); const rows = []; let T = 0, D = 0;
     keys.forEach(k=>{ const it = findItem(k); if(!it) return; const target = (Number((plan || {})[k]) || 0) + (Number((before || {})[k]) || 0), dn = Number((done || {})[k]) || 0;
-      rows.push({ key:k, it, target, done:dn, pct: target ? Math.round(dn / target * 100) : null }); T += target; D += Math.min(dn, target || dn); });
+      rows.push({ key:k, it, target, done:dn, pct: target ? Math.round(dn / target * 100) : null }); T += target; D += Math.min(dn, target); });
     rows.sort((a,b)=>((b.target - b.done) - (a.target - a.done)));
-    return { rows, target:T, done:Object.values(done || {}).reduce((a,b)=>a + b, 0), doneOfPlan:D, pct: T ? Math.round(D / T * 100) : null };
+    const all = Object.values(done || {}).reduce((a,b)=>a + b, 0);
+    return { rows, target:T, done:all, doneOfPlan:D, extra:Math.max(0, all - D), pct: /* ROUND 203 -- extra: made outside the plan, not counted as plan done */ T ? Math.round(D / T * 100) : null };
   };
   const go = (snap.go || []).map(id=>(S.orders || []).find(o=>o && o.id === id)).filter(Boolean);
   const gone = go.filter(o=>o.status === 'processed');
@@ -25322,10 +25433,10 @@ function planReport(){
 }
 function planReportText(R){
   const L = [`*${t("Today's report")} — ${fmtDDMMYYYY(new Date())}*`, `M A Products INDIA`];
-  const pc = x=>x == null ? '—' : x + '%';
-  L.push('', `*${t('Filling')}*: ${R.fill.done.toLocaleString('en-IN')} ${t('pc')} / ${t('plan')} ${R.fill.target.toLocaleString('en-IN')} (${pc(R.fill.pct)})`);
+  const pc = x=>x == null ? '—' : x + '%', xt = l=>l.extra > 0 ? `\n+ ${l.extra.toLocaleString('en-IN')} ${t('pc')} ${t('outside the plan')} = ${l.done.toLocaleString('en-IN')} ${t('pc')}` : '';
+  L.push('', `*${t('Filling')}*: ${R.fill.doneOfPlan.toLocaleString('en-IN')} ${t('pc')} / ${t('plan')} ${R.fill.target.toLocaleString('en-IN')} (${pc(R.fill.pct)})${xt(R.fill)}`);
   R.fill.rows.filter(r=>r.target > r.done).slice(0, 8).forEach(r=>L.push(`• ${r.it.name} ${r.it.size} — ${r.done}/${r.target} ${t('pc')}`));
-  L.push('', `*${t('Packing')}*: ${R.pack.done.toLocaleString('en-IN')} ${t('pc')} / ${t('plan')} ${R.pack.target.toLocaleString('en-IN')} (${pc(R.pack.pct)})`);
+  L.push('', `*${t('Packing')}*: ${R.pack.doneOfPlan.toLocaleString('en-IN')} ${t('pc')} / ${t('plan')} ${R.pack.target.toLocaleString('en-IN')} (${pc(R.pack.pct)})${xt(R.pack)}`);
   R.pack.rows.filter(r=>r.target > r.done).slice(0, 8).forEach(r=>L.push(`• ${r.it.name} ${r.it.size} — ${r.done}/${r.target} ${t('pc')}`));
   L.push('', `*${t('Dispatch')}*: ${R.gone.length} / ${R.go.length}`);
   R.notGone.slice(0, 10).forEach(o=>L.push(`• ${t('not gone')}: ${o.customerName || ''}`));
@@ -25337,9 +25448,9 @@ function planReportHtml(){
   const R = planReport();
   if(!R) return `<details class="card prp-rules rp-card" id="ppReport"${S.ppReportOpen ? ' open' : ''}><summary>${oi('chart')}<b>${esc(t("Today's report — plan vs done"))}</b></summary><p class="desc">${esc(t("It starts with today's plan, which the admin's phone saves the first time it opens the app on a working day."))}</p></details>`;
   const bar = (v, of)=>`<div class="rp-bar"><i style="width:${of ? Math.min(100, Math.round(v / of * 100)) : 0}%"></i></div>`;
-  const lane = (title, ico, L)=>`<div class="rp-lane"><div class="rp-lh">${oi(ico)}<b>${esc(title)}</b><span class="rp-big">${L.done.toLocaleString('en-IN')}<small> / ${L.target.toLocaleString('en-IN')} ${esc(t('pc'))}</small></span><em class="${L.pct != null && L.pct < 80 ? 'bad' : 'ok'}">${L.pct == null ? '—' : L.pct + '%'}</em></div>${bar(L.doneOfPlan, L.target)}
+  const lane = (title, ico, L)=>`<div class="rp-lane"><div class="rp-lh">${oi(ico)}<b>${esc(title)}</b><span class="rp-big">${L.doneOfPlan.toLocaleString('en-IN')}<small> / ${L.target.toLocaleString('en-IN')} ${esc(t('pc'))}</small></span><em class="${L.pct != null && L.pct < 80 ? 'bad' : 'ok'}">${L.pct == null ? '—' : L.pct + '%'}</em></div>${bar(L.doneOfPlan, L.target)}
     ${L.rows.filter(r=>r.target > 0).slice(0, 10).map(r=>`<div class="rp-r${r.done >= r.target ? ' ok' : ''}"><span>${esc(r.it.name)} <i>${esc(r.it.size)}</i></span><b>${r.done.toLocaleString('en-IN')} / ${r.target.toLocaleString('en-IN')}</b></div>`).join('')}
-    ${L.rows.filter(r=>!r.target && r.done).length ? `<div class="rp-r extra"><span>${esc(t('Not in the plan'))}</span><b>${L.rows.filter(r=>!r.target).reduce((a,r)=>a + r.done, 0).toLocaleString('en-IN')}</b></div>` : ''}</div>`;
+    ${L.extra > 0 ? `<div class="rp-r extra"><span>${esc(t('Made outside the plan'))}<small>${esc(L.rows.filter(r=>r.done > r.target).slice(0, 4).map(r=>`${r.it.name} ${r.it.size} ${(r.done - r.target).toLocaleString('en-IN')}`).join(' · '))}</small></span><b>+${L.extra.toLocaleString('en-IN')}</b></div><div class="rp-r tot"><span>${esc(t('Made in all'))}</span><b>${L.done.toLocaleString('en-IN')} ${esc(t('pc'))}</b></div>` : ''}</div>`;
   return `<details class="card prp-rules rp-card" id="ppReport"${S.ppReportOpen ? ' open' : ''}>
     <summary>${oi('chart')}<b>${esc(t("Today's report — plan vs done"))}</b><span class="prp-tag ${R.fill.pct != null && R.fill.pct < 80 ? 'prp-late' : 'prp-now'}">${R.fill.pct == null ? '—' : R.fill.pct + '%'}</span></summary>
     <p class="desc">${esc(t('Plan saved at'))} ${esc(fmtAmPm(new Date(R.snap.at), true))} · ${esc(t('done so far, live'))}</p>
@@ -25360,7 +25471,7 @@ function adminOpsHomeHtml(){
   if(!al.length && !R) return '';
   return `<div class="card ops-home">
     ${al.map(a=>`<div class="ops-al ops-${a.k}">${oi(a.k === 'down' ? 'warn' : 'gear')}<span>${esc(a.text)}</span></div>`).join('')}
-    ${R ? `<div class="ops-al ops-rep">${oi('chart')}<span><b>${esc(t("Today's report is ready"))}</b> · ${esc(t('filled'))} ${R.fill.done.toLocaleString('en-IN')}/${R.fill.target.toLocaleString('en-IN')} · ${esc(t('packed'))} ${R.pack.done.toLocaleString('en-IN')}/${R.pack.target.toLocaleString('en-IN')} · ${esc(t('dispatch'))} ${R.gone.length}/${R.go.length}</span></div>` : ''}
+    ${R ? `<div class="ops-al ops-rep">${oi('chart')}<span><b>${esc(t("Today's report is ready"))}</b> · ${esc(t('filled'))} ${R.fill.doneOfPlan.toLocaleString('en-IN')}/${R.fill.target.toLocaleString('en-IN')}${R.fill.extra ? ' +' + R.fill.extra.toLocaleString('en-IN') : ''} · ${esc(t('packed'))} ${R.pack.doneOfPlan.toLocaleString('en-IN')}/${R.pack.target.toLocaleString('en-IN')}${R.pack.extra ? ' +' + R.pack.extra.toLocaleString('en-IN') : ''} · ${esc(t('dispatch'))} ${R.gone.length}/${R.go.length}</span></div>` : ''}
     <button type="button" class="btn btn-outline btn-sm" id="opsOpen">${esc(t('Open the plan'))}</button>
   </div>`;
 }
@@ -25847,7 +25958,7 @@ function ppApproveTarget(){ return ppNextWorkingDay(localDateKey(Date.now())); }
 function ppPlanRowsForDay(day){
   let plan = buildProductionPlan(), i = plan.workDays.indexOf(day);
   if(i < 0 || i > 1){ plan = buildProductionPlan(day); i = 0; }
-  return { plan, rows: plan.days[i].fill, i };
+  return { plan, rows: plan.days[i].fill.filter(r=>!r.told), i }; // ROUND 203 -- the work list's rows are changed in the list
 }
 function ppRowPin(r, day){
   const done = day === localDateKey(Date.now()) ? (ppTodaySums('filling')[r.key] || 0) : 0;
@@ -25921,8 +26032,8 @@ function syncPlanStaff(){
 }
 // ROUND 165 -- "kaam ka factor": the work never fills a whole shift. Each day the admin's phone keeps how much of the day's first
 // plan (planSnap) got done, in hours at today's speeds (attendanceSettings/current.planDayLog, last 21 days, no new reads). The plan
-// then uses that share of the shift: the average of the last 10 good days (5 needed), between 60% and 100%. Days where very little
-// got done (< 30%), a machine went down, or the plan did not fill the shift are left out.
+// then uses that share of the shift: the average of the last 10 good days (5 needed), between 25% and 100% (ROUND 203). Days where
+// hardly anything got done (< 5%), a machine went down, or the plan did not fill the shift are left out.
 function ppDaySums(kind, dk){ const o = {}; (S.activityLog || []).forEach(e=>{ if(e && e.kind === kind && localDateKey(e.at) === dk) o[e.key] = (o[e.key] || 0) + (Number(e.qty) || 0); }); return o; }
 function ppDayLogList(){ const l = (S.attendanceSettings || {}).planDayLog; return Array.isArray(l) ? l.filter(e=>e && e.d).slice().sort((a, b)=>a.d < b.d ? -1 : a.d > b.d ? 1 : 0) : []; }
 function ppEffNow(PR){
@@ -25931,9 +26042,9 @@ function ppEffNow(PR){
   if(PR.planEffMode === 'fix'){ const v = PR.planEffFix / 100; return { f:v, p:v, mode:'fix', nf:0, np:0 }; }
   const L = ppDayLogList();
   const one = (rk, ek, fk)=>{
-    const v = L.filter(e=>!e.dn && e[fk] && e[rk] != null && Number(e[rk]) >= 0.3).slice(-10).map(e=>(Number(e[ek]) || 1) * Math.min(1.15, Number(e[rk])));
+    const v = L.filter(e=>!e.dn && e[fk] && e[rk] != null && Number(e[rk]) >= 0.05).slice(-10).map(e=>(Number(e[ek]) || 1) * Math.min(1.15, Number(e[rk])));
     if(v.length < 5) return [1, v.length];
-    const a = v.reduce((x, y)=>x + y, 0) / v.length; return [Math.round(Math.max(0.6, Math.min(1, a)) * 100) / 100, v.length];
+    const a = v.reduce((x, y)=>x + y, 0) / v.length; return [Math.round(Math.max(0.25, Math.min(1, a)) * 100) / 100, v.length]; // ROUND 203 -- down to 25% (was 60%), and every day with some work counts (was: only days with 30% of the plan done)
   };
   const f = one('rf', 'ef', 'ff'), p = one('rp', 'ep', 'fp');
   return { f:f[0], p:p[0], mode:'auto', nf:f[1], np:p[1] };
@@ -25946,6 +26057,7 @@ function ppDayLogEntry(snap, fin, prev){
       const it = findItem(k); if(!it) return; const r = ppRateFor(lk, it, PR, auto).rate; if(!(r > 0)) return;
       ph += ((Number((plan || {})[k]) || 0) + (Number((before || {})[k]) || 0)) / r; ah += (Number(done[k]) || 0) / r;
     });
+    ph = Math.max(0, ph - (Number((snap.ov || [])[lk === 'fill' ? 0 : 1]) || 0)); // ROUND 203 -- a work list longer than the day: only the day's worth counts
     return ph > 0.25 ? ah / ph : null;
   };
   let rf = lane(snap.f, snap.fDone, 'filling', 'fill'), rp = lane(snap.p, snap.pDone, 'packaging', 'pack');
@@ -26019,6 +26131,10 @@ function buildProductionPlan(forDay, opts){
   const EF = ppEffNow(PR); // ROUND 165 -- the share of the shift that really is work (plan vs done)
   const opOff = (id, d)=>d === 0 && SA.noOp.includes(id); // ROUND 163 -- no operator here today
   const workDays = [day0]; while(workDays.length < H) workDays.push(ppNextWorkingDay(workDays[workDays.length - 1]));
+  // ROUND 203 -- "Aaj ka kaam": the work the admin / manager chose for today or the next day (wlOf). Its rows come first, whole, on their day;
+  // everything else gets the time that is left. A list longer than the day keeps all its rows (over = the hours too much).
+  const WLD = workDays.map((dk, d)=>opts.noList || d > 1 || (d === 0 && day0 === todayKey && h0 <= 0.01) ? null : wlOf(dk)), over = [0, 0];
+  const WLT = WLD.map(w=>{ const m = { fill:{}, pack:{} }; if(w){ w.f.forEach((r, i)=>{ m.fill[r.k] = i; }); w.p.forEach((r, i)=>{ m.pack[r.k] = i; }); } return m; });
   const costMemo = {};
   const cost = (lane, key)=>{ const ck = lane + '|' + key; if(ck in costMemo) return costMemo[ck]; const it = findItem(key); const r = it ? ppRateFor(lane, it, PR, auto).rate : null; return (costMemo[ck] = r ? 1 / r : 0); };
   const MC = machineCfg();
@@ -26137,6 +26253,7 @@ function buildProductionPlan(forDay, opts){
     const dem = {}; Bms.forEach(m=>{ dem[m.id] = []; });
     units.forEach(u=>{ if(!(u.fill > 0)) return; const L = lineOf(u.key); if(!L.isB) return; dem[L.bm.id].push({ dl:dlOf(u), h:u.fill / L.b[0].r + chgSz, bulk:u.low ? 1 : 0 }); });
     idleC.forEach(c=>{ if(!c.L.isB) return; const q = Math.min(c.room, idleMax(c, c.L.b[0].r)); if(q > 0) dem[c.L.bm.id].push({ dl:H, h:q / c.L.b[0].r + chgSz, bulk:2 }); }); // ROUND 194 -- 2 = stock for a crew without work
+    WLD.forEach((w, d)=>{ if(w) w.f.forEach(r=>{ const L = lineOf(r.k), q = r.q - wlDone(r, 'filling'); if(L.isB && q > 0) dem[L.bm.id].push({ dl:d, on:d, h:q / L.b[0].r + chgSz, bulk:0 }); }); }); // ROUND 203
     Object.values(dem).forEach(l=>l.sort((a,b)=>(a.bulk - b.bulk) || (a.dl - b.dl)));
     const cmp = (a, b)=>{ for(let i = 0; i < a.length; i++) if(a[i] !== b[i]) return a[i] - b[i]; return 0; };
     for(let d = 0; d < H; d++){
@@ -26149,7 +26266,7 @@ function buildProductionPlan(forDay, opts){
         Bms.forEach(m=>{
           if(m.down || opOff(m.id, d)) return;
           const used = (runs[w] || {})[m.id] || new Set(); if(!used.has(workDays[d]) && used.size >= PR.planMachWeek) return;
-          const L = dem[m.id].filter(x=>x.h > 0.01 && (x.bulk !== 2 || (d <= 1 && !fillPin(d)))); if(!L.length) return;
+          const L = dem[m.id].filter(x=>x.h > 0.01 && (x.on == null || x.on === d) && (x.bulk !== 2 || (d <= 1 && !fillPin(d)))); if(!L.length) return;
           const ord = L.filter(x=>!x.bulk), allH = L.reduce((s, x)=>s + x.h, 0), ordH = ord.reduce((s, x)=>s + x.h, 0);
           const urgent = ord.some(x=>x.dl <= d), minDl = ord.length ? Math.min(...ord.map(x=>x.dl)) : 99;
           // ROUND 194 -- a day that only free-time stock asks for leaves one of the week's runs for orders that may still come (not on the week's last day)
@@ -26162,7 +26279,7 @@ function buildProductionPlan(forDay, opts){
       }
       if(!pick) continue;
       dayMach[d] = pick; bLeft[d] = cap; addRun(workDays[d], pick);
-      let c = cap; dem[pick].forEach(x=>{ if(c <= 0) return; const tk = Math.min(x.h, c); x.h -= tk; c -= tk; });
+      let c = cap; dem[pick].forEach(x=>{ if(c <= 0 || (x.on != null && x.on !== d)) return; const tk = Math.min(x.h, c); x.h -= tk; c -= tk; });
     }
   }
   // ROUND 156 -- "changeover 15 min (edit ka option)": every item a line starts on a day first costs planChangeMin
@@ -26287,11 +26404,21 @@ function buildProductionPlan(forDay, opts){
   Object.keys(fillEv).forEach(k=>fillEv[k].sort((a, b)=>a.at - b.at));
   const takeDone = (key, since, q)=>{ let got = 0; (fillEv[key] || []).forEach(f=>{ if(got >= q || f.at <= since || f.q <= 0) return; const c = Math.min(f.q, q - got); f.q -= c; got += c; }); return got; };
   const ordKeys = new Set(units.filter(u=>!u.low && !u.hidden).map(u=>u.key));
+  // ROUND 203 -- the work list first: every row whole; what the day's hours cannot take counts as ready a day later (ov)
+  WLD.forEach((w, d)=>{ if(w) w.f.forEach(r=>{
+    const key = r.k, q = r.q - takeDone(key, r.a, r.q); if(!(q > 0)) return;
+    const L = lineOf(key), bm = dayMach[d] && L.b.find(x=>x.m.id === dayMach[d]), am = L.a.find(x=>!opOff(x.m.id, d));
+    const o = bm ? { pool:bLeft, rate:bm.r, trk:'_b', via:'m:' + bm.m.id } : am ? { pool:aPool(am.m.id), rate:am.r, trk:aTrk(am.m.id), via:'m:' + am.m.id } : { pool:left.fill, rate:L.man, trk:'_team', via:'manual' };
+    const ch = chgFor(o.trk, d, key), av = Math.max(0, (o.pool[d] || 0) - ch), fit = o.rate > 0 ? Math.min(q, Math.floor(av * o.rate + 1e-9)) : q, was = Math.max(0, -(o.pool[d] || 0));
+    chgMark(o.trk, d, key); o.pool[d] = (o.pool[d] || 0) - ch - (o.rate > 0 ? q / o.rate : 0); if(d === 0) over[0] += Math.max(0, -o.pool[d]) - was;
+    [[fit, 0], [q - fit, 1]].forEach(([n, ov], i)=>{ if(n > 0) buckets.push({ d, key, rem:n, via:o.via, pool:o.pool, rate:o.rate, ch: i === 0 || !(fit > 0) ? ch : 0, b:false, man:true, told:true, ov, cut:0 }); });
+    homeSet(d, key, o.via);
+  }); });
   pinD.forEach((p, d)=>{
     if(!p) return;
     const isT = workDays[d] === todayKey, rows = [], since = Number(p.at) || 0;
     (p.rows || []).forEach(r=>{
-      const key = r.k; if(!findItem(key)) return;
+      const key = r.k; if(!findItem(key) || key in WLT[d].fill) return; // ROUND 203 -- the work list says how much of it
       if(r.b && !r.m && !regOk(key) && !ordKeys.has(key)) return; // ROUND 187 -- a stock batch of an item that is not regular is not kept (a row the admin added by hand is)
       let q = Math.max(0, Math.round(Number(r.q) || 0));
       if(since > 0) q -= takeDone(key, since, q);
@@ -26318,7 +26445,7 @@ function buildProductionPlan(forDay, opts){
   });
   const usePins = (key, qty)=>{
     const parts = [];
-    buckets.filter(b=>b.key === key && b.rem > 0).sort((a, b)=>a.d - b.d).forEach(b=>{ if(qty <= 0) return; const c = Math.min(b.rem, qty); b.rem -= c; qty -= c; parts.push([b.d, c, b.via, b.ch, 'pin']); b.ch = 0; });
+    buckets.filter(b=>b.key === key && b.rem > 0).sort((a, b)=>a.d - b.d).forEach(b=>{ if(qty <= 0) return; const c = Math.min(b.rem, qty); b.rem -= c; qty -= c; parts.push([b.d, c, b.via, b.ch, b.told ? 'told' : 'pin', b.ov]); b.ch = 0; });
     return [parts, qty];
   };
   // an urgent order that does not fit an approved day takes the hours of its batch / low-stock rows (on the same line)
@@ -26338,6 +26465,7 @@ function buildProductionPlan(forDay, opts){
   };
   // ROUND 141 -- filling on the first day cannot use oil the tank does not have; what waits for oil starts the next working day
   const oilLeft = {}; Object.keys(S.rawMaterial || {}).forEach(c=>{ oilLeft[c] = Math.max(0, Number(S.rawMaterial[c]) || 0); });
+  buckets.forEach(b=>{ if(!b.told || b.d !== 0) return; const it = findItem(b.key), c = it && it.rawCat; if(c && c in oilLeft) oilLeft[c] = Math.max(0, oilLeft[c] - b.rem * (Number(it.ml) || 0)); }); // ROUND 203
   const oilKeep = {}; // ROUND 190 -- oil that orders use on a later day: a stock batch today does not take it
   units.forEach(u=>{
     let lastFill = 0; u.readyIdx = 0; lowNow = !!u.low; early = OF && !u.low && !u.hidden && !u.pending;
@@ -26365,7 +26493,7 @@ function buildProductionPlan(forDay, opts){
       }
       if(ord && !u.hidden && cat && ml > 0) parts.forEach(pt=>{ if(pt[0] > 0) oilKeep[cat] = (oilKeep[cat] || 0) + pt[1] * ml; });
       const after = d=>!!(u.o && pinD[d] && pinD[d].ok && (Number(u.o.createdAt) || 0) > (Number(pinD[d].ok.at) || 0));
-      parts.forEach(([d, c, via, chg, why])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil', pin: why === 'pin', fresh: why !== 'pin' && d < H && after(d) }); if(d >= lastFill){ lastFill = d; u.lastVia = via; } }); // ROUND 166 -- lastVia: the line of its last filling
+      parts.forEach(([d, c, via, chg, why, ov])=>{ lanes.fill[d].push({ u, qty:c, via, chg:chg || 0, oilWait: why === 'oil', pin: why === 'pin', told: why === 'told', fresh: why !== 'pin' && why !== 'told' && d < H && after(d) }); const rd = ov ? Math.min(d + 1, H - 1) : d; if(rd >= lastFill){ lastFill = rd; u.lastVia = via; } }); // ROUND 166 -- lastVia: the line of its last filling
     }
     u.lastFill = lastFill;
     u.pn = Math.max(0, u.packNow || 0);
@@ -26417,6 +26545,17 @@ function buildProductionPlan(forDay, opts){
   const packMoved = [[], []]; // changed pieces that did not fit in the shift
   for(let d = 0; d < H; d++){
     const P = packDay[d], late = u=>!!(P && u.o && (Number(u.o.createdAt) || 0) > P.at); let list = units;
+    // ROUND 203 -- the work list's packing first: what is filled for the orders, then the free filled shelf; the rest waits for its filling
+    if(WLD[d]) WLD[d].p.forEach(r=>{
+      const key = r.k, c1 = cost('pack', key); let q = r.q; if(P && key in P.cap) delete P.cap[key];
+      (packEv[key] || []).forEach(f=>{ if(q <= 0 || f.at <= r.a || f.q <= 0) return; const c = Math.min(q, f.q); q -= c; f.q -= c; });
+      const push = (u, c, aF)=>{ if(!(c > 0)) return; const was = Math.max(0, -left.pack[d]); left.pack[d] -= c * c1; if(d === 0) over[1] += Math.max(0, -left.pack[d]) - was; q -= c; lanes.pack[d].push(Object.assign({ u, qty:c, told:true }, aF ? { afterFill:true } : {})); u.readyIdx = Math.max(u.readyIdx || 0, left.pack[d] < -1e-6 ? Math.min(d + 1, H - 1) : d); };
+      const own = units.filter(u=>u.key === key && !u.hidden), ex = { key, prio:8, extra:true, told:true };
+      own.forEach(u=>{ const c = Math.min(q, u.pn); push(u, c); u.pn -= Math.max(0, c); });
+      const sh = Math.min(q, Math.max(0, freeFilled[key] || 0)); if(sh > 0){ push(ex, sh); freeFilled[key] -= sh; }
+      own.forEach(u=>{ if(!(u.pa > 0) || u.lastFill > d) return; const c = Math.min(q, u.pa); push(u, c, true); u.pa -= Math.max(0, c); });
+      if(q > 0) lanes.pack[d].push({ u:ex, qty:q, afterFill:true, told:true });
+    });
     if(P){
       const xs = Object.keys(P.cap).map(key=>{ const nd = units.reduce((x, u)=>x + (u.key === key && !u.hidden && !late(u) ? u.pn + (u.lastFill <= d ? u.pa : 0) : 0), 0); return { key, prio:8, extra:true, man:true, adm:true, xq:Math.max(0, P.cap[key] - nd) }; }).filter(x=>x.xq > 0);
       list = units.concat(xs).map((u, i)=>[packRank(P, u.key, u.prio), i, u]).sort((x, y)=>(x[0] - y[0]) || (x[1] - y[1])).map(x=>x[2]);
@@ -26457,7 +26596,7 @@ function buildProductionPlan(forDay, opts){
   // ROUND 190 -- a machine day whose order work went to the team is not run for nothing
   if(OF) dayMach.forEach((id, d)=>{ if(!id || forcedB[d] || (d === 0 && ranB) || lanes.fill[d].some(x=>x.via === 'm:' + id && !x.u.hidden)) return; const w = (runs[wkOf(workDays[d])] || {})[id]; if(w) w.delete(workDays[d]); dayMach[d] = null; });
   // ROUND 157 -- kept rows nobody needs now (the admin added them, or the batch goes on) stay in the plan as they are
-  buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b, man:b.man, idle:b.idle }, qty:b.rem, via:b.via, chg:b.ch, pin:true }); b.ch = 0; } });
+  buckets.forEach(b=>{ if(b.rem > 0){ lanes.fill[b.d].push({ u:{ key:b.key, prio:8, extra:true, pinB:b.b, man:b.man, idle:b.idle, told:b.told }, qty:b.rem, via:b.via, chg:b.ch, pin:!b.told, told:b.told }); b.ch = 0; } });
   const cuts = [0, 1].map(d=>buckets.filter(b=>b.d === d && b.cut > 0).map(b=>({ key:b.key, q:b.cut })));
   // one row per item per day
   const group = (list, lane, d0, byKey)=>{
@@ -26474,6 +26613,7 @@ function buildProductionPlan(forDay, opts){
       if(x.chg) r.chgH = (r.chgH || 0) + x.chg / (sk > 0 ? sk : 1); // ROUND 164 -- shown apart from the speed
       if(lane === 'fill' && x.u.bulk){ r.bulk = true; r.batch = Math.max(r.batch || 0, x.u.batch || 0); }
       if(x.u.low && x.u.cls) r.cls = x.u.cls;
+      if(x.told) r.told = true; // ROUND 203
       if(x.pin) r.pinned = true; if(x.fresh) r.fresh = true; if(x.u.extra){ r.extra = true; if(x.u.pinB) r.pinB = true; if(x.u.man) r.man = true; } // ROUND 157
       if(x.afterFill) r.afterFill += x.qty;
       if(x.adm) r.adm = true; // ROUND 191
@@ -26490,7 +26630,7 @@ function buildProductionPlan(forDay, opts){
         if(o.dispatchOn && o.dispatchOn <= todayKey && o.status !== 'pending') r.qToday = (r.qToday || 0) + x.qty;
       }
       // ROUND 167 -- what this row is made of, for the "Kyun?" window
-      const sid = o ? o.id : x.u.adm ? '_adm' : x.u.idle && !x.u.extra ? '_idle' : x.u.extra ? '_extra' : x.u.low ? '_low' : '_x', src = (r.src = r.src || {})[sid] = (r.src || {})[sid] || { q:0 };
+      const sid = o ? o.id : x.u.told ? '_told' : x.u.adm ? '_adm' : x.u.idle && !x.u.extra ? '_idle' : x.u.extra ? '_extra' : x.u.low ? '_low' : '_x', src = (r.src = r.src || {})[sid] = (r.src || {})[sid] || { q:0 };
       src.q += x.qty; if(x.pin) src.pin = 1; if(x.fresh) src.fresh = 1; if(x.oilWait) src.ow = 1; if(x.afterFill) src.aF = (src.aF || 0) + x.qty;
       if(x.u.bulk){ src.bulk = 1; src.batch = Math.max(src.batch || 0, x.u.batch || 0); } if(x.u.cls) src.cls = x.u.cls; if(x.u.pending) src.pend = 1;
     });
@@ -26501,9 +26641,10 @@ function buildProductionPlan(forDay, opts){
   // ROUND 165 -- "ek tel ke items saath": a line's day runs urgent work first (late / today / tomorrow), then one oil after the other,
   // so the line is cleaned as few times as it can be; each row then carries its own changeover (size / oil)
   const trkOf = r=>r.via ? ((MC.list.find(z=>'m:' + z.id === r.via) || {}).shared ? '_m' : (crewOne ? '_team' : r.via)) : '_team';
-  const seqFill = rows=>{
-    const tier = r=>(r.late || r.prio <= 2) ? 0 : (OF && r.prio >= 5 && !r.man) ? 2 : 1, out = []; // ROUND 190 -- 2 = stock work, after every order
+  const seqFill = (rows, I)=>{
+    const tier = r=>r.told ? -1 : (r.late || r.prio <= 2) ? 0 : (OF && r.prio >= 5 && !r.man) ? 2 : 1, out = []; // ROUND 190 -- 2 = stock work, after every order
     let lastOil = null;
+    rows.filter(r=>r.told).sort((a, b)=>I[a.key] - I[b.key]).forEach(r=>{ out.push(r); lastOil = oilOf(r.key); }); // ROUND 203 -- the work list, in its own order
     [0, 1, 2].forEach(tv=>{
       const g = new Map();
       rows.forEach((r, i)=>{ if(tier(r) !== tv) return; const o = oilOf(r.key); let x = g.get(o); if(!x){ x = { o, p:r.prio, i, rows:[] }; g.set(o, x); } x.p = Math.min(x.p, r.prio); x.rows.push(r); });
@@ -26521,7 +26662,7 @@ function buildProductionPlan(forDay, opts){
     });
     return out;
   };
-  days[0].fill = seqFill(days[0].fill); days[1].fill = seqFill(days[1].fill);
+  days[0].fill = seqFill(days[0].fill, WLT[0].fill); days[1].fill = seqFill(days[1].fill, WLT[1].fill);
   // ROUND 158 -- packing lists only what is already filled. An urgent item (late / dispatch today or the next day) stays,
   // with its waiting pieces marked and no time for them; anything else comes into the list once its filling is entered.
   days.forEach(dd=>{
@@ -26531,13 +26672,20 @@ function buildProductionPlan(forDay, opts){
       if(!(w > 0)){ keep.push(r); return; }
       const per = r.qty > 0 ? (r.hours || 0) / r.qty : 0, ready = r.qty - w;
       r.afterFill = 0;
-      if(r.late || r.prio <= 2 || r.adm){ r.waitFill = w; r.waitH = w * per; /* ROUND 198 */ r.hours = ready * per; keep.push(r); return; }
+      if(r.late || r.prio <= 2 || r.adm || r.told){ r.waitFill = w; r.waitH = w * per; /* ROUND 198 */ r.hours = ready * per; keep.push(r); return; }
       hid.n++; hid.q += w;
       if(ready > 0){ r.qty = ready; r.hours = ready * per; keep.push(r); }
     });
     dd.pack = keep; dd.packWait = hid;
   });
   [0, 1].forEach(i=>{ const P = packDay[i]; if(P) days[i].pack = days[i].pack.map((r, j)=>[packRank(P, r.key, r.prio), j, r]).sort((a, b)=>(a[0] - b[0]) || (a[1] - b[1])).map(x=>x[2]); }); // ROUND 191 -- the admin's packing order
+  // ROUND 203 -- the work list's packing stands on top, in its order; a list longer than the day is spread over the day's hours
+  const toldCmp = (l, i)=>(a, b)=>(a.told ? WLT[i][l][a.key] : 1e6) - (b.told ? WLT[i][l][b.key] : 1e6);
+  [0, 1].forEach(i=>{ if(!WLD[i]) return;
+    days[i].pack = days[i].pack.map((r, j)=>[j, r]).sort((a, b)=>toldCmp('pack', i)(a[1], b[1]) || (a[0] - b[0])).map(x=>x[1]);
+    const av = i === 0 ? h0 : dayHours, by = { _pk:days[i].pack }; days[i].fill.forEach(r=>{ const k = trkOf(r); (by[k] = by[k] || []).push(r); });
+    Object.keys(by).forEach(k=>{ const tot = by[k].reduce((s, r)=>s + (r.hours || 0), 0), L = by[k].filter(r=>r.told && r.hours > 0), th = L.reduce((s, r)=>s + r.hours, 0); if(!(th > 0) || tot <= av + 0.01) return; const f = Math.max(0.001, (av - (tot - th)) / th); L.forEach(r=>{ r.hours *= f; if(r.chgH) r.chgH *= f; if(r.waitH) r.waitH *= f; }); });
+  });
   // ROUND 138 -- "hourly calculate krna": a time slot for each line of the first two days (the break sits at 1 pm, or mid-shift)
   const brkAt = PR.planLunchAt, brkH = PR.planBreakMin / 60, restK = ppRestFactor(PR); // ROUND 139 -- the admin's lunch time; rest minutes stretch each slot
   const slotDay = (list, dk, isToday, readyAt)=>{
@@ -26567,7 +26715,7 @@ function buildProductionPlan(forDay, opts){
     });
   });
   // the lists read in time order (what to start first, on top)
-  [0, 1].forEach(i=>['fill','pack'].forEach(l=>(l === 'pack' && packDay[i]) ? null : days[i][l].sort((a,b)=>((a.slot ? a.slot.from : 9e15) - (b.slot ? b.slot.from : 9e15)) || (a.prio - b.prio))));
+  [0, 1].forEach(i=>['fill','pack'].forEach(l=>(l === 'pack' && packDay[i]) ? null : days[i][l].sort((a,b)=>toldCmp(l, i)(a, b) || ((a.slot ? a.slot.from : 9e15) - (b.slot ? b.slot.from : 9e15)) || (a.prio - b.prio))));
   // ROUND 166 -- "transport 7 baje": today's dispatch is packed first (it is the most urgent) and must be done by the transport time;
   // an order whose packing (or the filling it waits for) ends after it goes the next working day
   const cut = { at:null, last:null, miss:[] };
@@ -26610,6 +26758,7 @@ function buildProductionPlan(forDay, opts){
     pins: [pinD[0] || null, pinD[1] || null], cuts, moved, packMoved, // ROUND 157; ROUND 164 -- moved; ROUND 191 -- packMoved
     notReg, // ROUND 187 -- low stock left out: not a regular item
     staff: SA, // ROUND 163
+    over: over.map(x=>Math.round(x * 100) / 100), // ROUND 203
     cut, oUnits, // ROUND 166
     eff: EF, free: { f: left0.f > 0.01 ? Math.max(0, freeH.f) / left0.f : 0, p: left0.p > 0.01 ? Math.max(0, freeH.p) / left0.p : 0 }, // ROUND 165
     dayMach, bWeek: Bms.map(m=>({ id:m.id, name:m.name, used: (((runs[wkOf(day0)] || {})[m.id]) || new Set()).size, down: !!m.down })) }; // ROUND 156
@@ -26640,6 +26789,7 @@ function ppQtyHtml(r, lane){
 }
 function ppTagsHtml(r, lane){
   const tags = [];
+  if(r.told) tags.push(['told', '✓ ' + t('In the work list')]); // ROUND 203
   if(r.via) tags.push(['mach', '⚙ ' + fillMethodLabel(r.via)]); // ROUND 139
   if(r.oilWait && lane === 'fill') tags.push(['late', t('after oil is bought')]); // ROUND 141
   if(r.late) tags.push(['late', t('Late')]);
@@ -26804,6 +26954,7 @@ function renderProductionPlan(){
       ${role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" id="ppTv">${oi('chart')} ${esc(t('TV screen'))}</button>` : ''}
     </div>
   </div>
+  ${boss ? wlCardHtml() : '' /* ROUND 203 */}
   ${role === 'admin' ? ppToolsBarHtml() : ''}
   <div class="prp-days" role="tablist">
     ${[0,1,2].map(i=>`<button type="button" role="tab" class="prp-day${i === d ? ' on' : ''}" data-pp-day="${i}" aria-selected="${i === d}"><b>${esc(ppDayName(i, plan))}</b><span>${count(i).toLocaleString('en-IN')} ${esc(t('pc'))}</span></button>`).join('')}
@@ -26874,7 +27025,7 @@ function openPlanEdit(dk){
   const items = CATALOG_FLAT.slice().sort((a, b)=>String(a.name + a.size).localeCompare(String(b.name + b.size)));
   showModal(`<div class="pe-box">
     <h3>${oi('edit')} ${esc(t('Edit plan'))} — ${esc(dispatchPlanDayLabel(dk))}</h3>
-    <p class="desc">${esc(t('Change the pieces or the line, or take a row off. Rows you keep stay in the plan as they are.'))}</p>
+    <p class="desc">${esc(t('Change the pieces or the line, or take a row off. Rows you keep stay in the plan as they are.'))}</p>${wlEditNote(dk, 'f')}
     <div class="pe-rows">${rows.length ? rows.map((r, i)=>`<div class="pe-r" data-pe-i="${i}" data-key="${esc(r.key)}">
       <div class="pe-n"><b>${esc(r.item.name)} <small>${esc(r.item.size)}</small></b>${r.parties.length ? `<small>${esc(r.parties.slice(0, 2).join(', '))}</small>` : ''}</div>
       <input type="number" min="0" step="1" inputmode="numeric" data-pe-q value="${r.qty}" aria-label="${esc(t('pc'))}">
@@ -26926,7 +27077,7 @@ function openPlanEdit(dk){
 // ROUND 191 -- the admin's edit window for a day's packing: cases + pieces, take off, add items, move up / down (= the packing order)
 function openPackEdit(dk){
   let plan = buildProductionPlan(), i = plan.workDays.indexOf(dk); if(i < 0 || i > 1){ plan = buildProductionPlan(dk); i = 0; }
-  const rows = plan.days[i].pack, p = ppPinDay(dk), tg = ppApproveTarget(), old = {};
+  const rows = plan.days[i].pack.filter(r=>!r.told), p = ppPinDay(dk), tg = ppApproveTarget(), old = {};
   ((p && p.pk && p.pk.rows) || []).forEach(x=>{ old[x.k] = x; });
   const csOf = it=>it && Number(it.caseSize) > 1 ? Number(it.caseSize) : 0, list = rows.map(r=>({ key:r.key, it:r.item, q:r.qty, parties:r.parties, c:!!(old[r.key] && old[r.key].c), m:!!(old[r.key] && old[r.key].m) }));
   const filled = k=>Math.max(0, Math.round(Number(S.filledStock[k]) || 0));
@@ -26942,7 +27093,7 @@ function openPackEdit(dk){
   const items = CATALOG_FLAT.slice().sort((a, b)=>String(a.name + a.size).localeCompare(String(b.name + b.size))), pw = plan.days[i].packWait;
   showModal(`<div class="pe-box pk-box">
     <h3>${oi('packing')} ${esc(t('Edit packing'))} — ${esc(dispatchPlanDayLabel(dk))}</h3>
-    <p class="desc">${esc(t('The top row is packed first. Change the pieces, move a row, take one off or add an item. Rows you do not change follow the filling as before.'))}</p>
+    <p class="desc">${esc(t('The top row is packed first. Change the pieces, move a row, take one off or add an item. Rows you do not change follow the filling as before.'))}</p>${wlEditNote(dk, 'p')}
     <div class="pe-rows">${list.map(rowHtml).join('')}<div class="prp-empty pk-none"${list.length ? ' hidden' : ''}>${esc(t('Nothing to pack.'))}</div></div>
     ${pw && pw.n ? `<p class="note">⏳ ${pw.n} ${esc(t(pw.n === 1 ? 'item' : 'items'))} (${pw.q.toLocaleString('en-IN')} ${esc(t('pc'))}) ${esc(t('will come here once they are filled'))}</p>` : ''}
     <div class="pe-add"><b>${esc(t('Add an item'))}</b>
@@ -26986,6 +27137,131 @@ function openPackEdit(dk){
   box.querySelector('#pkSave').addEventListener('click', async ()=>done(await ppSavePackDay(dk, collect()), 'Saved'));
   const okb = box.querySelector('#pkOk'); if(okb) okb.addEventListener('click', async ()=>done(await ppApproveDay(dk, false, collect()), 'Plan approved'));
   const ub = box.querySelector('#pkUndo'); if(ub) ub.addEventListener('click', ()=>showConfirm(t('Remove your changes to the packing list of this day? It is worked out by itself again.'), async ()=>done(await ppSavePackDay(dk, null), 'Saved'), { danger:false }));
+}
+/* ===== ROUND 203 =====
+   "Aaj ka kaam": the owner / manager tells the team what to fill and pack; now they pick it here and the plan follows it.
+   attendanceSettings/current.dayWork = [{d day, at, by, f:[{k item, q pieces, a chosen at}], p:[...]}] (filling / packing, in the
+   order of work; the last few days). Every device already listens to that doc: 0 extra reads, one write per save. A row counts what
+   is filled / packed after its own time (a). The manager may save it when the admin has switched it on (dayWorkMgr) and the
+   Firestore rule for the field dayWork is there (WORKLIST-DEPLOY.bat). */
+function wlAll(){ const a = (S.attendanceSettings || {}).dayWork; return Array.isArray(a) ? a.filter(x=>x && x.d) : []; }
+function wlOf(day){
+  const w = wlAll().find(x=>x.d === day); if(!w) return null;
+  const rows = l=>{ const seen = {}; return (Array.isArray(l) ? l : []).map(r=>r && ({ k:String(r.k || ''), q:Math.round(Number(r.q) || 0), a:Number(r.a) || Number(w.at) || 0 })).filter(r=>r && r.q > 0 && findItem(r.k) && !seen[r.k] && (seen[r.k] = 1)); };
+  const o = { d:w.d, at:Number(w.at) || 0, by:String(w.by || ''), f:rows(w.f), p:rows(w.p) };
+  return o.f.length || o.p.length ? o : null;
+}
+function wlDone(r, kind){ let n = 0; (S.activityLog || []).forEach(e=>{ if(e && e.kind === kind && e.key === r.k && Number(e.at) > r.a) n += Number(e.qty) || 0; }); return Math.min(r.q, n); }
+function wlCan(){ const u = S.currentUser; return !!u && (u.role === 'admin' || (u.role === 'manager' && (S.attendanceSettings || {}).dayWorkMgr === true)); }
+function wlToday(){ const today = localDateKey(Date.now()), PR = planRules(), n = new Date(), h = n.getHours() + n.getMinutes() / 60; return isWorkingDay(today) && h < PR.planShiftEnd ? today : ppNextWorkingDay(today); } // the day the list is for when it opens
+function wlName(day){ return day === localDateKey(Date.now()) ? t("Today's list") : t('Work list') + ' · ' + dispatchPlanDayLabel(day); }
+function wlQty(it, q, lane){ return lane === 'p' && Number(it.caseSize) > 1 ? casesPcsText(q, Number(it.caseSize)) : `${Number(q).toLocaleString('en-IN')} ${t('pc')}`; }
+// pieces the teams made on a usual day (the days with entries in the work log on this phone, today left out)
+function wlUsual(kind){
+  const today = localDateKey(Date.now()), d = {}; (S.activityLog || []).forEach(e=>{ if(!e || e.kind !== kind) return; const k = localDateKey(e.at); if(k !== today) d[k] = (d[k] || 0) + (Number(e.qty) || 0); });
+  const v = Object.keys(d).map(k=>d[k]).filter(x=>x > 0); return v.length >= 2 ? Math.round(v.reduce((a, b)=>a + b, 0) / v.length / 10) * 10 : 0;
+}
+// what can be chosen for a day: orders first (by the day they go), new orders, low stock, fast sellers
+function wlSuggest(plan, day, lane){
+  const m = new Map();
+  plan.days.forEach(dd=>dd[lane === 'f' ? 'fill' : 'pack'].forEach(r=>{
+    let x = m.get(r.key); if(!x){ x = { k:r.key, it:r.item, q:0, n:0, parties:[], on:null, prio:9, low:false, pend:false, due:false }; m.set(r.key, x); }
+    x.q += r.qty; r.parties.forEach(p=>{ if(!x.parties.includes(p)) x.parties.push(p); });
+    if(r.dispatchOn && (!x.on || r.dispatchOn < x.on)) x.on = r.dispatchOn;
+    x.prio = Math.min(x.prio, r.prio); if(r.pending) x.pend = true; if(r.low) x.low = true;
+    const od = (r.oids || []).filter(id=>{ const o = (S.orders || []).find(z=>z && z.id === id); return o && o.status !== 'pending' && o.dispatchOn && o.dispatchOn <= day; }); if(od.length) x.due = true;
+  }));
+  const L = [...m.values()].map(x=>Object.assign(x, { sec: x.prio <= 3 ? 'ord' : x.pend ? 'new' : 'low' }));
+  const rank = { ord:0, new:1, low:2 };
+  return L.sort((a, b)=>(rank[a.sec] - rank[b.sec]) || (a.sec === 'ord' ? String(a.on || '9').localeCompare(String(b.on || '9')) : 0) || (a.prio - b.prio) || String(a.it.name + a.it.size).localeCompare(String(b.it.name + b.it.size)));
+}
+function wlSave(day, obj){
+  const today = localDateKey(Date.now()), old = (S.attendanceSettings || {}).dayWork, keep = localDateKey(Date.now() - 6 * 864e5);
+  const list = wlAll().filter(x=>x.d !== day && x.d >= keep); if(obj) list.push(Object.assign({ d:day, at:Date.now(), by:(S.currentUser && S.currentUser.name) || '' }, obj));
+  list.sort((a, b)=>a.d < b.d ? -1 : 1);
+  const w = saveMachineSettings({ dayWork:list.slice(-6) }).then(ok=>{ if(!ok) throw new Error('refused'); });
+  return ackSoon([w]).then(()=>true, ()=>{ S.attendanceSettings = Object.assign({}, S.attendanceSettings, { dayWork: old || [] }); try{ _ppMemo = { key:null }; _tvPlanMemo = { key:null }; }catch(e){} return false; });
+}
+function wlCardHtml(){
+  const today = localDateKey(Date.now()), day = wlToday(), w = wlOf(day), can = wlCan(); if(!can && !w) return '';
+  const lane = (l, kind, ico, name)=>{ if(!w || !w[l].length) return ''; const T = w[l].reduce((s, r)=>s + r.q, 0), dn = w[l].map(r=>wlDone(r, kind)), D = dn.reduce((a, b)=>a + b, 0), n = w[l].filter((r, i)=>dn[i] >= r.q).length;
+    return `<span class="wl-ln">${oi(ico)}<b>${esc(t(name))}</b> ${n}/${w[l].length} ${esc(t('items done'))} · ${D.toLocaleString('en-IN')}/${T.toLocaleString('en-IN')} ${esc(t('pc'))}<i><u style="width:${T ? Math.round(D / T * 100) : 0}%"></u></i></span>`; };
+  const nx = ppNextWorkingDay(today);
+  return `<div class="card wl-card${w ? ' on' : ''}"><div class="wl-h">${oi('orders')}<b>${esc(day === today ? t('Work for today') : t('Work for') + ' ' + dispatchPlanDayLabel(day))}</b></div>
+    ${w ? `<small class="wl-by">${esc(t('Chosen by'))} ${esc(w.by)} · ${esc(fmtAmPm(new Date(w.at), true))}</small>${lane('f', 'filling', 'filling', 'Filling')}${lane('p', 'packaging', 'packing', 'Packing')}` : `<small class="wl-by">${esc(t('Not chosen yet: the plan is worked out by itself. Pick the work you tell the team; the TV shows it first.'))}</small>`}
+    ${can ? `<div class="wl-b"><button type="button" class="btn btn-primary btn-sm" data-wl-open="${esc(day)}">${oi(w ? 'edit' : 'plus')} ${esc(t(w ? 'Change the list' : 'Choose the work'))}</button>${day === today ? `<button type="button" class="btn btn-outline btn-sm" data-wl-open="${esc(nx)}">${oi('calendar')} ${esc(dispatchPlanDayLabel(nx))}${wlOf(nx) ? ' ✓' : ''}</button>` : ''}</div>` : ''}</div>`;
+}
+function bindWlCard(){ document.querySelectorAll('#root [data-wl-open]').forEach(b=>{ if(b._wl) return; b._wl = 1; b.addEventListener('click', ()=>openWorkList(b.dataset.wlOpen)); }); }
+function wlEditNote(day, l){ const w = wlOf(day); return w && w[l].length ? `<p class="note">✓ ${w[l].length} ${esc(t(w[l].length === 1 ? 'item' : 'items'))} — ${esc(t('in the work list; change them there'))}</p>` : ''; }
+function wlTvLine(day){ const w = wlOf(day); return w ? `<div class="tv-pby">✓ ${esc(wlName(day))}${w.by ? ` — ${esc(w.by)}` : ''}</div>` : ''; }
+function openWorkList(day, lane0){
+  if(!wlCan()) return;
+  const today = localDateKey(Date.now()), d0 = wlToday(), days = d0 === today ? [today, ppNextWorkingDay(today)] : [d0], w = wlOf(day), admin = S.currentUser.role === 'admin';
+  if(!days.includes(day)) days.push(day);
+  let plan; try{ plan = buildProductionPlan(day, { noList:true }); }catch(e){ console.error('work list', e); showAlert(t('Something went wrong. Please try again.')); return; }
+  const prev = wlAll().filter(x=>x.d < day).sort((a, b)=>a.d < b.d ? 1 : -1)[0], pv = prev && wlOf(prev.d), st = { lane: lane0 || 'f' };
+  ['f', 'p'].forEach(l=>{
+    const kind = l === 'f' ? 'filling' : 'packaging', sug = wlSuggest(plan, day, l), L = { rows:[], pick:[], q:{}, a:{} }, add = (k, x)=>{ let r = L.rows.find(z=>z.k === k); if(!r){ r = Object.assign({ k, it:findItem(k), parties:[], sec:'own' }, sug.find(z=>z.k === k) || {}, x || {}); L.rows.push(r); } return r; };
+    if(w) w[l].forEach(r=>{ add(r.k).done = wlDone(r, kind); L.pick.push(r.k); L.q[r.k] = r.q; L.a[r.k] = r.a; }); // chosen ones on top, in their order
+    if(pv) pv[l].forEach(r=>{ const left = r.q - wlDone(r, kind); if(left > 0 && !(r.k in L.q)){ add(r.k, { sec:'left' }); L.q[r.k] = left; } });
+    sug.forEach(x=>{ add(x.k); if(!(x.k in L.q)) L.q[x.k] = x.q; });
+    st[l] = L;
+  });
+  const cs = it=>st.lane === 'p' && Number(it.caseSize) > 1 ? Number(it.caseSize) : 0;
+  const why = x=>{ const b = [];
+    if(x.done > 0) b.push(`<i class="ok">${esc(t('done'))} ${esc(wlQty(x.it, x.done, st.lane))}</i>`);
+    if(x.sec === 'left' && pv) b.push(`<i class="wn">${esc(t('left from'))} ${esc(dispatchPlanDayLabel(pv.d))}</i>`);
+    if(x.on) b.push(`<i class="${x.due ? 'bad' : ''}">${esc(t('goes out'))} ${esc(dispatchPlanDayLabel(x.on))}</i>`);
+    if(x.parties.length) b.push(esc(x.parties.slice(0, 2).join(', ') + (x.parties.length > 2 ? ` +${x.parties.length - 2}` : '')));
+    if(x.pend && x.prio > 3) b.push(esc(t('New order (if accepted)')));
+    if(!x.parties.length && x.low) b.push(`${esc(t('ready'))} ${Math.max(0, Number(S.readyStock[x.k]) || 0).toLocaleString('en-IN')} · ${esc(t('Min stock'))} ${(Number(((S.lowStock || {}).ready || {})[x.k]) || 0).toLocaleString('en-IN')}`);
+    if(st.lane === 'p') b.push(`${esc(t('Filled now'))} ${esc(wlQty(x.it, Math.max(0, Math.round(Number(S.filledStock[x.k]) || 0)), 'p'))}`);
+    return b.join(' · '); };
+  const secName = { ord:'Orders', new:'New orders (not accepted yet)', low:'Stock', own:'Added by hand', left:'Left from the last list' };
+  const rowHtml = x=>{ const L = st[st.lane], c = cs(x.it), q = L.q[x.k] || 0; return `<div class="wl-r" data-wl="${esc(x.k)}"><button type="button" class="wl-t" data-wl-t aria-label="${esc(x.it.name + ' ' + x.it.size)}"><span class="wl-n"></span><span class="wl-i"><b>${esc(x.it.name)} <small>${esc(x.it.size)}</small></b><em>${why(x)}</em></span></button>
+    <span class="wl-q">${c ? `<label><input type="number" min="0" step="1" inputmode="numeric" data-wl-c value="${Math.floor(q / c)}" aria-label="${esc(t('cases'))}"><s>${esc(t('cases'))}</s></label>` : ''}<label><input type="number" min="0" step="1" inputmode="numeric" data-wl-p value="${c ? q % c : q}" aria-label="${esc(t('pc'))}"><s>${esc(t('pc'))}</s></label></span></div>`; };
+  const items = CATALOG_FLAT.slice().sort((a, b)=>String(a.name + a.size).localeCompare(String(b.name + b.size)));
+  showModal(`<div class="wl-box"><h3>${oi('orders')} ${esc(t('Choose the work'))}</h3>
+    <div class="wl-days">${days.map(d=>`<button type="button" class="${d === day ? 'on' : ''}" data-wl-d="${esc(d)}"><b>${esc(d === today ? t('Today') : d === ppNextWorkingDay(today) ? t('Next working day') : '')}</b><small>${esc(fmtDDMMYYYY(new Date(d + 'T12:00:00')))}</small></button>`).join('')}</div>
+    <div class="wl-tabs"><button type="button" data-wl-l="f">${oi('filling')} ${esc(t('Filling'))} <i></i></button><button type="button" data-wl-l="p">${oi('packing')} ${esc(t('Packing'))} <i></i></button></div>
+    <p class="desc">${esc(t('Tap the items in the order you want them done. Orders are on top.'))}</p>
+    <div class="wl-list"></div>
+    <div class="pe-add wl-add"><b>${esc(t('Add an item'))}</b><div class="pe-r"><select id="wlItem"><option value="">—</option>${items.map(it=>`<option value="${esc(it.key)}">${esc(it.name + ' ' + it.size)}</option>`).join('')}</select><button type="button" class="btn btn-outline btn-sm" id="wlAdd">${oi('plus')} ${esc(t('Add'))}</button></div></div>
+    ${admin ? `<label class="wl-mgr"><input type="checkbox" id="wlMgr"${(S.attendanceSettings || {}).dayWorkMgr === true ? ' checked' : ''}><span>${esc(t('The manager can choose the work too'))}<small>${esc(t('Turn it on after WORKLIST-DEPLOY.bat was run once.'))}</small></span></label>` : ''}
+    <div class="wl-foot"><div class="wl-sum"></div><div class="wl-warn" hidden></div><div class="wl-acts"><button type="button" class="btn btn-primary" id="wlSave">${oi('check')} ${esc(t('Save'))}</button>${w ? `<button type="button" class="btn btn-outline" id="wlClear">${esc(t('Remove the list'))}</button>` : ''}</div></div>
+  </div>`, 'wl-modal');
+  const box = document.querySelector('.wl-box'); if(!box) return;
+  const list = box.querySelector('.wl-list'), snap0 = JSON.stringify([st.f.pick, st.f.q, st.p.pick, st.p.q]), dirty = ()=>JSON.stringify([st.f.pick, st.f.q, st.p.pick, st.p.q]) !== snap0;
+  const sync = ()=>{
+    const L = st[st.lane], picked = L.pick.filter(k=>L.q[k] > 0);
+    list.querySelectorAll('.wl-r').forEach(el=>{ const i = picked.indexOf(el.dataset.wl); el.classList.toggle('on', i >= 0); el.querySelector('.wl-n').textContent = i >= 0 ? i + 1 : ''; el.querySelector('[data-wl-t]').setAttribute('aria-pressed', i >= 0); });
+    box.querySelectorAll('[data-wl-l]').forEach(b=>{ const n = st[b.dataset.wlL].pick.filter(k=>st[b.dataset.wlL].q[k] > 0).length; b.classList.toggle('on', b.dataset.wlL === st.lane); b.querySelector('i').textContent = n || ''; });
+    const T = picked.reduce((s, k)=>s + L.q[k], 0), U = wlUsual(st.lane === 'f' ? 'filling' : 'packaging');
+    box.querySelector('.wl-sum').innerHTML = `<b>${picked.length} ${esc(t(picked.length === 1 ? 'item' : 'items'))} · ${T.toLocaleString('en-IN')} ${esc(t('pc'))}</b>${U ? `<small class="${T > U * 1.25 ? 'bad' : ''}">${esc(t(T > U * 1.25 ? 'More than a usual day' : 'A usual day'))}: ${esc(t('about'))} ${U.toLocaleString('en-IN')} ${esc(t('pc'))}</small>` : ''}`;
+    const miss = picked.length ? L.rows.filter(x=>x.due && !picked.includes(x.k)) : [], wn = box.querySelector('.wl-warn'); wn.hidden = !miss.length;
+    if(miss.length){ wn.innerHTML = `<span>${oi('warn')} <b>${esc(t('Goes out by then, not in your list'))}:</b> ${esc(miss.slice(0, 3).map(x=>`${x.it.name} ${x.it.size}`).join(', '))}${miss.length > 3 ? ` +${miss.length - 3}` : ''}</span><button type="button" class="btn btn-outline btn-sm" id="wlMiss">${esc(t('Add'))}</button>`; wn.querySelector('#wlMiss').addEventListener('click', ()=>{ miss.forEach(x=>{ if(!L.pick.includes(x.k)) L.pick.push(x.k); if(!(L.q[x.k] > 0)) L.q[x.k] = x.q; }); draw(); }); }
+  };
+  const draw = ()=>{
+    const L = st[st.lane], chosen0 = w ? w[st.lane].map(r=>r.k) : []; let last = null;
+    list.innerHTML = L.rows.map(x=>{ const s = chosen0.includes(x.k) ? 'sel' : x.sec, h = s !== last ? `<div class="wl-sec">${esc(t(s === 'sel' ? 'Chosen' : secName[s]))}</div>` : ''; last = s; return h + rowHtml(x); }).join('') || `<div class="prp-empty">${esc(t(st.lane === 'f' ? 'Nothing to fill.' : 'Nothing to pack.'))}</div>`;
+    list.querySelectorAll('.wl-r').forEach(el=>{ const k = el.dataset.wl, x = L.rows.find(r=>r.k === k), c = cs(x.it), n = s=>{ const e = el.querySelector(s); return e ? Math.max(0, Math.round(Number(e.value) || 0)) : 0; };
+      el.querySelector('[data-wl-t]').addEventListener('click', ()=>{ const i = L.pick.indexOf(k); if(i >= 0) L.pick.splice(i, 1); else { L.pick.push(k); if(!(L.q[k] > 0)) el.querySelector('input').focus(); } sync(); });
+      el.querySelectorAll('input').forEach(e=>{ e.addEventListener('focus', ()=>e.select()); e.addEventListener('input', ()=>{ L.q[k] = n('[data-wl-c]') * c + n('[data-wl-p]'); if(L.q[k] > 0 && !L.pick.includes(k)) L.pick.push(k); sync(); }); }); });
+    sync(); try{ enhanceDropdowns(box); }catch(e){}
+  };
+  const leave = go=>dirty() ? showConfirm(t('The list is not saved. Leave it?'), go, { danger:false }) : go();
+  box.querySelectorAll('[data-wl-l]').forEach(b=>b.addEventListener('click', ()=>{ st.lane = b.dataset.wlL; draw(); list.scrollTop = 0; }));
+  box.querySelectorAll('[data-wl-d]').forEach(b=>b.addEventListener('click', ()=>{ if(b.dataset.wlD !== day) leave(()=>openWorkList(b.dataset.wlD, st.lane)); }));
+  box.querySelector('#wlAdd').addEventListener('click', ()=>{ const k = box.querySelector('#wlItem').value, it = k && findItem(k); if(!it) return; const L = st[st.lane]; if(!L.rows.some(r=>r.k === k)){ L.rows.unshift({ k, it, parties:[], sec:'own' }); L.q[k] = 0; } if(!L.pick.includes(k)) L.pick.push(k); draw(); const el = [...list.querySelectorAll('.wl-r')].find(e=>e.dataset.wl === k); el.scrollIntoView({ block:'nearest' }); el.querySelector('input').focus(); });
+  const mg = box.querySelector('#wlMgr'); if(mg) mg.addEventListener('change', async ()=>{ const ok = await saveMachineSettings({ dayWorkMgr:mg.checked }); showToast(t(ok ? 'Saved' : 'Saved on this device')); });
+  const fin = (ok, msg)=>{ if(!ok){ showAlert(t(S.currentUser.role === 'admin' ? 'Not saved. Please try again.' : 'Not saved. Ask the admin to run WORKLIST-DEPLOY.bat once.')); return; } if(box.isConnected) closeModal(); showToast(t(msg)); lastRenderedHtml = null; render(); };
+  const sv = box.querySelector('#wlSave'); sv.addEventListener('click', async ()=>{
+    const now = Date.now(), out = l=>st[l].pick.filter(k=>st[l].q[k] > 0).map(k=>({ k, q:st[l].q[k], a:st[l].a[k] || now })), f = out('f'), p = out('p');
+    if(!f.length && !p.length){ showAlert(t('Tap at least one item first.')); return; }
+    sv.disabled = true; const ok = await wlSave(day, { f, p }); sv.disabled = false; fin(ok, day === today ? 'Saved — the TV shows it now' : 'Saved');
+  });
+  const cl = box.querySelector('#wlClear'); if(cl) cl.addEventListener('click', ()=>showConfirm(t('Remove the list of this day? The plan is worked out by itself again.'), async ()=>fin(await wlSave(day, null), 'Saved'), { danger:false }));
+  draw();
 }
 function ppRulesHtml(){
   const r = planRules();
@@ -27162,7 +27438,7 @@ function ppBulkRulesHtml(r){
       <small>${esc(t('Items of one oil are kept together on a line, after the urgent ones, so it is cleaned as few times as it can be.'))}</small>
     </div>
     <div class="prp-rcap prp-bulk"><span>${esc(t('Work factor'))}</span>
-      <div class="prp-shift prp-wrap"><select id="prEffMode">${[['auto', 'Auto'], ['fix', 'Fixed'], ['off', 'Off (100%)']].map(([v, l])=>`<option value="${v}"${r.planEffMode === v ? ' selected' : ''}>${esc(t(l))}</option>`).join('')}</select>${sel('prEffFix', [60, 65, 70, 75, 80, 85, 90, 95, 100], r.planEffFix)}<span>%</span></div>
+      <div class="prp-shift prp-wrap"><select id="prEffMode">${[['auto', 'Auto'], ['fix', 'Fixed'], ['off', 'Off (100%)']].map(([v, l])=>`<option value="${v}"${r.planEffMode === v ? ' selected' : ''}>${esc(t(l))}</option>`).join('')}</select>${sel('prEffFix', [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100], r.planEffFix)}<span>%</span></div>
       <small>${esc(t('Now'))}: ${esc(ppEffNoteText(ppEffNow(r)) || '100%')}</small>
       <small>${esc(t('The work never fills the whole shift, so the plan uses this share of it. Auto learns it from the last 10 days of plan vs done; days with very little done or a machine down are not counted.'))}</small>
     </div>
@@ -27217,6 +27493,7 @@ function bindProductionPlan(){
   bindMachinesCard(); // ROUND 139
   bindWorkCards(); // ROUND 142
   bindTvMsgCard(); // ROUND 143
+  bindWlCard(); // ROUND 203
   document.querySelectorAll('#root [data-pp-tool]').forEach(b=>b.addEventListener('click', ()=>openPlanTool(b.dataset.ppTool))); // ROUND 144
   document.querySelectorAll('#root [data-pp-packedit]').forEach(b=>b.addEventListener('click', ()=>openPackEdit(b.dataset.ppPackedit))); // ROUND 191
   document.querySelectorAll('#root [data-pp-edit]').forEach(b=>b.addEventListener('click', ()=>openPlanEdit(b.dataset.ppEdit))); // ROUND 157
@@ -27248,6 +27525,7 @@ function ppWhyHtml(r, lane, plan, d){
       return;
     }
     if(id === '_idle'){ forL.push(`<b>${esc(t('Free time: fast-moving stock'))}</b> — ${esc(t('the team has no order work left, so it makes what sells most and runs out first'))}${sales ? ` (${esc(t('30 days'))}: ${pcs(sales.qty)}, ${sales.n} ${esc(t(sales.n === 1 ? 'order' : 'orders'))})` : ''} · <b>${pcs(x.q)}</b>`); return; } // ROUND 194
+    if(id === '_told'){ forL.push(`<b>${esc(t('In the work list'))}</b> — ${esc(t('chosen for this day; no order waits for it'))} · ${pcs(x.q)}`); return; } // ROUND 203
     if(id === '_adm'){ forL.push(`<b>${esc(t('Set by the admin'))}</b> — ${esc(t('more than the orders and the shelf need'))} · ${pcs(x.q)}`); return; } // ROUND 191
     if(id === '_extra'){ forL.push(`<b>${esc(t('Kept from the approved plan'))}</b> — ${esc(t('no order needs it now'))} · ${pcs(x.q)}`); return; }
     if(id === '_x'){ forL.push(pcs(x.q)); return; }
@@ -27259,7 +27537,8 @@ function ppWhyHtml(r, lane, plan, d){
   });
   // 2. why this day / this place in the list
   const whyL = [];
-  if(r.late) whyL.push(esc(t('An order is already late, so it comes first.')));
+  if(r.told){ const w = wlOf(plan.workDays[d]); whyL.push(`${esc(t('It is in the work list of this day, so it comes first.'))}${w && w.by ? ` (${esc(w.by)}, ${esc(fmtAmPm(new Date(w.at), true))})` : ''}`); } // ROUND 203
+  if(r.told); else if(r.late) whyL.push(esc(t('An order is already late, so it comes first.')));
   else if(r.prio === 1) whyL.push(esc(t('It is for today\'s dispatch, so it comes first.')));
   else if(r.prio === 2) whyL.push(esc(t('It is for tomorrow\'s dispatch, so it comes before later orders.')));
   else if(r.prio === 3) whyL.push(esc(t('Its order goes on a later day: it comes after the work for today and tomorrow.')));
@@ -27436,12 +27715,13 @@ function planHomeCardHtml(){
   if(lanes.length === 2 && oilBad) bits.push(`<span class="bad">${oi('warn')}${oilBad} ${esc(t(oilBad === 1 ? 'oil short' : 'oils short'))}</span>`);
   if(S.currentUser.role === 'admin' || lanes.length === 2){ const nl = ppLateList().length; if(nl) bits.push(`<span class="bad">${oi('warn')}${nl} ${esc(t(nl === 1 ? 'order may be late' : 'orders may be late'))}</span>`); } // ROUND 166
   if(S.currentUser.role === 'admin'){ const tp = ppPinDay(ppApproveTarget()); if(!(tp && tp.ok)) bits.push(`<span class="wait">${oi('clock')}${esc(t('Approve the plan for'))} ${esc(dispatchPlanDayLabel(ppApproveTarget()))} · ${esc(ppHourLabel(planRules().planApproveHour))}</span>`); } // ROUND 157
-  return `<button type="button" class="card prp-home" data-open-plan="1">
+  return `${wlCan() ? wlCardHtml() : '' /* ROUND 203 */}<button type="button" class="card prp-home" data-open-plan="1">
     <span class="prp-home-h">${oi('factory')}<b>${esc(t('Production plan'))}</b><em>${esc(ppDayName(0, plan))}</em><span class="prp-home-go" aria-hidden="true">›</span></span>
     <span class="prp-home-b">${bits.join('')}</span>
   </button>`;
 }
 function bindPlanHomeCard(){
+  bindWlCard(); // ROUND 203
   document.querySelectorAll('#root [data-open-plan]').forEach(b=>b.addEventListener('click', ()=>{ S.ppDay = 0; S.view = 'plan'; render(); window.scrollTo(0, 0); }));
 }
 
@@ -28483,7 +28763,7 @@ function tvHtml(){
   const flow = (key, inner)=>`<div class="tv-flow-v" data-tv-flow="${key}"><div class="tv-flow-t"><div class="tv-flow-g">${inner}</div></div></div>`;
   const nextLabel = dispatchPlanDayLabel(next);
   const nextDate = fmtDDMMYYYY(new Date(next + 'T12:00:00'));
-  const pRows = (list, lane)=>list.slice(0, 14).map(r=>`<div class="tv-row"><div class="tv-rn"><b>${esc(r.item.name)} <span>${esc(r.item.size)}</span></b>${r.slot ? `<span class="tv-slot">${oi('clock')}${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}${r.via ? ` · ⚙ ${esc(fillMethodLabel(r.via))}` : ''}</span>` : ''}${r.parties.length ? `<span>${esc(r.parties.slice(0, 2).join(', '))}${r.parties.length > 2 ? ' +' + (r.parties.length - 2) : ''}</span>` : `<span>${esc(t('Stock, no order'))}</span>`}</div><span class="tv-q">${esc(ppQtyText(r.waitFill > 0 && r.waitFill < r.qty ? Object.assign({}, r, { qty:r.qty - r.waitFill }) : r, lane))}${r.waitFill > 0 ? `<small class="tv-wf">⏳ ${esc(r.waitFill < r.qty ? ppPackSplit(r).note : t('Waiting for filling'))}</small>` : ''}</span></div>`).join('') || `<div class="tv-none">${esc(t('Nothing pending'))}</div>`;
+  const pRows = (list, lane)=>list.slice(0, Math.max(14, list.filter(r=>r.told).length)).map(r=>`<div class="tv-row${r.told ? ' tv-told' : ''}"><div class="tv-rn"><b>${esc(r.item.name)} <span>${esc(r.item.size)}</span></b>${r.slot ? `<span class="tv-slot">${oi('clock')}${esc(ppClock(r.slot.from))} – ${esc(ppClock(r.slot.to))}${r.via ? ` · ⚙ ${esc(fillMethodLabel(r.via))}` : ''}</span>` : ''}${r.parties.length ? `<span>${esc(r.parties.slice(0, 2).join(', '))}${r.parties.length > 2 ? ' +' + (r.parties.length - 2) : ''}</span>` : `<span>${esc(t('Stock, no order'))}</span>`}</div><span class="tv-q">${esc(ppQtyText(r.waitFill > 0 && r.waitFill < r.qty ? Object.assign({}, r, { qty:r.qty - r.waitFill }) : r, lane))}${r.waitFill > 0 ? `<small class="tv-wf">⏳ ${esc(r.waitFill < r.qty ? ppPackSplit(r).note : t('Waiting for filling'))}</small>` : ''}</span></div>`).join('') || `<div class="tv-none">${esc(t('Nothing pending'))}</div>`;
   const lateTodayList = cols.late.concat(cols.today); // ROUND 136 -- dispatched ones leave the column and go to the line at the bottom
   return `<div class="tv tv-g tv-${tvTheme()}${(()=>{ const p = tvMyPrefs(); return p && (p.size === 'l' || p.size === 'xl') ? ' tv-sz-' + p.size : ''; })()}">
     <img class="tv-wm${tvLogoOn() ? '' : ' no'}" src="${COMPANY_LOGO}" alt="">
@@ -28535,10 +28815,12 @@ function tvHtml(){
         ${/* ROUND 159 -- "Filling or Packing k hisab se segregate": two boxes, each with its own total and its own scroll */''}
         <div class="tv-pbox tv-pfill">
           <h3>${oi('filling')} ${esc(t('Filling'))} <span>${plan ? `${plan.totals[0].fill.toLocaleString('en-IN')} ${esc(t('pc'))}${plan.totals[0].fillH ? ` · ${esc(ppHrs(plan.totals[0].fillH))}` : ''}` : ''}</span></h3>
+          ${plan && plan.days[0].fill.some(r=>r.told) ? wlTvLine(plan.day0) : '' /* ROUND 203 */}
           <div class="tv-scroll" data-tv-scroll>${plan ? pRows(plan.days[0].fill, 'fill') : ''}</div>
         </div>
         <div class="tv-pbox tv-ppack">
           <h3>${oi('packing')} ${esc(t('Packing'))} <span>${plan ? `${plan.totals[0].pack.toLocaleString('en-IN')} ${esc(t('pc'))}${plan.totals[0].packH ? ` · ${esc(ppHrs(plan.totals[0].packH))}` : ''}` : ''}</span></h3>
+          ${plan && plan.days[0].pack.some(r=>r.told) ? wlTvLine(plan.day0) : '' /* ROUND 203 */}
           <div class="tv-scroll" data-tv-scroll>${plan ? pRows(plan.days[0].pack, 'pack') : ''}${plan && plan.days[0].packWait && plan.days[0].packWait.n ? `<div class="tv-pwait">⏳ ${plan.days[0].packWait.n} ${esc(t(plan.days[0].packWait.n === 1 ? 'item' : 'items'))} · ${esc(t('will come here once they are filled'))}</div>` : ''}</div>
         </div>
         ${(oilShort.length || shortItems || lateN) ? `<div class="tv-pshort">${oi('warn')}<span>${[lateN ? `<b>${lateN} ${esc(t(lateN === 1 ? 'order' : 'orders'))}</b> ${esc(t('may be late'))}` : '', ...oilShort.map(x=>`<b>${esc(x.cat)}</b> ${esc(t('oil to buy'))} ${esc(buyCansText(x.shortDay0, x.cat))}`), shortItems ? `<b>${shortItems} ${esc(t(shortItems === 1 ? 'item' : 'items'))}</b> ${esc(t('short in ready stock'))}` : ''].filter(Boolean).join(' · ')}</span></div>` : ''}

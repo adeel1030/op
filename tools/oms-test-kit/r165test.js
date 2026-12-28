@@ -21,8 +21,8 @@ const PL = `(()=>{ _ppMemo = { key:null }; const nx = ppNextWorkingDay(localDate
   ok('4 days only: still 100% (needs 5)', (await eff(LOG(0.8, 4))).f === 1);
   ok('6 days at 80% of plan done: factor 80%', (await eff(LOG(0.8, 6))).f === 0.8);
   ok('earlier factor counts: done 100% of a plan made at 85% -> 85%', (await eff(LOG(1, 6, '{ ef:0.85, ep:0.85 }'))).f === 0.85);
-  ok('never below 60%, never above 100%', (await eff(LOG(0.4, 6))).f === 0.6 && (await eff(LOG(1.3, 6))).f === 1);
-  ok('days with a machine down, < 30% done, or a plan that did not fill the shift are left out', (await eff(`${LOG(0.8, 6)}.concat(${LOG(0.2, 3)}, ${LOG(0.5, 3, '{ dn:1 }')}, ${LOG(0.5, 3, '{ ff:0, fp:0 }')})`)).f === 0.8);
+  ok('40% stays 40%, never below 25%, never above 100% (ROUND 203)', (await eff(LOG(0.4, 6))).f === 0.4 && (await eff(LOG(0.1, 6))).f === 0.25 && (await eff(LOG(1.3, 6))).f === 1);
+  ok('days with a machine down, with next to no work (< 5%), or a plan that did not fill the shift are left out', (await eff(`${LOG(0.8, 6)}.concat(${LOG(0.02, 3)}, ${LOG(0.5, 3, '{ dn:1 }')}, ${LOG(0.5, 3, '{ ff:0, fp:0 }')})`)).f === 0.8);
   ok('only the last 10 good days count', (await eff(`${LOG(0.6, 6)}.concat(${LOG(0.9, 10)}).map((e, i)=>Object.assign(e, { d:'2026-11-' + String(10 + i).padStart(2, '0') }))`)).f === 0.9);
   ok('fixed / off', await ev(`(()=>{ const a = ppEffNow(Object.assign({}, planRules(), { planEffMode:'fix', planEffFix:80 })), b = ppEffNow(Object.assign({}, planRules(), { planEffMode:'off' })); return a.f === 0.8 && a.p === 0.8 && b.f === 1 && b.p === 1; })()`));
   // the plan with and without it
