@@ -53,9 +53,8 @@ const SEED = (extra)=>`(()=>{
   if(SHOT){ await ev(`document.querySelector('.prp-late').scrollIntoView()`); await o.page.waitForTimeout(150); await o.page.screenshot({ path: SHOT + '/r166_late.png' }); }
   ok('admin home card: "N orders may be late"', await ev(`/orders may be late/.test(planHomeCardHtml())`));
   ok('Nigrani lists them (once a day per order)', await ev(`(()=>{ const f = watchFindings().filter(x=>x.type==='late'); return f.length === 4 && f.every(x=>/_\\d{4}-\\d\\d-\\d\\d$/.test(x.id) && x.sev === 'bad'); })()`));
-  await ev(`localStorage.removeItem('oms:lateSeen'); window.__toasts.length = 0;`);
-  const a1 = await ev(`syncLateAlerts()`), a2 = await ev(`syncLateAlerts()`), toasts = await ev(`window.__toasts.slice()`);
-  ok('a toast once (not again the same day), no writes', a1 === 4 && a2 === 0 && toasts.length === 1 && /Order may be late/.test(toasts[0]) && /\(\+3\)/.test(toasts[0]), { a1, a2, toasts });
+  // ROUND 202: no toast for them any more (the owner's wish); builds before it still toast once a day
+  ok('no toast for late orders', await ev(`typeof syncLateAlerts === 'undefined' && !window.__toasts.some(x=>/Order may be late/.test(x))`));
   // TV strip
   await ev(`(()=>{ S.view='plan'; openTvPreview(); })()`); await o.page.waitForTimeout(900);
   ok('TV strip: "4 orders may be late"', await ev(`(()=>{ const s = document.querySelector('.tv-pshort'); return !!s && /4 orders/.test(s.innerText) && /may be late/.test(s.innerText); })()`), await ev(`(document.querySelector('.tv-pshort') || {}).innerText || null`));
