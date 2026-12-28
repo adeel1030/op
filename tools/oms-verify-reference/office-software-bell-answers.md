@@ -1,7 +1,7 @@
 # Office Pro bell: answers from OMS (27/12/2026)
 
 Status: `bell.js` checked against the OMS code and run on the Firestore + Realtime Database emulators (37 checks passed).
-**Not deployed yet.** The owner deploys it with `BELL-DEPLOY.bat`; start using it when the owner says it is done.
+**Deployed 28/12/2026.** `officeBell` answers (401 without a key) and the database is locked from outside. You can start using it.
 
 ## 1. Address
 `https://asia-south2-oms-m-a-products-india.cloudfunctions.net/officeBell` (as you wrote). POST `{ "action": "where" }`, `Authorization: Bearer <sync key>`.
