@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-29-firestore-preview230">
+<meta name="app-build" content="2026-12-29-firestore-preview231">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5457,6 +5457,41 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .aw-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--border); } .aw-row > div:first-child{ flex:1 1 170px; min-width:0; margin-inline-end:10px; }
   .aw-row b{ display:block; overflow-wrap:anywhere; } .aw-row span{ font-size:.8125rem; color:var(--ink-soft); } .aw-row .btn{ width:auto; margin:2px 0; } .aw-acts .btn + .btn{ margin-inline-start:6px; }
   #awClear{ width:auto; margin-top:8px; }
+  /* ============ ROUND 206 -- the Classic TV read from far (owner: "door se dekhne m bht problem ho rhi h"): nothing under about 2% of the screen's height ============ */
+  .tv .tv-kpi .tv-kl{ font-size:.92em; font-weight:800; text-transform:none; letter-spacing:0; white-space:nowrap; } .tv .tv-kpi .tv-ks{ font-size:.92em; font-weight:600; } .tv .tv-kpi .tv-kv{ font-size:1.9em; } .tv .tv-kpi .tv-kv small{ font-size:.6em; } .tv .tv-batt em{ font-size:.86em; }
+  .tv .tv-livel{ font-size:1em; } .tv .tv-shift{ font-size:1.05em; }
+  .tv .tv-c-big .dt-st, .tv .tv-tile .dt-st{ font-size:.8em; letter-spacing:0; padding:.2em .6em; } .tv .tv-tile .tv-tm{ font-size:.92em; } .tv .tv-tile .tv-eta{ font-size:.95em; }
+  .tv .tv-s3.k .tv-sl, .tv .tv-c-today .tv-s3.k .tv-sl{ font-size:.95em; line-height:1.4; } .tv .tv-pk{ font-size:.84em; } .tv .tv-sb span{ font-size:.9em; } .tv .tv-sb b i{ font-size:.55em; } .tv .tv-sb b{ font-size:1.7em; }
+  .tv .tv-pno{ font-size:.95em; font-weight:800; margin-right:.5em; color:var(--tv-ink); white-space:nowrap; direction:ltr; } html[dir="rtl"] .tv .tv-pno{ margin-right:0; margin-left:.5em; }
+  .tv .tv-side h2 em{ font-size:.85em; } .tv .tv-side .tv-pbox .tv-rn > span, .tv .tv-side .tv-pbox .tv-slot{ font-size:1em; } .tv .tv-side .tv-pbox .tv-rn > b{ font-size:1.25em; } .tv .tv-side .tv-pbox .tv-q{ font-size:1.25em; }
+  .tv .tv-side .tv-pbox .tv-q .tv-wf{ font-size:.8em; } .tv .tv-pwait{ font-size:1em; } .tv .tv-pshort{ font-size:1em; } .tv .tv-side .tv-pbox h3{ font-size:1.12em; }
+  /* Tomorrow + Later: a list of all orders, below it the items of one */
+  .tv .tv-c-ahead{ display:flex; flex-direction:column; }
+  .tv .tv-ol{ position:relative; flex:0 1 auto; max-height:54%; min-height:0; overflow:hidden; } .tv .tv-c-ahead > .tv-cv{ flex:1 1 0; min-height:0; margin-top:.5em; }
+  .tv .tv-ol .tv-sec{ font-size:1.25em; padding:.14em .5em; margin:.18em 0 .1em; } .tv .tv-ol .tv-sec:first-child{ margin-top:0; } .tv .tv-ol .tv-sec small{ font-size:.86em; } .tv .tv-ol .tv-sec.s-day{ background:none; border-radius:0; padding:0 .5em; }
+  .tv .tv-or{ display:flex; align-items:center; justify-content:space-between; padding:.2em .5em; border-left:.35em solid transparent; border-bottom:1px solid var(--tv-line); border-radius:.4em; } html[dir="rtl"] .tv .tv-or{ border-left:0; border-right:.35em solid transparent; }
+  .tv .tv-or > b{ flex:1 1 auto; min-width:0; font-size:1.35em; font-weight:800; line-height:1.15; color:var(--tv-ink); overflow-wrap:break-word; word-wrap:break-word; }
+  .tv .tv-or > span{ flex:none; display:flex; } .tv .tv-or em{ font-style:normal; font-size:1.02em; font-weight:800; line-height:1.2; white-space:nowrap; padding:.14em .5em; border-radius:.4em; margin-left:.35em; } html[dir="rtl"] .tv .tv-or em{ margin-left:0; margin-right:.35em; } .tv .tv-or em b{ font-size:1.2em; font-weight:900; }
+  .tv .tv-or em.f{ background:var(--sf); color:var(--sfi); } .tv .tv-or em.p{ background:var(--sp); color:var(--spi); } .tv .tv-or em.k{ background:var(--sk); color:var(--ski); } .tv .tv-or em.n{ background:#2F6FDB; color:#fff; }
+  .tv .tv-or.on{ background:rgba(61,220,132,.2); border-left-color:var(--tv-ok); } html[dir="rtl"] .tv .tv-or.on{ border-right-color:var(--tv-ok); } .tv.tv-light .tv-or.on{ background:rgba(18,122,72,.14); }
+  .tv.tv-sz-l .tv-c-ahead, .tv.tv-sz-xl .tv-c-ahead{ font-size:1em; }
+  @media (min-aspect-ratio: 1001/1000){ .tv.tv-g .tv-body{ grid-template-columns:minmax(0, 2.12fr) minmax(0, .88fr); } .tv.tv-g .tv-body > .tv-main{ grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); } }
+  .tv .tv-kpi .tv-batt em{ display:none; } .tv .tv-kpi .tv-batt .tv-bbody{ height:2em; width:1.25em; } .tv .tv-late, .tv .tv-new{ font-size:.85em; } .tv .tv-dots span{ font-size:1em; font-weight:700; }
+  /* the open order: the plate is a strip on top, so a name and its quantity have the whole width */
+  .tv .tv-c-ahead .tv-tile{ padding-top:.35em; padding-bottom:.4em; } .tv .tv-c-ahead .tv-tile .tv-th{ align-items:center; } .tv .tv-c-ahead .tv-tile .tv-th b{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:1em; } .tv .tv-c-ahead .tv-tile .dt-st{ display:none; }
+  .tv .tv-c-ahead .tv-src, .tv .tv-c-ahead .tv-s3 .tv-pk{ display:none; } .tv .tv-c-ahead .tv-tile .tv-tm{ margin-top:0; font-size:.88em; }
+  .tv .tv-c-ahead .tv-s3{ display:block; margin-top:.25em; } .tv .tv-c-ahead .tv-sb, .tv .tv-c-ahead .tv-s3.one .tv-sb{ display:flex; flex-direction:row; justify-content:flex-start; min-width:0; padding:.06em .6em .1em; } .tv .tv-c-ahead .tv-sb b, .tv .tv-c-ahead .tv-s3.one .tv-sb b{ font-size:1.15em; margin-right:.35em; } html[dir="rtl"] .tv .tv-c-ahead .tv-sb b{ margin-right:0; margin-left:.35em; } .tv .tv-c-ahead .tv-sb b i{ font-size:.8em; } .tv .tv-c-ahead .tv-sb span{ font-size:.95em; }
+  .tv .tv-ol{ max-height:50%; }
+  @media (max-aspect-ratio: 1/1){ .tv.tv-g .tv-body > .tv-main{ grid-template-rows:minmax(0,.78fr) minmax(0,1fr); } .tv.tv-g .tv-kpi .tv-kv{ font-size:1.75em; } }
+  @media (min-aspect-ratio: 1001/1000){ .tv.tv-g .tv-kpis{ font-size:1.2vw;font-size:clamp(14px, 1.2vw, 36px); } } @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){ .tv.tv-g .tv-kpis{ font-size:1.12vw; } .tv.tv-g .tv-ol .tv-sec{ font-size:1.08em; } .tv.tv-g .tv-or > b{ font-size:1.2em; } }
+  .tv .tv-side .tv-pbox h3{ font-size:1.05em; } .tv .tv-side .tv-pbox h3 span, .tv .tv-ol .tv-sec small{ white-space:nowrap; } .tv .tv-side h2{ letter-spacing:0; }
+  .tv .tv-ol .tv-omore{ font-size:1.02em; font-weight:800; line-height:1.3; padding:.15em .85em; color:var(--tv-blue); }
+  .tv.tv-sz-l{ font-size:1.27vw;font-size:clamp(15px, 1.27vw, 40px); } .tv.tv-sz-xl{ font-size:1.36vw;font-size:clamp(16px, 1.36vw, 44px); }
+  @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){ .tv.tv-g.tv-sz-l{ font-size:1.38vw; } .tv.tv-g.tv-sz-xl{ font-size:1.46vw; } }
+  .tv .tv-c-today .tv-tile .tv-th b{ flex:1 1 48%; } .tv .tv-c-today .tv-tile .tv-tags{ flex:0 1 auto; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; } .tv .tv-side > h2{ font-size:1.15em; white-space:nowrap; }
+  .tv .tv-c-ahead .tv-tile.tv-part .tv-tm{ display:none; } .tv .tv-c-ahead .tv-tile .tv-s3 .tv-si{ font-size:1em; } .tv .tv-c-ahead .tv-tile{ padding-left:.55em; padding-right:.55em; } .tv .tv-c-ahead .tv-sl{ padding:.08em .5em; } .tv .tv-c-ahead .tv-s3 .tv-in{ letter-spacing:-.01em; }
+  @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){ .tv.tv-g .tv-c-big .tv-tile{ font-size:1.15em; } .tv.tv-g .tv-c-ahead .tv-tile .tv-th b{ font-size:.92em; } }
+  @media (max-aspect-ratio: 1/1){ .tv.tv-g .tv-body{ grid-template-rows:auto minmax(0,1fr) minmax(0,.42fr); } .tv.tv-g .tv-side .tv-pbox .tv-row{ padding:.2em 0; } }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5550,7 +5585,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-29-firestore-preview230"; // ROUND 205 (2026-12-29): attendance only from the factory's Wi-Fi (attendanceSettings/current.attWifi; Cloud Functions attMark / attWifi check the internet connection and write the mark; sales are free; openAttWifiModal, attWifiMark). ROUND 204 (2026-12-29): work + plan in one card that opens / closes; every dropdown is the app's own (dropdownWatch). ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
+const APP_BUILD = "2026-12-29-firestore-preview231"; // ROUND 206 (2026-12-29): the Classic TV can be read from far: Tomorrow + Later = one list of all orders (tvAheadHtml) with one order's items below (carousel "ahead"); a long order goes on in the next card (tvSplitTile) instead of getting tiny; no small text left.
+// was: ROUND 205 (2026-12-29): attendance only from the factory's Wi-Fi (attendanceSettings/current.attWifi; Cloud Functions attMark / attWifi check the internet connection and write the mark; sales are free; openAttWifiModal, attWifiMark). ROUND 204 (2026-12-29): work + plan in one card that opens / closes; every dropdown is the app's own (dropdownWatch). ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
 // was: ROUND 201 (2026-12-25): labels are ordered from the printer inside OMS (list = lab.maproductsindia.com), one Home button "Batch & Labels". ROUND 200 (2026-12-25): TV cards and plan rows: names and quantities never overlap; one or two columns by what stays larger. ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
@@ -5767,6 +5803,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview231', date:'2026-12-29', items:[
+    { ico:'truck', t:'Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.' },
+    { ico:'search', t:'Everything on the Classic TV is in larger letters. A long order goes on in the next card.' },
+  ]},
   { build:'preview230', date:'2026-12-29', items:[
     { ico:'wifi', t:'Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.' },
     { ico:'team', t:'If the Wi-Fi is down, an admin or manager can still mark it for you.' },
@@ -7132,6 +7172,10 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.": "फ़ैक्ट्री TV (Classic): कल और बाद के सारे ऑर्डर एक सूची में, क्या भरना और पैक करना बाकी है उसके साथ।",
+    "Everything on the Classic TV is in larger letters. A long order goes on in the next card.": "Classic TV पर सब कुछ बड़े अक्षरों में। लंबा ऑर्डर अगले कार्ड में जारी रहता है।",
+    "more order": "और ऑर्डर",
+    "more orders": "और ऑर्डर",
     "Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.": "एडमिन के चालू करने पर हाज़िरी सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर लगेगी। सेल्स पर इसका असर नहीं।",
     "If the Wi-Fi is down, an admin or manager can still mark it for you.": "वाई-फ़ाई बंद हो तो एडमिन या मैनेजर आपकी हाज़िरी लगा सकते हैं।",
     "Only on the factory Wi-Fi": "सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर",
@@ -9610,6 +9654,10 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.": "فیکٹری TV (Classic): کل اور بعد کے سارے آرڈر ایک فہرست میں، کیا بھرنا اور پیک کرنا باقی ہے اس کے ساتھ۔",
+    "Everything on the Classic TV is in larger letters. A long order goes on in the next card.": "Classic TV پر سب کچھ بڑے حروف میں۔ لمبا آرڈر اگلے کارڈ میں جاری رہتا ہے۔",
+    "more order": "اور آرڈر",
+    "more orders": "اور آرڈر",
     "Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.": "ایڈمن کے آن کرنے پر حاضری صرف فیکٹری کے وائی فائی پر لگے گی۔ سیلز پر اس کا اثر نہیں۔",
     "If the Wi-Fi is down, an admin or manager can still mark it for you.": "وائی فائی بند ہو تو ایڈمن یا مینیجر آپ کی حاضری لگا سکتے ہیں۔",
     "Only on the factory Wi-Fi": "صرف فیکٹری کے وائی فائی پر",
@@ -28089,7 +28137,7 @@ function tvGstHtml(o){
 // blocks, each with a solid colour plate (count + To fill / To pack / Packed). What is left is one big line per item (two
 // columns when the card is short of room); what is packed runs on in small text. Every item is there. When a long card has to
 // shrink its text (tvFitTile), the plates and the party name shrink less (--ik).
-function tvSecsHtml(o, short){
+function tvSecsHtml(o, short, ahead){
   const by = { f:[], p:[], k:[] }; orderStateRows(o, short).forEach(x=>by[x.st].push(x));
   return `<div class="tv-secs">${['f','p','k'].filter(k=>by[k].length).map(k=>{
     const rows = by[k].map(({ i, n, st, q, of, pk })=>{
@@ -28097,12 +28145,48 @@ function tvSecsHtml(o, short){
       const nm = `${esc(t(i.name || (it && it.name) || ''))} <i>${esc(translateSizeUnit(i.size || (it && it.size) || ''))}</i>`, qt = `<b class="tv-iq">${esc(casesPcsText(q, cs))}</b>`;
       return st === 'k' ? `<span class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span> ${qt}</span>` : `<div class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span>${q < of ? `<small class="tv-pk">${esc(t('Order'))} ${esc(casesPcsText(of, cs))}${pk > 0 ? ` · <b>${esc(casesPcsText(pk, cs))} ${esc(t('packed'))}</b>` : ''}</small>` : ''}${qt}</div>`;
     }).join(k === 'k' ? ' ' : '');
-    return `<div class="tv-s3 ${k}${k !== 'k' && by[k].length > 2 ? ' m' : ''}${by[k].length <= (k === 'k' ? 5 : 1) ? ' one' : ''}"><div class="tv-sb">${by[k].length > 1 ? `<b>${by[k].length} <i>${esc(t('items'))}</i></b>` : ''}<span>${esc(t(o.status === 'processed' ? 'Dispatched' : TN_WORD[k]))}</span></div><div class="tv-sl">${rows}</div></div>`;
+    return `<div class="tv-s3 ${k}${k !== 'k' && by[k].length > 2 ? ' m' : ''}${by[k].length <= (k === 'k' ? 5 : 1) ? ' one' : ''}"><div class="tv-sb">${by[k].length > 1 ? `<b>${by[k].length} <i>${esc(t('items'))}</i></b>` : ''}<span>${esc(t(o.status === 'processed' ? 'Dispatched' : TN_WORD[k]))}</span></div>${ahead && k === 'k' && by.f.length + by.p.length ? '' : `<div class="tv-sl">${rows}</div>`}</div>`; // ROUND 206 -- Tomorrow / Later: what is to do by name, what is packed next to it as a number
   }).join('')}</div>`;
 }
 // one place sets a card's text size: --ik the plates and the party name shrink less, up to 1.55 times the text
 function tvTileFont(tile, base, f){ tile.style.fontSize = f ? (base * f).toFixed(2) + 'px' : ''; if(f && f < 0.72) tile.style.setProperty('--ik', Math.min(1.55, 0.72 / f).toFixed(3)); else tile.style.removeProperty('--ik'); }
-function tvTileHtml(o, short, today){
+// ROUND 206 -- "tomorrow or later wale order ni dikh rhe": the two used to share a small box, one order at a time, a long one in tiny
+// letters. Now every order has a line (party + what is left to do), one day after another; the card below shows one order's items at a time.
+function tvAheadHtml(next, later, short, today, nextLabel, nextDate){
+  const row = o=>{ const c = { f:0, p:0 }; orderStateRows(o, short).forEach(x=>{ if(x.st !== 'k') c[x.st]++; });
+    const chip = (k, n, w)=>`<em class="${k}">${n ? `<b>${n}</b> ` : ''}${esc(t(w))}</em>`;
+    return `<div class="tv-or" data-oid="${esc(o.id)}"><b>${esc(o.customerName || '')}</b><span>${o.status === 'pending' ? chip('n', 0, 'To accept') : (c.f ? chip('f', c.f, 'To fill') : '') + (c.p ? chip('p', c.p, 'To pack') : '') || chip('k', 0, 'Packed')}</span></div>`; };
+  const dayOf = o=>{ if(o.status === 'hold') return t('Hold'); if(o.dispatchOn && o.status !== 'pending') return dispatchPlanDayLabel(o.dispatchOn); const e = orderDispatchEstimate(o); return !e || e.beyond || !e.day ? t('more than 3 weeks') : dispatchPlanDayLabel(e.day); };
+  const days = []; later.forEach(o=>{ const d = dayOf(o); let g = days.find(x=>x.d === d); if(!g) days.push(g = { d, l:[] }); g.l.push(o); });
+  const cn = n=>`<span class="tv-cn">${n}</span>`;
+  return `<div class="tv-ol" data-tv-list>
+      <div class="tv-sec s-next">${oi('truck')}${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''}${cn(next.length)}</div>${next.map(row).join('')}
+      <div class="tv-sec s-later">${oi('calendar')}${esc(t('Later'))}${days.length ? ` <small>${esc(days[0].d)}</small>` : ''}${cn(days.length ? days[0].l.length : 0)}</div>${days.map((g, i)=>(i ? `<div class="tv-sec s-later s-day">${oi('calendar')}<small>${esc(g.d)}</small>${cn(g.l.length)}</div>` : '') + g.l.map(row).join('')).join('')}
+    </div>
+    <div class="tv-cv" data-tv-car="ahead" data-dir="x"><div class="tv-ct tv-ctx">${next.concat(later).map(o=>tvTileHtml(o, short, today, true)).join('')}</div></div>
+    <div class="tv-dots" data-dots="ahead"></div>`;
+}
+// the list shows the lines around the order whose items are open (whole lines only; a long list turns page by page)
+function tvAheadMark(oid){
+  const box = document.querySelector('.tv [data-tv-list]'); if(!box) return;
+  const old = box.querySelector('.tv-omore'); if(old) old.remove();
+  const kids = [...box.children]; kids.forEach(k=>{ k.style.display = ''; k.classList.toggle('on', !!oid && k.dataset.oid === oid); });
+  if(!oid){ const col = box.parentElement, vp = col.querySelector('.tv-cv'), tl = vp && vp.querySelector('.tv-tile'); box.style.maxHeight = '0px'; // the open order keeps room for its title and three items; the list takes the rest and turns page by page only when it must
+    const H = vp ? vp.clientHeight : col.clientHeight, least = tl ? parseFloat(getComputedStyle(tl).fontSize) * (document.documentElement.dir === 'rtl' ? 8.8 : 7.4) : 0, room = Math.max(H * 0.4, Math.min(H * 0.68, H - least)); box.style.maxHeight = Math.round(room) + 'px'; }
+  if(box.scrollHeight <= box.clientHeight + 2) return;
+  const more = document.createElement('div'); more.className = 'tv-omore'; more.textContent = '+ 0'; box.appendChild(more);
+  const max = box.clientHeight - more.offsetHeight - 2; more.remove();
+  const top0 = kids[0].offsetTop, hs = kids.map((k, i)=>(kids[i + 1] ? kids[i + 1].offsetTop : top0 + box.scrollHeight) - k.offsetTop);
+  const pages = []; let pg = null, sec = -1;
+  kids.forEach((k, i)=>{ const head = k.classList.contains('tv-sec'); if(head) sec = i;
+    const need = hs[i] + (head && kids[i + 1] && !kids[i + 1].classList.contains('tv-sec') ? hs[i + 1] : 0); // a title never stands alone at the end
+    if(!pg || pg.h + need > max){ pg = { h:0, l:[] }; pages.push(pg); if(!head && sec >= 0){ pg.l.push(sec); pg.h += hs[sec]; } }
+    pg.l.push(i); pg.h += hs[i]; });
+  const at = Math.max(0, kids.findIndex(k=>k.classList.contains('on'))), cur = pages.find(p=>p.l.includes(at)) || pages[0];
+  kids.forEach((k, i)=>{ if(!cur.l.includes(i)) k.style.display = 'none'; });
+  const hid = kids.filter((k, i)=>k.dataset.oid && !cur.l.includes(i)).length; if(hid){ more.textContent = '+ ' + hid + ' ' + t(hid === 1 ? 'more order' : 'more orders'); box.appendChild(more); }
+}
+function tvTileHtml(o, short, today, ahead){
   // ROUND 136 -- "Tiles k background aesa krdo format b aesa": the same tile as the app's Orders list --
   // stage colour wash, stage badge, the 5-step rail, place / transport / date, an Item | Status | Qty table, the dispatch lines
   const late = o.status !== 'processed' && o.dispatchOn && o.dispatchOn < today;
@@ -28119,12 +28203,13 @@ function tvTileHtml(o, short, today){
     const when = e.beyond ? t('more than 3 weeks') : dispatchPlanDayLabel(e.day);
     eta = `<div class="tv-eta${e.late ? ' late' : ''}">${oi('truck')}<span class="tv-eta-l"><span>${esc(t('Estimated dispatch'))}: <b>${esc(when)}</b>${e.late ? ` · <b>${esc(t('behind the plan'))}</b>` : ''}</span>${e.planned ? `<span class="tv-eta-p${e.planned < today ? ' past' : ''}">${esc(t('Planned dispatch'))}: <b>${esc(dispatchPlanDayLabel(e.planned))}</b></span>` : ''}</span></div>`;
   } else if(o.dispatchOn) eta = `<div class="tv-eta">${oi('truck')}<span>${esc(t('Planned dispatch'))}: <b>${esc(dispatchPlanDayLabel(o.dispatchOn))}</b></span></div>`;
-  const meta = [o.source === 'website' ? `<b class="tv-srcm">${esc(t('Website'))}</b>` : '', city ? `${oi('pin')}${esc(city)}` : '', transport ? `${oi('truck')}${esc(transport)}` : '', o.createdAt ? `${oi('calendar')}${esc(fmtDMY(o.createdAt))}` : ''].filter(Boolean);
-  return `<div class="tv-tile tvs-${esc(o.status)}${late ? ' is-late' : ''}${o.status === 'processed' ? ' is-done' : ''}${isNew ? ' is-new' : ''}">
+  if(ahead && !(e && e.late) && !(e && e.planned && e.planned !== e.day)) eta = ''; // ROUND 206 -- the list above already says the day
+  const meta = [o.source === 'website' ? `<b class="tv-srcm">${esc(t('Website'))}</b>` : '', city ? `${oi('pin')}${esc(city)}` : '', transport ? `${oi('truck')}${esc(transport)}` : '', o.createdAt && !ahead ? `${oi('calendar')}${esc(fmtDMY(o.createdAt))}` : ''].filter(Boolean);
+  return `<div data-oid="${esc(o.id)}" class="tv-tile tvs-${esc(o.status)}${late ? ' is-late' : ''}${o.status === 'processed' ? ' is-done' : ''}${isNew ? ' is-new' : ''}">
     <div class="tv-th"><b>${esc(o.customerName || '')}</b><span class="tv-tags">${isNew ? `<span class="tv-new">${esc(t('NEW'))}</span>` : ''}${late ? `<span class="tv-late">${oi('clock')}${esc(t('Late'))}</span>` : ''}<span class="dt-st">${esc(stage)}</span></span></div>
     ${o.source === 'website' ? `<div class="tv-src">${esc(t('Website'))}</div>` : ''}
-    <div class="tv-tm">${meta.map(x=>`<span>${x}</span>`).join('<span class="tv-dot">·</span>')}${o.orderNumber ? `<i>#${esc(o.orderNumber)}</i>` : ''}</div>
-    ${tvSecsHtml(o, short)}
+    <div class="tv-tm">${meta.map(x=>`<span>${x}</span>`).join('<span class="tv-dot">·</span>')}${o.orderNumber && !ahead ? `<i>#${esc(o.orderNumber)}</i>` : ''}</div>
+    ${tvSecsHtml(o, short, ahead)}
     ${eta}
     ${tvGstHtml(o)}
   </div>`;
@@ -28215,95 +28300,56 @@ function tvCarApply(vp, animate){
   const off = tvCarOffset(tr, st.i, dir);
   tr.style.transform = dir === 'x' ? `translate3d(${-off}px,0,0)` : `translate3d(0,${-off}px,0)`;
   tvCarDots(vp);
+  if(vp.dataset.tvCar === 'ahead'){ const c = tr.children[st.i]; tvAheadMark(c ? c.dataset.oid : null); } // ROUND 206
 }
 // ROUND 159 -- "ik order ek page pr ana chahiye pura": a card that does not fit its box is made to fit, step by step.
 // Each try costs a layout of the TV, so: a guess from the height, a few steps, and the answer kept for the same card in the same box.
-const _tvFitMemo = new Map(), _tvAheadMemo = new Map();
-function tvFitTile(tile, h, w){
+const _tvFitMemo = new Map();
+function tvFitTile(tile, h, w){ // true = the whole order fits in a readable size
   tile.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(tile);
-  if(!(h > 0)) return;
-  const key = w != null ? Math.round(h) + '|' + Math.round(w) + '|' + tile.className + '|' + tile.innerHTML : null;
-  const m = key ? _tvFitMemo.get(key) : null;
-  if(m){ m.c.forEach(c=>tile.classList.add(c)); if(m.f) tile.style.fontSize = m.f; if(m.ik) tile.style.setProperty('--ik', m.ik); return; }
-  const done = ()=>{ if(key){ if(_tvFitMemo.size > 80) _tvFitMemo.clear(); _tvFitMemo.set(key, { c:['tv-fit1', 'tv-2col'].filter(c=>tile.classList.contains(c)), f:tile.style.fontSize, ik:tile.style.getPropertyValue('--ik') }); } };
-  if(tile.offsetHeight <= h) return done();
-  // ROUND 200 -- one column or two: the one that lets the text stay larger. In a narrow box two columns break the names into
-  // several lines, so there one column with a slightly smaller text is shorter AND easier to read.
-  tile.classList.add('tv-fit1'); const can2 = !!tile.querySelector('.tv-s3.m'), two = on=>tile.classList.toggle('tv-2col', on);
-  let th = tile.offsetHeight; if(th <= h) return done();
-  const base = parseFloat(getComputedStyle(tile).fontSize) || 16, set = f=>tvTileFont(tile, base, f);
-  const guess = H => Math.max(0.42, Math.min(0.98, Math.pow(h / H, 0.6)));
-  if(can2 && h / th < 0.85){
-    const h1 = th; two(true); const h2 = tile.offsetHeight; if(h2 <= h) return done(); // two columns at the full size
-    set(guess(Math.min(h1, h2))); const b2 = tile.offsetHeight; two(false); const b1 = tile.offsetHeight; tvTileFont(tile);
-    if(b2 < b1 * 0.9){ two(true); th = h2; } else th = h1;
-  }
-  // smaller text also breaks into fewer lines, so the height falls faster than the text size: guess with a root, then close in between the
-  // largest size that fits (lo) and the smallest that does not (hi)
-  let lo = 0, hi = 1, hLo = 0, hHi = th, f = guess(th);
-  for(let k = 0; k < 7; k++){
-    set(f); th = tile.offsetHeight;
-    if(th <= h){ lo = f; hLo = th; if(th >= h * 0.95 || hi - lo < 0.02) break; }
-    else { hi = f; hHi = th; if(f <= 0.42) break; if(hi - lo < 0.02) break; }
-    f = lo ? lo + (hi - lo) * Math.max(0.25, Math.min(0.75, (h - hLo) / (hHi - hLo))) : Math.max(0.42, Math.min(f * 0.95, f * Math.pow(h / th, 0.6)));
-  }
-  if(!lo){ // still too tall at 0.42: rare (a very long order next to another long one) -- go a little smaller rather than cut the card
-    f = 0.42; for(let k = 0; k < 3 && f > 0.32; k++){ f = Math.max(0.32, f * h / th * 0.98); set(f); th = tile.offsetHeight; if(th <= h){ lo = f; break; } }
-  }
-  set(lo || 0.32); done();
+  if(tile.offsetHeight <= h) return true;
+  const key = Math.round(h) + '|' + Math.round(w) + '|' + tile.className + '|' + tile.innerHTML, m = _tvFitMemo.get(key);
+  if(m){ m.c.forEach(c=>tile.classList.add(c)); if(m.f) tile.style.fontSize = m.f; return m.ok; }
+  const done = ok=>{ if(_tvFitMemo.size > 80) _tvFitMemo.clear(); _tvFitMemo.set(key, { ok, c:['tv-fit1', 'tv-2col'].filter(c=>tile.classList.contains(c)), f:tile.style.fontSize }); return ok; };
+  tile.classList.add('tv-fit1'); if(tile.offsetHeight <= h) return done(true);
+  const base = parseFloat(getComputedStyle(tile).fontSize) || 16, two = !!tile.querySelector('.tv-s3.m') && w > base * 38; // two columns only where names have room
+  if(two){ tile.classList.add('tv-2col'); if(tile.offsetHeight <= h) return done(true); }
+  for(const f of [0.92, TV_FIT_MIN]){ tvTileFont(tile, base, f); if(tile.offsetHeight <= h) return done(true); }
+  return done(false);
 }
-// ROUND 159 -- Tomorrow and Later share their column by what their biggest order needs (an empty one takes only its title)
-function tvSizeAhead(){
-  const col = document.querySelector('.tv .tv-c-ahead'); if(!col) return;
-  const secs = [...col.querySelectorAll(':scope > .tv-hsec')]; secs.forEach(s=>{ s.style.flex = ''; });
-  const full = secs.filter(s=>!s.classList.contains('empty')); if(full.length !== 2) return;
-  const put = a=>{ full[0].style.flex = `0 0 ${Math.round(a)}px`; full[1].style.flex = '1 1 0px'; };
-  const total = full.reduce((a, s)=>a + s.offsetHeight, 0); if(!(total > 0)) return;
-  const key = total + '|' + col.clientWidth + '|' + full.map(s=>s.innerHTML).join('|');
-  if(_tvAheadMemo.has(key)){ put(_tvAheadMemo.get(key)); return; }
-  // each section: its title + dots, and its biggest card in the compact form (two columns where it has them)
-  const info = full.map(s=>{ const vp = s.querySelector('[data-tv-car]'); const over = vp ? s.offsetHeight - vp.clientHeight : 0;
-    const tiles = vp ? [...vp.querySelectorAll('.tv-tile:not(.tv-clone)')] : [];
-    tiles.forEach(c=>{ tvTileFont(c); c.classList.remove('tv-2col'); c.classList.add('tv-fit1'); });
-    const h1 = tiles.map(c=>c.offsetHeight); tiles.forEach(c=>c.classList.toggle('tv-2col', !!c.querySelector('.tv-s3.m')));
-    let big = null, hh = 0; tiles.forEach((c, i)=>{ const x = Math.min(h1[i], c.offsetHeight); if(x > hh){ hh = x; big = c; } });
-    tiles.forEach(c=>c.classList.remove('tv-fit1', 'tv-2col'));
-    return { over, hh, big }; });
-  const room = total - info[0].over - info[1].over, sum = info[0].hh + info[1].hh;
-  let a;
-  if(sum <= room) a = info[0].over + info[0].hh + (room - sum) / 2; // room for both: each gets what it needs + half the rest
-  else {
-    // short of room: both cards shrink by about the same amount. A first split by height, then one correction from the sizes they really got
-    const split = (H0, H1)=>info[0].over + room * H0 / (H0 + H1);
-    a = split(info[0].hh, info[1].hh);
-    const got = (k, av)=>{ const c = info[k].big; if(!c || av <= 0) return info[k].hh; tvFitTile(c, av); const fs = parseFloat(c.style.fontSize); let H = info[k].hh;
-      if(fs){ tvTileFont(c); const b0 = parseFloat(getComputedStyle(c).fontSize) || fs; H = av / (fs / b0); } c.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(c); return H; };
-    a = split(got(0, a - info[0].over), got(1, total - a - info[1].over));
-  }
-  a = Math.min(total * 0.75, Math.max(total * 0.25, a));
-  // guard: each box keeps room for its biggest card at a small font (0.36), so no card is cut when the other one is long
-  const least = k=>{ const c = info[k].big; if(!c) return info[k].over; c.classList.add('tv-fit1'); c.classList.toggle('tv-2col', !!c.querySelector('.tv-s3.m'));
-    const b0 = parseFloat(getComputedStyle(c).fontSize) || 16; tvTileFont(c, b0, 0.36); let H = c.offsetHeight; if(c.classList.contains('tv-2col')){ c.classList.remove('tv-2col'); H = Math.min(H, c.offsetHeight); }
-    c.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(c); return info[k].over + H + 2; };
-  const m0 = least(0), m1 = least(1); if(m0 + m1 <= total){ a = Math.max(a, m0); a = Math.min(a, total - m1); } else a = total * m0 / (m0 + m1);
-  // ROUND 192 -- what one card leaves empty goes to the other one when that had to shrink
-  { const fit = (k, av)=>{ const c = info[k].big; if(!c || av <= 0) return { sl:0, small:false }; tvFitTile(c, av); const r = { sl:av - c.offsetHeight, small:!!c.style.fontSize }; c.classList.remove('tv-fit1', 'tv-2col'); tvTileFont(c); return r; };
-    const f0 = fit(0, a - info[0].over), f1 = fit(1, total - a - info[1].over); if(f0.small && f1.sl > total * 0.04) a += f1.sl * 0.92; else if(f1.small && f0.sl > total * 0.04) a -= f0.sl * 0.92; }
-  if(_tvAheadMemo.size > 20) _tvAheadMemo.clear(); _tvAheadMemo.set(key, a);
-  put(a);
+// ROUND 206 -- "door se dekhne m problem": a card whose text would fall under TV_FIT_MIN of its size is not shrunk; its items go on in
+// the next card (1 / 3, 2 / 3 ...) in full size. What is left to do comes first, what is packed last.
+const TV_FIT_MIN = 0.85, _tvSplitMemo = new Map();
+function tvSplitTile(tile, h, w){
+  const base0 = tile.cloneNode(true), key = Math.round(h) + '|' + Math.round(w) + '|' + tile.outerHTML, m = _tvSplitMemo.get(key);
+  const out = html=>{ const b = document.createElement('div'); b.innerHTML = html; return b.firstElementChild; };
+  if(m){ const l = m.map(out); l.forEach(x=>tile.parentNode.insertBefore(x, tile)); tile.remove(); return l; }
+  tile.classList.add('tv-fit1'); tvTileFont(tile);
+  const fs = parseFloat(getComputedStyle(tile).fontSize) || 16; if(w > fs * 44 && tile.querySelector('.tv-s3.m')) tile.classList.add('tv-2col');
+  const th = tile.querySelector('.tv-th .tv-tags'), no = document.createElement('span'); no.className = 'tv-pno'; no.textContent = '1 / 9'; if(th) th.insertBefore(no, th.firstChild);
+  const rows = [...tile.querySelectorAll('.tv-si')], secs = [...tile.querySelectorAll('.tv-s3')], N = rows.length;
+  const show = (a, b)=>{ rows.forEach((r, i)=>{ r.style.display = i >= a && i < b ? '' : 'none'; }); secs.forEach(x=>{ const l = [...x.querySelectorAll('.tv-si')]; x.style.display = (l.length ? l.some(r=>r.style.display !== 'none') : b >= N) ? '' : 'none'; }); };
+  tile.classList.add('tv-part'); const cuts = [0]; let a = 0;
+  while(a < N && cuts.length < 20){ let lo = a + 1, hi = N; show(a, hi); if(tile.offsetHeight > h){ hi--; while(lo < hi){ const mid = Math.ceil((lo + hi) / 2); show(a, mid); if(tile.offsetHeight <= h) lo = mid; else hi = mid - 1; } } else lo = N; a = lo; cuts.push(a); }
+  const list = [];
+  for(let i = 0; i + 1 < cuts.length; i++){ show(cuts[i], cuts[i + 1]); no.textContent = (i + 1) + ' / ' + (cuts.length - 1); if(cuts.length === 2) no.remove(); tvTileFont(tile); tile.classList.add('tv-part');
+    const c = tile.cloneNode(true); [...c.querySelectorAll('.tv-si, .tv-s3')].forEach(x=>{ if(x.style.display === 'none') x.remove(); }); list.push(c); }
+  if(!list.length) list.push(base0);
+  if(_tvSplitMemo.size > 40) _tvSplitMemo.clear(); _tvSplitMemo.set(key, list.map(x=>x.outerHTML));
+  list.forEach(x=>tile.parentNode.insertBefore(x, tile)); tile.remove(); return list;
 }
 function tvBindCarousels(){
-  tvSizeAhead();
+  tvAheadMark(null);
   document.querySelectorAll('[data-tv-car]').forEach(vp=>{
     const key = vp.dataset.tvCar, dir = vp.dataset.dir, tr = vp.firstElementChild; if(!tr) return;
-    tr.querySelectorAll('.tv-clone').forEach(c=>c.remove());
+    if(tr._src == null) tr._src = tr.innerHTML; else tr.innerHTML = tr._src; // whole orders again: the last size may have cut them in parts
     tr.style.transition = 'none'; tr.style.transform = ''; tr.style.fontSize = '';
-    const items = [...tr.children].filter(c=>c.classList.contains('tv-tile'));
+    let items = [...tr.children].filter(c=>c.classList.contains('tv-tile'));
     // ROUND 159 -- every card shows its whole order: compact first, then two columns of items, then smaller text (per card)
-    { const h = vp.clientHeight, w = vp.clientWidth; items.forEach(c=>tvFitTile(c, h, w)); vp.dataset.fitAt = h + 'x' + w; }
+    { const h = vp.clientHeight, w = vp.clientWidth; if(h > 40) items = [].concat(...items.map(c=>{ const cl = c.className; return tvFitTile(c, h, w) ? [c] : (c.className = cl, tvTileFont(c), tvSplitTile(c, h, w)); })); vp.dataset.fitAt = h + 'x' + w; }
     const need = items.length > 1 && (dir === 'x' || tr.scrollHeight > vp.clientHeight + 2);
     vp.classList.toggle('moving', need);
-    if(!need){ delete _tvCar[key]; tvCarDots(vp); return; }
+    if(!need){ delete _tvCar[key]; tvCarDots(vp); if(key === 'ahead') tvAheadMark(null); return; }
     (dir === 'x' ? [items[0]] : items).forEach(c=>{ const k = c.cloneNode(true); k.classList.add('tv-clone'); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
     const st = _tvCar[key] = _tvCar[key] || { i:0, at:Date.now() };
     st.n = items.length; st.dir = dir; if(st.i >= st.n){ st.i = 0; st.busy = false; }
@@ -28928,14 +28974,14 @@ function tvHtml(){
     </header>
     <div class="tv-body">
     <section class="tv-kpis" data-tvpart="kpis">
-      ${kpi('k-disp', t("Today's dispatch"), `${cols.done.length}<small>/${todayAll}</small>`, esc(t('gone')), bar(cols.done.length, todayAll))}
+      ${kpi('k-disp', t('Dispatch'), `${cols.done.length}<small>/${todayAll}</small>`, esc(t('gone')), bar(cols.done.length, todayAll))}
       ${kpi(cols.late.length ? 'k-late on' : 'k-late', t('Late'), String(cols.late.length), esc(cols.late.length ? t('not gone yet') : t('none')))}
       ${kpi('k-next', dispatchPlanDayLabel(next), String(cols.next.length), esc(t('orders to go')))}
       ${(()=>{ /* ROUND 139 -- "New order to accept hta do; star lga do agr kch accept nhi hua; aaj k aaye hue orders dikha do" */
         const todayN = (S.orders || []).filter(o=>o && o.status !== 'rejected' && o.createdAt && localDateKey(o.createdAt) === today).length;
         return kpi(pendingN ? 'k-new on' : 'k-new', t('New orders'), `${todayN}${pendingN ? `<span class="tv-star" title="${esc(pendingN + ' ' + t('not accepted yet'))}">★</span>` : ''}`, esc(t('came today'))); })()}
-      ${kpi('k-fill', t('Filled today'), filled.toLocaleString('en-IN'), fT ? esc(t('of')) + ' ' + fT.toLocaleString('en-IN') + ' ' + esc(t('pc')) : esc(t('pc')), bar(filled, fT))}
-      ${kpi('k-pack', t('Packed today'), packed.toLocaleString('en-IN'), pT ? esc(t('of')) + ' ' + pT.toLocaleString('en-IN') + ' ' + esc(t('pc')) : esc(t('pc')), bar(packed, pT))}
+      ${kpi('k-fill', t('Filled today'), filled.toLocaleString('en-IN'), fT ? esc(t('of')) + ' ' + fT.toLocaleString('en-IN') : esc(t('pc')), bar(filled, fT))}
+      ${kpi('k-pack', t('Packed today'), packed.toLocaleString('en-IN'), pT ? esc(t('of')) + ' ' + pT.toLocaleString('en-IN') : esc(t('pc')), bar(packed, pT))}
       ${pres ? kpi('k-pres', t('Present'), `${pres.n}<small>/${pres.of}</small>`, '', bar(pres.n, pres.of)) : ''}
     </section>
     <section class="tv-main">
@@ -28945,16 +28991,7 @@ function tvHtml(){
         <div class="tv-dots" data-dots="today"></div>
       </div>
       <div class="tv-col tv-c-big tv-c-ahead" data-tvpart="ahead">
-        <section class="tv-hsec${cols.next.length ? '' : ' empty'}">
-          <div class="tv-sec s-next">${oi('truck')}${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''}<span class="tv-cn">${cols.next.length}</span></div>
-          <div class="tv-cv" data-tv-car="next" data-dir="x"><div class="tv-ct tv-ctx tv-c-next">${tiles(cols.next) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
-          <div class="tv-dots" data-dots="next"></div>
-        </section>
-        <section class="tv-hsec${cols.later.length ? '' : ' empty'}">
-          <div class="tv-sec s-later">${oi('calendar')}${esc(t('Later'))}<span class="tv-cn">${cols.later.length}</span></div>
-          <div class="tv-cv" data-tv-car="later" data-dir="x"><div class="tv-ct tv-ctx tv-c-later">${tiles(cols.later) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
-          <div class="tv-dots" data-dots="later"></div>
-        </section>
+        ${tvAheadHtml(cols.next, cols.later, short, today, nextLabel, nextDate)}
       </div>
     </section>
       <div class="tv-col tv-side" data-tvpart="side">

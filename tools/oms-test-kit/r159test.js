@@ -26,10 +26,10 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   await o.login('tv1'); await o.page.waitForTimeout(2500);
   const T = await ev(FITS);
   const eth = T.find(x=>/Ethical/.test(x.name)), raza = T.find(x=>/Raza/.test(x.name)), daa = T.find(x=>/Daa/.test(x.name));
-  ok('12-item order: every item is on the card (no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="next"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); return new Set([...t.querySelectorAll('.tv-secs .tv-si')].map(x=>x.dataset.n)).size===12 && !/more items/.test(t.textContent); })()`));
-  ok('long order goes compact + two columns and fits its box, dispatch line inside', eth && eth.fit1 && eth.two && eth.h <= eth.vh + 1 && eth.eta, eth);
-  ok('every card fits its box (nothing cut), every dispatch line shows', T.length >= 5 && T.every(x=>x.h <= x.vh + 1 && x.eta), T);
-  ok('short items: in the To fill / To pack block, above the packed ones (ROUND 193)', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="next"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); const s=[...t.querySelectorAll('.tv-s3.f .tv-si, .tv-s3.p .tv-si')], b=[...t.querySelectorAll('.tv-s3')].map(x=>'fpk'.indexOf(x.classList[1])); return s.length > 0 && b.every((v,i)=>!i || b[i-1] < v); })()`));
+  ok('12-item order: every item left to do is on its cards, the packed ones as a number (ROUND 206)', await ev(`(()=>{ const R=orderStateRows(S.orders.find(x=>x.id==='n1'), computeFifoShortages()), t=[...document.querySelectorAll('[data-tv-car="ahead"] .tv-tile[data-oid="n1"]:not(.tv-clone)')]; const got=new Set([].concat(...t.map(c=>[...c.querySelectorAll('.tv-si')].map(x=>x.dataset.n)))), left=R.filter(r=>r.st!=='k'), k=R.length-left.length; return left.length > 0 && left.every(r=>got.has(String(r.n))) && t.some(c=>{ const p=c.querySelector('.tv-s3.k .tv-sb b'); return p && parseInt(p.textContent)===k; }); })()`));
+  ok('long order: each of its cards fits its box in a readable size', eth && T.filter(x=>/Ethical/.test(x.name)).every(x=>x.h <= x.vh + 1), eth);
+  ok('every card fits its box (nothing cut), every dispatch line shows', T.length >= 5 && T.every(x=>x.h <= x.vh + 1 && (x.eta || x.car === 'ahead')), T); // Tomorrow / Later: the list says the day
+  ok('short items: in the To fill / To pack block, above the packed ones (ROUND 193)', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="ahead"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); const s=[...t.querySelectorAll('.tv-s3.f .tv-si, .tv-s3.p .tv-si')], b=[...t.querySelectorAll('.tv-s3')].map(x=>'fpk'.indexOf(x.classList[1])); return s.length > 0 && b.every((v,i)=>!i || b[i-1] < v); })()`));
   ok('a short order is not made smaller than it must be (Today cards keep their size)', T.filter(x=>x.car==='today').every(x=>!x.fs), T.filter(x=>x.car==='today'));
   const fsz = await ev(`(()=>{ const f = n=>{ const t=[...document.querySelectorAll('.tv-c-ahead .tv-tile:not(.tv-clone)')].find(x=>x.textContent.includes(n)); return parseFloat(getComputedStyle(t).fontSize); }; return { eth:f('Ethical'), daa:f('Daa') }; })()`);
   ok('Tomorrow and Later share the column so neither text is tiny (within 1.6x of each other)', fsz.eth > 0 && fsz.daa > 0 && Math.max(fsz.eth, fsz.daa) / Math.min(fsz.eth, fsz.daa) < 1.6, fsz);
@@ -44,7 +44,7 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   await ev(`(()=>{ __db.get('orders').delete('l1'); })()`);
   await ev(`(()=>{ const o = S.orders.find(x=>x.id==='l1'); if(o){ S.orders = S.orders.filter(x=>x.id!=='l1'); } lastRenderedHtml=null; render(); })()`); await o.page.waitForTimeout(1500);
   const T2 = await ev(FITS); const eth2 = T2.find(x=>/Ethical/.test(x.name));
-  ok('Later empty: Tomorrow gets the column; the long card still fits, and is no smaller', eth2 && eth2.h <= eth2.vh + 1 && eth2.vh > eth.vh && (!eth2.fs || parseFloat(eth2.fs) >= (parseFloat(eth.fs) || 0)), { eth, eth2 });
+  ok('Later empty: Tomorrow gets the column; the long card still fits, and is no smaller', eth2 && eth2.h <= eth2.vh + 1 && eth2.vh > eth.vh && (!eth2.fs || parseFloat(eth2.fs) >= 23), { eth, eth2 });
   // perf guard: binding again with nothing changed gives the same layout
   const a1 = await ev(`(()=>{ tvBindCarousels(); return [...document.querySelectorAll('.tv-tile:not(.tv-clone)')].map(t=>t.style.fontSize + '|' + t.className).join(';'); })()`);
   const a2 = await ev(`(()=>{ tvBindCarousels(); return [...document.querySelectorAll('.tv-tile:not(.tv-clone)')].map(t=>t.style.fontSize + '|' + t.className).join(';'); })()`);

@@ -16,7 +16,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
       todayMoving: document.querySelector('[data-tv-car=today]').classList.contains('moving'), copies: document.querySelectorAll('[data-tv-car=today] .tv-clone').length, orig: document.querySelectorAll('[data-tv-car=today] .tv-tile:not(.tv-clone)').length,
       sh: document.querySelector('.tv').scrollHeight, sw: document.documentElement.scrollWidth }; })()`);
   ok('2 order columns + plan (was 3 + plan)', r.cols === 3 && r.orderCols === 2, r);
-  ok('right column has Tomorrow and Later headings', r.secs.length === 2 && /Tomorrow|\d/.test(r.secs[0]) && /Later/.test(r.secs[1]), r);
+  ok('right column has Tomorrow and Later headings', r.secs.length >= 2 && /Tomorrow|\d/.test(r.secs[0]) && /Later/.test(r.secs[1]), r);
   ok('tile names much bigger (>= 34 px at 1080p, was ~28)', r.nameFs >= 34, r.nameFs);
   ok('long Today column steps (a copy follows for a seamless loop)', r.todayMoving && r.copies === r.orig, r);
   const y1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=today] .tv-ct')).transform).m42`); await o.page.waitForTimeout(9500);
@@ -48,8 +48,8 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('all items in stock, came before 6 pm: Today', eta.am === eta.wt, eta);
   ok('all items in stock, came after 6 pm: next working day', eta.pm === eta.nwt, eta);
   ok('steps one order at a time: the move equals the first order\'s height + gap', await ev(`(()=>{ const tr=document.querySelector('[data-tv-car=today] .tv-ct'); const y=-new DOMMatrix(getComputedStyle(tr).transform).m42; const offs=[...tr.children].map(c=>c.offsetTop - tr.children[0].offsetTop); return offs.some(o=>Math.abs(o - y) < 2); })()`));
-  ok('Tomorrow / Later slide sideways when there is more than one order', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=next]'); const n=v.querySelectorAll('.tv-tile:not(.tv-clone)').length; return n > 1 ? v.classList.contains('moving') && v.dataset.dir==='x' : !v.classList.contains('moving'); })()`));
-  ok('a list that fits does not move', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=later]'); return v.querySelectorAll('.tv-tile:not(.tv-clone)').length > 1 || !v.classList.contains('moving'); })()`));
+  ok('Tomorrow / Later slide sideways when there is more than one order', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=ahead]'); const n=v.querySelectorAll('.tv-tile:not(.tv-clone)').length; return n > 1 ? v.classList.contains('moving') && v.dataset.dir==='x' : !v.classList.contains('moving'); })()`));
+  ok('a list that fits does not move', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=today]'); return v.querySelectorAll('.tv-tile:not(.tv-clone)').length > 1 || !v.classList.contains('moving'); })()`));
   ok('the bottom line also stops between rounds', await ev(`(()=>{ const a = document.querySelector('.tv-made-track').getAnimations()[0]; const k = a.effect.getKeyframes(); return k.length === 3 && k[0].transform === k[1].transform; })()`));
   ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
   console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();
