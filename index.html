@@ -7137,9 +7137,8 @@ const I18N = {
     "Only on the factory Wi-Fi": "सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर",
     "You are not on the factory Wi-Fi": "आप फ़ैक्ट्री के वाई-फ़ाई पर नहीं हैं",
     "Connect the phone to the factory Wi-Fi": "फ़ोन को फ़ैक्ट्री के वाई-फ़ाई से जोड़ें",
-    "Turn mobile data off": "मोबाइल डेटा बंद करें",
     "Press the button again": "बटन फिर दबाएँ",
-    "If you are at the factory and it still does not work, ask an admin or manager to mark it.": "आप फ़ैक्ट्री में हैं और फिर भी न लगे तो एडमिन या मैनेजर से लगवाएँ।",
+    "Mobile data can stay on. If it still does not work on the Wi-Fi, turn mobile data off once and try again, or ask an admin or manager to mark it.": "मोबाइल डेटा चालू रह सकता है। वाई-फ़ाई पर भी न लगे तो एक बार मोबाइल डेटा बंद करके फिर कोशिश करें, या एडमिन / मैनेजर से लगवाएँ।",
     "This phone already marked attendance today for": "इस फ़ोन से आज हाज़िरी लग चुकी है:",
     "Use your own phone, or ask an admin or manager to mark it.": "अपने फ़ोन से लगाएँ, या एडमिन / मैनेजर से लगवाएँ।",
     "The Wi-Fi could not be checked": "वाई-फ़ाई की जाँच नहीं हो सकी",
@@ -9616,9 +9615,8 @@ const I18N = {
     "Only on the factory Wi-Fi": "صرف فیکٹری کے وائی فائی پر",
     "You are not on the factory Wi-Fi": "آپ فیکٹری کے وائی فائی پر نہیں ہیں",
     "Connect the phone to the factory Wi-Fi": "فون کو فیکٹری کے وائی فائی سے جوڑیں",
-    "Turn mobile data off": "موبائل ڈیٹا بند کریں",
     "Press the button again": "بٹن دوبارہ دبائیں",
-    "If you are at the factory and it still does not work, ask an admin or manager to mark it.": "آپ فیکٹری میں ہیں اور پھر بھی نہ لگے تو ایڈمن یا مینیجر سے لگوائیں۔",
+    "Mobile data can stay on. If it still does not work on the Wi-Fi, turn mobile data off once and try again, or ask an admin or manager to mark it.": "موبائل ڈیٹا آن رہ سکتا ہے۔ وائی فائی پر بھی نہ لگے تو ایک بار موبائل ڈیٹا بند کر کے پھر کوشش کریں، یا ایڈمن / مینیجر سے لگوائیں۔",
     "This phone already marked attendance today for": "اس فون سے آج حاضری لگ چکی ہے:",
     "Use your own phone, or ask an admin or manager to mark it.": "اپنے فون سے لگائیں، یا ایڈمن / مینیجر سے لگوائیں۔",
     "The Wi-Fi could not be checked": "وائی فائی کی جانچ نہیں ہو سکی",
@@ -37432,7 +37430,7 @@ function attCall(data){ // never longer than 25 s
 function attWifiNoHtml(){
   const n = _attNo; if(!n || Date.now() - n.at > 10*60000) return '';
   const nm = attWifiName();
-  if(n.why === 'wifi') return `<div class="aw-no"><b>${oi('wifi')} ${esc(t('You are not on the factory Wi-Fi'))}</b><ol><li>${esc(t('Connect the phone to the factory Wi-Fi'))}${nm ? ': <b data-no-i18n>' + esc(nm) + '</b>' : ''}</li><li>${esc(t('Turn mobile data off'))}</li><li>${esc(t('Press the button again'))}</li></ol><p>${esc(t('If you are at the factory and it still does not work, ask an admin or manager to mark it.'))}</p></div>`;
+  if(n.why === 'wifi') return `<div class="aw-no"><b>${oi('wifi')} ${esc(t('You are not on the factory Wi-Fi'))}</b><ol><li>${esc(t('Connect the phone to the factory Wi-Fi'))}${nm ? ': <b data-no-i18n>' + esc(nm) + '</b>' : ''}</li><li>${esc(t('Press the button again'))}</li></ol><p>${esc(t('Mobile data can stay on. If it still does not work on the Wi-Fi, turn mobile data off once and try again, or ask an admin or manager to mark it.'))}</p></div>`;
   if(n.why === 'phone') return `<div class="aw-no"><b>${oi('phone')} ${esc(t('This phone already marked attendance today for'))} <span data-no-i18n>${esc(n.name || '')}</span></b><p>${esc(t('Use your own phone, or ask an admin or manager to mark it.'))}</p></div>`;
   return `<div class="aw-no"><b>${oi('warn')} ${esc(t('The Wi-Fi could not be checked'))}</b><p>${esc(t('Check the internet and press the button again. If it still does not work, ask an admin or manager to mark it.'))}</p></div>`;
 }

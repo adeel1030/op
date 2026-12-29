@@ -41,7 +41,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('the mark shows at once; the phone itself writes nothing', d && d.wifi === true && (await ev(`__dbStats.writes`)) === w0 && !(await ev(`attMarkingBusy()`)) && /Marked present today/.test(await ev(`document.querySelector('#root').innerText`)), d);
   // 3. from home: told at once, before the location is found
   await clear('f1'); await ev(`(()=>{ __ans = { ok:false, why:'wifi' }; try{ closeModal(); }catch(e){} document.querySelectorAll('.fm').forEach(x=>x.remove()); })()`); await geo(900); await view(); await go(); await w(250);
-  let b = await box(); ok('from home: refused at once, with what to do', /not on the factory Wi-Fi/.test(b) && /Airtel_MA_Office/.test(b) && /mobile data off/.test(b), b);
+  let b = await box(); ok('from home: refused at once, with what to do', /not on the factory Wi-Fi/.test(b) && /Airtel_MA_Office/.test(b) && /Mobile data can stay on/.test(b) && await ev(`document.querySelectorAll('.aw-no li').length`) === 2, b);
   ok('the button is free again', !(await ev(`attMarkingBusy()`)) && await ev(`!document.getElementById('checkBtn').disabled || location.protocol === 'file:'`));
   await shot('emp-refused');
   const n1 = (await calls('attMark')).length; await w(1000);
