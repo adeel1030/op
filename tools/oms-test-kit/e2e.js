@@ -11,6 +11,9 @@ const SKIP = /log ?out|sign out|logout|delete account|reset (all|everything)|wip
   await ev(`(()=>{ __seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' }); window.open = ()=>null; window.print = ()=>{}; history.back = ()=>{}; history.go = ()=>{}; try{ URL.createObjectURL = ()=>'blob:x'; }catch(e){} HTMLAnchorElement.prototype.click = function(){}; })()`);
   const r0 = await ev(`({ r:__dbStats.reads, l:__dbStats.listens })`);
   await o.login(ROLE); await o.page.waitForTimeout(2500);
+  // ROUND 204 -- a dropdown of the browser on screen, or an in-app one whose box does not show its choice
+  await ev(`(()=>{ window.__drop = {}; setInterval(()=>{ document.querySelectorAll('select').forEach(e=>{ const h = ((document.querySelector('#modalOverlay h3') || {}).textContent || S.view).trim().slice(0, 40), n = h + ' / ' + (e.id || e.className || [...e.attributes].map(a=>a.name).join(' ')); window.__dropN = window.__dropN || {}; window.__dropN[n] = 1;
+    if(e.offsetParent) window.__drop['NATIVE ' + n] = 1; else { const w = e.closest('.idd-wrap'), t = w && w.querySelector('.idd-trigger-text'), op = e.options[e.selectedIndex]; if(t && t.offsetParent && op && t.textContent.trim() !== (op.dataset.full || op.textContent).trim()) window.__drop['STALE ' + n + ' [' + t.textContent + ' | ' + op.textContent + ']'] = 1; } }); }, 120); })()`);
   const r1 = await ev(`({ r:__dbStats.reads, l:__dbStats.listens })`);
   rep.reads.login = { reads:r1.r - r0.r, listens:r1.l - r0.l };
   await o.page.waitForTimeout(20000);
@@ -73,6 +76,7 @@ const SKIP = /log ?out|sign out|logout|delete account|reset (all|everything)|wip
   const r4 = await ev(`({ r:__dbStats.reads, l:__dbStats.listens })`);
   rep.reads.crawl = { reads:r3.r - r2.r, listens:r3.l - r2.l }; rep.reads.idleAfter15s = { reads:r4.r - r3.r, listens:r4.l - r3.l };
   rep.reads.meter = await ev(`fsMeterSummary()`);
+  rep.dropdowns = await ev(`({ seen:Object.keys(window.__dropN || {}), bad:Object.keys(window.__drop || {}) })`); console.log('dropdowns seen', rep.dropdowns.seen.length, 'bad', JSON.stringify(rep.dropdowns.bad));
   rep.errors = o.errs;
   fs.writeFileSync(OUT, JSON.stringify(rep, null, 1));
   console.log(ROLE, VP, 'dead', JSON.stringify(rep.dead || []), 'deep', rep.deep || 0, 'views', tabs.length, 'errors', o.errs.length, 'overflow', rep.overflow.length, 'reads', JSON.stringify(rep.reads.login), JSON.stringify(rep.reads.idle20s), JSON.stringify(rep.reads.idleAfter15s));
