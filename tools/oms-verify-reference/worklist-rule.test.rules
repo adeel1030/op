@@ -1,0 +1,17 @@
+rules_version = '2';
+// ROUND 203 -- the attendanceSettings line of the owner's firestore.rules with its real helpers, for the emulator test (worklist-rules-test.js)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roleAt(path) {
+      return exists(path) ? get(path).data.get('role', '') : '';
+    }
+    function myRole() {
+      let byUid = roleAt(/databases/$(database)/documents/users/$(request.auth.uid));
+      return byUid != '' ? byUid : roleAt(/databases/$(database)/documents/users/$(request.auth.token.username));
+    }
+    function isAdmin() { return signedIn() && myRole() == 'admin'; }
+    function isManagerOrAdmin() { return signedIn() && (myRole() == 'admin' || myRole() == 'manager'); }
+    match /attendanceSettings/current { allow read: if signedIn(); allow write: if isAdmin(); allow update: if isManagerOrAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dayWork']) && resource.data.get('dayWorkMgr', false) == true && request.resource.data.dayWork is list && request.resource.data.dayWork.size() <= 6; } // ROUND 203 -- the manager may save the work list (dayWork) only, and only while the admin's switch is on
+  }
+}

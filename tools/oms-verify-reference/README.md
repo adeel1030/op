@@ -50,6 +50,9 @@ The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `De
   (checks, backup, adds the bell to `index.js` + `firebase.json`; safe to run again). Emulator test `bell-test.js` (copy to `b/bell.js`, with
   `test.rules`, `database.rules.json` and a `firebase.json` with firestore 8086 + database 9001; `--only firestore,database`): 37 checks.
 
+- **Work list by the manager (ROUND 203):** `worklist-rule.test.rules` = the `attendanceSettings` line of the owner's `firestore.rules`; test `worklist-rules-test.js` (copy to `t/wl.js` + `t/wl.rules`): 14 checks, passed 29/12/2026. Deploy: `oms-verify\WORKLIST-DEPLOY.bat` (rules only).
+- Deploy .bat files that were already run are in `oms-verify\_ho-chuke-bat\` (29/12/2026).
+
 ## Tests (Firestore emulator, Java needed)
 Put `bill.js` in a `functions/` folder with `firebase-admin@12.7.0 firebase-functions@6.6.0 firebase-tools @firebase/rules-unit-testing@3 firebase@10`,
 and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rules` = `test.rules`, port 8085). Then from `t/`:
