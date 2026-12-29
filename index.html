@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-29-firestore-preview229">
+<meta name="app-build" content="2026-12-29-firestore-preview230">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5446,6 +5446,17 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .pk-batch-l .idd-wrap{ display:block; margin-top:6px; } .chk-bm-l .idd-wrap{ flex:1 1 auto; width:auto; min-width:0; margin-left:6px; } [dir=rtl] .chk-bm-l .idd-wrap{ margin-left:0; margin-right:6px; }
   .pk-batch-l .idd-trigger, .chk-bm-l .idd-trigger{ padding:8px 10px; font-family:var(--font-mono, monospace); font-size:.875rem; font-weight:700; } .chk-bm-l .idd-trigger-text{ min-width:0; overflow-wrap:anywhere; }
   html.dark .prp-told, html.dark .wl-i .ok{ color:#6FD3A0; } html.dark .wl-i .wn, html.dark .wl-sum .bad{ color:#F2B266; }
+  /* ROUND 205 -- attendance on the factory Wi-Fi */
+  .aw-hint{ margin-top:12px; font-size:.8125rem; color:var(--ink-soft); } .aw-hint .oi{ width:18px; height:18px; vertical-align:-4px; }
+  .aw-no{ margin-top:14px; padding:12px 14px; border-radius:12px; text-align:start; border:1px solid rgba(200,60,40,.45); background:rgba(200,60,40,.09); color:var(--ink); font-size:.875rem; }
+  .aw-no > b{ display:block; font-size:.9375rem; } .aw-no .oi{ width:20px; height:20px; vertical-align:-4px; } .aw-no ol{ margin:8px 0; padding-inline-start:22px; } .aw-no li{ margin:4px 0; } .aw-no p{ margin:6px 0 0; color:var(--ink-soft); }
+  .aw-tag{ display:inline-block; font-size:.6875rem; color:var(--success); white-space:nowrap; } .aw-tag .oi{ width:14px; height:14px; vertical-align:-3px; }
+  .aw-sec{ padding:12px 0; border-top:1px solid var(--border); } #awBox > .aw-sec:first-child{ border-top:0; padding-top:0; }
+  .aw-sec h4{ margin:0 0 6px; font-size:.9375rem; } .aw-sec .note{ margin:6px 0 0; } .aw-sec summary{ cursor:pointer; font-weight:600; padding:6px 0; }
+  .aw-now{ margin-top:8px; font-weight:600; font-size:.875rem; color:var(--warning); } .aw-now.ok{ color:var(--success); } .aw-now .oi{ width:18px; height:18px; vertical-align:-4px; }
+  .aw-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--border); } .aw-row > div:first-child{ flex:1 1 170px; min-width:0; margin-inline-end:10px; }
+  .aw-row b{ display:block; overflow-wrap:anywhere; } .aw-row span{ font-size:.8125rem; color:var(--ink-soft); } .aw-row .btn{ width:auto; margin:2px 0; } .aw-acts .btn + .btn{ margin-inline-start:6px; }
+  #awClear{ width:auto; margin-top:8px; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5539,7 +5550,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-29-firestore-preview229"; // ROUND 204 (2026-12-29): work + plan in one card that opens / closes; every dropdown is the app's own (dropdownWatch). ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
+const APP_BUILD = "2026-12-29-firestore-preview230"; // ROUND 205 (2026-12-29): attendance only from the factory's Wi-Fi (attendanceSettings/current.attWifi; Cloud Functions attMark / attWifi check the internet connection and write the mark; sales are free; openAttWifiModal, attWifiMark). ROUND 204 (2026-12-29): work + plan in one card that opens / closes; every dropdown is the app's own (dropdownWatch). ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
 // was: ROUND 201 (2026-12-25): labels are ordered from the printer inside OMS (list = lab.maproductsindia.com), one Home button "Batch & Labels". ROUND 200 (2026-12-25): TV cards and plan rows: names and quantities never overlap; one or two columns by what stays larger. ROUND 199 (2026-12-25): short / low items as small tiles; Packing / Filling / Raw oil buttons in the Short / Low windows. ROUND 198 (2026-12-25): third TV look "Zaitoon Bagh" (olive garden, orders ripen on the branch, today's plan on a time line); Classic stays the default. ROUND 197 (2026-12-25): a dispatched order shows its transport once (the one it went by). ROUND 196 (2026-12-24): order tile: one thin even line between items. ROUND 195 (2026-12-24): Classic TV header: clock + date at the far right, then LIVE, then the buttons. ROUND 194 (2026-12-24): goods go to the order that leaves first (dispatchOn, else etaDay; orderGoRanker), the plan in the same order; a team without order work makes fast-moving stock (planIdleFast); TV: names as on the bottle, "To pack now + after filling". // ROUND 193 (2026-12-24): "packed niche, uske upr under packing, uske upr under filling" -- an order's items by state everywhere (orderItemStates: To fill, To pack, Packed, cancelled last) on the order tile, the desktop detail and both TV looks; the Classic TV card shows them as three solid colour blocks readable from far (tvSecsHtml). // ROUND 192 (2026-12-24): a second TV look, "Rangoli" (tnHtml; admin: TV settings > Design, tvPrefs[uid].look); Classic stays the default. // ROUND 191 (2026-12-23): "Filling plan ko edit krne ka option h lekin packing plan ko nhi" -- the packing list of a day can be edited too (openPackEdit: cases + pieces, take off, add, move up / down; planPins[].pk {at, rows:[{k,q,c,m}], off}); the engine packs day by day (after all filling is placed). // ROUND 190 (2026-12-23): "Jb Orders pas me h to Manufacturing unki hi kri jaye" -- orders first (planOrderFirst, default on): an accepted order takes the hours of a kept stock batch on any day, a machine item does not wait for its machine while the team would make stock, stock rows run after the order rows of the day, and a stock batch leaves the oil that orders need. // ROUND 189 (2026-12-23): "order edit krte me hi kuch problem ho rhi h" (Stock Log: "Order edited" -14 pc, then "unexplained -14 pc") -- an order edit's stock change is NET per item, mirrored, and commits with the order in one guarded transaction (commitOrderStockChange); fsSetStockField moves the baseline when it sends, so a change can never go twice; the Stock Log shows the minus sign. // ROUND 188 (2026-12-23) -- earlier note follows // ROUND 188 (2026-12-23): "manage catalogue k search bar m kch b entr kre uske bd close dabaye to kam nhi krta" -- the Catalog window's search rebuilt the whole window, so Close and the top ✕ lost their clicks (the ✕ was gone); now only the list (#catalogListBox, catalogListRowsHtml / bindCatalogRows) is redrawn. // was: ROUND 187 (2026-12-23): production plan. (1) "Planning m jo chiz ho chuki h vo abhi b kyu dikh rhi h TV m" -- a kept (approved / edited) row is cut by every filling of its item since the day was saved (planPins[].at; before only by today's filling, so an item filled the evening before stayed as "kept from the approved plan"). (2) "Agr kisi chiz ka Order once ik few months ata h, uski planning q? Planning sirf regular items ki advance me" -- low-stock / batch work only for items with planRegOrders (3) orders in 60 days (ppOrders60 / ppRegular; 0 = every item); others get only what their orders need; their low-stock alert is unchanged; plan.notReg lists them (admin note); a kept batch row of such an item is dropped unless the admin added it by hand (pin row m:1). (3) "Plan kese kese bdlta h": ppChgTrack keeps a local note of what changed the shown plan and why (new / accepted / changed / closed order, filling, packing) for 1 h -- plan card .prp-chg (3) and TV .tv-pchg (latest). 0 reads, 0 writes, rules unchanged. // was: ROUND 186 (2026-12-23): (1) "kuch aese items bhi add hone hn jo website (order wli) pr m show nhi krna chahta bss OMS k liye or billing k liye" -- Catalog item tick "Don't show on the order website (only OMS / billing)" = catalogItems.webHide true (admin write, rules unchanged); the item works everywhere in OMS (orders, stock, filling / packing, plan, batch, bills); the order form never gets it (form.js formCatalog leaves it out, formLastOrder skips it; the form also skips webHide items itself); tracking still shows it on the customer's own order. Catalog list tag "Not on the order website". (2) "TV me Auto update wla 15 nhi 10 Second (time b change hota dikhao)": the TV update window counts down 10 → 0 (TV_UPDATE_SECS, #updCount) and then reloads. // was: ROUND 185 (2026-12-23): "Order jo hn TV m b bs itna dikha do Kiska GST Invoice Bn gya. Order k Niche (highlighted)" -- a TV order card whose GST bill is made (billDone.gst, written by billPull) shows a green line under it: "GST Invoice: <no>" (tvGstHtml, .tv-gst). Only the GST bill, never the Challan. 0 extra reads (the TV already listens to the orders). // was: ROUND 184 (2026-12-23): "agar kisi order ko send for Bill kr den, ya phir edit kr k send again kr den to usko Book ya Rebook krne ki zrurt na pde" -- an order sent for bill and not changed since (orderBillDone: billSent + billState not changed) counts as booked in Daily Work (dwDone: the count, the backlog banner, the Orders section, Book all remaining); its row shows a bill chip (dwBillChipHtml) and no Book button; changed after sending = open again with the highlights and the admin's "Send for bill again" (data-dw-bill) in place of Rebook; Book all remaining sends those again instead of booking them; the tile's "book it again" note gives way to the bill chip. An order sent for bill can be deleted by the admin only, after a warning to cancel its bill in Office Pro too. Derived only: 0 extra reads, 0 extra writes, rules unchanged. // was: ROUND 183 (2026-12-23): "Save failed ... (orders) / (orders (status))" on the office admin PC at 12:46 PM -- an order already deleted on another device was still in this device's list for a moment (stale listener), and the auto-advance to Ready wrote to it; a write to a missing order is a CREATE, which the rules refuse. Now a refused write to an order this device saw on the server checks the server once (fsOrderWriteFailed, 1 read, only on that error): gone = it leaves this screen with a plain note ("deleted on another device"), no red message; still there = the red message as before. // was: ROUND 182 (2026-12-21): "Filling ki Booking or packing ki booking ... jese invoicing ka bnaya h" -- Tally: Filling / Packing. With the switch on (Document Verification, workOn in attendanceSettings/current, default off) the admin's Book in Daily Work sends a filling / packing entry to Office Pro (tallyWant + tallySent {at, by, byName, rev, op:'book', how} in its own field write, tallyWrite) instead of marking it booked; Office Pro (Cloud Function workPull) takes it (tallyTook), groups one Stock Journal per item per day per kind after the owner approves it, and sends back the voucher (tally {no, n}, booked true). Book again before Office Pro takes it = take back (transaction); after = Undo (op 'undo', Office Pro makes the alter / cancel after approval, then the entry is open again). The entry is locked (edit / delete) while it is with Office Pro; the chip shows Sent / In Office Pro / Tally SJ-45 (n together) / Undo sent / Office Pro's problem note. "Book all remaining" sends the day's filling / packing the same way. Other kinds book as before; with the switch off Book works as today. 0 extra reads. // was: ROUND 181 (2026-12-21): "koi b entry dal k enter dbate hi pura page refresh pr ja rha h" -- the only two ways the page reloads were closed: (1) the update window (new version) took the keyboard focus on "Update now", so an Enter meant for the entry being typed pressed Update and reloaded the page (the typed entry was lost); now the window waits until no entry window is open and nobody is typing (updateGateWhenFree, at most 10 min), and ignores Enter / Space for its first 2 s. (2) a <form> whose Save handler was not wired (an error while the window opened) let the browser submit it natively = a full reload; a capture-phase submit listener now stops every native submit (the app never needs one). // was: ROUND 180 (2026-12-21): Office Pro copy -- Document Verification gets an "Office Pro copy" card (mirrorCardHtml, MIRROR_URL): its own read key (vtMirrorKeyFlow -> callable mirrorNewKey, shown once; vtMirrorOffFlow turns it off), the last copy (verifyMeta/status.mirror) and the address. Server side (owner's oms-verify, MIRROR-DEPLOY.bat): officeMirror (ping / stock / full / changes, read-only) + the mirrorLog change register (triggers mirrorOrders / mirrorCustomers / mirrorItems write only when a field the copy carries changed). The app itself reads nothing new. // was: ROUND 179 (2026-12-21): "kbi kbi entries dalne k bd late animation ati h or window b khuli rhti h (double entry ka khatra)" -- the Filling / Packing entry windows waited for the server to answer the stock write (seconds on a slow network, for ever with none) although the entry was already saved on the phone; now they wait at most 1.2 s (ackSoon), say "saved on this phone, do not enter it again" when the server is late (entrySavedNote), never close another window opened meanwhile, and every guarded Save button shows "Saving…" and cannot be tapped twice (withSubmitGuard). // was: ROUND 178 (2026-12-21). (1) "Message beech ka, chalti line ke sath": the TV message is a wide card (84vw) in the middle with the big moving line and the full text below (2 lines), a light shade behind; Light motion keeps the text alone (no moving line). (2) "TV me emojis nahi aa rahe" (Windows 7 PC, Chrome 109, no colour emoji font): emojiOk() (one canvas test) / emojiWatch(): on a browser without colour emojis every emoji (Emoji_Presentation, U+1F000+, or with FE0F) becomes a small Twemoji SVG picture (jsDelivr, cdnjs fallback, html.no-emoji, img.emj), kept up by a MutationObserver; plain symbols stay text; phones are untouched. 0 Firebase reads. // was: ROUND 177 (2026-12-21). "TV ki smoothness better kro -- balanced mode bna do" (factory Windows 7 PC, chrome://gpu all "Software only"): TV Animations get a 4th choice Balanced (tvPrefs.anim 'bal', html.tv-bal): cards still slide and the Made-today line still runs, but no endless pulses / glows, no grid background, no corner lines, and the plan boxes glide one row every 4 s (scrollTo smooth) instead of the 1-pixel creep. Auto (tvAnimMode) = light on an old browser (no-fgap), balanced when the browser has no hardware graphics (tvSoftGpu: WebGL with failIfMajorPerformanceCaveat), else light on a slow / 2 GB device, else smooth. // was: ROUND 176 (2026-12-21). "Send Bill ka option sirf admin ko (again wala); 1st time wala koi b de skta h": the first 'Send for bill' stays for everyone who may move the order; once an order was sent, the button is gone for everyone but the admin ('Send for bill again', billCanSendNow / billCanResend; billSendClick refuses too). The automatic sends (Ready to Dispatch, Undo, the GST signal) are unchanged. A non-admin sees "Changed after sending — the admin will send it again". // was: ROUND 175 (2026-12-20). "Challan pehle, GST bill sirf Ready to Dispatch ke baad; Ready to Dispatch hote hi office pro ko signal": billPay carries gstReady (status packed / processed; not in billSig). At Ready to Dispatch an order already sent goes again as a new rev with gstReady true and the final batches (billGstSignal; billFields(o, force, bump)); Undo Ready to Dispatch sends gstReady false the same way; never once the GST bill is made. Both ride in the stage write. The bill chip says "GST bill: after Ready to Dispatch / make the Challan first / can be made now". billPull (owner's PC): list adds status + gstReady, billed gst is refused before the Challan / Ready to Dispatch (409), a Challan books the order (booked true, bookWas deleted). // was: ROUND 174 (2026-12-20). "Batch ke month ka option do": the packing form has a month dropdown (this month by default, last month, next month; the entry saves that month's batch). The Ready to dispatch checklist has a month dropdown on every item (this month by default + the 4 before; no next month: goods go out in their own month); a 1-2 item order (no checklist) gets a small Batch window first (openPackBatchModal, only when a product has a number; the months go in the same write as the packing, no extra write); the month is kept in packChecked[].m (no new field, rules unchanged) and the order tile, detail, carton scan and billPay use it (orderBatchMonth / orderBatchTs). A bill already sent goes again (new rev) at Ready to dispatch when only its batches changed (billBatchStale; not after it is billed). // was: ROUND 173 (2026-12-20). "Jo b chiz pack hogi uska batch number tum khud likh do: 045 / Dec 2026": batchTextFor(key, ts) = the product's month number (batchNumberFor, from the Jan 2026 reference) + " / Mon YYYY". A packing entry saves it as `batch` (shown in the packing form, Daily Work, its print, activityLabel; the note box is for box marking now). An order shows each item's batch once Ready to dispatch, from packedAt (orderBatchAt / orderBatchText: no new field, no new write, rules unchanged) on the tile, the desktop detail and the carton scan; the plan's Pack rows show the batch to write; billPay items carry `batch` (not in billSig). The Batch Number window lists products with no reference yet (batchMissingCats). // was: ROUND 172 (2026-12-19). "Same day ki planning me 1 hi item 2 bar q": one item = ONE line a day. takeFill used to fill part on the day's B machine and the rest on crew A the same day (owner: Zeytin Green 1L 43 pc Pneumatic + 77 pc team). Now `lineFor` picks one line per item per day (`home[d|key]`): a line with its own people (the B machine of the day; with planCrewOne off any machine) first when it takes all of the item's work due that day (`mustBy` from `dueLeft`), or, with time to spare, what it can when the rest still fits by the deadline (`capLater`); a B item waits for its machine day only when that comes in time AND the rest still fits; else the line that fits all of the item's open order work (`keyLeft`), on the last day the line with the most room incl. batch pins it may cut (`cutRoom`; `preempt` cuts only on that line). What does not fit goes to a later day (never a second line the same day). placeBulk and pins respect the home line; the Later lists merge one row per item (`group(..., byKey)`). // was: ROUND 171 (2026-12-19). (1) "Booked order edit ho to unbook kr k, dobara book kre to jo item add ya change kiya vo highlight ho": an edit of a booked order keeps what was booked in `bookWas` {at, by, p, items:[{k,q,n}]} (only when it was booked; a second edit before booking again keeps the first); Daily Work shows the new / changed / removed items and a changed party highlighted until it is booked again (booking deletes bookWas; rules: bookWas on the processed-lock list). (2) "Order card pr MRP / Net value nahi; challan bane tak Approximate value, challan bane to bill ka actual total": orderValueHtml shows the bill total(s) from billDone.{challan|gst}.total (billPull "billed" now takes `total`), else "Approx. ≈ ₹" (MRP less the party discount). Plain text (print / exports) unchanged. // ROUND 170 (2026-12-19). (1) "Order book bs single click" -- booking an order in Daily Work no longer needs the item-by-item billing checklist (the office software makes the challan / bill now); Book and Book all remaining book every order in one click. The packing checklist is unchanged. (2) "TV par update der se" -- a TV checks for a new version every 2 min (phones stay at 10 min; a 4 KB read of index.html, 0 Firebase reads). // was: ROUND 169 (2026-12-19). Tally bills: the auto send at Ready to dispatch now goes in the SAME write as the packing fields (markOrderPacked: one order change instead of two, so every listening phone reads the order once). If that write is refused, the packing fields are saved alone (packing never stops because of the bill).
 // // ROUND 168 (2026-12-19). Tally bills: "Send for bill" on an accepted order (billFields: billWant / billSent {at, by, byName, rev, sig} / billPay snapshot of party + items + note), auto send at Ready to dispatch (markOrderPacked, own write, skipped when sent and unchanged), status chip (orderBillHtml: waiting / taken / billed GST + Challan / changed), switch card on Document Verification (billOn, billAuto in attendanceSettings/current; last fetch from verifyMeta/status.billPull). Cloud Function billPull (oms-verify/functions/bill.js) is deployed by the owner with BILL-DEPLOY.bat.
 // // ROUND 167 (2026-12-19). "Why?" on every plan row (ppWhyHtml: for whom, why here, line + speed source, changeover, slower today, waiting, transport); Min stock tool (ppMinSuggest: days of sales fast 7 / normal 4 / slow 2, whole cases, admin ticks + applies to lowStock.ready); Weekly scorecard tool (ppWeekScore: on-time dispatch, plan done, made, machine down, vs the 7 days before, WhatsApp).
@@ -5756,6 +5767,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview230', date:'2026-12-29', items:[
+    { ico:'wifi', t:'Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.' },
+    { ico:'team', t:'If the Wi-Fi is down, an admin or manager can still mark it for you.' },
+  ]},
   { build:'preview229', date:'2026-12-29', items:[
     { ico:'orders', t:'One card for the work of the day and the plan. Tap it to open or close it.' },
     { ico:'check', t:'Every dropdown now opens inside the app, also Batch.' },
@@ -6959,6 +6974,7 @@ const TAB_LABEL = {
 // (currentColor), so every theme -- green, gold, silver -- colours them.
 // Domino is the MRP printing machine: a print head stamping ₹ on a label.
 const OI = {
+  wifi:'<path class="d" d="M16 24.5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/><path d="M4.5 13a16.5 16.5 0 0 1 23 0M8.5 17.3a10.8 10.8 0 0 1 15 0M12.4 21.4a5.2 5.2 0 0 1 7.2 0"/><circle cx="16" cy="25" r="1.6"/>',
   shield:'<path class="d" d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8z"/><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8z"/><path d="M11.5 16.2l3.2 3.2 6-6.4"/>', // ROUND 113
   // ROUND 111 -- icons that replace the emoji the app used to print (EMOJI_ICON)
   tick:'<path d="M7 16.5l6 6L25 10" style="stroke-width:3"/>',
@@ -7116,6 +7132,50 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.": "एडमिन के चालू करने पर हाज़िरी सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर लगेगी। सेल्स पर इसका असर नहीं।",
+    "If the Wi-Fi is down, an admin or manager can still mark it for you.": "वाई-फ़ाई बंद हो तो एडमिन या मैनेजर आपकी हाज़िरी लगा सकते हैं।",
+    "Only on the factory Wi-Fi": "सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर",
+    "You are not on the factory Wi-Fi": "आप फ़ैक्ट्री के वाई-फ़ाई पर नहीं हैं",
+    "Connect the phone to the factory Wi-Fi": "फ़ोन को फ़ैक्ट्री के वाई-फ़ाई से जोड़ें",
+    "Turn mobile data off": "मोबाइल डेटा बंद करें",
+    "Press the button again": "बटन फिर दबाएँ",
+    "If you are at the factory and it still does not work, ask an admin or manager to mark it.": "आप फ़ैक्ट्री में हैं और फिर भी न लगे तो एडमिन या मैनेजर से लगवाएँ।",
+    "This phone already marked attendance today for": "इस फ़ोन से आज हाज़िरी लग चुकी है:",
+    "Use your own phone, or ask an admin or manager to mark it.": "अपने फ़ोन से लगाएँ, या एडमिन / मैनेजर से लगवाएँ।",
+    "The Wi-Fi could not be checked": "वाई-फ़ाई की जाँच नहीं हो सकी",
+    "Check the internet and press the button again. If it still does not work, ask an admin or manager to mark it.": "इंटरनेट देखें और बटन फिर दबाएँ। फिर भी न हो तो एडमिन या मैनेजर से लगवाएँ।",
+    "Checking the factory Wi-Fi\u2026": "फ़ैक्ट्री का वाई-फ़ाई जाँच रहे हैं…",
+    "Factory Wi-Fi": "फ़ैक्ट्री वाई-फ़ाई",
+    "Staff can mark their attendance only on the factory Wi-Fi. Sales are not affected.": "स्टाफ़ अपनी हाज़िरी सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर लगा सकेगा। सेल्स पर असर नहीं।",
+    "Run ATTENDANCE-WIFI-DEPLOY.bat on the office PC once, then open this again.": "ऑफ़िस PC पर ATTENDANCE-WIFI-DEPLOY.bat एक बार चलाएँ, फिर इसे दोबारा खोलें।",
+    "The Wi-Fi settings could not be loaded. Check the internet and open this again.": "वाई-फ़ाई की सेटिंग नहीं खुली। इंटरनेट देखें और फिर खोलें।",
+    "Not saved. Check the internet and try again.": "सेव नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।",
+    "Set the Wi-Fi again": "वाई-फ़ाई फिर सेट करें",
+    "I am at the factory: set this Wi-Fi": "मैं फ़ैक्ट्री में हूँ: यही वाई-फ़ाई सेट करें",
+    "Stand in the factory, connect this phone to its Wi-Fi and turn mobile data off. Then press the button.": "फ़ैक्ट्री में खड़े होकर इस फ़ोन को वहाँ के वाई-फ़ाई से जोड़ें और मोबाइल डेटा बंद करें। फिर बटन दबाएँ।",
+    "This phone is on the factory Wi-Fi now": "यह फ़ोन अभी फ़ैक्ट्री के वाई-फ़ाई पर है",
+    "This phone is on another internet now": "यह फ़ोन अभी किसी और इंटरनेट पर है",
+    "Attendance only on the factory Wi-Fi": "हाज़िरी सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर",
+    "One phone marks only one person a day": "एक फ़ोन से दिन में एक ही व्यक्ति की हाज़िरी",
+    "Set the Wi-Fi first, then turn this on.": "पहले वाई-फ़ाई सेट करें, फिर इसे चालू करें।",
+    "Wi-Fi name (staff see it)": "वाई-फ़ाई का नाम (स्टाफ़ को दिखेगा)",
+    "Tried from another internet": "दूसरे इंटरनेट से कोशिश की",
+    "This is our Wi-Fi": "यह हमारा वाई-फ़ाई है",
+    "Clear this list": "यह लिस्ट साफ़ करें",
+    "Keeps the number up to date": "नंबर अपने आप नया रखना",
+    "The internet company changes the number now and then. The factory TV can send the new one by itself.": "इंटरनेट कंपनी नंबर कभी-कभी बदलती है। फ़ैक्ट्री का टीवी नया नंबर अपने आप भेज सकता है।",
+    "Waiting: allow it only if this is the TV in the factory": "इंतज़ार में: फ़ैक्ट्री वाला टीवी हो तभी इजाज़त दें",
+    "Allowed": "इजाज़त है",
+    "Allow": "इजाज़त दें",
+    "Open OMS on the factory TV. It shows here within a few minutes.": "फ़ैक्ट्री के टीवी पर OMS खोलें। कुछ मिनट में यहाँ दिखेगा।",
+    "Turn the switch on, then open OMS on the factory TV.": "स्विच चालू करें, फिर फ़ैक्ट्री के टीवी पर OMS खोलें।",
+    "Saved numbers": "सेव किए हुए नंबर",
+    "This phone is on mobile data. Connect it to the factory Wi-Fi first.": "यह फ़ोन मोबाइल डेटा पर है। पहले इसे फ़ैक्ट्री के वाई-फ़ाई से जोड़ें।",
+    "Are you in the factory now, on its Wi-Fi, with mobile data off?": "क्या आप अभी फ़ैक्ट्री में हैं, उसके वाई-फ़ाई पर, मोबाइल डेटा बंद करके?",
+    "Factory Wi-Fi saved": "फ़ैक्ट्री का वाई-फ़ाई सेव हो गया",
+    "From now on staff can mark attendance only on the factory Wi-Fi. Turn it on?": "अब से स्टाफ़ हाज़िरी सिर्फ़ फ़ैक्ट्री के वाई-फ़ाई पर लगा सकेगा। चालू करें?",
+    "Add this internet as the factory Wi-Fi? Do it only if these people were in the factory at that time.": "क्या इसे फ़ैक्ट्री का वाई-फ़ाई मान लें? तभी करें जब ये लोग उस समय फ़ैक्ट्री में थे।",
+    "Remove this number?": "यह नंबर हटाएँ?",
     "Work and plan": "काम और प्लान",
     "Work not chosen yet": "काम अभी नहीं चुना",
     "One card for the work of the day and the plan. Tap it to open or close it.": "दिन का काम और प्लान अब एक ही कार्ड में। दबाकर खोलें या बंद करें।",
@@ -9551,6 +9611,50 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Attendance can be marked only on the factory Wi-Fi, once the admin turns this on. Sales are not affected.": "ایڈمن کے آن کرنے پر حاضری صرف فیکٹری کے وائی فائی پر لگے گی۔ سیلز پر اس کا اثر نہیں۔",
+    "If the Wi-Fi is down, an admin or manager can still mark it for you.": "وائی فائی بند ہو تو ایڈمن یا مینیجر آپ کی حاضری لگا سکتے ہیں۔",
+    "Only on the factory Wi-Fi": "صرف فیکٹری کے وائی فائی پر",
+    "You are not on the factory Wi-Fi": "آپ فیکٹری کے وائی فائی پر نہیں ہیں",
+    "Connect the phone to the factory Wi-Fi": "فون کو فیکٹری کے وائی فائی سے جوڑیں",
+    "Turn mobile data off": "موبائل ڈیٹا بند کریں",
+    "Press the button again": "بٹن دوبارہ دبائیں",
+    "If you are at the factory and it still does not work, ask an admin or manager to mark it.": "آپ فیکٹری میں ہیں اور پھر بھی نہ لگے تو ایڈمن یا مینیجر سے لگوائیں۔",
+    "This phone already marked attendance today for": "اس فون سے آج حاضری لگ چکی ہے:",
+    "Use your own phone, or ask an admin or manager to mark it.": "اپنے فون سے لگائیں، یا ایڈمن / مینیجر سے لگوائیں۔",
+    "The Wi-Fi could not be checked": "وائی فائی کی جانچ نہیں ہو سکی",
+    "Check the internet and press the button again. If it still does not work, ask an admin or manager to mark it.": "انٹرنیٹ دیکھیں اور بٹن دوبارہ دبائیں۔ پھر بھی نہ ہو تو ایڈمن یا مینیجر سے لگوائیں۔",
+    "Checking the factory Wi-Fi\u2026": "فیکٹری کا وائی فائی جانچ رہے ہیں…",
+    "Factory Wi-Fi": "فیکٹری وائی فائی",
+    "Staff can mark their attendance only on the factory Wi-Fi. Sales are not affected.": "اسٹاف اپنی حاضری صرف فیکٹری کے وائی فائی پر لگا سکے گا۔ سیلز پر اثر نہیں۔",
+    "Run ATTENDANCE-WIFI-DEPLOY.bat on the office PC once, then open this again.": "آفس PC پر ATTENDANCE-WIFI-DEPLOY.bat ایک بار چلائیں، پھر اسے دوبارہ کھولیں۔",
+    "The Wi-Fi settings could not be loaded. Check the internet and open this again.": "وائی فائی کی سیٹنگ نہیں کھلی۔ انٹرنیٹ دیکھیں اور پھر کھولیں۔",
+    "Not saved. Check the internet and try again.": "سیو نہیں ہوا۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔",
+    "Set the Wi-Fi again": "وائی فائی دوبارہ سیٹ کریں",
+    "I am at the factory: set this Wi-Fi": "میں فیکٹری میں ہوں: یہی وائی فائی سیٹ کریں",
+    "Stand in the factory, connect this phone to its Wi-Fi and turn mobile data off. Then press the button.": "فیکٹری میں کھڑے ہو کر اس فون کو وہاں کے وائی فائی سے جوڑیں اور موبائل ڈیٹا بند کریں۔ پھر بٹن دبائیں۔",
+    "This phone is on the factory Wi-Fi now": "یہ فون ابھی فیکٹری کے وائی فائی پر ہے",
+    "This phone is on another internet now": "یہ فون ابھی کسی اور انٹرنیٹ پر ہے",
+    "Attendance only on the factory Wi-Fi": "حاضری صرف فیکٹری کے وائی فائی پر",
+    "One phone marks only one person a day": "ایک فون سے دن میں ایک ہی شخص کی حاضری",
+    "Set the Wi-Fi first, then turn this on.": "پہلے وائی فائی سیٹ کریں، پھر اسے آن کریں۔",
+    "Wi-Fi name (staff see it)": "وائی فائی کا نام (اسٹاف کو دکھے گا)",
+    "Tried from another internet": "دوسرے انٹرنیٹ سے کوشش کی",
+    "This is our Wi-Fi": "یہ ہمارا وائی فائی ہے",
+    "Clear this list": "یہ لسٹ صاف کریں",
+    "Keeps the number up to date": "نمبر خود بخود نیا رکھنا",
+    "The internet company changes the number now and then. The factory TV can send the new one by itself.": "انٹرنیٹ کمپنی نمبر کبھی کبھی بدلتی ہے۔ فیکٹری کا ٹی وی نیا نمبر خود بھیج سکتا ہے۔",
+    "Waiting: allow it only if this is the TV in the factory": "انتظار میں: فیکٹری والا ٹی وی ہو تبھی اجازت دیں",
+    "Allowed": "اجازت ہے",
+    "Allow": "اجازت دیں",
+    "Open OMS on the factory TV. It shows here within a few minutes.": "فیکٹری کے ٹی وی پر OMS کھولیں۔ چند منٹ میں یہاں دکھے گا۔",
+    "Turn the switch on, then open OMS on the factory TV.": "سوئچ آن کریں، پھر فیکٹری کے ٹی وی پر OMS کھولیں۔",
+    "Saved numbers": "محفوظ نمبر",
+    "This phone is on mobile data. Connect it to the factory Wi-Fi first.": "یہ فون موبائل ڈیٹا پر ہے۔ پہلے اسے فیکٹری کے وائی فائی سے جوڑیں۔",
+    "Are you in the factory now, on its Wi-Fi, with mobile data off?": "کیا آپ ابھی فیکٹری میں ہیں، اس کے وائی فائی پر، موبائل ڈیٹا بند کر کے؟",
+    "Factory Wi-Fi saved": "فیکٹری کا وائی فائی سیو ہو گیا",
+    "From now on staff can mark attendance only on the factory Wi-Fi. Turn it on?": "اب سے اسٹاف حاضری صرف فیکٹری کے وائی فائی پر لگا سکے گا۔ آن کریں؟",
+    "Add this internet as the factory Wi-Fi? Do it only if these people were in the factory at that time.": "کیا اسے فیکٹری کا وائی فائی مان لیں؟ تبھی کریں جب یہ لوگ اس وقت فیکٹری میں تھے۔",
+    "Remove this number?": "یہ نمبر ہٹائیں؟",
     "Work and plan": "کام اور پلان",
     "Work not chosen yet": "کام ابھی نہیں چنا",
     "One card for the work of the day and the plan. Tap it to open or close it.": "دن کا کام اور پلان اب ایک ہی کارڈ میں۔ دبا کر کھولیں یا بند کریں۔",
@@ -29334,7 +29438,7 @@ function watchFindings(){
       if(!hasPin) return;
       const km = geoKm(fLat, fLng, lat, lng);
       if(km * 1000 > Number(ws.factoryRadiusM)) add({ id:'at_' + a.id, type:'far', sev:'bad', at:a.timestamp, by:a.username, title:t('Attendance marked away from the factory'), text:`${km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km'} ${t('away')}`, map:`https://www.google.com/maps?q=${lat},${lng}` });
-    } else if(a.note && /^(geo-error|permission-denied|insecure|no-geo)/.test(String(a.note))){
+    } else if(!a.wifi && a.note && /^(geo-error|permission-denied|insecure|no-geo)/.test(String(a.note))){
       add({ id:'an_' + a.id, type:'noloc', sev:'warn', at:a.timestamp, by:a.username, title:t('Attendance without a location'), text:t('The phone did not give its location.') });
     }
   });
@@ -37265,7 +37369,9 @@ function renderCheckin(){
     ` : `
       ${S.currentUser.role==='sales' ? `<div class="field" style="text-align:left;margin-bottom:12px;"><label>${esc(t('Field Location — where are you going for marketing today?'))}</label><input id="fieldLocationInput" placeholder="${esc(t('e.g. Karol Bagh market, Chandni Chowk'))}" required /></div>` : ''}
       <button class="btn btn-primary" id="checkBtn" style="padding:14px 30px;font-size:0.9375rem;width:auto;" ${(isFileProtocol || attMarkingBusy())?'disabled':''}>${esc(attMarkingBusy() ? t('Getting your location…') : t('📍 Mark present'))}</button>
+      ${attWifiNeeded() ? `<div class="aw-hint">${oi('wifi')} <span>${esc(t('Only on the factory Wi-Fi'))}${attWifiName() ? ': <b data-no-i18n>' + esc(attWifiName()) + '</b>' : ''}</span></div>` : ''}
       <div id="geoMsg" class="mono" style="font-size:0.71875rem;color:var(--ink-soft);margin-top:10px;">${attMarkingBusy() ? esc(_attMarkMsg) : ''}</div>
+      <div id="attNoBox">${attWifiNoHtml()}</div>
     `}
   </div>
   ${attendanceTeamCardHtml()}
@@ -37302,8 +37408,58 @@ function renderCheckin(){
    mark is written, and a second arrival for a mark made a moment ago by the
    same person is quiet. */
 let _attMarking = 0, _attMarkMsg = '';
+/* ROUND 205 -- "sb usi wifi se connect ho kr hi attendance lga paye": with the admin's switch on
+   (attendanceSettings/current.attWifi) the Cloud Function attMark looks at the internet connection the request comes
+   from and writes the mark itself; the rules refuse one written by the phone. Sales are out in the field and stay free. */
+let _attRun = 0, _attStopped = -1, _attNo = null; // the running try, the try the server refused, what to tell the person
+function attWifiOn(){ return getAttendanceSettings().attWifi === true; }
+function attWifiName(){ return String(getAttendanceSettings().attWifiName || '').trim(); }
+function attWifiNeeded(){ const r = S.currentUser && S.currentUser.role; return !!r && attWifiOn() && r !== 'admin' && r !== 'sales'; }
+function attDevId(){
+  try{
+    let id = localStorage.getItem('oms:attDev');
+    if(!id || id.length < 32){ const b = new Uint8Array(16); crypto.getRandomValues(b); id = Array.from(b).map(x=>('0' + x.toString(16)).slice(-2)).join(''); localStorage.setItem('oms:attDev', id); }
+    return id;
+  }catch(e){ return ''; }
+}
+function attCall(data){ // never longer than 25 s
+  return new Promise((ok, no)=>{
+    if(navigator.onLine === false){ no(new Error('offline')); return; }
+    const tm = setTimeout(()=>no(new Error('timeout')), 25000);
+    vtCall('attMark', Object.assign({ dev:attDevId() }, data)).then(r=>{ clearTimeout(tm); ok(r || {}); }, e=>{ clearTimeout(tm); no(e); });
+  });
+}
+function attWifiNoHtml(){
+  const n = _attNo; if(!n || Date.now() - n.at > 10*60000) return '';
+  const nm = attWifiName();
+  if(n.why === 'wifi') return `<div class="aw-no"><b>${oi('wifi')} ${esc(t('You are not on the factory Wi-Fi'))}</b><ol><li>${esc(t('Connect the phone to the factory Wi-Fi'))}${nm ? ': <b data-no-i18n>' + esc(nm) + '</b>' : ''}</li><li>${esc(t('Turn mobile data off'))}</li><li>${esc(t('Press the button again'))}</li></ol><p>${esc(t('If you are at the factory and it still does not work, ask an admin or manager to mark it.'))}</p></div>`;
+  if(n.why === 'phone') return `<div class="aw-no"><b>${oi('phone')} ${esc(t('This phone already marked attendance today for'))} <span data-no-i18n>${esc(n.name || '')}</span></b><p>${esc(t('Use your own phone, or ask an admin or manager to mark it.'))}</p></div>`;
+  return `<div class="aw-no"><b>${oi('warn')} ${esc(t('The Wi-Fi could not be checked'))}</b><p>${esc(t('Check the internet and press the button again. If it still does not work, ask an admin or manager to mark it.'))}</p></div>`;
+}
+function attWifiRefused(why, name){
+  _attStopped = _attRun; _attMarking = 0; _attMarkMsg = ''; _attNo = { why, name, at:Date.now() };
+  lastRenderedHtml = null; render();
+  const b = document.getElementById('attNoBox'); if(b && b.scrollIntoView) try{ b.scrollIntoView({ block:'nearest' }); }catch(e){}
+}
+// asked while the phone looks for its location, so somebody at home hears it at once
+function attWifiCheck(run){
+  attCall({ step:'check' }).then(r=>{ if(run === _attRun && _attMarking && r.why === 'wifi') attWifiRefused('wifi'); }, ()=>{}); // no answer: the mark itself asks again
+}
+function attWifiMark(entry){
+  _attMarking = Date.now(); _attMarkMsg = t('Checking the factory Wi-Fi…');
+  const run = _attRun, m = document.getElementById('geoMsg'); if(m) m.textContent = _attMarkMsg;
+  attCall({ step:'mark', lat:entry.lat, lng:entry.lng, note:entry.note }).then(r=>{
+    if(run !== _attRun || _attStopped === run) return;
+    if(r.off){ attSaveMark(entry); return; } // switched off a moment ago: the phone writes it, as before
+    if(r.ok && r.entry){ attSaveMark(r.entry, true); return; }
+    if(r.why === 'already'){ _attMarking = 0; _attMarkMsg = ''; if(r.entry) attPutLocal(r.entry); lastRenderedHtml = null; render(); return; }
+    if(r.why === 'window'){ _attMarking = 0; _attMarkMsg = ''; lastRenderedHtml = null; render(); const a = getAttendanceSettings(); showToast(`${t('Attendance can only be self-marked between')} ${fmtHHMMOfDay(a.selfMarkStart)} ${t('and')} ${fmtHHMMOfDay(a.selfMarkEnd)}.`, true); return; }
+    attWifiRefused(r.why === 'wifi' || r.why === 'phone' ? r.why : 'net', r.name);
+  }, e=>{ if(run !== _attRun || _attStopped === run) return; console.warn('attMark', e); attWifiRefused('net'); });
+}
 function attMarkingBusy(){ return !!_attMarking && Date.now() - _attMarking < 45000; }
 function recordPresent(lat, lng, note, fieldLocation){
+  if(attWifiNeeded() && _attStopped === _attRun) return; // ROUND 205 -- the server already said: not the factory's Wi-Fi
   _attMarking = 0; _attMarkMsg = ''; // ROUND 125
   const todayKey = localDateKey(Date.now());
   // ROUND 33 -- "agar Admin ne kuch b mark kr diya to koi employee wha
@@ -37366,10 +37522,18 @@ function recordPresent(lat, lng, note, fieldLocation){
     lat: lat, lng: lng, timestamp: Date.now(), note: note||'', fieldLocation: fieldLocation||'',
     markedAt: Date.now()
   };
+  if(attWifiNeeded()){ attWifiMark(entry); return; } // ROUND 205
+  attSaveMark(entry);
+}
+function attPutLocal(entry){
   S.attendance = S.attendance.filter(a=>a.id!==entry.id);
   S.attendance.push(entry);
   invalidateAttendanceIndex(); // the identity check would catch this anyway; being explicit at every write keeps it true if one ever mutates in place
-  savePartitionForItem('attendance', entry);
+}
+function attSaveMark(entry, saved){ // saved: the server has written it already (ROUND 205)
+  _attMarking = 0; _attMarkMsg = ''; _attNo = null;
+  attPutLocal(entry);
+  if(!saved) savePartitionForItem('attendance', entry);
   _attStampUntil = Date.now() + 1200;   // ROUND 68 -- see _consumeAttStamp
   hapticTap();
   render();
@@ -37424,6 +37588,8 @@ function bindCheckin(){
       setGeo(t('This file:// page can never get location — open the hosted https:// link instead.'));
       return;
     }
+    if(attMarkingBusy()) return;
+    _attRun++; _attNo = null; { const nb = document.getElementById('attNoBox'); if(nb) nb.innerHTML = ''; } // ROUND 205
     if(!window.isSecureContext){
       setGeo(t('Needs https:// for location — marked without it.'));
       recordPresent(0, 0, 'insecure-context', fieldLocation); return;
@@ -37436,6 +37602,7 @@ function bindCheckin(){
     if(attMarkingBusy()) return;
     _attMarking = Date.now();
     btn.disabled = true; btn.textContent = t('Getting your location…');
+    if(attWifiNeeded()) attWifiCheck(_attRun); // ROUND 205
     // Pre-check permission state where supported, so we can tell the person
     // exactly what's going on instead of guessing from a generic error.
     if(navigator.permissions && navigator.permissions.query){
@@ -40101,9 +40268,10 @@ function renderAttendanceMap(){
              own line, in the same place and the same words as Daily Work's, so
              the two screens finally say this the same way. */''}
         <button type="button" class="btn btn-outline btn-sm" id="markingWindowBtn">⏰ ${esc(t('Marking window'))}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="attWifiBtn">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</button>
       </div>
     </div>
-    <div class="note" style="margin-top:8px;">${esc(t('Self-marking'))}: ${fmtHHMMOfDay(getAttendanceSettings().selfMarkStart)}–${fmtHHMMOfDay(getAttendanceSettings().selfMarkEnd)}</div>
+    <div class="note" style="margin-top:8px;">${esc(t('Self-marking'))}: ${fmtHHMMOfDay(getAttendanceSettings().selfMarkStart)}–${fmtHHMMOfDay(getAttendanceSettings().selfMarkEnd)}${attWifiOn() ? ' · ' + esc(t('Only on the factory Wi-Fi')) : ''}</div>
     ${moreDays ? `<p class="desc">${esc(t('Showing the last'))} ${dayLimit} ${esc(t('day(s)'))} — ${attendanceRosterUsers(localDateKey(Date.now())).length} ${esc(t('people per day.'))} <button type="button" class="btn btn-sm btn-outline" style="width:auto;" id="attShowAllBtn">${esc(t('Show 30 days'))}</button></p>` : ''}
     ${presence.length===0?`<div class="empty">No attendance marked yet.</div>`:
       presence.map(p=>{
@@ -40133,7 +40301,7 @@ function renderAttendanceMap(){
             const hasLoc = geoLatE!=null && geoLngE!=null;
             const gpsLine = e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
             const flLine = e.record.fieldLocation ? `<div class="mono" style="font-size:0.75rem;color:var(--ink-soft);margin-top:2px;">Field Location - ${esc(e.record.fieldLocation)}</div>` : '';
-            locCell = gpsLine + flLine;
+            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + flLine;
           } else if(e.status==='halfday'){
             // ROUND 84 -- marked by somebody, like an absence, so the
             // "who marked it" cell is the location column's job here too
@@ -40255,6 +40423,8 @@ function bindAttendanceMap(){
   if(summaryBtn) summaryBtn.addEventListener('click', openMonthlySummaryModal);
   const windowBtn = document.getElementById('markingWindowBtn');
   if(windowBtn) windowBtn.addEventListener('click', openMarkingWindowModal);
+  const awBtn = document.getElementById('attWifiBtn');
+  if(awBtn) awBtn.addEventListener('click', openAttWifiModal);
   document.querySelectorAll('[data-clear-lockout]').forEach(b=>b.addEventListener('click', async ()=>{
     // WIRED (2026-08-28): was a hard gap -- loginLockouts is server-only in
     // firestore.rules (allow write: if false, for every client, always),
@@ -40681,6 +40851,106 @@ function openMarkingWindowModal(){
     'selfMarkStart', 'selfMarkEnd', t('Marking window')
   );
 }
+/* ROUND 205 -- admin: which Wi-Fi is the factory's. The numbers are kept on the server only (attWifi); a web page
+   cannot read a Wi-Fi's name, the server knows it by the internet connection behind it. Airtel gives a line two numbers
+   (IPv4 + IPv6) and changes them now and then: both are kept, and the factory TV sends the new ones by itself. */
+function stunAddrs(){ // this device's own public addresses, both kinds, as the internet sees them ([] when it cannot tell)
+  return new Promise(done=>{
+    const out = []; let pc = null, tm = null;
+    const end = ()=>{ if(!done) return; const d = done; done = null; clearTimeout(tm); try{ if(pc) pc.close(); }catch(e){} d(out); };
+    try{
+      if(typeof RTCPeerConnection !== 'function'){ end(); return; }
+      tm = setTimeout(end, 3000);
+      pc = new RTCPeerConnection({ iceServers:[{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] });
+      pc.createDataChannel('x');
+      pc.onicecandidate = e=>{ if(!e.candidate){ end(); return; } const p = String(e.candidate.candidate || '').split(' '); if(p[7] === 'srflx' && p[4] && out.indexOf(p[4]) < 0) out.push(p[4]); };
+      pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(end);
+    }catch(e){ end(); }
+  });
+}
+let _awSt = null, _awErr = '';
+function openAttWifiModal(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  _awSt = null; _awErr = '';
+  showModal(`
+    <h3>${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</h3>
+    <p class="desc" style="margin-top:-6px;">${esc(t('Staff can mark their attendance only on the factory Wi-Fi. Sales are not affected.'))}</p>
+    <div id="awBox"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>`);
+  attWifiPaint(); attWifiDo({ a:'get' });
+}
+function attWifiDo(data, okMsg){
+  return vtCall('attWifi', data).then(r=>{ _awSt = r || {}; _awErr = ''; if(okMsg) showToast(t(okMsg)); attWifiPaint(); return true; }, e=>{
+    const c = String(e && e.code || ''); console.warn('attWifi', e);
+    if(!_awSt) _awErr = /not-found|unimplemented/.test(c) ? 'Run ATTENDANCE-WIFI-DEPLOY.bat on the office PC once, then open this again.' : 'The Wi-Fi settings could not be loaded. Check the internet and open this again.';
+    else showAlert(t('Not saved. Check the internet and try again.'));
+    attWifiPaint(); return false;
+  });
+}
+// tries from the same internet connection together: many people on one line = most likely the factory's own number changed
+function attWifiTries(st){
+  const m = new Map();
+  (st.tries || []).forEach(x=>{ const g = m.get(x.k) || { k:x.k, at:0, who:new Map() }; g.at = Math.max(g.at, x.at); g.who.set(x.u, x.name); m.set(x.k, g); });
+  return [...m.values()].sort((a, b)=>b.at - a.at);
+}
+function attWifiPaint(){
+  const box = document.getElementById('awBox'); if(!box) return;
+  const on = attWifiOn(), st = _awSt, a = getAttendanceSettings(), num = k=>String(k || '').replace(/^v[46]:/, '');
+  if(!st){ box.innerHTML = `<div class="${_awErr ? 'aw-no' : 'empty'}">${esc(t(_awErr || 'Loading…'))}</div>`; return; }
+  const nets = st.nets || [], tvs = st.tvs || [], tries = attWifiTries(st), has = nets.length > 0;
+  const by = u=>{ const r = (S.users || []).find(x=>x.username === u); return r ? r.name : u; };
+  box.innerHTML = `
+    <div class="aw-sec">
+      <button type="button" class="btn ${has ? 'btn-outline' : 'btn-primary'}" id="awSet">${oi('pin')} ${esc(t(has ? 'Set the Wi-Fi again' : 'I am at the factory: set this Wi-Fi'))}</button>
+      <p class="note">${esc(t('Stand in the factory, connect this phone to its Wi-Fi and turn mobile data off. Then press the button.'))}</p>
+      ${has ? `<div class="aw-now ${st.hereOk ? 'ok' : ''}">${oi(st.hereOk ? 'check' : 'warn')} ${esc(t(st.hereOk ? 'This phone is on the factory Wi-Fi now' : 'This phone is on another internet now'))}</div>` : ''}
+    </div>
+    <div class="aw-sec">
+      <label class="vt-switch"><input type="checkbox" id="awOn"${on ? ' checked' : ''}${has || on ? '' : ' disabled'}> <span>${esc(t('Attendance only on the factory Wi-Fi'))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>
+      <label class="vt-switch"><input type="checkbox" id="awOne"${a.attOnePhone === false ? '' : ' checked'}${on ? '' : ' disabled'}> <span>${esc(t('One phone marks only one person a day'))}</span></label>
+      ${has ? '' : `<p class="note">${esc(t('Set the Wi-Fi first, then turn this on.'))}</p>`}
+      <div class="field" style="margin:8px 0 0;"><label for="awName">${esc(t('Wi-Fi name (staff see it)'))}</label><input id="awName" maxlength="40" value="${esc(attWifiName())}" placeholder="Airtel_…" autocomplete="off"></div>
+    </div>
+    ${tries.length ? `<div class="aw-sec"><h4>${esc(t('Tried from another internet'))}</h4>
+      ${tries.slice(0, 8).map(g=>`<div class="aw-row"><div><b data-no-i18n>${esc([...g.who.values()].join(', '))}</b><span>${esc(fmtDate(g.at))}</span></div>${g.k ? `<button type="button" class="btn btn-sm btn-outline" data-aw-try="${esc(g.k)}" data-n="${g.who.size}">${esc(t('This is our Wi-Fi'))}</button>` : ''}</div>`).join('')}
+      <button type="button" class="btn btn-sm btn-outline" id="awClear">${esc(t('Clear this list'))}</button></div>` : ''}
+    ${has ? `<div class="aw-sec"><h4>${esc(t('Keeps the number up to date'))}</h4>
+      <p class="note">${esc(t('The internet company changes the number now and then. The factory TV can send the new one by itself.'))}</p>
+      ${tvs.length ? tvs.map(x=>`<div class="aw-row"><div><b data-no-i18n>${esc(x.name)}</b><span>${x.ok ? esc(t('Allowed')) : esc(t('Waiting: allow it only if this is the TV in the factory'))} · ${esc(fmtDate(x.at))}</span></div><div class="aw-acts">${x.ok ? '' : `<button type="button" class="btn btn-sm btn-primary" data-aw-tv="${esc(x.h)}">${esc(t('Allow'))}</button>`}<button type="button" class="btn btn-sm btn-outline" data-aw-tvno="${esc(x.h)}">${esc(t('Remove'))}</button></div></div>`).join('') : `<p class="note">${esc(t(on ? 'Open OMS on the factory TV. It shows here within a few minutes.' : 'Turn the switch on, then open OMS on the factory TV.'))}</p>`}</div>
+    <details class="aw-sec"><summary>${esc(t('Saved numbers'))} (${nets.length})</summary>
+      ${nets.map(n=>`<div class="aw-row"><div><b class="mono" data-no-i18n>${esc(num(n.k))}</b><span>${esc(by(n.by))} · ${esc(fmtDate(n.at))}</span></div><button type="button" class="btn btn-sm btn-outline" data-aw-del="${esc(n.k)}">${esc(t('Remove'))}</button></div>`).join('')}</details>` : ''}`;
+  const $ = id=>document.getElementById(id), each = (sel, f)=>box.querySelectorAll(sel).forEach(b=>b.addEventListener('click', ()=>f(b)));
+  $('awSet').addEventListener('click', ()=>{
+    const c = navigator.connection && navigator.connection.type;
+    if(c === 'cellular'){ showAlert(t('This phone is on mobile data. Connect it to the factory Wi-Fi first.')); return; }
+    showConfirm(t('Are you in the factory now, on its Wi-Fi, with mobile data off?'), ()=>{ $('awSet').disabled = true; stunAddrs().then(alt=>attWifiDo({ a:'set', alt }, 'Factory Wi-Fi saved')); }, { danger:false });
+  });
+  const save = (el, patch, back)=>{ el.disabled = true; saveMachineSettings(patch).then(ok=>{ if(!ok){ Object.assign(S.attendanceSettings, back); showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); attWifiPaint(); lastRenderedHtml = null; render(); }); };
+  $('awOn').addEventListener('change', e=>{
+    const v = e.target.checked, go = ()=>save(e.target, { attWifi:v }, { attWifi:!v });
+    if(v) showConfirm(t('From now on staff can mark attendance only on the factory Wi-Fi. Turn it on?'), go, { danger:false }, ()=>attWifiPaint()); else go();
+  });
+  $('awOne').addEventListener('change', e=>save(e.target, { attOnePhone:e.target.checked }, { attOnePhone:!e.target.checked }));
+  $('awName').addEventListener('change', e=>{ const old = attWifiName(), v = e.target.value.trim().slice(0, 40); if(v !== old) save(e.target, { attWifiName:v }, { attWifiName:old }); });
+  each('[data-aw-try]', b=>showConfirm(`${t('Add this internet as the factory Wi-Fi? Do it only if these people were in the factory at that time.')}`, ()=>attWifiDo({ a:'addTry', k:b.dataset.awTry }, 'Factory Wi-Fi saved')));
+  each('[data-aw-tv]', b=>attWifiDo({ a:'tvok', h:b.dataset.awTv, ok:true }, 'Saved'));
+  each('[data-aw-tvno]', b=>attWifiDo({ a:'tvok', h:b.dataset.awTvno, ok:false }, 'Saved'));
+  each('[data-aw-del]', b=>showConfirm(t('Remove this number?'), ()=>attWifiDo({ a:'del', k:b.dataset.awDel }, 'Saved')));
+  if($('awClear')) $('awClear').addEventListener('click', ()=>attWifiDo({ a:'clearTries' }, 'Saved'));
+}
+// The factory TV tells the server its number: at start, when the internet comes back, when the number changed, else every 3 h.
+let _awTv = { at:0, sig:'', look:0, busy:false };
+function attWifiTvTick(){
+  try{ if(_awTv.busy || !attWifiOn() || !S.currentUser || !isTvUser(S.currentUser) || navigator.onLine === false || Date.now() - _awTv.look < 5*60000) return; }catch(e){ return; }
+  _awTv.busy = true; _awTv.look = Date.now();
+  stunAddrs().then(alt=>{
+    const sig = alt.slice().sort().join(' ');
+    if(sig && sig === _awTv.sig && Date.now() - _awTv.at < 3*3600e3) return;
+    if(!sig && Date.now() - _awTv.at < 15*60000) return;
+    return vtCall('attWifi', { a:'tv', dev:attDevId(), alt }).then(r=>{ _awTv.at = Date.now(); _awTv.sig = r && r.ok ? sig : ''; });
+  }).catch(e=>console.warn('attWifi tv', e)).then(()=>{ _awTv.busy = false; });
+}
+setInterval(attWifiTvTick, 60000); window.addEventListener('online', ()=>{ _awTv.look = 0; setTimeout(attWifiTvTick, 4000); });
 function openMonthlySummaryModal(){
   const now = new Date();
   showModal(`

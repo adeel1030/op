@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roleAt(path) { return exists(path) ? get(path).data.get('role', '') : ''; }
+    function myRole() {
+      let byUid = roleAt(/databases/$(database)/documents/users/$(request.auth.uid));
+      return byUid != '' ? byUid : roleAt(/databases/$(database)/documents/users/$(request.auth.token.username));
+    }
+    function isAdmin() { return signedIn() && myRole() == 'admin'; }
+    function defaultEntryPerm(role, key) { return role == 'manager'; }
+    function canEntryAs(role, key) {
+      let p = /databases/$(database)/documents/rolePermissions/$(role);
+      return role == 'admin' || ((exists(p) && key in get(p).data) ? get(p).data[key] == true : defaultEntryPerm(role, key));
+    }
+    function canEntry(key) { return signedIn() && canEntryAs(myRole(), key); }
+    function marksForOthers() {
+      return signedIn()
+        && canEntry('entry_attendance_others')
+        && request.resource.data.get('markedByAdmin', false) == true
+        && request.resource.data.markedByUsername == request.auth.token.username
+        && request.resource.data.username != request.auth.token.username;
+    }
+    // ROUND 205 -- attendance only from the factory's Wi-Fi: with the admin's switch on (attendanceSettings/current.attWifi)
+    // a phone may not write its own mark; the Cloud Function attMark writes it after checking the internet connection.
+    // Sales are out in the field and stay free. Admin / manager marking somebody else is unchanged.
+    function selfMarkAllowed() {
+      let p = /databases/$(database)/documents/attendanceSettings/current;
+      return !(exists(p) && get(p).data.get('attWifi', false) == true) || myRole() == 'sales';
+    }
+    match /attendance/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (signedIn() && (
+        (request.resource.data.username == request.auth.token.username &&
+         request.resource.data.get('markedByAdmin', false) != true && selfMarkAllowed()) ||
+        (isAdmin() && request.resource.data.get('markedByAdmin', false) == true) ||
+        marksForOthers()
+      ));
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    match /attWifiServer/{id} { allow read, write: if false; } // ROUND 205 -- server only
+  }
+}

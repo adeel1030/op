@@ -51,6 +51,7 @@ The live code is on the owner's PC: `D:\OMS\OMS User Files\oms-verify\` (was `De
   `test.rules`, `database.rules.json` and a `firebase.json` with firestore 8086 + database 9001; `--only firestore,database`): 37 checks.
 
 - **Work list by the manager (ROUND 203):** `worklist-rule.test.rules` = the `attendanceSettings` line of the owner's `firestore.rules`; test `worklist-rules-test.js` (copy to `t/wl.js` + `t/wl.rules`): 14 checks, passed 29/12/2026. Deploy: `oms-verify\WORKLIST-DEPLOY.bat` (rules only).
+- **Attendance on the factory Wi-Fi (ROUND 205, preview230):** `attend.js` = `functions/attend.js`, registered in `functions/index.js`: `const att = require('./attend')(db, requireAdmin); exports.attMark = att.attMark; exports.attWifi = att.attWifi;`. Rules: `selfMarkAllowed()` in the attendance create rule + `attWifiServer` closed (`attendance-rule.test.rules` = a compact copy). Deploy: `oms-verify\ATTENDANCE-WIFI-DEPLOY.bat` (backup `_purani-files\oms-verify-backup-2026-12-29-before-attWifi\`). Emulator tests: `attend-test.js` (copy to `t/attend.js`) 41 checks, `attendance-rules-test.js` (copy to `t/at.js`, rules `t/at.rules`) 11 checks, passed 29/12/2026.
 - Deploy .bat files that were already run are in `oms-verify\_ho-chuke-bat\` (29/12/2026).
 
 ## Tests (Firestore emulator, Java needed)
