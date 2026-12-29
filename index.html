@@ -5492,6 +5492,19 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .tv .tv-c-ahead .tv-tile.tv-part .tv-tm{ display:none; } .tv .tv-c-ahead .tv-tile .tv-s3 .tv-si{ font-size:1em; } .tv .tv-c-ahead .tv-tile{ padding-left:.55em; padding-right:.55em; } .tv .tv-c-ahead .tv-sl{ padding:.08em .5em; } .tv .tv-c-ahead .tv-s3 .tv-in{ letter-spacing:-.01em; }
   @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){ .tv.tv-g .tv-c-big .tv-tile{ font-size:1.15em; } .tv.tv-g .tv-c-ahead .tv-tile .tv-th b{ font-size:.92em; } }
   @media (max-aspect-ratio: 1/1){ .tv.tv-g .tv-body{ grid-template-rows:auto minmax(0,1fr) minmax(0,.42fr); } .tv.tv-g .tv-side .tv-pbox .tv-row{ padding:.2em 0; } }
+  /* Today, then the next working day, in one column; the pending line below the columns */
+  .tv .tv-days{ display:flex; } .tv .tv-days .tv-day{ flex:1 1 auto; min-width:0; display:flex; align-items:center; font-size:1em; font-weight:800; letter-spacing:0; text-transform:none; white-space:nowrap; overflow:hidden; padding:.14em .5em; border-radius:.45em; background:rgba(130,150,170,.16); color:var(--tv-ink); } .tv .tv-days .tv-day + .tv-day{ margin-left:.4em; } html[dir="rtl"] .tv .tv-days .tv-day + .tv-day{ margin-left:0; margin-right:.4em; }
+  .tv .tv-days i{ font-style:normal; font-weight:900; margin-left:auto; padding-left:.4em; } html[dir="rtl"] .tv .tv-days i{ margin-left:0; margin-right:auto; padding-left:0; padding-right:.4em; } .tv .tv-days small{ font-size:.8em; font-weight:700; margin:0 .4em; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .tv .tv-days.t .d-t{ background:#0E8C5F; color:#fff; } .tv .tv-days.n .d-n{ background:#2A6FD6; color:#fff; }
+  .tv .tv-tile.is-next{ border-left-color:#2A6FD6; } html[dir="rtl"] .tv .tv-tile.is-next{ border-right-color:#2A6FD6; } .tv .tv-nx{ background:#2A6FD6; color:#fff; font-size:.85em; font-weight:800; padding:.2em .6em; border-radius:99px; margin-right:.35em; white-space:nowrap; } html[dir="rtl"] .tv .tv-nx{ margin-right:0; margin-left:.35em; }
+  .tv .tv-c-today .tv-tile.tv-part .tv-tm, .tv .tv-c-today .tv-tile.tv-part .dt-st, .tv .tv-c-today .tv-tile.tv-part .tv-eta-p{ display:none; } .tv .tv-c-today .tv-pno{ display:inline-block; min-width:3.4em; text-align:center; } .tv.tv-sz-xl .tv-c-ahead .tv-tile .tv-th b{ font-size:.94em; } /* a card that goes on: its room is for the items; one width for 1 / 9 and 12 / 15 */
+  .tv.tv-g .tv-body > .tv-main{ grid-template-rows:minmax(0,1fr) auto; } .tv .tv-pend{ grid-column:1 / -1; min-width:0; height:2.9em; min-height:0; }
+  .tv .tv-pend .tv-made-l{ background:#D98A0B; color:#1d1300; font-size:1.12em; } .tv .tv-pend .tv-made-l .oi{ color:inherit; } .tv .tv-pend .tv-made-l b span{ font-size:1.15em; margin-left:.2em; }
+  .tv .tv-pi{ font-size:1.25em; } .tv .tv-pi > b{ font-weight:800; } .tv .tv-pi em{ font-style:normal; font-size:.84em; font-weight:800; line-height:1.2; padding:.14em .5em; border-radius:.4em; margin-left:.35em; } html[dir="rtl"] .tv .tv-pi em{ margin-left:0; margin-right:.35em; } .tv .tv-pi em b{ font-size:1.15em; font-weight:900; }
+  .tv .tv-pi em.f{ background:var(--sf); color:var(--sfi); } .tv .tv-pi em.p{ background:var(--sp); color:var(--spi); } .tv .tv-pi em.k{ background:var(--sk); color:var(--ski); } .tv .tv-pi em.n{ background:#2F6FDB; color:#fff; }
+  .tv .tv-pi em.tv-pd{ font-size:.9em; margin:0 .5em 0 0; border-radius:99px; padding:.16em .7em; color:#fff; background:#0E8C5F; } html[dir="rtl"] .tv .tv-pi em.tv-pd{ margin:0 0 0 .5em; } .tv .tv-pi em.tv-pd.late{ background:#C92A2A; } .tv .tv-pi em.tv-pd.next{ background:#2A6FD6; } .tv .tv-pi em.tv-pd.later{ background:#5B6675; }
+  @media (max-aspect-ratio: 1/1){ .tv.tv-g .tv-body > .tv-main{ grid-template-rows:minmax(0,.86fr) minmax(0,1.1fr) auto; } }
+  @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 4/3){ .tv .tv-days small{ display:none; } }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5804,7 +5817,7 @@ function sendProblemReport(){
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
   { build:'preview231', date:'2026-12-29', items:[
-    { ico:'truck', t:'Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.' },
+    { ico:'truck', t:'Factory TV (Classic): Today and then Tomorrow in one column, Later in its own list. A moving line names every pending order.' },
     { ico:'search', t:'Everything on the Classic TV is in larger letters. A long order goes on in the next card.' },
   ]},
   { build:'preview230', date:'2026-12-29', items:[
@@ -7172,7 +7185,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
-    "Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.": "फ़ैक्ट्री TV (Classic): कल और बाद के सारे ऑर्डर एक सूची में, क्या भरना और पैक करना बाकी है उसके साथ।",
+    "Pending orders": "पेंडिंग ऑर्डर",
+    "No order is pending.": "कोई ऑर्डर पेंडिंग नहीं।",
+    "Factory TV (Classic): Today and then Tomorrow in one column, Later in its own list. A moving line names every pending order.": "फ़ैक्ट्री TV (Classic): एक कॉलम में आज और फिर कल के ऑर्डर, बाद वाले अपनी सूची में। चलती लाइन में हर पेंडिंग ऑर्डर का नाम।",
     "Everything on the Classic TV is in larger letters. A long order goes on in the next card.": "Classic TV पर सब कुछ बड़े अक्षरों में। लंबा ऑर्डर अगले कार्ड में जारी रहता है।",
     "more order": "और ऑर्डर",
     "more orders": "और ऑर्डर",
@@ -7823,8 +7838,8 @@ const I18N = {
     "New order, dispatch, filling and other changes, with the sound.": "नया ऑर्डर, डिस्पैच, फिलिंग और बाकी बदलाव, आवाज़ के साथ।",
     "Night screen": "रात वाली स्क्रीन",
     "From 30 min after the shift until 30 min before it: only the clock and tomorrow's plan.": "शिफ्ट के 30 मिनट बाद से अगली शिफ्ट के 30 मिनट पहले तक: सिर्फ़ घड़ी और कल का प्लान।",
-    "Each Today order stays for": "Today का हर ऑर्डर कितनी देर रुके",
-    "Each Tomorrow / Later order stays for": "Tomorrow / Later का हर ऑर्डर कितनी देर रुके",
+    "Each Today / Tomorrow order stays for": "Today / Tomorrow का हर ऑर्डर कितनी देर रुके",
+    "Each Later order stays for": "Later का हर ऑर्डर कितनी देर रुके",
     "sec": "सेकंड",
     "TV settings": "TV सेटिंग",
     "The TV changes by itself within a few seconds. Its own Light / Dark button keeps working.": "TV कुछ सेकंड में खुद बदल जाएगा। उसका अपना Light / Dark बटन भी चलता रहेगा।",
@@ -9654,7 +9669,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
-    "Factory TV (Classic): all orders of Tomorrow and Later in one list, with what is left to fill and pack.": "فیکٹری TV (Classic): کل اور بعد کے سارے آرڈر ایک فہرست میں، کیا بھرنا اور پیک کرنا باقی ہے اس کے ساتھ۔",
+    "Pending orders": "زیرِ التوا آرڈر",
+    "No order is pending.": "کوئی آرڈر زیرِ التوا نہیں۔",
+    "Factory TV (Classic): Today and then Tomorrow in one column, Later in its own list. A moving line names every pending order.": "فیکٹری TV (Classic): ایک کالم میں آج اور پھر کل کے آرڈر، بعد والے اپنی فہرست میں۔ چلتی لائن میں ہر زیرِ التوا آرڈر کا نام۔",
     "Everything on the Classic TV is in larger letters. A long order goes on in the next card.": "Classic TV پر سب کچھ بڑے حروف میں۔ لمبا آرڈر اگلے کارڈ میں جاری رہتا ہے۔",
     "more order": "اور آرڈر",
     "more orders": "اور آرڈر",
@@ -10304,8 +10321,8 @@ const I18N = {
     "New order, dispatch, filling and other changes, with the sound.": "نیا آرڈر، ڈسپیچ، فلنگ اور باقی تبدیلیاں، آواز کے ساتھ۔",
     "Night screen": "رات والی اسکرین",
     "From 30 min after the shift until 30 min before it: only the clock and tomorrow's plan.": "شفٹ کے 30 منٹ بعد سے اگلی شفٹ کے 30 منٹ پہلے تک: صرف گھڑی اور کل کا پلان۔",
-    "Each Today order stays for": "Today کا ہر آرڈر کتنی دیر رکے",
-    "Each Tomorrow / Later order stays for": "Tomorrow / Later کا ہر آرڈر کتنی دیر رکے",
+    "Each Today / Tomorrow order stays for": "Today / Tomorrow کا ہر آرڈر کتنی دیر رکے",
+    "Each Later order stays for": "Later کا ہر آرڈر کتنی دیر رکے",
     "sec": "سیکنڈ",
     "TV settings": "TV سیٹنگ",
     "The TV changes by itself within a few seconds. Its own Light / Dark button keeps working.": "TV چند سیکنڈ میں خود بدل جائے گا۔ اس کا اپنا Light / Dark بٹن بھی چلتا رہے گا۔",
@@ -28137,7 +28154,7 @@ function tvGstHtml(o){
 // blocks, each with a solid colour plate (count + To fill / To pack / Packed). What is left is one big line per item (two
 // columns when the card is short of room); what is packed runs on in small text. Every item is there. When a long card has to
 // shrink its text (tvFitTile), the plates and the party name shrink less (--ik).
-function tvSecsHtml(o, short, ahead){
+function tvSecsHtml(o, short){
   const by = { f:[], p:[], k:[] }; orderStateRows(o, short).forEach(x=>by[x.st].push(x));
   return `<div class="tv-secs">${['f','p','k'].filter(k=>by[k].length).map(k=>{
     const rows = by[k].map(({ i, n, st, q, of, pk })=>{
@@ -28145,28 +28162,47 @@ function tvSecsHtml(o, short, ahead){
       const nm = `${esc(t(i.name || (it && it.name) || ''))} <i>${esc(translateSizeUnit(i.size || (it && it.size) || ''))}</i>`, qt = `<b class="tv-iq">${esc(casesPcsText(q, cs))}</b>`;
       return st === 'k' ? `<span class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span> ${qt}</span>` : `<div class="tv-si" data-n="${n}"><span class="tv-in">${nm}</span>${q < of ? `<small class="tv-pk">${esc(t('Order'))} ${esc(casesPcsText(of, cs))}${pk > 0 ? ` · <b>${esc(casesPcsText(pk, cs))} ${esc(t('packed'))}</b>` : ''}</small>` : ''}${qt}</div>`;
     }).join(k === 'k' ? ' ' : '');
-    return `<div class="tv-s3 ${k}${k !== 'k' && by[k].length > 2 ? ' m' : ''}${by[k].length <= (k === 'k' ? 5 : 1) ? ' one' : ''}"><div class="tv-sb">${by[k].length > 1 ? `<b>${by[k].length} <i>${esc(t('items'))}</i></b>` : ''}<span>${esc(t(o.status === 'processed' ? 'Dispatched' : TN_WORD[k]))}</span></div>${ahead && k === 'k' && by.f.length + by.p.length ? '' : `<div class="tv-sl">${rows}</div>`}</div>`; // ROUND 206 -- Tomorrow / Later: what is to do by name, what is packed next to it as a number
+    return `<div class="tv-s3 ${k}${k !== 'k' && by[k].length > 2 ? ' m' : ''}${by[k].length <= (k === 'k' ? 5 : 1) ? ' one' : ''}"><div class="tv-sb">${by[k].length > 1 ? `<b>${by[k].length} <i>${esc(t('items'))}</i></b>` : ''}<span>${esc(t(o.status === 'processed' ? 'Dispatched' : TN_WORD[k]))}</span></div><div class="tv-sl">${rows}</div></div>`;
   }).join('')}</div>`;
 }
 // one place sets a card's text size: --ik the plates and the party name shrink less, up to 1.55 times the text
 function tvTileFont(tile, base, f){ tile.style.fontSize = f ? (base * f).toFixed(2) + 'px' : ''; if(f && f < 0.72) tile.style.setProperty('--ik', Math.min(1.55, 0.72 / f).toFixed(3)); else tile.style.removeProperty('--ik'); }
 // ROUND 206 -- "tomorrow or later wale order ni dikh rhe": the two used to share a small box, one order at a time, a long one in tiny
 // letters. Now every order has a line (party + what is left to do), one day after another; the card below shows one order's items at a time.
-function tvAheadHtml(next, later, short, today, nextLabel, nextDate){
-  const row = o=>{ const c = { f:0, p:0 }; orderStateRows(o, short).forEach(x=>{ if(x.st !== 'k') c[x.st]++; });
-    const chip = (k, n, w)=>`<em class="${k}">${n ? `<b>${n}</b> ` : ''}${esc(t(w))}</em>`;
-    return `<div class="tv-or" data-oid="${esc(o.id)}"><b>${esc(o.customerName || '')}</b><span>${o.status === 'pending' ? chip('n', 0, 'To accept') : (c.f ? chip('f', c.f, 'To fill') : '') + (c.p ? chip('p', c.p, 'To pack') : '') || chip('k', 0, 'Packed')}</span></div>`; };
+function tvLeftChips(o, short){ // what is left to do on an order: "8 To fill" "7 To pack", else Packed / To accept
+  const c = { f:0, p:0 }; orderStateRows(o, short).forEach(x=>{ if(x.st !== 'k') c[x.st]++; });
+  const chip = (k, n, w)=>`<em class="${k}">${n ? `<b>${n}</b> ` : ''}${esc(t(w))}</em>`;
+  return o.status === 'pending' ? chip('n', 0, 'To accept') : (c.f ? chip('f', c.f, 'To fill') : '') + (c.p ? chip('p', c.p, 'To pack') : '') || chip('k', 0, 'Packed');
+}
+function tvLaterDays(later){
   const dayOf = o=>{ if(o.status === 'hold') return t('Hold'); if(o.dispatchOn && o.status !== 'pending') return dispatchPlanDayLabel(o.dispatchOn); const e = orderDispatchEstimate(o); return !e || e.beyond || !e.day ? t('more than 3 weeks') : dispatchPlanDayLabel(e.day); };
   const days = []; later.forEach(o=>{ const d = dayOf(o); let g = days.find(x=>x.d === d); if(!g) days.push(g = { d, l:[] }); g.l.push(o); });
+  return days;
+}
+function tvAheadHtml(later, short, today){
+  const row = o=>`<div class="tv-or" data-oid="${esc(o.id)}"><b>${esc(o.customerName || '')}</b><span>${tvLeftChips(o, short)}</span></div>`, days = tvLaterDays(later);
   const cn = n=>`<span class="tv-cn">${n}</span>`;
   return `<div class="tv-ol" data-tv-list>
-      <div class="tv-sec s-next">${oi('truck')}${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''}${cn(next.length)}</div>${next.map(row).join('')}
       <div class="tv-sec s-later">${oi('calendar')}${esc(t('Later'))}${days.length ? ` <small>${esc(days[0].d)}</small>` : ''}${cn(days.length ? days[0].l.length : 0)}</div>${days.map((g, i)=>(i ? `<div class="tv-sec s-later s-day">${oi('calendar')}<small>${esc(g.d)}</small>${cn(g.l.length)}</div>` : '') + g.l.map(row).join('')).join('')}
     </div>
-    <div class="tv-cv" data-tv-car="ahead" data-dir="x"><div class="tv-ct tv-ctx">${next.concat(later).map(o=>tvTileHtml(o, short, today, true)).join('')}</div></div>
-    <div class="tv-dots" data-dots="ahead"></div>`;
+    <div class="tv-cv" data-tv-car="ahead" data-dir="x"><div class="tv-ct tv-ctx">${later.map(o=>tvTileHtml(o, short, today, true)).join('')}</div></div>`;
+}
+// the line below the order columns (owner: "ik line chalao, kis kiska order pending h"): every order that has not gone yet,
+// Today (late ones first), then the next working day, then Later day by day, each with what is left to do
+function tvPendHtml(lateL, todayL, next, later, short, nextLabel){
+  const groups = [['late', t('Late'), lateL], ['today', t('Today'), todayL], ['next', nextLabel, next]];
+  tvLaterDays(later).forEach((g, i)=>groups.push(['later', (i ? '' : t('Later') + ' ') + g.d, g.l]));
+  const all = groups.reduce((n, g)=>n + g[2].length, 0);
+  const inner = groups.map(g=>g[2].map((o, i)=>`<span class="tv-mi tv-pi">${i ? '' : `<em class="tv-pd ${g[0]}">${esc(g[1])}</em>`}<b>${esc(o.customerName || '')}</b>${tvLeftChips(o, short)}</span>`)).reduce((a, l)=>a.concat(l), []).join('<span class="tv-msep">•</span>');
+  const grp = `${inner}<span class="tv-msep">•</span>`;
+  return `<div class="tv-made tv-pend" data-tvpart="pend"><div class="tv-made-l">${oi('orders')}<b>${esc(t('Pending orders'))} <span class="num">${all}</span></b></div>
+    <div class="tv-made-v">${all ? `<div class="tv-made-track"><div class="tv-made-g">${grp}</div><div class="tv-made-g" aria-hidden="true">${grp}</div></div>` : `<span class="tv-made-none">${esc(t('No order is pending.'))}</span>`}</div></div>`;
 }
 // the list shows the lines around the order whose items are open (whole lines only; a long list turns page by page)
+function tvDayMark(vp){ // the title of the day whose card is on top is lit; both when nothing moves
+  const st = _tvCar.today, tr = vp.firstElementChild, c = vp.classList.contains('moving') && st && tr ? tr.children[st.i % st.n] : null, h = vp.parentElement.querySelector('.tv-days'); if(!h) return;
+  h.classList.toggle('n', !!c && c.dataset.day === 'n'); h.classList.toggle('t', !!c && c.dataset.day !== 'n');
+}
 function tvAheadMark(oid){
   const box = document.querySelector('.tv [data-tv-list]'); if(!box) return;
   const old = box.querySelector('.tv-omore'); if(old) old.remove();
@@ -28186,7 +28222,7 @@ function tvAheadMark(oid){
   kids.forEach((k, i)=>{ if(!cur.l.includes(i)) k.style.display = 'none'; });
   const hid = kids.filter((k, i)=>k.dataset.oid && !cur.l.includes(i)).length; if(hid){ more.textContent = '+ ' + hid + ' ' + t(hid === 1 ? 'more order' : 'more orders'); box.appendChild(more); }
 }
-function tvTileHtml(o, short, today, ahead){
+function tvTileHtml(o, short, today, ahead, nextLabel){ // nextLabel: a card of the next working day, in the Today column
   // ROUND 136 -- "Tiles k background aesa krdo format b aesa": the same tile as the app's Orders list --
   // stage colour wash, stage badge, the 5-step rail, place / transport / date, an Item | Status | Qty table, the dispatch lines
   const late = o.status !== 'processed' && o.dispatchOn && o.dispatchOn < today;
@@ -28205,11 +28241,11 @@ function tvTileHtml(o, short, today, ahead){
   } else if(o.dispatchOn) eta = `<div class="tv-eta">${oi('truck')}<span>${esc(t('Planned dispatch'))}: <b>${esc(dispatchPlanDayLabel(o.dispatchOn))}</b></span></div>`;
   if(ahead && !(e && e.late) && !(e && e.planned && e.planned !== e.day)) eta = ''; // ROUND 206 -- the list above already says the day
   const meta = [o.source === 'website' ? `<b class="tv-srcm">${esc(t('Website'))}</b>` : '', city ? `${oi('pin')}${esc(city)}` : '', transport ? `${oi('truck')}${esc(transport)}` : '', o.createdAt && !ahead ? `${oi('calendar')}${esc(fmtDMY(o.createdAt))}` : ''].filter(Boolean);
-  return `<div data-oid="${esc(o.id)}" class="tv-tile tvs-${esc(o.status)}${late ? ' is-late' : ''}${o.status === 'processed' ? ' is-done' : ''}${isNew ? ' is-new' : ''}">
-    <div class="tv-th"><b>${esc(o.customerName || '')}</b><span class="tv-tags">${isNew ? `<span class="tv-new">${esc(t('NEW'))}</span>` : ''}${late ? `<span class="tv-late">${oi('clock')}${esc(t('Late'))}</span>` : ''}<span class="dt-st">${esc(stage)}</span></span></div>
+  return `<div data-oid="${esc(o.id)}" data-day="${nextLabel ? 'n' : 't'}" class="tv-tile${nextLabel ? ' is-next' : ''} tvs-${esc(o.status)}${late ? ' is-late' : ''}${o.status === 'processed' ? ' is-done' : ''}${isNew ? ' is-new' : ''}">
+    <div class="tv-th"><b>${esc(o.customerName || '')}</b><span class="tv-tags">${nextLabel ? `<span class="tv-nx">${esc(nextLabel)}</span>` : ''}${isNew ? `<span class="tv-new">${esc(t('NEW'))}</span>` : ''}${late ? `<span class="tv-late">${oi('clock')}${esc(t('Late'))}</span>` : ''}<span class="dt-st">${esc(stage)}</span></span></div>
     ${o.source === 'website' ? `<div class="tv-src">${esc(t('Website'))}</div>` : ''}
     <div class="tv-tm">${meta.map(x=>`<span>${x}</span>`).join('<span class="tv-dot">·</span>')}${o.orderNumber && !ahead ? `<i>#${esc(o.orderNumber)}</i>` : ''}</div>
-    ${tvSecsHtml(o, short, ahead)}
+    ${tvSecsHtml(o, short)}
     ${eta}
     ${tvGstHtml(o)}
   </div>`;
@@ -28263,12 +28299,13 @@ function tvMadeLineHtml(){
   </footer>`;
 }
 function tvBindMadeLine(){
-  const tr = document.querySelector('.tv-made-track'); if(!tr) return;
-  if(document.documentElement.classList.contains('tv-lite')){ (tr.getAnimations ? tr.getAnimations() : []).forEach(a=>a.cancel()); tr.style.animation = 'none'; return; } // ROUND 162: light = one item at a time (tvCarTick)
-  const vp = tr.parentElement;
-  tr.querySelectorAll('.tv-made-g').forEach(g=>{ g.style.minWidth = vp.clientWidth + 'px'; });
-  const half = tr.scrollWidth / 2, dur = Math.max(14, half / 70);
-  tvLoop(tr, 'X', dur, TV_LOOP_PAUSE_S, _tvLineStart);
+  document.querySelectorAll('.tv-made-track').forEach(tr=>{ // ROUND 206: two lines now, what was made today and the pending orders
+    if(document.documentElement.classList.contains('tv-lite')){ (tr.getAnimations ? tr.getAnimations() : []).forEach(a=>a.cancel()); tr.style.animation = 'none'; return; } // ROUND 162: light = one item at a time (tvCarTick)
+    const vp = tr.parentElement;
+    tr.querySelectorAll('.tv-made-g').forEach(g=>{ g.style.minWidth = vp.clientWidth + 'px'; });
+    const half = tr.scrollWidth / 2, dur = Math.max(14, half / 70);
+    tvLoop(tr, 'X', dur, TV_LOOP_PAUSE_S, _tvLineStart);
+  });
 }
 // ROUND 136 -- "Loop khtm hne k bd naye loop me kuch second ka wait do": each round starts with a short stop
 const TV_LOOP_PAUSE_S = 4;
@@ -28300,6 +28337,7 @@ function tvCarApply(vp, animate){
   const off = tvCarOffset(tr, st.i, dir);
   tr.style.transform = dir === 'x' ? `translate3d(${-off}px,0,0)` : `translate3d(0,${-off}px,0)`;
   tvCarDots(vp);
+  if(vp.dataset.tvCar === 'today') tvDayMark(vp);
   if(vp.dataset.tvCar === 'ahead'){ const c = tr.children[st.i]; tvAheadMark(c ? c.dataset.oid : null); } // ROUND 206
 }
 // ROUND 159 -- "ik order ek page pr ana chahiye pura": a card that does not fit its box is made to fit, step by step.
@@ -28349,7 +28387,7 @@ function tvBindCarousels(){
     { const h = vp.clientHeight, w = vp.clientWidth; if(h > 40) items = [].concat(...items.map(c=>{ const cl = c.className; return tvFitTile(c, h, w) ? [c] : (c.className = cl, tvTileFont(c), tvSplitTile(c, h, w)); })); vp.dataset.fitAt = h + 'x' + w; }
     const need = items.length > 1 && (dir === 'x' || tr.scrollHeight > vp.clientHeight + 2);
     vp.classList.toggle('moving', need);
-    if(!need){ delete _tvCar[key]; tvCarDots(vp); if(key === 'ahead') tvAheadMark(null); return; }
+    if(!need){ delete _tvCar[key]; tvCarDots(vp); if(key === 'ahead') tvAheadMark(null); else tvDayMark(vp); return; }
     (dir === 'x' ? [items[0]] : items).forEach(c=>{ const k = c.cloneNode(true); k.classList.add('tv-clone'); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
     const st = _tvCar[key] = _tvCar[key] || { i:0, at:Date.now() };
     st.n = items.length; st.dir = dir; if(st.i >= st.n){ st.i = 0; st.busy = false; }
@@ -28363,8 +28401,7 @@ function tvCarTick(){
   const now = Date.now();
   // ROUND 162 -- light motion: the Made-today line shows the next item every 5 s (no endless sliding)
   if(document.documentElement.classList.contains('tv-lite') && now - _tvMadeStepAt > 5000){ _tvMadeStepAt = now;
-    const tr = document.querySelector('.tv-made-track'), v = tr && tr.parentElement;
-    if(tr && v && tr.scrollWidth / 2 > v.clientWidth + 4) [].forEach.call(tr.children, g=>{ const a = g.firstElementChild; if(!a || !a.classList.contains('tv-mi')) return; const b = a.nextElementSibling; g.appendChild(a); if(b && b.classList.contains('tv-msep')) g.appendChild(b); }); }
+    for(const tr of document.querySelectorAll('.tv-made-track')){ const v = tr.parentElement; if(v && tr.scrollWidth / 2 > v.clientWidth + 4) [].forEach.call(tr.children, g=>{ const a = g.firstElementChild; if(!a || !a.classList.contains('tv-mi')) return; const b = a.nextElementSibling; g.appendChild(a); if(b && b.classList.contains('tv-msep')) g.appendChild(b); }); } }
   // ROUND 159 -- a box whose size changed after its cards were fitted (fonts loaded, a part above re-drawn): fit again. Checked every ~2 s, at most every 10 s
   if(++_tvFitTick % 5 === 0 && now - _tvRefitAt > 10000){ const vps = document.querySelectorAll('[data-tv-car]');
     for(const vp of vps){ if(vp.dataset.fitAt && vp.dataset.fitAt !== vp.clientHeight + 'x' + vp.clientWidth){ _tvRefitAt = now; tvBindCarousels(); return; } } }
@@ -28986,13 +29023,13 @@ function tvHtml(){
     </section>
     <section class="tv-main">
       <div class="tv-col tv-c-today tv-c-big" data-tvpart="today">
-        <h2>${esc(t('Today') + (cols.late.length ? ' + ' + t('Late') : ''))} <span class="tv-cn">${lateTodayList.length}</span></h2>
-        <div class="tv-cv" data-tv-car="today" data-dir="y"><div class="tv-ct tv-cty">${tiles(lateTodayList) || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
-        <div class="tv-dots" data-dots="today"></div>
+        <h2 class="tv-days"><span class="tv-day d-t">${esc(t('Today') + (cols.late.length ? ' + ' + t('Late') : ''))} <i>${lateTodayList.length}</i></span><span class="tv-day d-n">${esc(nextLabel)}${nextLabel !== nextDate ? ` <small>${esc(nextDate)}</small>` : ''} <i>${cols.next.length}</i></span></h2>
+        <div class="tv-cv" data-tv-car="today" data-dir="y"><div class="tv-ct tv-cty">${tiles(lateTodayList) + cols.next.map(o=>tvTileHtml(o, short, today, false, nextLabel)).join('') || `<div class="tv-none">${esc(t('Nothing here'))}</div>`}</div></div>
       </div>
       <div class="tv-col tv-c-big tv-c-ahead" data-tvpart="ahead">
-        ${tvAheadHtml(cols.next, cols.later, short, today, nextLabel, nextDate)}
+        ${tvAheadHtml(cols.later, short, today)}
       </div>
+      ${tvPendHtml(cols.late, cols.today, cols.next, cols.later, short, nextLabel)}
     </section>
       <div class="tv-col tv-side" data-tvpart="side">
         <h2>${oi('factory')} ${esc(t('Production plan'))} <em>${plan ? esc(dispatchPlanDayLabel(plan.day0)) : ''}</em></h2>
@@ -29262,8 +29299,8 @@ function openTvPrefs(id){
     ${row('Sound (ting-tong)', '', onOff('snd'))}
     ${row('Cards for what is new', 'New order, dispatch, filling and other changes, with the sound.', onOff('notes'))}
     ${row('Night screen', 'From 30 min after the shift until 30 min before it: only the clock and tomorrow\'s plan.', onOff('night'))}
-    ${row('Each Today order stays for', '', seg('dy', TV_DWELL_Y.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
-    ${row('Each Tomorrow / Later order stays for', '', seg('dx', TV_DWELL_X.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
+    ${row('Each Today / Tomorrow order stays for', '', seg('dy', TV_DWELL_Y.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
+    ${row('Each Later order stays for', '', seg('dx', TV_DWELL_X.map(n=>({ code:n, label:n + ' ' + esc(t('sec')) }))))}
     ${row('Animations', 'Auto: light on an old TV, balanced on a PC without a graphics card, smooth on a good one.', seg('anim', [{ code:'auto', label:esc(t('Auto')) }, { code:'full', label:esc(t('Smooth')) }, { code:'bal', label:esc(t('Balanced')) }, { code:'lite', label:esc(t('Light')) }]))}
     ${row('Screens on this login at once', 'How many TVs can stay signed in with this one ID. One more signs out the oldest.', seg('dev', TV_DEV_OPTS.map(n=>({ code:n, label:String(n) }))))}
     ${p.at ? `<p class="note">${esc(t('Last changed'))}: ${esc(fmtDate(p.at))} ${esc(fmtTime(p.at))}${p.by ? ' · ' + esc(p.by) : ''}</p>` : ''}
@@ -29374,7 +29411,7 @@ function renderTvMode(root){
   }
   tvKeepAwake(); tvAutoScroll();
   if(root.querySelector(':scope > .tn')) tnBind(changed); // ROUND 192
-  if(changed.has('made')) tvBindMadeLine();
+  if(changed.has('made') || changed.has('pend')) tvBindMadeLine();
   if(changed.has('today') || changed.has('ahead')) tvBindFlows();
   if(changed.size) tvGlass(); // ROUND 192
   if(!_tvClockTimer) _tvClockTimer = setInterval(()=>{

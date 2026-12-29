@@ -31,7 +31,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   // machines strip
   await ev(`saveMachineSettings({ machineDown:{ pneu:{ at:Date.now(), note:'belt' } } })`); await o.page.waitForTimeout(1800);
   ok('no machines strip on the TV (ROUND 153)', await ev(`!document.querySelector('.tv-mach')`));
-  ok('"Made today" line takes the full width', await ev(`(()=>{ const m=document.querySelector('.tv-made'), tv=document.querySelector('#root > .tv'); return m.getBoundingClientRect().width > tv.getBoundingClientRect().width * 0.95; })()`));
+  ok('"Made today" line takes the full width', await ev(`(()=>{ const m=document.querySelector('.tv-foot .tv-made'), tv=document.querySelector('#root > .tv'); return m.getBoundingClientRect().width > tv.getBoundingClientRect().width * 0.95; })()`));
   // % ready on tiles
   const pc = await ev(`[...document.querySelectorAll('.tv-tile .tv-sb')].map(x=>x.textContent.trim())`);
   ok('order tiles show how much is ready (ROUND 193: count per state, in place of the %)', pc.length > 0 && pc.every(x=>/^(\d+ items)?\s*(To fill|To pack|Packed|Dispatched)$/.test(x)), pc);

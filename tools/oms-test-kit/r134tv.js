@@ -11,7 +11,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
     __seed('activityLog','m4',{ id:'m4', kind:'purchase', cat:'Mustard Oil', ml:50000, at:n-600e3, byUsername:'a1' });
     for(let i=0;i<8;i++) __seed('orders','z'+i,{ id:'z'+i, orderNumber:'Z'+i, customerName:'Party Z'+i, customerCity:'Agra', status:'processing', stockDeducted:true, createdAt:n-864e5, dispatchOn:localDateKey(n), items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] }); })()`);
   await o.login('tv1'); await o.page.waitForTimeout(800); await ev(`lastRenderedHtml=null; render()`); await o.page.waitForTimeout(600);
-  const r = await ev(`({ made: document.querySelector('.tv-made-g') && document.querySelector('.tv-made-g').innerText.replace(/\\n/g,' '), dur: document.querySelector('.tv-made-track') && document.querySelector('.tv-made-track').style.animationDuration, anim: document.querySelector('.tv-made-track') && document.querySelector('.tv-made-track').getAnimations().length, fs: getComputedStyle(document.querySelector('.tv')).fontSize, sh: document.querySelector('.tv').scrollHeight })`);
+  const r = await ev(`({ made: document.querySelector('.tv-foot .tv-made-g') && document.querySelector('.tv-foot .tv-made-g').innerText.replace(/\\n/g,' '), dur: document.querySelector('.tv-foot .tv-made-track') && document.querySelector('.tv-foot .tv-made-track').style.animationDuration, anim: document.querySelector('.tv-foot .tv-made-track') && document.querySelector('.tv-foot .tv-made-track').getAnimations().length, fs: getComputedStyle(document.querySelector('.tv')).fontSize, sh: document.querySelector('.tv').scrollHeight })`);
   ok('bottom line: today\'s filling, packing and oil, item by item', /Castor Oil 100ml filled 2 cases packed 1 case/.test(r.made) && /Olife 1L filled 1 case/.test(r.made) && /Mustard Oil oil came 50/.test(r.made), r.made);
   ok('the line runs (animation, with a stop between rounds)', r.anim >= 1, r);
   ok('bigger text (~23 px at 1080p, was ~19)', parseFloat(r.fs) >= 22, r.fs);
@@ -25,7 +25,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
     ok(`${w}x${h} fits`, await ev(`document.querySelector('.tv').scrollHeight <= ${h+1} && document.documentElement.scrollWidth <= ${w+1}`));
     if(SHOT && w===1422) await o.page.screenshot({ path: SHOT + '/tv3_1422.png' }); }
   await ev(`__seed('activityLog','m5',{ id:'m5', kind:'packaging', key:'Olife__1L', itemLabel:'Olife 1L', qty:12, at:Date.now(), byUsername:'p1' })`); await o.page.waitForTimeout(1200);
-  let seen = ''; for(let i=0;i<30;i++){ seen = await ev(`document.querySelector('.tv-made-g').innerText.replace(/\\n/g,' ')`); if(/Olife 1L filled 1 case packed 1 case/.test(seen)) break; await o.page.waitForTimeout(100); }
+  let seen = ''; for(let i=0;i<30;i++){ seen = await ev(`document.querySelector('.tv-foot .tv-made-g').innerText.replace(/\\n/g,' ')`); if(/Olife 1L filled 1 case packed 1 case/.test(seen)) break; await o.page.waitForTimeout(100); }
   ok('a new entry shows on the line by itself', /Olife 1L filled 1 case packed 1 case/.test(seen), seen);
   ok('no page errors', o.errs.length===0, o.errs.slice(0,3));
   console.log(`\nRESULT ${pass} passed, ${fail} failed`); await o.b.close(); process.exit(fail?1:0); })();

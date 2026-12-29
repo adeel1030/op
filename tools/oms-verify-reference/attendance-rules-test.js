@@ -27,6 +27,10 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await no(other('m1', 'm1')) && await no(other('f1', 'p1')), 'a manager cannot mark themselves that way, staff nobody');
   await raw(db=>db.doc('attendance/f1__x').set({ username:'f1', type:'absent' }));
   ok(await no(as('f1').doc('attendance/f1__x').set({ username:'f1', type:'present' })) && await yes(as('a1').doc('attendance/f1__x').set({ username:'f1', type:'present', markedByAdmin:true })), 'a mark is changed by the admin only (as before)');
+  await raw(db=>db.doc('attendance/f1__own').set({ username:'f1', type:'present', wifi:true }));
+  const mg = t=>({ username:'f1', type:t, markedByAdmin:true, markedByUsername:'m1' }), own = as('m1').doc('attendance/f1__own');
+  ok(await no(own.set(mg('absent'))) && await no(own.set(mg('halfday'))) && await no(own.update({ type:'absent' })) && await no(own.delete()), 'a manager cannot change or delete a mark the employee made');
+  ok(await yes(as('a1').doc('attendance/f1__own').set({ username:'f1', type:'absent', markedByAdmin:true })), 'the admin can');
   ok(await no(as('a1').doc('attWifiServer/config').get()) && await no(as('f1').doc('attWifiServer/config').set({ nets:[] })), 'the Wi-Fi numbers are read / written by the server only');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

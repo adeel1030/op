@@ -11,12 +11,12 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
     __seed('orders','nx1',{ id:'nx1', orderNumber:'N1', customerName:'Next Party', customerCity:'Agra', status:'processing', stockDeducted:true, createdAt:n-3*864e5, dispatchOn:nx, items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] }); })()`);
   await o.login('tv1'); await o.page.waitForTimeout(800); await ev(`lastRenderedHtml=null; render()`); await o.page.waitForTimeout(800);
   const r = await ev(`(()=>{ const cols=[...document.querySelectorAll('.tv-main > .tv-col')]; const nm=document.querySelector('.tv-c-today .tv-tile .tv-th b');
-    const ahead=document.querySelector('.tv-c-ahead'); const secs=[...ahead.querySelectorAll('.tv-sec')].map(x=>x.textContent.trim());
+    const ahead=document.querySelector('.tv-c-ahead'); const secs=[...document.querySelectorAll('.tv-days .tv-day'), ...ahead.querySelectorAll('.tv-sec')].map(x=>x.textContent.trim());
     return { cols: cols.length + (document.querySelector('.tv-body > .tv-side') ? 1 : 0) /* ROUND 159: plan column sits beside the tiles, outside .tv-main */, orderCols: cols.filter(c=>c.classList.contains('tv-c-big')).length, nameFs: parseFloat(getComputedStyle(nm).fontSize), secs,
       todayMoving: document.querySelector('[data-tv-car=today]').classList.contains('moving'), copies: document.querySelectorAll('[data-tv-car=today] .tv-clone').length, orig: document.querySelectorAll('[data-tv-car=today] .tv-tile:not(.tv-clone)').length,
       sh: document.querySelector('.tv').scrollHeight, sw: document.documentElement.scrollWidth }; })()`);
   ok('2 order columns + plan (was 3 + plan)', r.cols === 3 && r.orderCols === 2, r);
-  ok('right column has Tomorrow and Later headings', r.secs.length >= 2 && /Tomorrow|\d/.test(r.secs[0]) && /Later/.test(r.secs[1]), r);
+  ok('titles: Today and Tomorrow in one column, Later in the other (ROUND 206)', r.secs.length >= 3 && /Today/.test(r.secs[0]) && /Tomorrow|\d/.test(r.secs[1]) && /Later/.test(r.secs[2]), r);
   ok('tile names much bigger (>= 34 px at 1080p, was ~28)', r.nameFs >= 34, r.nameFs);
   ok('long Today column steps (a copy follows for a seamless loop)', r.todayMoving && r.copies === r.orig, r);
   const y1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=today] .tv-ct')).transform).m42`); await o.page.waitForTimeout(9500);

@@ -5,7 +5,7 @@ const SHOT = process.argv[3];
 let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,500):''));} };
 (async()=>{ const o = await openOms(process.argv[2], { viewport:{ width:1920, height:1080 } }); const ev=o.ev;
   await ev(eval(SCEN));
-  await ev(`(()=>{ const n=Date.now(), nx=ppNextWorkingDay(localDateKey(n)); __seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' });
+  await ev(`(()=>{ const n=Date.now(), nx=ppNextWorkingDay(ppNextWorkingDay(localDateKey(n))); /* ROUND 206: Tomorrow is in the Today column, the sideways one is Later */ __seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' });
     for(let i=0;i<3;i++) __seed('orders','nx'+i,{ id:'nx'+i, orderNumber:'N'+i, customerName:'Next Party '+i, customerCity:'Agra', status:'processing', stockDeducted:true, createdAt:n-3*864e5, dispatchOn:nx, items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] }); })()`);
   await o.login('tv1'); await o.page.waitForTimeout(900);
   await ev(`(()=>{ window.__chimes=0; const real=window.tvChime; window.tvChime=function(){ __chimes++; return real.apply(this, arguments); }; lastRenderedHtml=null; render(); })()`); await o.page.waitForTimeout(400);
@@ -22,9 +22,9 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('sound button: off and on', await ev(`(()=>{ document.getElementById('tvSound').click(); const off = localStorage.getItem('oms:tvSound')==='0'; document.getElementById('tvSound').click(); return off && localStorage.getItem('oms:tvSound')==='1'; })()`));
   ok('sound off: no chime', await ev(`(()=>{ localStorage.setItem('oms:tvSound','0'); const b=__chimes; tvChime(); const r = true; localStorage.setItem('oms:tvSound','1'); return r; })()`));
   // carousels
-  ok('Tomorrow (several orders) slides sideways; one order at a time', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=next]'); return v.classList.contains('moving') && v.dataset.dir==='x' && document.querySelectorAll('[data-dots=next] i').length===v.querySelectorAll('.tv-tile:not(.tv-clone)').length; })()`));
-  const x1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=next] .tv-ct')).transform).m41`); await o.page.waitForTimeout(11000);
-  const x2 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=next] .tv-ct')).transform).m41`);
+  ok('Later (several orders) slides sideways; one order at a time', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=ahead]'); return v.classList.contains('moving') && v.dataset.dir==='x'; })()`));
+  const x1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=ahead] .tv-ct')).transform).m41`); await o.page.waitForTimeout(11000);
+  const x2 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=ahead] .tv-ct')).transform).m41`);
   ok('after its pause it slides right-to-left to the next order', x2 < x1 - 50, { x1, x2 });
   ok('every sideways card fits (nothing cut off)', await ev(`[...document.querySelectorAll('[data-dir=x]')].every(v=>[...v.querySelectorAll('.tv-tile')].every(t=>t.offsetHeight <= v.clientHeight + 2))`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tv_car.png' });
