@@ -95,13 +95,13 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   // the admin: settings + preview
   const a = await openOms(F, { viewport:{ width:1280, height:800 } }); await a.ev(DEMO); await a.login('a1'); await a.page.waitForTimeout(2000);
   await a.ev(`openTvPrefs('tv1')`); await a.page.waitForTimeout(400);
-  ok('TV settings: three designs, Classic picked', await a.ev(`(()=>{ const g = document.querySelector('.tvp-seg[data-tvp="look"]'); return g.querySelector('.btn-primary').dataset.v === 'classic' && [...g.querySelectorAll('button')].map(b=>b.dataset.v).join() === 'classic,rangoli,zaitoon'; })()`));
+  ok('TV settings: four designs, Classic picked', await a.ev(`(()=>{ const g = document.querySelector('.tvp-seg[data-tvp="look"]'); return g.querySelector('.btn-primary').dataset.v === 'classic' && [...g.querySelectorAll('button')].map(b=>b.dataset.v).join() === 'classic,rangoli,zaitoon,door'; })()`));
   await a.ev(`document.querySelector('.tvp-seg[data-tvp="look"] button[data-v="zaitoon"]').click()`); await a.ev(`document.getElementById('tvpSave').click()`); await a.page.waitForTimeout(900);
   ok('saved in attendanceSettings/current.tvPrefs', await a.ev(`__db.get('attendanceSettings').get('current').tvPrefs.tv1.look === 'zaitoon'`));
   await a.ev(`openTvPrefs('tv1')`); await a.page.waitForTimeout(400); ok('opened again: Zaitoon Bagh is picked', await a.ev(`document.querySelector('.tvp-seg[data-tvp="look"] .btn-primary').dataset.v === 'zaitoon'`)); await a.ev(`closeModal()`);
   await a.ev(`openTvPreview()`); await a.page.waitForTimeout(1500); const seq2 = [];
-  for(let i = 0; i < 3; i++){ await a.ev(`document.getElementById('tvLook').click()`); await a.page.waitForTimeout(900); seq2.push(await a.ev(`tvLook() + (document.querySelector('.zb') ? ' zb' : '')`)); if(i === 1 && process.env.SHOT) await a.page.screenshot({ path:process.env.SHOT + 'pv.png' }); }
-  ok("the admin's preview: Design goes Classic, Rangoli, Zaitoon Bagh, Classic", seq2.join() === 'rangoli,zaitoon zb,classic', seq2);
+  for(let i = 0; i < 4; i++){ await a.ev(`document.getElementById('tvLook').click()`); await a.page.waitForTimeout(900); seq2.push(await a.ev(`tvLook() + (document.querySelector('.zb') ? ' zb' : '')`)); if(i === 1 && process.env.SHOT) await a.page.screenshot({ path:process.env.SHOT + 'pv.png' }); }
+  ok("the admin's preview: Design goes Classic, Rangoli, Zaitoon Bagh, Door se, Classic", seq2.join() === 'rangoli,zaitoon zb,door,classic', seq2);
   await a.ev(`localStorage.setItem('oms:tvLookPv','zaitoon'); lastRenderedHtml = null; render()`); await a.page.waitForTimeout(700); await a.ev(`document.getElementById('tvExit').click()`); await a.page.waitForTimeout(1500);
   ok('Exit works from Zaitoon Bagh', await a.ev(`!document.querySelector('.tv') && !tvModeActive()`));
   ok('no page errors (admin)', a.errs.length === 0, a.errs); await a.b.close();
