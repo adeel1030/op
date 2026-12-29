@@ -31,8 +31,8 @@ const LOOK = `(()=>{ const h = document.documentElement, a = s=>{ const e = docu
   ok('Balanced: plain background, no corner lines', L.bg === 'none' && L.corner === 'none', L);
   ok('Balanced: no endless pulse on the live dot', L.live === 'none' && L.liveRing === 'none', L);
   ok('Balanced: the Made-today line still runs', L.made > 0, L);
-  const tr = await ev(`(()=>{ const v = document.querySelector('[data-tv-car].moving'); if(!v) return 'nomove'; tvCarApply(v, true); return v.firstElementChild.style.transition; })()`);
-  ok('Balanced: order cards still slide', tr === 'nomove' || /transform/.test(tr), tr);
+  const tr = await ev(`(()=>{ const v = document.querySelector('[data-tv-roll].moving .tv-rl'); return !v ? 'nomove' : v.getAnimations().length; })()`);
+  ok('Balanced: the orders still glide', tr === 'nomove' || tr === 1, tr);
   if(SHOT) await o.page.screenshot({ path: SHOT + '_bal.png' });
   // plan box: one row at a time, gliding (smooth scroll), no 1-pixel creep
   await ev(`(()=>{ const box0 = document.querySelector('.tv-pfill [data-tv-scroll]'); if(!box0) return; const box = box0.cloneNode(true); box0.replaceWith(box); /* a fresh box: its first wait starts now */ box.style.height = '120px'; box.style.flex = '0 0 120px'; for(let i=0;i<8;i++){ const r = document.createElement('div'); r.className = 'tv-row'; r.style.height = '40px'; r.textContent = 'row ' + i; box.appendChild(r); } [...document.querySelectorAll('[data-tv-scroll]')].forEach(e=>{ e.scrollTop = 0; }); window.__scr = []; const b = document.querySelector('.tv-pfill [data-tv-scroll]'); b.addEventListener('scroll', ()=>window.__scr.push(b.scrollTop)); })()`); await sleep(60); await ev(`window.__scr.length = 0`); // the event of our own scrollTop = 0

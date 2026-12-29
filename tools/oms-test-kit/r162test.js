@@ -26,8 +26,8 @@ const setPrefs = p=>`(()=>{ const c = Object.assign({}, __db.get('attendanceSett
   ok('admin "Light": html.tv-lite on', await ev(`document.documentElement.classList.contains('tv-lite')`));
   const L = await ev(`(()=>{ const a = s=>{ const e = document.querySelector(s); return e ? getComputedStyle(e).animationName : 'none'; }; const m = document.querySelector('.tv-made-track'); return { live: a('.tv-live'), made: m && m.getAnimations ? m.getAnimations().filter(x=>x.playState === 'running').length : 0 }; })()`);
   ok('light: no endless pulse, Made-today line does not slide', L.live === 'none' && L.made === 0, L);
-  const vp = await ev(`(()=>{ const v = document.querySelector('[data-tv-car].moving'); if(!v) return null; tvCarApply(v, true); return v.firstElementChild.style.transition; })()`);
-  ok('light: order cards change without sliding', vp === 'none' || vp === null, vp);
+  const vp = await ev(`[...document.querySelectorAll('[data-tv-roll].moving .tv-rl')].filter(e=>e.getAnimations().length).length`);
+  ok('light: the orders change page by page, without sliding', vp === 0, vp);
   const m0 = await ev(`(document.querySelector('.tv-made-track .tv-made-g .tv-mi') || {}).textContent || ''`);
   const sc = ()=>ev(`[...document.querySelectorAll('[data-tv-scroll]')].map(e=>({ top: e.scrollTop, max: e.scrollHeight - e.clientHeight, row: e.children[1] ? e.children[1].offsetTop - e.children[0].offsetTop : 0 }))`);
   await ev(`(()=>{ const box = document.querySelector('.tv-pfill [data-tv-scroll]'); if(!box) return; box.style.height = '120px'; box.style.flex = '0 0 120px'; for(let i=0;i<8;i++){ const r = document.createElement('div'); r.className = 'tv-row'; r.style.height = '40px'; r.textContent = 'row ' + i; box.appendChild(r); } [...document.querySelectorAll('[data-tv-scroll]')].forEach(e=>{ e.scrollTop = 0; }); })()`);

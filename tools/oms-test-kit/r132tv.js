@@ -20,7 +20,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('Later: far-off planned and hold; unplanned / new orders sit on their expected day', ['Aligarh Agencies','Far Party 0'].every(x=>r.later.includes(x)) && ['Meerut General','Hapur Traders'].every(x=>r.today.concat(r.next, r.later).includes(x)), r);
   ok('7 KPI tiles', r.kpis === 7, r.kpis);
   ok('fits 1080p (no page scroll)', r.sw <= 1921 && r.sh <= 1081, r);
-  ok('tile says what goes: items with cases and ready/short marks, EVERY item (R159, no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('.tv-tile')].find(x=>/Bareilly/.test(x.textContent)); const o=S.orders.find(z=>t && t.textContent.includes(z.customerName)); const p=[...document.querySelectorAll('.tv-tile:not(.tv-clone)')].filter(x=>o && x.dataset.oid===o.id); /* ROUND 206: it may go on in the next card */ return !!t && !!o && p.some(x=>/2 cases/.test(x.textContent)) && !p.some(x=>/more items/.test(x.textContent)) && p.reduce((a, x)=>a + x.querySelectorAll('.tv-secs .tv-si').length, 0) === o.items.filter(i=>!i.cancelled).length; })()`));
+  ok('tile says what goes: items with cases and ready/short marks, EVERY item (R159, no "+more")', await ev(`(()=>{ const t=[...document.querySelectorAll('.tv-tile')].find(x=>/Bareilly/.test(x.textContent)); const o=S.orders.find(z=>t && t.textContent.includes(z.customerName)); const p=[...document.querySelectorAll('.tv-rg:not(.tv-clone) .tv-tile')].filter(x=>o && x.dataset.oid===o.id); /* ROUND 206: it may go on in the next card */ return !!t && !!o && p.some(x=>/2 cases/.test(x.textContent)) && !p.some(x=>/more items/.test(x.textContent)) && p.reduce((a, x)=>a + x.querySelectorAll('.tv-secs .tv-si').length, 0) === o.items.filter(i=>!i.cancelled).length; })()`));
   ok('dispatched party rides the bottom line', await ev(`/Rehman & Co goods dispatched 5 cases/.test(document.querySelector('.tv-foot .tv-made-g').innerText.replace(/\\n/g,' '))`));
   ok('short marks shown on a short order (ROUND 193: To fill / To pack block)', await ev(`!!document.querySelector('.tv-s3.f .tv-si, .tv-s3.p .tv-si')`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tv2_dark.png' });
@@ -30,7 +30,7 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   await o.page.keyboard.press('t'); await o.page.waitForTimeout(300);
   ok('T key switches back to dark', await ev(`!document.querySelector('.tv').classList.contains('tv-light')`));
   await o.page.waitForTimeout(6000);
-  ok('a long column moves by itself', await ev(`[...document.querySelectorAll('[data-tv-car].moving, [data-tv-scroll]')].some(el=>el.classList.contains('moving') || el.scrollTop > 0)`));
+  ok('a long column moves by itself', await ev(`[...document.querySelectorAll('[data-tv-roll].moving, [data-tv-scroll]')].some(el=>el.classList.contains('moving') || el.scrollTop > 0)`));
   await ev(`document.exitFullscreen ? document.exitFullscreen().catch(()=>{}) : 0`); await o.page.waitForTimeout(300); await o.page.setViewportSize({ width:1422, height:693 }); await ev(`lastRenderedHtml=null; render()`); await o.page.waitForTimeout(400);
   ok('720p fits', await ev(`document.querySelector('.tv').scrollHeight <= 694 && document.documentElement.scrollWidth <= 1423`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tv2_1422.png' });

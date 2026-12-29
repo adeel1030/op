@@ -3,7 +3,7 @@
 const { openOms } = require('./harness.js');
 const SHOT = process.argv[3];
 let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);} else {fail++; console.log('  FAIL '+n+(i!==undefined?' -- '+JSON.stringify(i).slice(0,700):''));} };
-const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').forEach(vp=>{ const vr = vp.getBoundingClientRect(); vp.querySelectorAll('.tv-tile:not(.tv-clone)').forEach(t=>{ const e = t.querySelector('.tv-eta'); r.push({ car:vp.dataset.tvCar, name:t.querySelector('.tv-th b').textContent, h:t.offsetHeight, vh:vp.clientHeight, fit1:t.classList.contains('tv-fit1'), two:t.classList.contains('tv-2col'), fs:t.style.fontSize, eta: !!e && e.offsetHeight > 0 && (e.offsetTop + e.offsetHeight) <= t.offsetHeight + 1 }); }); }); return r; })()`;
+const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-roll]').forEach(vp=>vp.querySelectorAll('.tv-rg:not(.tv-clone) .tv-tile').forEach(t=>{ const e = t.querySelector('.tv-eta'); r.push({ car:vp.dataset.tvRoll, name:t.querySelector('.tv-th b').textContent, w:t.scrollWidth, vw:vp.clientWidth, vh:vp.clientHeight, fs:t.style.fontSize, eta: !!e && e.offsetHeight > 0 }); })); return r; })()`; // ROUND 208: one gliding list, no boxes to fit
 (async()=>{ const o = await openOms(process.argv[2], { viewport:{ width:1920, height:1080 } }); const ev = o.ev;
   await o.ev(`(()=>{ const n=Date.now(), today=localDateKey(n), nx=ppNextWorkingDay(today), lat=ppNextWorkingDay(ppNextWorkingDay(nx));
     __seed('users','tv1',{ id:'tv1', username:'tv1', name:'TV SCREEN', role:'factory_tv' });
@@ -26,12 +26,12 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   await o.login('tv1'); await o.page.waitForTimeout(2500);
   const T = await ev(FITS);
   const eth = T.find(x=>/Ethical/.test(x.name)), raza = T.find(x=>/Raza/.test(x.name)), daa = T.find(x=>/Daa/.test(x.name));
-  ok('12-item order: every item is on its cards by name (ROUND 206)', await ev(`(()=>{ const R=orderStateRows(S.orders.find(x=>x.id==='n1'), computeFifoShortages()), t=[...document.querySelectorAll('[data-tv-car="ahead"] .tv-tile[data-oid="n1"]:not(.tv-clone)')]; const got=new Set([].concat(...t.map(c=>[...c.querySelectorAll('.tv-si')].map(x=>x.dataset.n)))), k=R.filter(r=>r.st==='k').length; return R.length >= 12 && k < R.length && R.every(r=>got.has(String(r.n))); })()`));
-  ok('long order: each of its cards fits its box in a readable size', eth && T.filter(x=>/Ethical/.test(x.name)).every(x=>x.h <= x.vh + 1), eth);
-  ok('every card fits its box (nothing cut), every dispatch line shows', T.length >= 5 && T.every(x=>x.h <= x.vh + 1 && (x.eta || x.car === 'ahead')), T); // Tomorrow / Later: the list says the day
-  ok('short items: in the To fill / To pack block, above the packed ones (ROUND 193)', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-car="ahead"] .tv-tile:not(.tv-clone)')].find(x=>/Ethical/.test(x.textContent)); const s=[...t.querySelectorAll('.tv-s3.f .tv-si, .tv-s3.p .tv-si')], b=[...t.querySelectorAll('.tv-s3')].map(x=>'fpk'.indexOf(x.classList[1])); return s.length > 0 && b.every((v,i)=>!i || b[i-1] < v); })()`));
+  ok('12-item order: every item is on its cards by name (ROUND 206)', await ev(`(()=>{ const R=orderStateRows(S.orders.find(x=>x.id==='n1'), computeFifoShortages()), t=[...document.querySelectorAll('[data-tv-roll="ahead"] .tv-rg:not(.tv-clone) .tv-tile[data-oid="n1"]')]; const got=new Set([].concat(...t.map(c=>[...c.querySelectorAll('.tv-si')].map(x=>x.dataset.n)))), k=R.filter(r=>r.st==='k').length; return R.length >= 12 && k < R.length && R.every(r=>got.has(String(r.n))); })()`));
+  ok('long order: ONE block with its name in full, in full letter size', eth && T.filter(x=>/Ethical/.test(x.name)).length === 1 && !eth.fs, eth);
+  ok('nothing wider than the column, every dispatch line shows', T.length >= 5 && T.every(x=>x.w <= x.vw + 1 && (x.eta || x.car === 'ahead')), T); // Later: the list says the day
+  ok('short items: in the To fill / To pack block, above the packed ones (ROUND 193)', await ev(`(()=>{ const t=[...document.querySelectorAll('[data-tv-roll="ahead"] .tv-rg:not(.tv-clone) .tv-tile')].find(x=>/Ethical/.test(x.textContent)); const s=[...t.querySelectorAll('.tv-s3.f .tv-si, .tv-s3.p .tv-si')], b=[...t.querySelectorAll('.tv-s3')].map(x=>'fpk'.indexOf(x.classList[1])); return s.length > 0 && b.every((v,i)=>!i || b[i-1] < v); })()`));
   ok('a short order is not made smaller than it must be (at least 85%)', T.filter(x=>x.car==='today').every(x=>!x.fs || parseFloat(x.fs) >= 23.8), T.filter(x=>x.car==='today'));
-  const fsz = await ev(`(()=>{ const f = n=>{ const t=[...document.querySelectorAll('.tv-c-ahead .tv-tile:not(.tv-clone)')].find(x=>x.textContent.includes(n)); return parseFloat(getComputedStyle(t).fontSize); }; return { eth:f('Ethical'), daa:f('Daa') }; })()`);
+  const fsz = await ev(`(()=>{ const f = n=>{ const t=[...document.querySelectorAll('.tv-c-ahead .tv-rg:not(.tv-clone) .tv-tile')].find(x=>x.textContent.includes(n)); return parseFloat(getComputedStyle(t).fontSize); }; return { eth:f('Ethical'), daa:f('Daa') }; })()`);
   ok('the orders of Later share the column so neither text is tiny (within 1.6x of each other)', fsz.eth > 0 && fsz.daa > 0 && Math.max(fsz.eth, fsz.daa) / Math.min(fsz.eth, fsz.daa) < 1.6, fsz);
   if(SHOT){ await o.page.screenshot({ path: SHOT + '/tv_long.png' }); }
   // plan: two boxes
@@ -44,7 +44,7 @@ const FITS = `(()=>{ const r = []; document.querySelectorAll('[data-tv-car]').fo
   await ev(`(()=>{ __db.get('orders').delete('l1'); })()`);
   await ev(`(()=>{ const o = S.orders.find(x=>x.id==='l1'); if(o){ S.orders = S.orders.filter(x=>x.id!=='l1'); } lastRenderedHtml=null; render(); })()`); await o.page.waitForTimeout(1500);
   const T2 = await ev(FITS); const eth2 = T2.find(x=>/Ethical/.test(x.name));
-  ok('one order less in the list: the long card still fits, and is no smaller', eth2 && eth2.h <= eth2.vh + 1 && eth2.vh > eth.vh && (!eth2.fs || parseFloat(eth2.fs) >= 23), { eth, eth2 });
+  ok('one order less in the list: the long order is still there, with more room', eth2 && eth2.w <= eth2.vw + 1 && eth2.vh > eth.vh && !eth2.fs, { eth, eth2 });
   // perf guard: binding again with nothing changed gives the same layout
   const a1 = await ev(`(()=>{ tvBindCarousels(); return [...document.querySelectorAll('.tv-tile:not(.tv-clone)')].map(t=>t.style.fontSize + '|' + t.className).join(';'); })()`);
   const a2 = await ev(`(()=>{ tvBindCarousels(); return [...document.querySelectorAll('.tv-tile:not(.tv-clone)')].map(t=>t.style.fontSize + '|' + t.className).join(';'); })()`);

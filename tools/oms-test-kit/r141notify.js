@@ -22,11 +22,11 @@ let pass=0, fail=0; const ok=(n,c,i)=>{ if(c){pass++; console.log('  ok   '+n);}
   ok('sound button: off and on', await ev(`(()=>{ document.getElementById('tvSound').click(); const off = localStorage.getItem('oms:tvSound')==='0'; document.getElementById('tvSound').click(); return off && localStorage.getItem('oms:tvSound')==='1'; })()`));
   ok('sound off: no chime', await ev(`(()=>{ localStorage.setItem('oms:tvSound','0'); const b=__chimes; tvChime(); const r = true; localStorage.setItem('oms:tvSound','1'); return r; })()`));
   // carousels
-  ok('Later (several orders) slides sideways; one order at a time', await ev(`(()=>{ const v=document.querySelector('[data-tv-car=ahead]'); return v.classList.contains('moving') && v.dataset.dir==='x'; })()`));
-  const x1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=ahead] .tv-ct')).transform).m41`); await o.page.waitForTimeout(11000);
-  const x2 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-car=ahead] .tv-ct')).transform).m41`);
-  ok('after its pause it slides right-to-left to the next order', x2 < x1 - 50, { x1, x2 });
-  ok('every sideways card fits (nothing cut off)', await ev(`[...document.querySelectorAll('[data-dir=x]')].every(v=>[...v.querySelectorAll('.tv-tile')].every(t=>t.offsetHeight <= v.clientHeight + 2))`));
+  ok('Later (several orders) glides as one list (ROUND 208)', await ev(`document.querySelector('[data-tv-roll=ahead]').classList.contains('moving') && document.querySelectorAll('[data-tv-roll=ahead] .tv-rg:not(.tv-clone) .tv-tile').length > 1`));
+  const x1 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-roll=ahead] .tv-rl')).transform).m42`); await o.page.waitForTimeout(11000);
+  const x2 = await ev(`new DOMMatrix(getComputedStyle(document.querySelector('[data-tv-roll=ahead] .tv-rl')).transform).m42`);
+  ok('it goes up slowly, without a stop', x2 !== x1 && (x2 < x1 - 40 || x2 > x1), { x1, x2 });
+  ok('nothing wider than its column', await ev(`[...document.querySelectorAll('[data-tv-roll]')].every(v=>[...v.querySelectorAll('.tv-tile')].every(t=>t.scrollWidth <= v.clientWidth + 2))`));
   if(SHOT) await o.page.screenshot({ path: SHOT + '/tv_car.png' });
   await ev(`(()=>{ document.querySelector('.tv').classList.add('x'); document.getElementById('tvTheme').click(); })()`); await o.page.waitForTimeout(300);
   await ev(`__seed('orders','fresh2',{ id:'fresh2', orderNumber:'F2', customerName:'Lucknow Oils', customerCity:'Lucknow', status:'pending', stockDeducted:false, createdAt:Date.now(), items:[{key:'Olife__500ml',name:'Olife',size:'500ml',qty:24}] })`); await o.page.waitForTimeout(700);
