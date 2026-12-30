@@ -65,3 +65,4 @@ and these files in a sibling `t/` folder with a `firebase.json` (`firestore.rule
 ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node work.js"   # work-test.js: 32 checks (work.js in functions/)
 ```
 (The test files were named `run.js` / `fn.js` / `test.rules` there.) Both passed on 19/12/2026.
+- **Attendance by face + live camera (ROUND 209, preview234):** `face.js` = `functions/face.js`, registered in `functions/index.js`: `exports.attFace = require('./face')(db, requireAdmin).attFace;`. `attend.js`: `attMark` answers `why:'cam'` when `faceOn` and `attCamOnly` are on. Rules: `selfMarkAllowed()` + `match /camLive/now` (in `attendance-rule.test.rules`). Emulator tests: `face-test.js` 31, `attend-test.js` 41, `attendance-rules-test.js` 21, passed 30/12/2026. Deploy: `oms-verify\FACE-DEPLOY.bat` (backup `_purani-files\oms-verify-backup-2026-12-30-before-face`).

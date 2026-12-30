@@ -69,7 +69,9 @@ module.exports = (db, requireAdmin, clock)=>{
   async function attMark(req){
     const d = req.data || {}, me = await who(req), t = now(), day = dayIST(t);
     const st = Object.assign({}, DEF, (await setRef.get()).data() || {});
-    if(st.attWifi !== true || me.u.role === 'admin' || me.u.role === 'sales') return { off:true };
+    if(me.u.role === 'admin' || me.u.role === 'sales') return { off:true };
+    if(st.faceOn === true && st.attCamOnly === true) return { ok:false, why:'cam' }; // ROUND 209 -- only at the camera of the factory TV
+    if(st.attWifi !== true) return { off:true };
     const id = me.un + '__' + day, attRef = db.collection('attendance').doc(id);
     const m = minIST(t);
     if(m < hhmm(st.selfMarkStart) || m > hhmm(st.selfMarkEnd)) return { ok:false, why:'window' };

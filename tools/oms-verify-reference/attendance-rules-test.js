@@ -32,6 +32,19 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await no(own.set(mg('absent'))) && await no(own.set(mg('halfday'))) && await no(own.update({ type:'absent' })) && await no(own.delete()), 'a manager cannot change or delete a mark the employee made');
   ok(await yes(as('a1').doc('attendance/f1__own').set({ username:'f1', type:'absent', markedByAdmin:true })), 'the admin can');
   ok(await no(as('a1').doc('attWifiServer/config').get()) && await no(as('f1').doc('attWifiServer/config').set({ nets:[] })), 'the Wi-Fi numbers are read / written by the server only');
+  // ROUND 209 -- only at the camera; the live view's connection data
+  await raw(db=>db.doc('attendanceSettings/current').set({ faceOn:true, attCamOnly:true }));
+  ok(await no(self('f1')) && await no(self('m1')) && await yes(self('s1')) && await yes(other('m1', 'f1')), 'camera only: no phone writes its own mark, sales can, a manager can for others');
+  await raw(db=>db.doc('attendanceSettings/current').set({ faceOn:false, attCamOnly:true }));
+  ok(await yes(self('f1')), 'the face switch off: phones as before');
+  await raw(db=>db.doc('users/t1').set({ role:'sales', tvScreen:true })); await raw(db=>db.doc('users/t2').set({ role:'factory_tv' }));
+  const live = u=>as(u).doc('camLive/now');
+  ok(await no(live('t1').set({ id:'x' })) && await no(live('f1').set({ id:'x' })) && await no(live('m1').set({ id:'x' })), 'live camera: only the admin can ask');
+  ok(await yes(live('a1').set({ id:'x', offer:'o', at:1 })), 'the admin asks');
+  ok(await no(live('f1').get()) && await no(live('m1').get()) && await yes(live('t1').get()) && await yes(live('t2').get()), 'staff and manager cannot read it, the TV can');
+  ok(await yes(live('t2').update({ ans:{ id:'x', sdp:'s' } })) && await no(live('t1').update({ offer:'other' })) && await no(live('f1').update({ ans:{} })), 'the TV writes its answer and nothing else');
+  ok(await no(live('t1').delete()) && await yes(live('a1').delete()), 'the admin clears it');
+  ok(await no(as('a1').doc('attWifiServer/faces').get()) && await no(as('t1').doc('attWifiServer/faces').get()), 'the saved faces are read by nobody');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.error(e); process.exit(1); });

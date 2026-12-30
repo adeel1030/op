@@ -1,0 +1,69 @@
+// ROUND 209 -- attFace emulator test (copy to t/face.js; face.js + attend.js in ../functions/). Run from t/:
+//   ../functions/node_modules/.bin/firebase emulators:exec --only firestore --project demo-oms "node face.js"
+const path = require('path');
+const M = p=>require(path.join(__dirname, '../functions/node_modules', p));
+process.env.GCLOUD_PROJECT = 'demo-oms';
+const admin = M('firebase-admin'); admin.initializeApp({ projectId:'demo-oms' });
+const db = admin.firestore();
+const { HttpsError } = M('firebase-functions/lib/v2/providers/https.js');
+let T = Date.UTC(2026, 11, 30, 4, 45); // 10:15 AM IST
+const requireAdmin = async req=>{ const s = await db.doc('users/' + req.auth.uid).get(); if((s.data() || {}).role !== 'admin') throw new HttpsError('permission-denied', 'Only admin can do this.'); return req.auth.uid; };
+const F = require('../functions/face.js')(db, requireAdmin, ()=>T)._t, A = require('../functions/attend.js')(db, requireAdmin, ()=>T)._t;
+let pass = 0, fail = 0; const ok = (c, m, i)=>{ if(c){ pass++; console.log('ok  ', m); } else { fail++; console.log('FAIL', m, i === undefined ? '' : JSON.stringify(i)); } };
+const req = (u, data)=>({ auth:u ? { uid:u, token:{ username:u } } : null, data, rawRequest:{ headers:{ 'x-forwarded-for':'122.161.5.9' }, ip:'169.254.1.1' } });
+const face = (u, data)=>F.attFace(req(u, data)), err = p=>p.then(()=>'', e=>e.code || String(e));
+// made-up faces: a base direction per person, small noise per picture
+let seed = 7; const rnd = ()=>{ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff - .5; };
+const unit = l=>{ const a = Array.from({ length:128 }, rnd), n = Math.sqrt(a.reduce((s, x)=>s + x * x, 0)); return a.map(x=>x / n * l); };
+const add = (a, b)=>a.map((x, i)=>x + b[i]), enc = a=>{ const b = Buffer.alloc(512); a.forEach((x, i)=>b.writeFloatLE(x, i * 4)); return b.toString('base64'); };
+const P = {}; ['f1','f2','p1','x1'].forEach(k=>{ P[k] = unit(1); });
+const pic = (k, off)=>enc(add(P[k], unit(off == null ? .2 : off))), pics = (k, n)=>Array.from({ length:n }, ()=>pic(k));
+const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}__${day}`).get().then(s=>s.exists ? s.data() : null);
+(async ()=>{
+  for(const [u, r, x] of [['a1','admin'],['m1','manager'],['f1','filling'],['f2','filling'],['p1','packaging'],['tv1','sales',{ tvScreen:true }]]) await db.doc('users/' + u).set(Object.assign({ username:u, name:'N ' + u, role:r }, x));
+  await db.doc('attendanceSettings/current').set({ selfMarkStart:'10:00', selfMarkEnd:'12:00', other:1 });
+  // saving a face
+  ok(await err(face(null, { a:'who' })) !== '' && await err(face('f1', { a:'enrol' })) === 'permission-denied' && await err(face('m1', { a:'remove', un:'f1' })) === 'permission-denied', 'only the admin saves / removes a face');
+  ok(await err(face('a1', { a:'enrol', id:'f1', d:pics('f1', 5) })) === 'failed-precondition', 'not without the person agreeing');
+  ok(await err(face('a1', { a:'enrol', id:'f1', agreed:true, d:pics('f1', 2) })) === 'invalid-argument' && await err(face('a1', { a:'enrol', id:'f1', agreed:true, d:['abc', 'x', 5] })) === 'invalid-argument', 'too few / broken numbers are refused');
+  ok(await err(face('a1', { a:'enrol', id:'nobody', agreed:true, d:pics('f1', 5) })) === 'not-found' && await err(face('a1', { a:'enrol', id:'tv1', agreed:true, d:pics('f1', 5) })) === 'failed-precondition', 'an unknown login / the TV: refused');
+  let r = await face('a1', { a:'enrol', id:'f1', agreed:true, d:pics('f1', 3).concat(pics('f2', 2)) }); ok(r.why === 'mixed', 'two people in one saving: refused', r);
+  r = await face('a1', { a:'enrol', id:'f1', agreed:true, d:pics('f1', 5) }); ok(r.ok, 'saved', r);
+  let s = (await db.doc('attendanceSettings/current').get()).data(); ok(s.faceUsers.f1.at === T && s.other === 1 && !JSON.stringify(s).includes(P.f1[0]), 'the settings get the name only, the rest stays', s);
+  r = await face('a1', { a:'enrol', id:'f2', agreed:true, d:pics('f1', 5) }); ok(r.why === 'like' && r.name === 'N f1', 'the same face under another name: refused, says who', r);
+  r = await face('a1', { a:'enrol', id:'f2', agreed:true, d:pics('f2', 5) }); ok(r.ok, 'the second person');
+  r = await face('a1', { a:'who', d:[pic('f2')] }); ok(r.ok && r.username === 'f2' && r.k < .48 && !await at('f2'), '"whose face is this" names, marks nothing', r);
+  r = await face('a1', { a:'who', d:[pic('x1')] }); ok(r.why === 'unknown', 'a stranger is not named', r);
+  // the TV
+  ok(await err(face('f1', { a:'mark', dev:TVD, d:[pic('f1')] })) === 'permission-denied', 'a staff login cannot act as the TV');
+  r = await face('tv1', { a:'tv', dev:TVD }); ok(r.why === 'tv', 'a TV the admin has not allowed: no');
+  await A.attWifi(req('tv1', { a:'tv', dev:TVD })); let c = await A.attWifi(req('a1', { a:'get' })); await A.attWifi(req('a1', { a:'tvok', h:c.tvs[0].h, ok:true }));
+  r = await face('tv1', { a:'tv', dev:TVD }); ok(r.ok, 'allowed: yes');
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f1')] }); ok(r.why === 'off' && !await at('f1'), 'the switch is off: nothing is marked', r);
+  await db.doc('attendanceSettings/current').set({ faceOn:true }, { merge:true });
+  r = await face('tv1', { a:'mark', dev:'c'.repeat(32), d:[pic('f1')] }); ok(r.why === 'tv' && !await at('f1'), 'the TV login on another device: refused');
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f1'), pic('f1')] }); let a = await at('f1');
+  ok(r.ok && r.name === 'N f1' && a.type === 'present' && a.face === true && a.username === 'f1' && a.timestamp === T && a.id === 'f1__' + day && !a.markedByAdmin, 'marked present, at the server\'s time', a);
+  T += 60000; r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f1')] }); ok(r.why === 'already' && r.name === 'N f1' && r.entry.timestamp === T - 60000 && (await at('f1')).timestamp === T - 60000, 'a second time changes nothing');
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('x1')] }); ok(r.why === 'unknown', 'a stranger: not marked');
+  r = await face('tv1', { a:'mark', dev:TVD, d:[enc(P.f1.map((x, i)=>(x + P.f2[i]) / 2 ))] }); ok(r.why === 'unsure' || r.why === 'unknown', 'halfway between two people: not marked', r);
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2'), pic('x1')] }); ok(!r.ok && !await at('f2'), 'two different faces in one try: not marked', r);
+  await db.doc('attendance/f2__' + day).set({ username:'f2', type:'absent', markedByAdmin:true });
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'already' && r.entry.type === 'absent' && (await at('f2')).type === 'absent', 'marked absent by the admin: stays');
+  await db.doc('attendance/f2__' + day).delete();
+  T += 3 * 3600e3; r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'window' && !await at('f2'), 'after the marking time: no'); T -= 3 * 3600e3;
+  await db.doc('users/f2').set({ leftOn:'2026-12-29' }, { merge:true }); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'notstaff' && !await at('f2'), 'left yesterday: no');
+  await db.doc('users/f2').delete(); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'unknown', 'login deleted: no');
+  // removing
+  r = await face('a1', { a:'remove', un:'f1' }); s = (await db.doc('attendanceSettings/current').get()).data(); const fs = (await db.doc('attWifiServer/faces').get()).data();
+  ok(r.ok && !s.faceUsers.f1 && s.faceUsers.f2 && !fs.m.f1 && fs.m.f2, 'removed: name and numbers are gone, the others stay', Object.keys(fs.m));
+  r = await face('a1', { a:'who', d:[pic('f1')] }); ok(r.why === 'unknown', 'and no longer recognised');
+  r = await face('a1', { a:'enrol', id:'p1', agreed:true, d:pics('p1', 5) }); ok(r.ok && await err(face('a1', { a:'zz' })) === 'invalid-argument', 'an unknown action is refused');
+  // only at the camera
+  await db.doc('attendanceSettings/current').set({ attCamOnly:true, attWifi:false }, { merge:true });
+  const ph = u=>A.attMark(req(u, { step:'mark', dev:'dev-of-' + u + '-0123456789' }));
+  r = await ph('p1'); ok(r.why === 'cam' && !await at('p1'), 'camera only: the phone is refused', r);
+  await db.doc('users/s1').set({ username:'s1', name:'S', role:'sales' }); r = await ph('s1'); ok(r.off === true, 'sales are free');
+  await db.doc('attendanceSettings/current').set({ faceOn:false }, { merge:true }); r = await ph('p1'); ok(r.off === true, 'the face switch off: phones as before');
+  console.log(`FACE RESULT: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch(e=>{ console.error(e); process.exit(1); });

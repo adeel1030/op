@@ -21,7 +21,7 @@ const SEED = `(()=>{
 })()`;
 async function openOms(file, opts){
   opts = opts || {};
-  const b = opts.browser || await chromium.launch({ args:['--allow-file-access-from-files'] }); // the flag: a file:// page may read its own logo on a canvas (TV glass), as the real site can
+  const b = opts.browser || await chromium.launch({ args:['--allow-file-access-from-files'].concat(opts.args || []), executablePath:opts.exe }); // the flag: a file:// page may read its own logo on a canvas (TV glass), as the real site can
   const ctx = await b.newContext({ viewport: opts.viewport || { width:390, height:844 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
   // OMS_NOW=2026-12-21T12:00:00 (with TZ=Asia/Kolkata) starts the page clock at that time and lets it run on (the tests
   // depend on the shift / entry window / night screen; this runs them in the day whatever the real clock says)
@@ -37,9 +37,10 @@ async function openOms(file, opts){
       fs.mkdirSync(process.env.OMS_COV, { recursive:true }); fs.writeFileSync(path.join(process.env.OMS_COV, path.basename(process.argv[1], '.js') + '-' + process.pid + '-' + Date.now() + '.json'), JSON.stringify(fns));
       if(again) await page.coverage.startJSCoverage({ resetOnNavigation:false }); }catch(e){ console.error('coverage', e.message); } };
     const oc = b.close.bind(b); b.close = async()=>{ await covFlush(false); return oc(); }; }
-  await page.route('**/*', r=>{ const u = r.request().url(); if(u.startsWith('file:')) return r.continue(); if(/fonts\.(googleapis|gstatic)/.test(u)) return r.fulfill({ status:200, contentType:'text/css', body:'' }); return r.request().resourceType()==='script' ? r.fulfill({ contentType:'application/javascript', body:STUB }) : r.fulfill({ status:204, body:'' }); });
+  await page.route('**/*', r=>{ const u = r.request().url(); if(u.startsWith('file:') || (opts.base && (u.startsWith(opts.base) || u.startsWith('blob:')))) return r.continue(); if(/fonts\.(googleapis|gstatic)/.test(u)) return r.fulfill({ status:200, contentType:'text/css', body:'' }); return r.request().resourceType()==='script' ? r.fulfill({ contentType:'application/javascript', body:STUB }) : r.fulfill({ status:204, body:'' }); });
   await page.addInitScript(STUB); await page.addInitScript(`window.__fmNoWatch=true;`);
-  await page.goto('file://' + require('path').resolve(file)); await page.waitForTimeout(2000);
+  await page.goto(opts.base ? opts.base + require('path').basename(file) : 'file://' + require('path').resolve(file)); // opts.base: a local http address (workers, camera: r209test)
+  await page.waitForTimeout(2000);
   await page.evaluate(SEED);
   await page.evaluate(`localStorage.setItem('oms:seenBuild', APP_BUILD)`);
   const ev = x=>page.evaluate(x);

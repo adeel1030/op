@@ -26,7 +26,7 @@ service cloud.firestore {
     // Sales are out in the field and stay free. Admin / manager marking somebody else is unchanged.
     function selfMarkAllowed() {
       let p = /databases/$(database)/documents/attendanceSettings/current;
-      return !(exists(p) && get(p).data.get('attWifi', false) == true) || myRole() == 'sales';
+      return !(exists(p) && (get(p).data.get('attWifi', false) == true || (get(p).data.get('faceOn', false) == true && get(p).data.get('attCamOnly', false) == true))) || myRole() == 'sales'; // ROUND 209: attCamOnly = only at the camera
     }
     match /attendance/{id} {
       allow read: if signedIn();
@@ -40,5 +40,15 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
     match /attWifiServer/{id} { allow read, write: if false; } // ROUND 205 -- server only
+    // ROUND 209 -- live view of the TV's webcam: the admin's phone asks, the TV answers (connection data only, no picture is kept)
+    function tvAt(path) { return exists(path) && (get(path).data.get('tvScreen', false) == true || get(path).data.get('role', '') == 'factory_tv'); }
+    function isTv() {
+      return signedIn() && (tvAt(/databases/$(database)/documents/users/$(request.auth.uid)) || tvAt(/databases/$(database)/documents/users/$(request.auth.token.username)));
+    }
+    match /camLive/now {
+      allow read: if isAdmin() || isTv();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isTv() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ans']));
+    }
   }
 }

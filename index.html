@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-29-firestore-preview233">
+<meta name="app-build" content="2026-12-30-firestore-preview234">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5546,6 +5546,20 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .tv .tv-pin b{ flex:1 1 auto; min-width:0; font-weight:800; line-height:1.12; overflow-wrap:break-word; } .tv .tv-pin > span{ flex:none; display:flex; } .tv .tv-pin em{ font-style:normal; font-size:.84em; font-weight:800; white-space:nowrap; padding:.1em .45em; border-radius:.4em; margin-left:.35em; } html[dir="rtl"] .tv .tv-pin em{ margin-left:0; margin-right:.35em; } .tv .tv-pin em b{ font-size:1.1em; }
   .tv .tv-pin em.f{ background:var(--sf); color:var(--sfi); } .tv .tv-pin em.p{ background:var(--sp); color:var(--spi); } .tv .tv-pin em.k{ background:var(--sk); color:var(--ski); } .tv .tv-pin em.n{ background:#2F6FDB; color:#fff; }
   .tv .tv-rlv .tv-tile .tv-s3.k .tv-sl{ font-size:1em; line-height:1.25; } .tv .tv-rlv .tv-tile .tv-s3 .tv-si{ display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:baseline; padding:.12em 0; margin:0; } .tv .tv-rlv .tv-tile .tv-s3 .tv-in{ flex:1 1 auto; } .tv .tv-rlv .tv-tile .tv-s3 .tv-iq{ order:1; margin-left:.5em; } html[dir="rtl"] .tv .tv-rlv .tv-tile .tv-s3 .tv-iq{ margin-left:0; margin-right:.5em; } .tv .tv-rlv .tv-tile .tv-s3 .tv-si + .tv-si{ border-top:1px solid var(--tv-line); }
+  /* ROUND 209 -- attendance by face + live camera */
+  html.face-on .tv .tv-c-today{ visibility:hidden; }
+  #faceBox{ position:fixed; z-index:900; display:flex; flex-direction:column; padding:.45em .55em; border-radius:12px; overflow:hidden; background:#FBFAF3; color:#1E2A1C; border:1px solid #C9C7B4; font-family:inherit; line-height:1.25; }
+  #faceBox.fb-dark{ background:#122119; color:#F1F5EA; border-color:#3B5145; }
+  #faceBox .fb-h{ display:flex; align-items:center; margin-bottom:.35em; white-space:nowrap; } #faceBox .fb-h b{ font-size:1.2em; } #faceBox .fb-h span{ margin:0 .6em; font-size:.85em; opacity:.8; } #faceBox .fb-h em{ font-style:normal; font-weight:700; font-size:.78em; background:#B3261E; color:#fff; border-radius:.35em; padding:.15em .55em; margin-left:auto; }
+  [dir=rtl] #faceBox .fb-h em{ margin-left:0; margin-right:auto; }
+  #faceBox .fb-c{ position:relative; flex:1 1 auto; min-height:0; border-radius:10px; overflow:hidden; background:#1C231B; } #faceBox video{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+  #faceBox .fb-f{ display:none; position:absolute; box-sizing:border-box; border:4px solid #F0B429; border-radius:12px; } #faceBox.k-ok .fb-f{ border-color:#35B24A; } #faceBox.k-no .fb-f{ border-color:#E25548; }
+  #faceBox .fb-m{ position:absolute; left:0; right:0; bottom:0; padding:.4em .6em; background:#22301F; color:#fff; } #faceBox .fb-m b{ display:block; font-size:1.45em; overflow-wrap:anywhere; } #faceBox .fb-m span{ display:block; font-size:1.05em; font-weight:600; } #faceBox .fb-m span:empty{ display:none; }
+  #faceBox.k-ok .fb-m{ background:#1B6B2D; } #faceBox.k-no .fb-m{ background:#A32A20; }
+  #faceBox .fb-l{ margin-top:.35em; max-height:3.9em; overflow:hidden; } #faceBox .fb-l b{ font-size:1.15em; margin-right:.6em; } #faceBox .fb-l span{ font-size:.92em; } [dir=rtl] #faceBox .fb-l b{ margin-right:0; margin-left:.6em; }
+  #faceChip{ position:fixed; z-index:901; top:.5vw; left:42%; transform:translateX(-50%); padding:.3em .8em; border-radius:20px; background:#B3261E; color:#fff; font-weight:700; font-size:1.375rem;font-size:clamp(.875rem, 1.45vw, 2.5rem); white-space:nowrap; } #faceChip i{ display:inline-block; width:.6em; height:.6em; border-radius:50%; background:#fff; margin:0 .5em 0 0; } [dir=rtl] #faceChip{ left:58%; } [dir=rtl] #faceChip i{ margin:0 0 0 .5em; } @media (max-aspect-ratio:1/1){ #faceChip{ left:50%; } }
+  .lc-v{ position:relative; aspect-ratio:4/3; min-height:200px; max-height:62vh; margin:0 auto 10px; background:#1C231B; border-radius:12px; overflow:hidden; } .lc-v video{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; } .fe-v{ margin-top:10px; } .fe-v video.mir{ transform:scaleX(-1); }
+  .lc-v > div{ position:absolute; left:0; right:0; bottom:0; padding:10px 14px; background:#22301F; color:#fff; font-weight:600; text-align:center; } .lc-v > div[hidden]{ display:none; } .lc-modal h3[data-left]::after{ content:' · ' attr(data-left); color:var(--danger); font-size:.8em; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5639,7 +5653,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-29-firestore-preview233"; // ROUND 208 (2026-12-29): Classic TV: the orders are one slowly gliding list (tvBindCarousels, _tvRoll), names never cut, no room wasted (tvTidy).
+const APP_BUILD = "2026-12-30-firestore-preview234"; // ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
+// was: ROUND 208 (2026-12-29): Classic TV: the orders are one slowly gliding list (tvBindCarousels, _tvRoll), names never cut, no room wasted (tvTidy).
 // was: ROUND 207 (2026-12-29): a fourth TV look "Door se" (dsHtml): one thing at a time in very large letters.
 // was: ROUND 206 (2026-12-29): the Classic TV can be read from far: Tomorrow + Later = one list of all orders (tvAheadHtml) with one order's items below (carousel "ahead"); a long order goes on in the next card (tvSplitTile) instead of getting tiny; no small text left.
 // was: ROUND 205 (2026-12-29): attendance only from the factory's Wi-Fi (attendanceSettings/current.attWifi; Cloud Functions attMark / attWifi check the internet connection and write the mark; sales are free; openAttWifiModal, attWifiMark). ROUND 204 (2026-12-29): work + plan in one card that opens / closes; every dropdown is the app's own (dropdownWatch). ROUND 203 (2026-12-28): the work for the day is chosen in the app (attendanceSettings/current.dayWork, openWorkList) and leads the plan and the TV; the work factor counts every working day (25-100%); the report shows work outside the plan apart. ROUND 202 (2026-12-28): Nigrani read by one admin = read for all (attendanceSettings/current.watchRead); no toasts when the app opens.
@@ -5859,6 +5874,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview234', date:'2026-12-30', items:[
+    { ico:'camera', t:'Attendance by face: in the marking time the factory TV shows its webcam in place of Today. Stand in front of it, turn your head a little, and you are marked present. When everyone is present the camera goes off by itself.' },
+    { ico:'attendance', t:'Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.' },
+    { ico:'camera', t:'Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.' },
+  ]},
   { build:'preview233', date:'2026-12-29', items:[
     { ico:'truck', t:'Factory TV (Classic): the orders are no longer separate tiles. All of Today, then Tomorrow, glide slowly from bottom to top as one list, with every item; the orders of Later too.' },
     { ico:'search', t:'Party names and items are never cut on the TV any more, and an item with its quantity takes one line.' },
@@ -7236,6 +7256,88 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "5 minutes are over. The camera is off.": "5 मिनट पूरे हो गए। कैमरा बंद है।",
+    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.": "एडमिन: हाज़िरी → चेहरे से हाज़िरी: टीवी को इजाज़त दें, अपने लोगों के चेहरे सेव करें, फिर चालू करें। चेहरे के सिर्फ़ नंबर रखे जाते हैं, फ़ोटो नहीं।",
+    "Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.": "एडमिन: हाज़िरी → लाइव कैमरा से टीवी के वेबकैम से फ़ैक्ट्री 5 मिनट तक दिखती है। कुछ रिकॉर्ड नहीं होता, और टीवी पर लिखा आता है कि कैमरा चालू है।",
+    "Already marked present": "हाज़िरी पहले ही लगी है",
+    "Already present": "पहले से हाज़िर",
+    "Another program is using the camera. Close it.": "कैमरा किसी और प्रोग्राम में चल रहा है। उसे बंद करें।",
+    "Ask the admin or manager to mark you.": "एडमिन या मैनेजर से हाज़िरी लगवाएँ।",
+    "Attendance by face on the TV": "टीवी पर चेहरे से हाज़िरी",
+    "Attendance by face: in the marking time the factory TV shows its webcam in place of Today. Stand in front of it, turn your head a little, and you are marked present. When everyone is present the camera goes off by itself.": "चेहरे से हाज़िरी: हाज़िरी के समय फ़ैक्ट्री टीवी पर \"आज\" की जगह वेबकैम दिखता है। उसके सामने खड़े हों, सिर थोड़ा घुमाएँ, हाज़िरी लग जाएगी। सब आ जाएँ तो कैमरा अपने-आप बंद हो जाता है।",
+    "By face": "चेहरे से",
+    "By face at the TV too": "टीवी पर चेहरे से भी",
+    "Calling the TV PC…": "टीवी वाले पीसी से जुड़ रहा है…",
+    "Camera on": "कैमरा चालू",
+    "Camera on: the admin is watching live": "कैमरा चालू: एडमिन लाइव देख रहे हैं",
+    "Check: whose face is this?": "जाँचें: यह किसका चेहरा है?",
+    "Checking…": "जाँच हो रही है…",
+    "Come closer": "थोड़ा पास आएँ",
+    "Connecting…": "जुड़ रहा है…",
+    "Everyone is present": "सब हाज़िर हैं",
+    "Face attendance": "चेहरे से हाज़िरी",
+    "From now on staff can mark attendance only at the camera of the TV. Turn it on?": "अब से स्टाफ़ सिर्फ़ टीवी के कैमरे पर हाज़िरी लगा पाएगा। चालू करें?",
+    "Getting ready… (the first time takes a little longer)": "तैयार हो रहा है… (पहली बार थोड़ा समय लगता है)",
+    "Good light on the face, one person, no cap or mask.": "चेहरे पर अच्छी रोशनी, एक ही व्यक्ति, टोपी या मास्क नहीं।",
+    "In the marking time the factory TV shows its webcam in place of Today and marks who stands in front of it. When everyone is present, the camera goes off.": "हाज़िरी के समय फ़ैक्ट्री टीवी \"आज\" की जगह वेबकैम दिखाता है और सामने खड़े व्यक्ति की हाज़िरी लगाता है। सब आ जाएँ तो कैमरा बंद हो जाता है।",
+    "It tries again by itself.": "यह अपने-आप फिर कोशिश करेगा।",
+    "Live camera": "लाइव कैमरा",
+    "Live camera for the admin": "एडमिन के लिए लाइव कैमरा",
+    "Look at the camera": "कैमरे की तरफ़ देखें",
+    "Look straight at the camera and try again.": "कैमरे की तरफ़ सीधा देखकर फिर कोशिश करें।",
+    "Mark it at the camera of the factory TV": "हाज़िरी फ़ैक्ट्री टीवी के कैमरे पर लगाएँ",
+    "Marked absent by the admin. Talk to the admin.": "एडमिन ने ग़ैरहाज़िर लगाया है। एडमिन से बात करें।",
+    "Marking time": "हाज़िरी का समय",
+    "No camera was found.": "कोई कैमरा नहीं मिला।",
+    "No direct connection to the TV PC from this internet. Try on Wi-Fi.": "इस इंटरनेट से टीवी वाले पीसी से सीधा नहीं जुड़ पाया। वाई-फ़ाई पर कोशिश करें।",
+    "No face saved yet": "चेहरा अभी सेव नहीं है",
+    "No face seen": "कोई चेहरा नहीं दिखा",
+    "No internet on this phone.": "इस फ़ोन पर इंटरनेट नहीं है।",
+    "Not recognised": "पहचान नहीं हुई",
+    "Not sure. Try again in better light.": "पक्का नहीं। अच्छी रोशनी में फिर कोशिश करें।",
+    "Nothing is recorded. The TV shows that the camera is on.": "कुछ रिकॉर्ड नहीं होता। टीवी पर लिखा आता है कि कैमरा चालू है।",
+    "Now turn your head a little to one side": "अब सिर थोड़ा एक तरफ़ घुमाएँ",
+    "One person at a time": "एक बार में एक ही व्यक्ति",
+    "Only at the camera (phones cannot mark)": "सिर्फ़ कैमरे पर (फ़ोन से हाज़िरी नहीं)",
+    "Only at the camera of the TV": "सिर्फ़ टीवी के कैमरे पर",
+    "Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.": "चेहरे के सिर्फ़ नंबर रखे जाते हैं, फ़ोटो या वीडियो नहीं। पहले व्यक्ति को बताएँ; उनकी सहमति ज़रूरी है।",
+    "Opening the camera…": "कैमरा खुल रहा है…",
+    "Or stand in front of the camera of the factory TV": "या फ़ैक्ट्री टीवी के कैमरे के सामने खड़े हों",
+    "Other camera": "दूसरा कैमरा",
+    "Press start.": "शुरू करें दबाएँ।",
+    "Remove the saved face of": "सेव किया चेहरा हटाएँ:",
+    "Remove this TV?": "यह टीवी हटाएँ?",
+    "The server did not answer. Was FACE-DEPLOY.bat run on the office PC?": "सर्वर ने जवाब नहीं दिया। क्या ऑफ़िस के पीसी पर FACE-DEPLOY.bat चलाया था?",
+    "Run FACE-DEPLOY.bat on the office PC once, then open this again.": "ऑफ़िस के पीसी पर एक बार FACE-DEPLOY.bat चलाएँ, फिर इसे दोबारा खोलें।",
+    "Sales can always mark on their phone.": "सेल्स हमेशा अपने फ़ोन से लगा सकते हैं।",
+    "Save again": "फिर से सेव करें",
+    "Save face": "चेहरा सेव करें",
+    "Saved faces": "सेव किए चेहरे",
+    "Stand in front of it and turn your head a little. Your name shows on the TV.": "उसके सामने खड़े हों और सिर थोड़ा घुमाएँ। आपका नाम टीवी पर दिखेगा।",
+    "Stand in front of the camera": "कैमरे के सामने खड़े हों",
+    "Start": "शुरू करें",
+    "Still to come": "बाक़ी",
+    "The TV PC does not answer. Is it on, with OMS open and the webcam plugged in?": "टीवी वाला पीसी जवाब नहीं दे रहा। क्या वह चालू है, OMS खुला है और वेबकैम लगा है?",
+    "The TV list could not be loaded. Check the internet and open this again.": "टीवी की लिस्ट नहीं खुली। इंटरनेट देखें और दोबारा खोलें।",
+    "The TV with the webcam": "वेबकैम वाला टीवी",
+    "The camera could not be opened.": "कैमरा नहीं खुला।",
+    "The camera is not allowed. Allow it for this site in the browser.": "कैमरे की इजाज़त नहीं है। ब्राउज़र में इस साइट को इजाज़त दें।",
+    "The camera turns off now.": "कैमरा अब बंद हो रहा है।",
+    "The connection did not work. Try again.": "कनेक्शन नहीं बना। फिर कोशिश करें।",
+    "The connection ended. The camera is off.": "कनेक्शन ख़त्म हुआ। कैमरा बंद है।",
+    "The face reader could not be loaded. Check the internet and try again.": "चेहरा पहचानने वाला हिस्सा नहीं खुला। इंटरनेट देखें और फिर कोशिश करें।",
+    "The internet did not answer": "इंटरनेट ने जवाब नहीं दिया",
+    "The list is full.": "लिस्ट भर गई है।",
+    "The pictures did not match each other. Try again.": "तस्वीरें आपस में नहीं मिलीं। फिर कोशिश करें।",
+    "This browser cannot show live video.": "यह ब्राउज़र लाइव वीडियो नहीं दिखा सकता।",
+    "This face is already saved for": "यह चेहरा पहले से सेव है:",
+    "This person knows that the camera is used for attendance and agrees.": "इन्हें पता है कि हाज़िरी के लिए कैमरा इस्तेमाल होगा, और ये सहमत हैं।",
+    "Tick the box above, then start.": "ऊपर टिक करें, फिर शुरू करें।",
+    "Turn on \"Live camera for the admin\" in Attendance → Face attendance first.": "पहले हाज़िरी → चेहरे से हाज़िरी में \"एडमिन के लिए लाइव कैमरा\" चालू करें।",
+    "Turn the head very slightly": "सिर बहुत थोड़ा घुमाएँ",
+    "Watch again": "फिर देखें",
+    "Whose face is this?": "यह किसका चेहरा है?",
+    "Your face is not saved yet. Ask an admin to save it or to mark you.": "आपका चेहरा अभी सेव नहीं है। एडमिन से सेव करवाएँ या हाज़िरी लगवाएँ।",
     "In Classic the orders glide as one list: a longer time = slower.": "क्लासिक में ऑर्डर एक लिस्ट में चलते हैं: ज़्यादा समय = धीमी चाल।",
     "Factory TV (Classic): the orders are no longer separate tiles. All of Today, then Tomorrow, glide slowly from bottom to top as one list, with every item; the orders of Later too.": "फ़ैक्ट्री टीवी (क्लासिक): ऑर्डर अब अलग-अलग टाइल में नहीं हैं। आज के, फिर कल के सारे ऑर्डर एक ही लिस्ट में, हर आइटम के साथ, नीचे से ऊपर धीरे-धीरे चलते हैं; बाद के ऑर्डर भी।",
     "Party names and items are never cut on the TV any more, and an item with its quantity takes one line.": "टीवी पर पार्टी के नाम और आइटम अब कहीं नहीं कटते, और आइटम अपनी मात्रा के साथ एक ही लाइन लेता है।",
@@ -9727,6 +9829,88 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "5 minutes are over. The camera is off.": "5 منٹ پورے ہو گئے۔ کیمرہ بند ہے۔",
+    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.": "ایڈمن: حاضری ← چہرے سے حاضری: ٹی وی کو اجازت دیں، اپنے لوگوں کے چہرے محفوظ کریں، پھر چالو کریں۔ چہرے کے صرف نمبر رکھے جاتے ہیں، فوٹو نہیں۔",
+    "Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.": "ایڈمن: حاضری ← لائیو کیمرہ سے ٹی وی کے ویب کیم سے فیکٹری 5 منٹ تک دکھتی ہے۔ کچھ ریکارڈ نہیں ہوتا، اور ٹی وی پر لکھا آتا ہے کہ کیمرہ چالو ہے۔",
+    "Already marked present": "حاضری پہلے ہی لگی ہے",
+    "Already present": "پہلے سے حاضر",
+    "Another program is using the camera. Close it.": "کیمرہ کسی اور پروگرام میں چل رہا ہے۔ اسے بند کریں۔",
+    "Ask the admin or manager to mark you.": "ایڈمن یا مینیجر سے حاضری لگوائیں۔",
+    "Attendance by face on the TV": "ٹی وی پر چہرے سے حاضری",
+    "Attendance by face: in the marking time the factory TV shows its webcam in place of Today. Stand in front of it, turn your head a little, and you are marked present. When everyone is present the camera goes off by itself.": "چہرے سے حاضری: حاضری کے وقت فیکٹری ٹی وی پر \"آج\" کی جگہ ویب کیم دکھتا ہے۔ اس کے سامنے کھڑے ہوں، سر تھوڑا گھمائیں، حاضری لگ جائے گی۔ سب آ جائیں تو کیمرہ خود بند ہو جاتا ہے۔",
+    "By face": "چہرے سے",
+    "By face at the TV too": "ٹی وی پر چہرے سے بھی",
+    "Calling the TV PC…": "ٹی وی والے پی سی سے جڑ رہا ہے…",
+    "Camera on": "کیمرہ چالو",
+    "Camera on: the admin is watching live": "کیمرہ چالو: ایڈمن لائیو دیکھ رہے ہیں",
+    "Check: whose face is this?": "جانچیں: یہ کس کا چہرہ ہے؟",
+    "Checking…": "جانچ ہو رہی ہے…",
+    "Come closer": "تھوڑا پاس آئیں",
+    "Connecting…": "جڑ رہا ہے…",
+    "Everyone is present": "سب حاضر ہیں",
+    "Face attendance": "چہرے سے حاضری",
+    "From now on staff can mark attendance only at the camera of the TV. Turn it on?": "اب سے اسٹاف صرف ٹی وی کے کیمرے پر حاضری لگا پائے گا۔ چالو کریں؟",
+    "Getting ready… (the first time takes a little longer)": "تیار ہو رہا ہے… (پہلی بار تھوڑا وقت لگتا ہے)",
+    "Good light on the face, one person, no cap or mask.": "چہرے پر اچھی روشنی، ایک ہی شخص، ٹوپی یا ماسک نہیں۔",
+    "In the marking time the factory TV shows its webcam in place of Today and marks who stands in front of it. When everyone is present, the camera goes off.": "حاضری کے وقت فیکٹری ٹی وی \"آج\" کی جگہ ویب کیم دکھاتا ہے اور سامنے کھڑے شخص کی حاضری لگاتا ہے۔ سب آ جائیں تو کیمرہ بند ہو جاتا ہے۔",
+    "It tries again by itself.": "یہ خود پھر کوشش کرے گا۔",
+    "Live camera": "لائیو کیمرہ",
+    "Live camera for the admin": "ایڈمن کے لیے لائیو کیمرہ",
+    "Look at the camera": "کیمرے کی طرف دیکھیں",
+    "Look straight at the camera and try again.": "کیمرے کی طرف سیدھا دیکھ کر پھر کوشش کریں۔",
+    "Mark it at the camera of the factory TV": "حاضری فیکٹری ٹی وی کے کیمرے پر لگائیں",
+    "Marked absent by the admin. Talk to the admin.": "ایڈمن نے غیر حاضر لگایا ہے۔ ایڈمن سے بات کریں۔",
+    "Marking time": "حاضری کا وقت",
+    "No camera was found.": "کوئی کیمرہ نہیں ملا۔",
+    "No direct connection to the TV PC from this internet. Try on Wi-Fi.": "اس انٹرنیٹ سے ٹی وی والے پی سی سے سیدھا نہیں جڑ پایا۔ وائی فائی پر کوشش کریں۔",
+    "No face saved yet": "چہرہ ابھی محفوظ نہیں ہے",
+    "No face seen": "کوئی چہرہ نہیں دکھا",
+    "No internet on this phone.": "اس فون پر انٹرنیٹ نہیں ہے۔",
+    "Not recognised": "پہچان نہیں ہوئی",
+    "Not sure. Try again in better light.": "پکا نہیں۔ اچھی روشنی میں پھر کوشش کریں۔",
+    "Nothing is recorded. The TV shows that the camera is on.": "کچھ ریکارڈ نہیں ہوتا۔ ٹی وی پر لکھا آتا ہے کہ کیمرہ چالو ہے۔",
+    "Now turn your head a little to one side": "اب سر تھوڑا ایک طرف گھمائیں",
+    "One person at a time": "ایک بار میں ایک ہی شخص",
+    "Only at the camera (phones cannot mark)": "صرف کیمرے پر (فون سے حاضری نہیں)",
+    "Only at the camera of the TV": "صرف ٹی وی کے کیمرے پر",
+    "Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.": "چہرے کے صرف نمبر رکھے جاتے ہیں، فوٹو یا ویڈیو نہیں۔ پہلے شخص کو بتائیں؛ ان کی رضامندی ضروری ہے۔",
+    "Opening the camera…": "کیمرہ کھل رہا ہے…",
+    "Or stand in front of the camera of the factory TV": "یا فیکٹری ٹی وی کے کیمرے کے سامنے کھڑے ہوں",
+    "Other camera": "دوسرا کیمرہ",
+    "Press start.": "شروع کریں دبائیں۔",
+    "Remove the saved face of": "محفوظ چہرہ ہٹائیں:",
+    "Remove this TV?": "یہ ٹی وی ہٹائیں؟",
+    "The server did not answer. Was FACE-DEPLOY.bat run on the office PC?": "سرور نے جواب نہیں دیا۔ کیا آفس کے پی سی پر FACE-DEPLOY.bat چلایا تھا؟",
+    "Run FACE-DEPLOY.bat on the office PC once, then open this again.": "آفس کے پی سی پر ایک بار FACE-DEPLOY.bat چلائیں، پھر اسے دوبارہ کھولیں۔",
+    "Sales can always mark on their phone.": "سیلز ہمیشہ اپنے فون سے لگا سکتے ہیں۔",
+    "Save again": "پھر سے محفوظ کریں",
+    "Save face": "چہرہ محفوظ کریں",
+    "Saved faces": "محفوظ چہرے",
+    "Stand in front of it and turn your head a little. Your name shows on the TV.": "اس کے سامنے کھڑے ہوں اور سر تھوڑا گھمائیں۔ آپ کا نام ٹی وی پر دکھے گا۔",
+    "Stand in front of the camera": "کیمرے کے سامنے کھڑے ہوں",
+    "Start": "شروع کریں",
+    "Still to come": "باقی",
+    "The TV PC does not answer. Is it on, with OMS open and the webcam plugged in?": "ٹی وی والا پی سی جواب نہیں دے رہا۔ کیا وہ چالو ہے، OMS کھلا ہے اور ویب کیم لگا ہے؟",
+    "The TV list could not be loaded. Check the internet and open this again.": "ٹی وی کی لسٹ نہیں کھلی۔ انٹرنیٹ دیکھیں اور دوبارہ کھولیں۔",
+    "The TV with the webcam": "ویب کیم والا ٹی وی",
+    "The camera could not be opened.": "کیمرہ نہیں کھلا۔",
+    "The camera is not allowed. Allow it for this site in the browser.": "کیمرے کی اجازت نہیں ہے۔ براؤزر میں اس سائٹ کو اجازت دیں۔",
+    "The camera turns off now.": "کیمرہ اب بند ہو رہا ہے۔",
+    "The connection did not work. Try again.": "کنکشن نہیں بنا۔ پھر کوشش کریں۔",
+    "The connection ended. The camera is off.": "کنکشن ختم ہوا۔ کیمرہ بند ہے۔",
+    "The face reader could not be loaded. Check the internet and try again.": "چہرہ پہچاننے والا حصہ نہیں کھلا۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔",
+    "The internet did not answer": "انٹرنیٹ نے جواب نہیں دیا",
+    "The list is full.": "لسٹ بھر گئی ہے۔",
+    "The pictures did not match each other. Try again.": "تصویریں آپس میں نہیں ملیں۔ پھر کوشش کریں۔",
+    "This browser cannot show live video.": "یہ براؤزر لائیو ویڈیو نہیں دکھا سکتا۔",
+    "This face is already saved for": "یہ چہرہ پہلے سے محفوظ ہے:",
+    "This person knows that the camera is used for attendance and agrees.": "انہیں پتا ہے کہ حاضری کے لیے کیمرہ استعمال ہوگا، اور یہ راضی ہیں۔",
+    "Tick the box above, then start.": "اوپر ٹک کریں، پھر شروع کریں۔",
+    "Turn on \"Live camera for the admin\" in Attendance → Face attendance first.": "پہلے حاضری ← چہرے سے حاضری میں \"ایڈمن کے لیے لائیو کیمرہ\" چالو کریں۔",
+    "Turn the head very slightly": "سر بہت تھوڑا گھمائیں",
+    "Watch again": "پھر دیکھیں",
+    "Whose face is this?": "یہ کس کا چہرہ ہے؟",
+    "Your face is not saved yet. Ask an admin to save it or to mark you.": "آپ کا چہرہ ابھی محفوظ نہیں ہے۔ ایڈمن سے محفوظ کروائیں یا حاضری لگوائیں۔",
     "In Classic the orders glide as one list: a longer time = slower.": "کلاسک میں آرڈر ایک لسٹ میں چلتے ہیں: زیادہ وقت = دھیمی چال۔",
     "Factory TV (Classic): the orders are no longer separate tiles. All of Today, then Tomorrow, glide slowly from bottom to top as one list, with every item; the orders of Later too.": "فیکٹری ٹی وی (کلاسک): آرڈر اب الگ الگ ٹائل میں نہیں ہیں۔ آج کے، پھر کل کے سارے آرڈر ایک ہی لسٹ میں، ہر آئٹم کے ساتھ، نیچے سے اوپر دھیرے دھیرے چلتے ہیں؛ بعد کے آرڈر بھی۔",
     "Party names and items are never cut on the TV any more, and an item with its quantity takes one line.": "ٹی وی پر پارٹی کے نام اور آئٹم اب کہیں نہیں کٹتے، اور آئٹم اپنی مقدار کے ساتھ ایک ہی لائن لیتا ہے۔",
@@ -12819,6 +13003,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&am
 // callers must skip rendering the link entirely on null rather than try to
 // coerce/escape garbage into a coordinate.
 function safeGeoCoord(v){
+  if(v == null || v === '') return null; // ROUND 209 -- Number(null) is 0: a mark without a place got a map link to 0,0
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 }
@@ -37571,10 +37756,14 @@ function renderCheckin(){
     ` : outsideMarkWindow ? `
       <div style="font-size:1.125rem;font-weight:800;color:var(--ink-soft);margin-bottom:4px;">${esc(t('⏰ Outside marking window'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(t('Attendance can only be self-marked between'))} ${fmtHHMMOfDay(attSettings.selfMarkStart)} ${esc(t('and'))} ${fmtHHMMOfDay(attSettings.selfMarkEnd)}. ${esc(t('Ask an admin to mark it for you if you missed this window.'))}</p>
+    ` : camOnlyNeeded() ? `
+      <div style="font-size:1.125rem;font-weight:800;margin-bottom:4px;">${oi('camera')} ${esc(t('Mark it at the camera of the factory TV'))}</div>
+      <p class="desc" style="margin:6px 0 0;">${esc(t(faceSaved(S.currentUser.username) ? 'Stand in front of it and turn your head a little. Your name shows on the TV.' : 'Your face is not saved yet. Ask an admin to save it or to mark you.'))}</p>
     ` : `
       ${S.currentUser.role==='sales' ? `<div class="field" style="text-align:left;margin-bottom:12px;"><label>${esc(t('Field Location — where are you going for marketing today?'))}</label><input id="fieldLocationInput" placeholder="${esc(t('e.g. Karol Bagh market, Chandni Chowk'))}" required /></div>` : ''}
       <button class="btn btn-primary" id="checkBtn" style="padding:14px 30px;font-size:0.9375rem;width:auto;" ${(isFileProtocol || attMarkingBusy())?'disabled':''}>${esc(attMarkingBusy() ? t('Getting your location…') : t('📍 Mark present'))}</button>
       ${attWifiNeeded() ? `<div class="aw-hint">${oi('wifi')} <span>${esc(t('Only on the factory Wi-Fi'))}${attWifiName() ? ': <b data-no-i18n>' + esc(attWifiName()) + '</b>' : ''}</span></div>` : ''}
+      ${faceOn() && faceSaved(S.currentUser.username) ? `<div class="aw-hint">${oi('camera')} <span>${esc(t('Or stand in front of the camera of the factory TV'))}</span></div>` : ''}
       <div id="geoMsg" class="mono" style="font-size:0.71875rem;color:var(--ink-soft);margin-top:10px;">${attMarkingBusy() ? esc(_attMarkMsg) : ''}</div>
       <div id="attNoBox">${attWifiNoHtml()}</div>
     `}
@@ -37664,6 +37853,7 @@ function attWifiMark(entry){
 }
 function attMarkingBusy(){ return !!_attMarking && Date.now() - _attMarking < 45000; }
 function recordPresent(lat, lng, note, fieldLocation){
+  if(camOnlyNeeded()){ _attMarking = 0; _attMarkMsg = ''; lastRenderedHtml = null; render(); return; } // ROUND 209 -- switched to "only at the camera" while the button was on the screen
   if(attWifiNeeded() && _attStopped === _attRun) return; // ROUND 205 -- the server already said: not the factory's Wi-Fi
   _attMarking = 0; _attMarkMsg = ''; // ROUND 125
   const todayKey = localDateKey(Date.now());
@@ -40474,9 +40664,11 @@ function renderAttendanceMap(){
              the two screens finally say this the same way. */''}
         <button type="button" class="btn btn-outline btn-sm" id="markingWindowBtn">⏰ ${esc(t('Marking window'))}</button>
         <button type="button" class="btn btn-outline btn-sm" id="attWifiBtn">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="attFaceBtn">${oi('camera')} ${esc(t('Face attendance'))}</button>
+        ${camLiveOn() ? `<button type="button" class="btn btn-outline btn-sm" id="attLiveBtn">${oi('camera')} ${esc(t('Live camera'))}</button>` : ''}
       </div>
     </div>
-    <div class="note" style="margin-top:8px;">${esc(t('Self-marking'))}: ${fmtHHMMOfDay(getAttendanceSettings().selfMarkStart)}–${fmtHHMMOfDay(getAttendanceSettings().selfMarkEnd)}${attWifiOn() ? ' · ' + esc(t('Only on the factory Wi-Fi')) : ''}</div>
+    <div class="note" style="margin-top:8px;">${esc(t('Self-marking'))}: ${fmtHHMMOfDay(getAttendanceSettings().selfMarkStart)}–${fmtHHMMOfDay(getAttendanceSettings().selfMarkEnd)}${attWifiOn() ? ' · ' + esc(t('Only on the factory Wi-Fi')) : ''}${faceOn() ? ' · ' + esc(t(getAttendanceSettings().attCamOnly === true ? 'Only at the camera of the TV' : 'By face at the TV too')) : ''}</div>
     ${moreDays ? `<p class="desc">${esc(t('Showing the last'))} ${dayLimit} ${esc(t('day(s)'))} — ${attendanceRosterUsers(localDateKey(Date.now())).length} ${esc(t('people per day.'))} <button type="button" class="btn btn-sm btn-outline" style="width:auto;" id="attShowAllBtn">${esc(t('Show 30 days'))}</button></p>` : ''}
     ${presence.length===0?`<div class="empty">No attendance marked yet.</div>`:
       presence.map(p=>{
@@ -40504,9 +40696,9 @@ function renderAttendanceMap(){
             // SECURITY FIX (2026-08-21 audit, finding #7) -- see safeGeoCoord's comment.
             const geoLatE = safeGeoCoord(e.record.lat), geoLngE = safeGeoCoord(e.record.lng);
             const hasLoc = geoLatE!=null && geoLngE!=null;
-            const gpsLine = e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
+            const gpsLine = e.record.face && !hasLoc ? '' : e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
             const flLine = e.record.fieldLocation ? `<div class="mono" style="font-size:0.75rem;color:var(--ink-soft);margin-top:2px;">Field Location - ${esc(e.record.fieldLocation)}</div>` : '';
-            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + flLine;
+            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>` : '') + flLine;
           } else if(e.status==='halfday'){
             // ROUND 84 -- marked by somebody, like an absence, so the
             // "who marked it" cell is the location column's job here too
@@ -40628,6 +40820,7 @@ function bindAttendanceMap(){
   if(summaryBtn) summaryBtn.addEventListener('click', openMonthlySummaryModal);
   const windowBtn = document.getElementById('markingWindowBtn');
   if(windowBtn) windowBtn.addEventListener('click', openMarkingWindowModal);
+  { const fb = document.getElementById('attFaceBtn'), lb = document.getElementById('attLiveBtn'); if(fb) fb.addEventListener('click', openFaceModal); if(lb) lb.addEventListener('click', openLiveCamera); } // ROUND 209
   const awBtn = document.getElementById('attWifiBtn');
   if(awBtn) awBtn.addEventListener('click', openAttWifiModal);
   document.querySelectorAll('[data-clear-lockout]').forEach(b=>b.addEventListener('click', async ()=>{
@@ -41146,7 +41339,7 @@ function attWifiPaint(){
 // The factory TV tells the server its number: at start, when the internet comes back, when the number changed, else every 3 h.
 let _awTv = { at:0, sig:'', look:0, busy:false };
 function attWifiTvTick(){
-  try{ if(_awTv.busy || !attWifiOn() || !S.currentUser || !isTvUser(S.currentUser) || navigator.onLine === false || Date.now() - _awTv.look < 5*60000) return; }catch(e){ return; }
+  try{ if(_awTv.busy || !(attWifiOn() || faceOn() || camLiveOn()) || !S.currentUser || !isTvUser(S.currentUser) || navigator.onLine === false || Date.now() - _awTv.look < 5*60000) return; }catch(e){ return; }
   _awTv.busy = true; _awTv.look = Date.now();
   stunAddrs().then(alt=>{
     const sig = alt.slice().sort().join(' ');
@@ -41156,6 +41349,368 @@ function attWifiTvTick(){
   }).catch(e=>console.warn('attWifi tv', e)).then(()=>{ _awTv.busy = false; });
 }
 setInterval(attWifiTvTick, 60000); window.addEventListener('online', ()=>{ _awTv.look = 0; setTimeout(attWifiTvTick, 4000); });
+/* ================= ROUND 209 -- ATTENDANCE BY FACE + LIVE CAMERA =================
+   Owner: "Web Cam h bs mre pas, usko use krna h ... OMS TV Today ki jagah Live Camera dikhaye (attendance window k time) or wahi
+   attendance capture hoti rhe. Present all ho gya to khud camera band ho jaye. Camera sirf jb hi use ho jb attendance window ka
+   time ho ya admin live dekhna chahta ho."
+   - Finding a face runs in a worker (face/worker.js, loaded on first use). The TV sends the face's 128 numbers to the Cloud Function
+     attFace, which compares them with the saved ones and writes the mark. No photo and no video is ever stored; the saved numbers
+     are on the server only.
+   - The camera is on in two cases: somebody is still to be marked inside the marking time, or an admin has the live view open.
+     The TV always says so on the screen.
+   - Live view: a direct connection from the TV to the admin's phone (WebRTC). camLive/now carries the connection data only.
+   Settings (attendanceSettings/current): faceOn, attCamOnly (phones may not mark), camLive, faceUsers {username:{at}} (written by the server). */
+const FACE_SAME = .42;        // two pictures this close: the same person still (or again) in front of the camera
+const FACE_TURN = .12;        // how far the head has to turn (a flat photo stays near 0)
+const FACE_LIVE_MS = 5 * 60000;
+const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+function faceOn(){ return getAttendanceSettings().faceOn === true; }
+function camLiveOn(){ return getAttendanceSettings().camLive === true; }
+function camOnlyNeeded(){ const r = S.currentUser && S.currentUser.role; return !!r && r !== 'admin' && r !== 'sales' && faceOn() && getAttendanceSettings().attCamOnly === true; }
+function faceSaved(un){ const m = getAttendanceSettings().faceUsers; return (m && typeof m === 'object' && m[un]) || null; }
+function faceDist(a, b){ let s = 0; for(let i = 0; i < 128; i++){ const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); }
+function faceEnc(d){ const u = new Uint8Array(new Float32Array(d).buffer); let s = ''; for(let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+
+// ---------- the worker ----------
+let _fcW = null, _fcSeq = 0, _fcWait = {}, _fcReady = null, _fcCv = null;
+function faceAsk(m, tr){ return new Promise((ok, no)=>{ if(!_fcW){ no(new Error('no worker')); return; } m.id = ++_fcSeq; _fcWait[m.id] = [ok, no]; _fcW.postMessage(m, tr || []); }); }
+function faceEngine(){
+  if(_fcReady) return _fcReady;
+  const drop = e=>{ const w = _fcWait; _fcWait = {}; try{ if(_fcW) _fcW.terminate(); }catch(x){} _fcW = null; _fcReady = null; Object.keys(w).forEach(k=>w[k][1](e)); }; // a later try starts it again
+  _fcReady = new Promise((ok, no)=>{
+    try{ _fcW = new Worker('face/worker.js?v=1'); }catch(e){ no(e); return; }
+    _fcW.onmessage = e=>{ const p = _fcWait[e.data.id]; delete _fcWait[e.data.id]; if(p){ if(e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.r); } };
+    _fcW.onerror = e=>{ if(e && e.preventDefault) e.preventDefault(); drop(new Error((e && e.message) || 'worker')); };
+    faceAsk({ t:'init' }).then(ok, no);
+  });
+  _fcReady.catch(e=>drop(e));
+  return _fcReady;
+}
+function faceLook(video, min){ // one picture from the video -> what the worker saw
+  const vw = video.videoWidth, vh = video.videoHeight; if(!vw || !vh) return Promise.resolve({ faces:0 });
+  const c = _fcCv || (_fcCv = document.createElement('canvas')), k = 320 / Math.max(vw, vh); c.width = Math.round(vw * k); c.height = Math.round(vh * k);
+  const x = c.getContext('2d', { willReadFrequently:true }); x.drawImage(video, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height);
+  return faceAsk({ t:'look', buf:d.data.buffer, w:c.width, h:c.height, min:min || .16 }, [d.data.buffer]);
+}
+function camErrText(e){
+  const n = (e && e.name) || '';
+  return n === 'NotAllowedError' ? 'The camera is not allowed. Allow it for this site in the browser.' : n === 'NotReadableError' ? 'Another program is using the camera. Close it.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'No camera was found.' : 'The camera could not be opened.';
+}
+
+// ---------- the TV: one camera, two users (att = marking, live = the admin is watching) ----------
+const _fv = { users:new Set(), stream:null, opening:null, has:null, hasAt:0, ok:false, okAt:0, asking:false, off:0, err:'' };
+function faceTvHas(){ // is a webcam there? looked up now and then, never opens it
+  const now = Date.now(); if(now - _fv.hasAt < (_fv.has ? 300000 : 30000)) return _fv.has;
+  _fv.hasAt = now;
+  try{ navigator.mediaDevices.enumerateDevices().then(l=>{ _fv.has = l.some(d=>d.kind === 'videoinput'); }, ()=>{ _fv.has = false; }); }catch(e){ _fv.has = false; }
+  return _fv.has;
+}
+function faceTvAllowed(){ // only a TV the admin has allowed; asked again once an hour, every 2 minutes until the answer is yes
+  const now = Date.now(); if(_fv.asking || now - _fv.okAt < (_fv.ok ? 3600000 : 120000) || navigator.onLine === false) return _fv.ok;
+  _fv.asking = true; _fv.okAt = now;
+  vtCall('attFace', { a:'tv', dev:attDevId() }).then(r=>{ _fv.ok = !!(r && r.ok); if(!_fv.ok){ _awTv.look = 0; attWifiTvTick(); } }, e=>console.warn('attFace tv', e)).then(()=>{ _fv.asking = false; });
+  return _fv.ok;
+}
+function faceCam(who){
+  _fv.users.add(who);
+  if(_fv.stream && _fv.stream.getVideoTracks().some(x=>x.readyState === 'live')) return Promise.resolve(_fv.stream);
+  if(_fv.opening) return _fv.opening;
+  _fv.opening = navigator.mediaDevices.getUserMedia({ audio:false, video:{ width:{ ideal:640 }, height:{ ideal:480 }, frameRate:{ ideal:15, max:20 } } }).then(s=>{
+    _fv.opening = null; _fv.err = ''; _fv.stream = s;
+    if(!_fv.users.size){ faceCamStop(); throw new Error('closed'); }
+    s.getVideoTracks().forEach(x=>{ x.onended = ()=>{ if(_fv.stream === s){ _fv.stream = null; _fv.hasAt = 0; } }; }); // unplugged
+    faceChip(); return s;
+  }, e=>{ _fv.opening = null; _fv.hasAt = 0; throw e; });
+  return _fv.opening;
+}
+function faceCamStop(who){ // the last one to leave turns it off
+  if(who) _fv.users.delete(who); else _fv.users.clear();
+  if(!_fv.users.size && _fv.stream){ const s = _fv.stream; _fv.stream = null; s.getTracks().forEach(x=>{ try{ x.onended = null; x.stop(); }catch(e){} }); }
+  faceChip();
+}
+function faceChip(){ // whoever stands in the factory can see that the admin is watching
+  const on = _fv.users.has('live') && !!_fv.stream; let c = document.getElementById('faceChip');
+  if(!on){ if(c) c.remove(); return; }
+  if(!c){ c = document.createElement('div'); c.id = 'faceChip'; document.body.appendChild(c); }
+  const h = `<i></i>${esc(t('Camera on: the admin is watching live'))}`; if(c._h !== h){ c._h = h; c.innerHTML = h; }
+}
+
+// ---------- the TV: marking ----------
+function faceWaiting(){ // everybody with a saved face who works today, and who of them has no mark yet
+  const today = localDateKey(Date.now()), all = attendanceRosterUsers(today).filter(u=>faceSaved(u.username));
+  const got = new Set([].concat(S.attendance || [], S.attendanceTeam || []).filter(a=>a && localDateKey(a.timestamp) === today).map(a=>a.username));
+  return { all, left:all.filter(u=>!got.has(u.username)) };
+}
+const _fa = { on:false, run:0, st:null, seen:[], msg:null, hold:0, box:null, w:null, endAt:0 };
+const _faNew = ()=>({ front:[], turn:[], miss:0, bad:0 });
+function faceTvTick(){
+  let tv = false; try{ tv = !!S.currentUser && isTvUser(S.currentUser) && !_tvPreview; }catch(e){}
+  if(!tv){ if(_fa.on) faceAttStop(); if(_fv.users.size) faceCamStop(); faceLiveOff(); return; }
+  if(!(faceOn() || camLiveOn())){ if(_fa.on) faceAttStop(); faceLiveOff(); return; }
+  if(!faceTvHas() || !faceTvAllowed()){ if(_fa.on) faceAttStop(); faceLiveOff(); return; }
+  if(camLiveOn()) faceLiveListen(); else faceLiveOff();
+  const a = getAttendanceSettings(), open = faceOn() && isWorkingDay(localDateKey(Date.now())) && isWithinTimeWindow(a.selfMarkStart, a.selfMarkEnd), w = open ? faceWaiting() : null;
+  if(open && w.left.length && Date.now() > _fv.off){ _fa.endAt = 0; _fa.w = w; if(!_fa.on) faceAttStart(); }
+  else if(_fa.on){
+    if(open && w.all.length && !w.left.length){ // all present: said for a few seconds, then the camera goes off by itself
+      _fa.w = w; if(!_fa.endAt){ _fa.endAt = Date.now() + 6000; faceSay('ok', t('Everyone is present'), t('The camera turns off now.'), 6000); }
+      if(Date.now() >= _fa.endAt) faceAttStop();
+    } else faceAttStop();
+  }
+  if(_fa.on) faceBoxDraw();
+}
+function faceSay(kind, big, small, ms){ _fa.msg = { kind, big, small:small || '' }; _fa.hold = Date.now() + (ms || 0); faceBoxDraw(); }
+function faceAttStart(){
+  _fa.on = true; _fa.run++; _fa.st = _faNew(); _fa.box = null; const run = _fa.run;
+  document.documentElement.classList.add('face-on');
+  faceSay('', t('Opening the camera…'));
+  faceCam('att').then(s=>{
+    if(run !== _fa.run) return;
+    faceBoxDraw(); const v = document.querySelector('#faceBox video'); if(v && v.srcObject !== s){ v.srcObject = s; v.play().catch(()=>{}); }
+    return faceEngine().then(()=>{ if(run === _fa.run) faceLoop(run); });
+  }).catch(e=>{ if(run !== _fa.run) return; console.warn('face', e); faceSay('no', t(e && e.name ? camErrText(e) : 'The camera could not be opened.'), t('It tries again by itself.'), 20000); _fv.off = Date.now() + 20000; setTimeout(()=>{ if(run === _fa.run) faceAttStop(); }, 19000); });
+}
+function faceAttStop(){
+  _fa.on = false; _fa.run++; _fa.endAt = 0; _fa.msg = null; _fa.box = null; _fa.hold = 0;
+  document.documentElement.classList.remove('face-on');
+  const b = document.getElementById('faceBox'); if(b){ const v = b.querySelector('video'); if(v) v.srcObject = null; b.remove(); }
+  faceCamStop('att');
+}
+function faceLoop(run){
+  if(run !== _fa.run || !_fa.on) return;
+  const next = ms=>setTimeout(()=>faceLoop(run), ms), v = document.querySelector('#faceBox video');
+  if(!_fv.stream){ faceAttStop(); return; } // unplugged: the tick opens it again when it is back
+  if(!v || !v.videoWidth || _fa.endAt){ next(300); return; }
+  faceLook(v).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(_fa.box ? 220 : 380)); // a little rest for the TV PC between two looks
+}
+function faceStep(r){
+  const now = Date.now(), held = now < _fa.hold, st = _fa.st;
+  _fa.box = r.box || null; faceFrame();
+  if(!r.faces){ if(++st.miss > 2){ _fa.st = _faNew(); _fa.st.bad = st.bad; if(!held) faceSay('', t('Stand in front of the camera'), t('One person at a time')); } return; }
+  st.miss = 0; if(held) return;
+  if(!r.d){ faceSay('', t('Come closer')); return; }
+  if(r.next > .75){ faceSay('', t('One person at a time')); return; }
+  _fa.seen = _fa.seen.filter(x=>now - x.at < x.ms);
+  const old = _fa.seen.find(x=>faceDist(x.d, r.d) < FACE_SAME);
+  if(old){ faceSay(old.kind, old.big, old.small, 800); return; }
+  if(st.front.length && faceDist(st.front[0].d, r.d) > .62){ _fa.st = _faNew(); return faceStep(r); } // somebody else stepped in
+  if(Math.abs(r.turn) < .09){ if(st.front.length < 3) st.front.push(r); }
+  const mid = st.front.length ? st.front.reduce((s, x)=>s + x.turn, 0) / st.front.length : 0;
+  if(st.front.length && Math.abs(r.turn - mid) > FACE_TURN) st.turn.push(r);
+  if(!st.front.length){ faceSay('', t('Look at the camera')); return; }
+  if(!st.turn.length || st.front.length < 2){ faceSay('', t(st.turn.length ? 'Look at the camera' : 'Now turn your head a little to one side')); return; }
+  return faceMark(st);
+}
+function faceMark(st){
+  const run = _fa.run, d = st.front.map(x=>x.d), keep = (kind, big, small, ms)=>d.forEach(x=>_fa.seen.push({ d:x, kind, big, small, at:Date.now(), ms }));
+  faceSay('', t('Checking…'), '', 25000); _fa.st = _faNew(); const bad = st.bad;
+  let tm = null; const late = new Promise((ok, no)=>{ tm = setTimeout(()=>no(new Error('timeout')), 25000); });
+  return Promise.race([vtCall('attFace', { a:'mark', dev:attDevId(), d:d.map(faceEnc) }), late]).then(r=>{
+    clearTimeout(tm); if(run !== _fa.run) return; r = r || {};
+    const nm = String(r.name || ''), at = x=>fmtAmPm(new Date(x.timestamp || x.markedAt || Date.now()));
+    if(r.ok && r.entry){ attPutLocal(r.entry); const txt = `${t('Present')} ${at(r.entry)}`; keep('ok', nm, txt, 600000); _fa.w = faceWaiting(); faceSay('ok', nm, txt, 2600); try{ tvChime(); }catch(e){} lastRenderedHtml = null; scheduleRender(); return; }
+    if(r.why === 'already'){
+      const e = r.entry || {}, here = attendanceIsWorking(e.type); if(e.id) attPutLocal(e);
+      const txt = here ? (e.markedByAdmin ? t('Already marked present') : `${t('Already present')} ${at(e)}`) : t('Marked absent by the admin. Talk to the admin.');
+      keep(here ? 'ok' : 'no', nm, txt, 600000); faceSay(here ? 'ok' : 'no', nm, txt, 2600); return;
+    }
+    if(r.why === 'tv'){ _fv.ok = false; _fv.okAt = 0; faceAttStop(); return; }
+    if(r.why === 'window' || r.why === 'off'){ _fv.off = Date.now() + 60000; faceAttStop(); return; } // the server's clock decides
+    _fa.st.bad = bad + 1;
+    if(_fa.st.bad >= 3){ keep('no', t('Not recognised'), t('Ask the admin or manager to mark you.'), 60000); _fa.st.bad = 0; faceSay('no', t('Not recognised'), t('Ask the admin or manager to mark you.'), 4000); }
+    else faceSay('no', t('Not recognised'), t('Look straight at the camera and try again.'), 2600);
+  }, e=>{ clearTimeout(tm); if(run !== _fa.run) return; console.warn('attFace', e); faceSay('no', t('The internet did not answer'), t('It tries again by itself.'), 4000); });
+}
+// The box over the Today column (Classic) or over the pages (other designs). It lives outside the TV's own HTML, so the TV
+// redrawing its parts never touches the video.
+function faceBoxDraw(){
+  if(!_fa.on) return;
+  let b = document.getElementById('faceBox');
+  if(!b){
+    b = document.createElement('div'); b.id = 'faceBox'; b.setAttribute('data-no-i18n', '');
+    b.innerHTML = '<div class="fb-h"><b></b><span></span><em></em></div><div class="fb-c"><video muted playsinline autoplay></video><div class="fb-f"></div><div class="fb-m"><b></b><span></span></div></div><div class="fb-l"><b></b><span></span></div>';
+    document.body.appendChild(b); if(_fv.stream) b.querySelector('video').srcObject = _fv.stream;
+  }
+  const el = document.querySelector('.tv [data-tvpart="today"]') || document.querySelector('.tv [data-tvpart="pages"]'), W = innerWidth, H = innerHeight; let r = el && el.getBoundingClientRect();
+  if(!r || r.width < 200 || r.height < 160){ const w = Math.min(W * .9, H * 1.1); r = { left:(W - w) / 2, top:H * .08, width:w, height:H * .84 }; } // night screen
+  const css = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(); if(b._css !== css){ b._css = css; const q = css.split(','); b.style.left = q[0] + 'px'; b.style.top = q[1] + 'px'; b.style.width = q[2] + 'px'; b.style.height = q[3] + 'px'; b.style.fontSize = Math.max(11, Math.min(q[2] / 21, q[3] / 20)).toFixed(1) + 'px'; }
+  const cls = `fb-${tvTheme()} k-${(_fa.msg && _fa.msg.kind) || 'go'}`; if(b.className !== cls) b.className = cls;
+  const put = (sel, v)=>{ const x = b.querySelector(sel); if(x.textContent !== v) x.textContent = v; }, a = getAttendanceSettings(), w = _fa.w || { all:[], left:[] }, m = _fa.msg || { big:'', small:'' };
+  put('.fb-h b', t('Attendance')); put('.fb-h span', `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
+  put('.fb-m b', m.big); put('.fb-m span', m.small);
+  put('.fb-l b', `${w.all.length - w.left.length} / ${w.all.length} ${t('Present')}`); put('.fb-l span', w.left.length ? `${t('Still to come')}: ${w.left.map(u=>u.name || u.username).join(', ')}` : '');
+}
+function faceFrame(){
+  const b = document.getElementById('faceBox'); if(!b) return;
+  const f = b.querySelector('.fb-f'), v = b.querySelector('video'), q = _fa.box; if(!q || !v.videoWidth){ f.style.display = 'none'; return; }
+  const c = v.parentNode, k = Math.max(c.clientWidth / v.videoWidth, c.clientHeight / v.videoHeight), W = v.videoWidth * k, H = v.videoHeight * k, w = q.w * W, x = (c.clientWidth - W) / 2 + q.x * W;
+  f.style.display = 'block'; f.style.left = Math.round(c.clientWidth - x - w) + 'px'; f.style.top = Math.round((c.clientHeight - H) / 2 + q.y * H) + 'px'; f.style.width = Math.round(w) + 'px'; f.style.height = Math.round(q.h * H) + 'px'; // the picture is mirrored
+}
+setInterval(()=>{ try{ faceTvTick(); }catch(e){ console.error('face tv', e); } }, 1000);
+try{ if(navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', ()=>{ _fv.hasAt = 0; }); }catch(e){}
+
+// ---------- live view ----------
+function rtcReady(pc){ return new Promise(ok=>{ if(pc.iceGatheringState === 'complete'){ ok(); return; } const tm = setTimeout(ok, 3500); pc.addEventListener('icegatheringstatechange', ()=>{ if(pc.iceGatheringState === 'complete'){ clearTimeout(tm); ok(); } }); }); }
+const camLiveRef = ()=>fsDb.collection('camLive').doc('now');
+let _flUnsub = null, _flFirst = true, _flPeers = {};
+function faceLiveListen(){ // the TV: one document, 1 read when it starts and 1 when the admin asks
+  if(_flUnsub) return; _flFirst = true;
+  _flUnsub = camLiveRef().onSnapshot(s=>{
+    const first = _flFirst, d = s.exists ? s.data() : null; _flFirst = false;
+    if(!d || !d.id || !d.offer || _flPeers[d.id] || (d.ans && d.ans.id === d.id)) return;
+    if(first && Math.abs(Date.now() - (d.at || 0)) > 60000) return; // an old request that was left there
+    faceLiveAnswer(d);
+  }, e=>{ console.warn('camLive', e); _flUnsub = null; });
+}
+function faceLiveEnd(id){ const p = _flPeers[id]; if(!p) return; delete _flPeers[id]; clearTimeout(p.tm); clearTimeout(p.lost); try{ p.pc.close(); }catch(e){} if(!Object.keys(_flPeers).length) faceCamStop('live'); }
+function faceLiveOff(){ if(_flUnsub){ try{ _flUnsub(); }catch(e){} _flUnsub = null; } Object.keys(_flPeers).forEach(faceLiveEnd); }
+function faceLiveAnswer(d){
+  const pc = new RTCPeerConnection({ iceServers:FACE_ICE }), p = _flPeers[d.id] = { pc, tm:setTimeout(()=>faceLiveEnd(d.id), 30000), lost:null };
+  pc.ondatachannel = e=>{ e.channel.onclose = ()=>faceLiveEnd(d.id); }; // the admin closed the window
+  pc.onconnectionstatechange = ()=>{
+    clearTimeout(p.lost); const c = pc.connectionState;
+    if(c === 'connected'){ clearTimeout(p.tm); p.tm = setTimeout(()=>faceLiveEnd(d.id), FACE_LIVE_MS + 15000); } // never longer than 5 minutes
+    else if(c === 'failed' || c === 'closed') faceLiveEnd(d.id);
+    else if(c === 'disconnected') p.lost = setTimeout(()=>faceLiveEnd(d.id), 8000);
+  };
+  const say = o=>camLiveRef().update({ ans:Object.assign({ id:d.id }, o) }).catch(e=>console.warn('camLive answer', e));
+  faceCam('live').then(s=>{
+    if(!_flPeers[d.id]){ if(!Object.keys(_flPeers).length) faceCamStop('live'); return; }
+    s.getVideoTracks().forEach(x=>pc.addTrack(x, s));
+    return pc.setRemoteDescription({ type:'offer', sdp:d.offer }).then(()=>pc.createAnswer()).then(a=>pc.setLocalDescription(a)).then(()=>{
+      pc.getSenders().forEach(x=>{ try{ const q = x.getParameters(); if(q.encodings && q.encodings[0]){ q.encodings[0].maxBitrate = 500000; x.setParameters(q).catch(()=>{}); } }catch(e){} });
+      return rtcReady(pc);
+    }).then(()=>say({ sdp:pc.localDescription.sdp }));
+  }).catch(e=>{ console.warn('live', e); say({ err:camErrText(e) }); faceLiveEnd(d.id); if(!Object.keys(_flPeers).length) faceCamStop('live'); });
+}
+let _lc = null; // the admin's side
+function liveCamStop(){ const c = _lc; _lc = null; if(!c) return; clearTimeout(c.tm); clearInterval(c.iv); if(c.un) try{ c.un(); }catch(e){} try{ c.ch.close(); }catch(e){} setTimeout(()=>{ try{ c.pc.close(); }catch(e){} }, 150); if(c.asked) camLiveRef().delete().catch(()=>{}); }
+function openLiveCamera(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  showModal(`<h3>${oi('camera')} ${esc(t('Live camera'))}</h3><div class="lc-v"><video id="lcV" muted playsinline autoplay></video><div id="lcS"></div></div>
+    <p class="note">${esc(t('Nothing is recorded. The TV shows that the camera is on.'))}</p>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button><button type="button" class="btn btn-primary" id="lcAgain" style="display:none;">${esc(t('Watch again'))}</button></div>`, 'lc-modal');
+  document.getElementById('lcAgain').addEventListener('click', liveCamStart); liveCamStart();
+}
+function liveCamStart(){
+  liveCamStop(); const $ = id=>document.getElementById(id), v = $('lcV'); if(!v) return;
+  const say = (txt, again)=>{ const s = $('lcS'); if(s){ s.textContent = txt; s.hidden = !txt; } if($('lcAgain')) $('lcAgain').style.display = again ? '' : 'none'; };
+  const c = _lc = { pc:null, ch:null, un:null, tm:null, iv:null, asked:false }, mine = ()=>_lc === c, end = txt=>{ if(!mine()) return; liveCamStop(); v.srcObject = null; say(txt, true); };
+  if(!camLiveOn()){ end(t('Turn on "Live camera for the admin" in Attendance → Face attendance first.')); $('lcAgain').style.display = 'none'; return; }
+  if(typeof RTCPeerConnection !== 'function'){ end(t('This browser cannot show live video.')); return; }
+  if(navigator.onLine === false){ end(t('No internet on this phone.')); return; }
+  say(t('Calling the TV PC…'));
+  const pc = c.pc = new RTCPeerConnection({ iceServers:FACE_ICE }), id = uid(); c.ch = pc.createDataChannel('live');
+  pc.addTransceiver('video', { direction:'recvonly' });
+  pc.ontrack = e=>{ if(mine()){ v.srcObject = e.streams[0] || new MediaStream([e.track]); v.play().catch(()=>{}); } };
+  pc.onconnectionstatechange = ()=>{
+    if(!mine()) return; const s = pc.connectionState;
+    if(s === 'connected'){
+      say(''); clearTimeout(c.tm); const till = Date.now() + FACE_LIVE_MS;
+      if(!c.iv) c.iv = setInterval(()=>{ const left = till - Date.now(); if(left <= 0){ end(t('5 minutes are over. The camera is off.')); return; } const h = document.querySelector('.lc-modal h3'); if(h && left < 60000) h.dataset.left = Math.ceil(left / 1000) + ' s'; }, 1000);
+    } else if(s === 'failed') end(t('No direct connection to the TV PC from this internet. Try on Wi-Fi.'));
+  };
+  c.ch.onclose = ()=>end(t('The connection ended. The camera is off.'));
+  pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>rtcReady(pc)).then(()=>{
+    if(!mine()) return; c.asked = true;
+    return camLiveRef().set({ id, offer:pc.localDescription.sdp, at:Date.now(), by:S.currentUser.username }).then(()=>{
+      if(!mine()) return;
+      c.tm = setTimeout(()=>end(t('The TV PC does not answer. Is it on, with OMS open and the webcam plugged in?')), 20000);
+      c.un = camLiveRef().onSnapshot(s=>{
+        const d = s.exists ? s.data() : null; if(!mine() || !d || !d.ans || d.ans.id !== id || c.got) return; c.got = true;
+        if(d.ans.err){ end(t(d.ans.err)); return; }
+        say(t('Connecting…')); pc.setRemoteDescription({ type:'answer', sdp:d.ans.sdp }).catch(()=>end(t('The connection did not work. Try again.')));
+      }, ()=>end(t('The connection did not work. Try again.')));
+    });
+  }).catch(e=>{ console.warn('live', e); end(t(/permission/i.test(String(e && (e.code || e.message))) ? 'Run FACE-DEPLOY.bat on the office PC once, then open this again.' : 'The connection did not work. Try again.')); });
+}
+
+// ---------- the admin: Attendance -> Face attendance ----------
+let _fmSt = null, _fmErr = '';
+function openFaceModal(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  _fmSt = null; _fmErr = '';
+  showModal(`<h3>${oi('camera')} ${esc(t('Face attendance'))}</h3>
+    <p class="desc" style="margin-top:-6px;">${esc(t('In the marking time the factory TV shows its webcam in place of Today and marks who stands in front of it. When everyone is present, the camera goes off.'))}</p>
+    <div id="fmBox"></div><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>`);
+  faceModalPaint(); faceModalTv({ a:'get' });
+}
+function faceModalTv(data){
+  return vtCall('attWifi', data).then(r=>{ _fmSt = r || {}; _fmErr = ''; faceModalPaint(); }, e=>{ console.warn('attWifi', e); if(!_fmSt) _fmErr = 'The TV list could not be loaded. Check the internet and open this again.'; else showAlert(t('Not saved. Check the internet and try again.')); faceModalPaint(); });
+}
+function faceCall(data){ // an answer, or a text that says what to do
+  return vtCall('attFace', data).catch(e=>{ const c = String((e && e.code) || ''); console.warn('attFace', e); throw new Error(t(/not-found|unimplemented|internal/.test(c) ? 'The server did not answer. Was FACE-DEPLOY.bat run on the office PC?' : 'Not saved. Check the internet and try again.')); });
+}
+function faceModalPaint(){
+  const box = document.getElementById('fmBox'); if(!box) return;
+  const a = getAttendanceSettings(), tvs = (_fmSt && _fmSt.tvs) || [], people = attendanceRosterUsers(localDateKey(Date.now())).slice().sort((x, y)=>String(x.name).localeCompare(String(y.name))), n = people.filter(u=>faceSaved(u.username)).length;
+  const sw = (id, on, txt, dis)=>`<label class="vt-switch"><input type="checkbox" id="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}> <span>${esc(t(txt))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>`;
+  box.innerHTML = `
+    <div class="aw-sec">${sw('fmOn', a.faceOn === true, 'Attendance by face on the TV')}
+      ${sw('fmOnly', a.attCamOnly === true, 'Only at the camera (phones cannot mark)', a.faceOn !== true)}
+      ${sw('fmLive', a.camLive === true, 'Live camera for the admin')}
+      <p class="note">${esc(t('Marking time'))}: ${fmtHHMMOfDay(a.selfMarkStart)} – ${fmtHHMMOfDay(a.selfMarkEnd)}. ${esc(t('Sales can always mark on their phone.'))}</p></div>
+    <div class="aw-sec"><h4>${esc(t('The TV with the webcam'))}</h4>
+      ${_fmErr ? `<p class="note">${esc(t(_fmErr))}</p>` : !_fmSt ? `<p class="note">${esc(t('Loading…'))}</p>` : tvs.length ? tvs.map(x=>`<div class="aw-row"><div><b data-no-i18n>${esc(x.name)}</b><span>${x.ok ? esc(t('Allowed')) : esc(t('Waiting: allow it only if this is the TV in the factory'))} · ${esc(fmtDate(x.at))}</span></div><div class="aw-acts">${x.ok ? '' : `<button type="button" class="btn btn-sm btn-primary" data-fm-tv="${esc(x.h)}">${esc(t('Allow'))}</button>`}<button type="button" class="btn btn-sm btn-outline" data-fm-tvno="${esc(x.h)}">${esc(t('Remove'))}</button></div></div>`).join('')
+        : `<p class="note">${esc(t(a.faceOn || a.camLive || a.attWifi ? 'Open OMS on the factory TV. It shows here within a few minutes.' : 'Turn the switch on, then open OMS on the factory TV.'))}</p>`}</div>
+    <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>
+      ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
+      ${n ? `<button type="button" class="btn btn-outline" id="fmWho" style="margin-top:10px;">${oi('search')} ${esc(t('Check: whose face is this?'))}</button>` : ''}
+      <p class="note">${esc(t('Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.'))}</p></div>`;
+  const $ = id=>document.getElementById(id), each = (s, f)=>box.querySelectorAll(s).forEach(b=>b.addEventListener('click', ()=>f(b)));
+  const save = (el, k)=>{ const v = el.checked, old = a[k] === true; el.disabled = true; saveMachineSettings({ [k]:v }).then(ok=>{ if(!ok){ S.attendanceSettings[k] = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); lastRenderedHtml = null; render(); }); };
+  $('fmOn').addEventListener('change', e=>save(e.target, 'faceOn')); $('fmLive').addEventListener('change', e=>save(e.target, 'camLive'));
+  $('fmOnly').addEventListener('change', e=>{ const el = e.target, miss = people.filter(u=>u.role !== 'sales' && !faceSaved(u.username)).map(u=>u.name || u.username);
+    if(!el.checked){ save(el, 'attCamOnly'); return; }
+    showConfirm(`${t('From now on staff can mark attendance only at the camera of the TV. Turn it on?')}${miss.length ? `\n\n${t('No face saved yet')}: ${miss.join(', ')}` : ''}`, ()=>save(el, 'attCamOnly'), { danger:false }, ()=>faceModalPaint()); });
+  each('[data-fm-tv]', b=>faceModalTv({ a:'tvok', h:b.dataset.fmTv, ok:true })); each('[data-fm-tvno]', b=>showConfirm(t('Remove this TV?'), ()=>faceModalTv({ a:'tvok', h:b.dataset.fmTvno, ok:false })));
+  each('[data-fm-add]', b=>openFaceCam(b.dataset.fmAdd));
+  each('[data-fm-del]', b=>{ const un = b.dataset.fmDel, u = people.find(x=>x.username === un); showConfirm(`${t('Remove the saved face of')} ${u ? u.name : un}?`, ()=>faceCall({ a:'remove', un }).then(()=>{ faceLocal(un, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
+  if($('fmWho')) $('fmWho').addEventListener('click', ()=>openFaceCam(null));
+}
+function faceLocal(un, v){ const m = Object.assign({}, getAttendanceSettings().faceUsers); if(v) m[un] = v; else delete m[un]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceUsers:m }); } // the listener brings the same a moment later
+// This device's own camera: save a face (un) or ask whose it is (null)
+let _fe = null;
+function faceEnrolStop(){ const e = _fe; _fe = null; if(e && e.stream) e.stream.getTracks().forEach(x=>x.stop()); }
+function openFaceCam(un){
+  const u = un ? (S.users || []).find(x=>x.username === un) : null; if(un && !u) return;
+  closeModal('instant');
+  showModal(`<h3>${oi('camera')} ${esc(t(u ? 'Save face' : 'Whose face is this?'))}${u ? `: <span data-no-i18n>${esc(u.name || un)}</span>` : ''}</h3>
+    ${u ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance and agrees.'))}</span></label>` : ''}
+    <div class="lc-v fe-v"><video id="feV" muted playsinline autoplay></video><div id="feS">${esc(t(u ? 'Tick the box above, then start.' : 'Press start.'))}</div></div>
+    <p class="note">${esc(t('Good light on the face, one person, no cap or mask.'))}</p>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="feBack">${esc(t('Back'))}</button><button type="button" class="btn btn-outline" id="feFlip">${esc(t('Other camera'))}</button><button type="button" class="btn btn-primary" id="feGo"${u ? ' disabled' : ''}>${esc(t('Start'))}</button></div>`, 'lc-modal');
+  const $ = id=>document.getElementById(id); let side = 'environment'; if(!/Mobi|Android/i.test(navigator.userAgent)) side = 'user';
+  const say = x=>{ if($('feS')){ $('feS').textContent = x; $('feS').hidden = !x; } }, wait = ms=>new Promise(r=>setTimeout(r, ms));
+  const go = async ()=>{
+    faceEnrolStop(); const me = _fe = { stream:null }, mine = ()=>_fe === me && $('feV'), v = $('feV'); $('feGo').disabled = true; say(t('Opening the camera…'));
+    try{
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error(), { name:'NotFoundError' });
+      const s = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:side, width:{ ideal:640 }, height:{ ideal:480 } } });
+      if(!mine()){ s.getTracks().forEach(x=>x.stop()); return; }
+      me.stream = s; v.srcObject = s; v.classList.toggle('mir', side === 'user'); await v.play().catch(()=>{});
+      say(t('Getting ready… (the first time takes a little longer)')); try{ await faceEngine(); }catch(e){ throw new Error('engine'); }
+      const got = [], want = u ? 5 : 2;
+      while(mine() && got.length < want){
+        const r = await faceLook(v, .2); if(!mine()) return;
+        if(!r.faces) say(t('No face seen')); else if(r.next > .5) say(t('One person at a time')); else if(!r.d) say(t('Come closer'));
+        else if(Math.abs(r.turn) > .16) say(t('Look at the camera'));
+        else { got.push(r.d); say(`${t(u && got.length > 2 ? 'Turn the head very slightly' : 'Look at the camera')}  ${got.length} / ${want}`); }
+        await wait(u ? 450 : 200);
+      }
+      if(!mine()) return; faceEnrolStop(); v.srcObject = null; say(t('Checking…'));
+      const r = await faceCall(u ? { a:'enrol', id:u.id, agreed:true, d:got.map(faceEnc) } : { a:'who', d:got.map(faceEnc) }); if(!$('feS')) return;
+      if(u && r.ok){ faceLocal(un, { at:Date.now() }); showToast(`${t('Saved')}: ${u.name || un}`); closeModal('instant'); openFaceModal(); return; }
+      if(r.ok) say(`${r.name} ✓`);
+      else say(r.why === 'like' ? `${t('This face is already saved for')} ${r.name}` : r.why === 'mixed' ? t('The pictures did not match each other. Try again.') : r.why === 'full' ? t('The list is full.') : r.why === 'unsure' ? t('Not sure. Try again in better light.') : t('Not recognised'));
+    }catch(e){ if(_fe === me || !_fe){ console.warn('face cam', e); say(e && e.name && e.name !== 'Error' ? t(camErrText(e)) : e && e.message && e.message !== 'engine' ? e.message : t('The face reader could not be loaded. Check the internet and try again.')); } if(_fe === me) faceEnrolStop(); }
+    if($('feGo')){ $('feGo').disabled = !!(u && !$('feOk').checked); $('feGo').textContent = t('Try again'); }
+  };
+  if($('feOk')) $('feOk').addEventListener('change', e=>{ $('feGo').disabled = !e.target.checked || !!_fe; });
+  $('feGo').addEventListener('click', go); $('feFlip').addEventListener('click', ()=>{ side = side === 'user' ? 'environment' : 'user'; if(_fe) go(); });
+  $('feBack').addEventListener('click', ()=>{ closeModal('instant'); openFaceModal(); });
+}
 function openMonthlySummaryModal(){
   const now = new Date();
   showModal(`
@@ -41786,6 +42341,7 @@ function showModal(innerHtml, extraClass){
 // closeModal() calls racing) via the 'closing' class check.
 function closeModal(mode){
   setTimeout(syncAllSessionsListener, 500); // ROUND 112 -- the Firebase reads window may have just closed
+  try{ liveCamStop(); faceEnrolStop(); }catch(e){} // ROUND 209
   try{ stopCameraScan(); closeCartonListener(); }catch(e){} // ROUND 89 -- never leave the camera on behind a closed window
   const o = document.getElementById('modalOverlay');
   if(!o) return;
