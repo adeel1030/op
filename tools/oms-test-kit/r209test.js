@@ -77,7 +77,7 @@ const E = async()=>{ // live: two pages, the request carried from one to the oth
   ok('no page errors', !tv.errs.length && !ad.errs.length, [tv.errs, ad.errs]); await tv.b.close(); await ad.b.close(); };
 
 const G = async()=>{ const o = await openOms(F, { viewport:{ width:390, height:844 }, dpr:SHOT ? 2 : 1 }), ev = o.ev; await ev(CAM); await ev(`saveMachineSettings({ selfMarkStart:'10:00', selfMarkEnd:'12:30' })`); await o.login('a1'); // the admin
-  const view = ()=>ev(`(()=>{ S.view = 'attendance'; lastRenderedHtml = null; render(); })()`);
+  const view = ()=>ev(`(()=>{ S.view = 'attendance'; S.attOpenDay = localDateKey(Date.now()); lastRenderedHtml = null; render(); })()`);
   await ev(`openFaceModal()`); await o.page.waitForTimeout(400); ok('the window lists everybody but the admin and the TV', await ev(`document.querySelectorAll('[data-fm-add]').length`) === 4 && await ev(`/TV SCREEN/.test(document.getElementById('fmBox').innerText)`), await ev(`document.getElementById('fmBox').innerText`));
   ok('"only at the camera" needs the first switch', await ev(`document.getElementById('fmOnly').disabled`)); await ev(`document.getElementById('fmOn').click()`); await o.page.waitForTimeout(400); ok('switch saved', await ev(`__db.get('attendanceSettings').get('current').faceOn === true && faceOn()`));
   await ev(`document.querySelector('[data-fm-add="f1"]').click()`); await o.page.waitForTimeout(300); ok('not without the tick (the person agreed)', await ev(`document.getElementById('feGo').disabled`)); if(SHOT) await o.page.screenshot({ path:SHOT + 'ad-save.png' });

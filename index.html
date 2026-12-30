@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview237">
+<meta name="app-build" content="2026-12-30-firestore-preview238">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5573,6 +5573,19 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   html.dark .ab-r.on{ border-color:#5CC98A; background:rgba(92,201,138,.16); }
   .am-n{ display:flex; flex-wrap:wrap; margin:0 -3px 8px; } .am-n span{ margin:3px; padding:4px 10px; border-radius:999px; background:rgba(190,120,20,.14); font-size:.8125rem; font-weight:700; }
   .am-d{ margin:10px 0 2px; font-size:.8125rem; font-weight:800; color:var(--ink-soft); } .am-l{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(120,125,120,.22); } .am-l > small{ color:var(--ink-soft); font-size:.8125rem; }
+  /* ROUND 213 -- Attendance: a day is one short line that opens */
+  .ad-top{ display:flex; align-items:center; margin-top:8px; } .ad-top > span{ flex:1 1 auto; min-width:0; font-size:.8125rem; color:var(--ink-soft); } .ad-top > .idd-wrap{ flex:none; width:124px; margin:0; }
+  .ad{ margin-top:8px; border:1px solid rgba(120,125,120,.26); border-radius:14px; overflow:hidden; } .ad-d + .ad-d{ border-top:1px solid rgba(120,125,120,.22); }
+  .ad-h{ display:flex; align-items:center; width:100%; min-height:46px; padding:6px 12px; border:0; background:none; color:var(--ink); font:inherit; text-align:start; } button.ad-h{ cursor:pointer; } .ad-d.is-open > .ad-h{ background:rgba(46,125,80,.1); }
+  .ad-t{ flex:1 1 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; min-width:0; } .ad-t > b{ font-size:.9375rem; margin:2px 0; } .ad-n{ display:flex; flex-wrap:wrap; margin:0 -3px; }
+  .ad-c{ margin:2px 3px; padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:700; line-height:1.5; white-space:nowrap; background:rgba(120,125,120,.16); color:var(--ink-soft); } .ad-c.k{ background:#DDF3E5; color:#0F5B33; } .ad-c.h{ background:#FFEBCF; color:#7A4300; } .ad-c.a{ background:#FBE0DD; color:#94211A; }
+  html.dark .ad-c.k{ background:#17442C; color:#BDF0D1; } html.dark .ad-c.h{ background:#4A3010; color:#FFDDAF; } html.dark .ad-c.a{ background:#5A1F1B; color:#FFD2CD; }
+  .ad-w{ flex:1 1 100%; font-size:.8125rem; line-height:1.4; color:var(--ink-soft); margin:1px 0 3px; } .ad-off{ min-height:38px; color:var(--ink-soft); } .ad-off b{ font-weight:600; } .ad-off .ad-w{ flex:0 1 auto; margin:0; }
+  .ad-v{ flex:none; width:24px; margin-inline-start:8px; font-style:normal; font-size:1.125rem; line-height:24px; text-align:center; color:var(--ink-soft); transition:transform .18s ease; } [dir=ltr] .ad-v{ margin-left:8px; } [dir=rtl] .ad-v{ margin-right:8px; } .is-open > .ad-h .ad-v{ transform:rotate(180deg); }
+  .ad-b{ padding:0 12px 6px; } .ad-b > .desc{ margin:8px 0 2px; }
+  .ad-r{ display:flex; align-items:center; padding:5px 0; border-top:1px solid rgba(120,125,120,.18); } .ad-p{ flex:1 1 auto; min-width:0; } .ad-p > b{ font-size:.9375rem; font-weight:650; overflow-wrap:anywhere; } .ad-x{ font-size:.75rem; line-height:1.45; color:var(--ink-soft); } .ad-x > *{ margin:0 8px 0 0; } [dir=rtl] .ad-x > *{ margin:0 0 0 8px; } .ad-x .mono{ font-size:.75rem; }
+  .ad-s{ flex:none; text-align:end; margin:0 8px; } .ad-s small{ display:block; font-size:.75rem; line-height:1.4; color:var(--ink-soft); white-space:nowrap; } .ad-e{ flex:none; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:1px solid rgba(120,125,120,.3); border-radius:10px; background:none; color:var(--ink); cursor:pointer; } .ad-e .oi{ width:18px; height:18px; margin:0; }
+  @media (min-width:1000px){ .ad-b.many{ display:grid; grid-template-columns:1fr 1fr; grid-column-gap:28px; } .ad-b.many > .desc{ grid-column:1 / -1; } }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5666,7 +5679,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview237"; // ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
+const APP_BUILD = "2026-12-30-firestore-preview238"; // ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
+// ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
 // was: ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
 // was: ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
 // was: ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
@@ -5890,6 +5904,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview238', date:'2026-12-30', items:[
+    { ico:'attendance', t:"Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it." },
+    { ico:'calendar', t:"Choose 7, 15 or 30 days above the list. With 7 or 15 days the app reads less from the server." },
+  ]},
   { build:'preview237', date:'2026-12-30', items:[
     { ico:'leave', t:"Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home." },
     { ico:'attendance', t:"Present and Not coming today are two big buttons as soon as you open the app." },
@@ -6793,7 +6811,7 @@ const S = {
   // ROUND 56: ordersShowAll was a boolean that meant "render everything".
   // ordersShown is how many per stage are shown, raised a page at a time, so
   // one render can never grow without a bound.
-  ordersShown:0, attendanceShowAll:false, teamShowAll:false,
+  ordersShown:0, attOpenDay:'', teamShowAll:false,
   // SECURITY FIX (2026-08-21 audit, findings #3/#4): the real, server-issued
   // session token from the new action:"login" backend endpoint (see
   // requireSession_ in order-ops-backend.gs). Every staff write now sends
@@ -7284,6 +7302,14 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it.": "एडमिन: हाज़िरी की सूची अब छोटी है। हर दिन एक लाइन में गिनती के साथ; नाम देखने के लिए दिन दबाएँ, बंद करने के लिए फिर दबाएँ।",
+    "Tap a day to see the names.": "नाम देखने के लिए दिन दबाएँ।",
+    "7 days": "7 दिन",
+    "15 days": "15 दिन",
+    "Choose 7, 15 or 30 days above the list. With 7 or 15 days the app reads less from the server.": "सूची के ऊपर 7, 15 या 30 दिन चुनें। 7 या 15 दिन पर ऐप सर्वर से कम पढ़ता है।",
+    "Show on the map": "नक्शे पर देखें",
+    "Map": "नक्शा",
+    "Field Location": "बाहर की जगह",
     "Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home.": "आज नहीं आ रहे? \"आज नहीं आना है\" दबाएँ और वजह चुनें। यह कहीं से भी चलता है, घर से भी।",
     "Present and Not coming today are two big buttons as soon as you open the app.": "ऐप खोलते ही दो बड़े बटन: हाज़िर, और आज नहीं आना है।",
     "Admin: Attendance shows who said they are not coming, with the reason, and a list of everyone a manager marked.": "एडमिन: हाज़िरी में दिखता है कि किसने न आने की बात बताई और क्यों, और किस-किस की हाज़िरी मैनेजर ने लगाई।",
@@ -9896,6 +9922,14 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it.": "ایڈمن: حاضری کی فہرست اب چھوٹی ہے۔ ہر دن ایک لائن میں گنتی کے ساتھ؛ نام دیکھنے کے لیے دن دبائیں، بند کرنے کے لیے پھر دبائیں۔",
+    "Tap a day to see the names.": "نام دیکھنے کے لیے دن دبائیں۔",
+    "7 days": "7 دن",
+    "15 days": "15 دن",
+    "Choose 7, 15 or 30 days above the list. With 7 or 15 days the app reads less from the server.": "فہرست کے اوپر 7، 15 یا 30 دن چنیں۔ 7 یا 15 دن پر ایپ سرور سے کم پڑھتی ہے۔",
+    "Show on the map": "نقشے پر دیکھیں",
+    "Map": "نقشہ",
+    "Field Location": "باہر کی جگہ",
     "Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home.": "آج نہیں آ رہے؟ \"آج نہیں آنا ہے\" دبائیں اور وجہ چنیں۔ یہ کہیں سے بھی چلتا ہے، گھر سے بھی۔",
     "Present and Not coming today are two big buttons as soon as you open the app.": "ایپ کھولتے ہی دو بڑے بٹن: حاضر، اور آج نہیں آنا ہے۔",
     "Admin: Attendance shows who said they are not coming, with the reason, and a list of everyone a manager marked.": "ایڈمن: حاضری میں دکھتا ہے کہ کس نے نہ آنے کا بتایا اور کیوں، اور کس کس کی حاضری مینیجر نے لگائی۔",
@@ -16374,12 +16408,14 @@ function attOldMerge(){
   try{ invalidateAttendanceIndex(); }catch(e){}
   return true;
 }
-function attOldEnsure(force){
+let _attOldThen = null;
+function attOldEnsure(force, then){
   try{
     if(!_attSplit || typeof fsDb === 'undefined' || !fsDb || !S.currentUser || S.currentUser.role !== 'admin') return;
     const me = S.currentUser.username;
     if(!_attOld){ try{ const c = JSON.parse(localStorage.getItem(ATT_OLD_KEY) || 'null'); if(c && c.user === me && Array.isArray(c.items)) _attOld = c; }catch(e){} }
     if(attOldReady() && !force){ if(attOldMerge()) scheduleRender(); return; }
+    if(then) _attOldThen = then;
     if(_attOldBusy) return;
     _attOldBusy = true;
     const want = { from:_attSplit.from, to:_attSplit.split };
@@ -16392,7 +16428,8 @@ function attOldEnsure(force){
       _attOld = { user:me, from:want.from, to:want.to, at:Date.now(), items: snap.docs.map(d=>Object.assign({}, d.data(), { id:d.id })) };
       attOldSave();
       if(attOldMerge()) scheduleRender();
-    }).catch(err=>{ _attOldBusy = false; console.warn('older attendance', err && err.code); });
+      const fn = _attOldThen; _attOldThen = null; if(fn) fn();
+    }).catch(err=>{ _attOldBusy = false; _attOldThen = null; console.warn('older attendance', err && err.code); });
   }catch(e){ _attOldBusy = false; }
 }
 // admin's own writes on an old day keep the copy right
@@ -16412,8 +16449,13 @@ function attOldDrop(id){
 // opening Attendance / Salary: an old copy (another device may have edited) is fetched again
 function attOldMaybeRefresh(){
   if(!S.currentUser || S.currentUser.role !== 'admin' || !_attSplit) return;
-  if(S.view !== 'attendance' && S.view !== 'salary') return;
-  if(!attOldReady() || Date.now() - (_attOld.at || 0) > ATT_OLD_REFRESH_MS) attOldEnsure(true);
+  if(S.view === 'salary') attOldFresh(0); else if(S.view === 'attendance') attOldFresh(dateKeyToTs(attShownFromKey()));
+}
+// ROUND 213 -- days from `fromTs` on are needed: the older part (two or three months of everybody) is read again only when they reach into it.
+// The live part always holds the last 14 days, so 7 or 15 days on the Attendance page never ask for it.
+function attOldFresh(fromTs, then){
+  if(!S.currentUser || S.currentUser.role !== 'admin' || !_attSplit || fromTs >= _attSplit.split) return;
+  if(!attOldReady() || Date.now() - (_attOld.at || 0) > ATT_OLD_REFRESH_MS) attOldEnsure(true, then);
 }
 // ROUND 141 -- which set of listeners this login gets. 'tv' for a TV login (by its role / flag, on the session copy OR the live record).
 // Used by attachRoleGatedListeners AND by the rolePermissions check below: they used to ask different questions, so a TV login
@@ -40773,21 +40815,11 @@ function attendanceStatusFor(username, dk){
   if(!rec) return {status:'unmarked'};
   return {status: rec.type, record: rec};
 }
-// PERF, ROUND 56. This builds one row per non-admin PER DAY, and the screen
-// renders every one of them: at 400 staff that was 400 x 30 = 12,000 rows and
-// a 3.9 MB HTML string, which took the Attendance screen about five seconds to
-// paint even after the index below made the data itself cheap.
-// The day count is now a ROW BUDGET rather than a fixed 30, so the screen
-// degrades by showing fewer DAYS instead of by freezing. At today's ten people
-// the budget allows all 30 days and nothing on screen changes at all; at 400
-// it shows the most recent three, and a button asks for the rest.
-const ATTENDANCE_ROW_BUDGET = 1200;
-function attendanceDayLimit(){
-  if(S.attendanceShowAll) return 30;
-  const people = Math.max(1, attendanceRosterUsers(localDateKey(Date.now())).length);
-  return Math.max(1, Math.min(30, Math.floor(ATTENDANCE_ROW_BUDGET / people)));
-}
-function computePresenceByDate(limit){
+// ROUND 213 -- the row budget of ROUND 56 is gone: a day is one line, and only the day that is open draws its rows.
+// how many days the Attendance page shows: 7 (default), 15 or 30, today included; kept on this device
+function attShowDays(){ let n = 0; try{ n = +localStorage.getItem('oms:attDays'); }catch(e){} return n === 15 || n === 30 ? n : 7; }
+function attShownFromKey(){ const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - attShowDays() + 1); return localDateKey(d.getTime()); }
+function computePresenceByDate(fromKey){
   // ROUND 81 -- NOT attendanceRosterUsers, deliberately. A day outside
   // somebody's employment drops them from that day's list... unless a record
   // EXISTS for it. That is a mark made before the joining date was set (or a
@@ -40798,7 +40830,7 @@ function computePresenceByDate(limit){
   S.attendance.forEach(a=>allDateKeys.add(localDateKey(a.timestamp)));
   Object.keys(S.holidays).forEach(dk=>allDateKeys.add(dk));
   allDateKeys.add(localDateKey(Date.now())); // always show today, even with zero records, so admin can act on it
-  return [...allDateKeys].sort().reverse().slice(0, limit || 30).map(dk=>({
+  return [...allDateKeys].filter(dk=>dk >= fromKey).sort().reverse().map(dk=>({
     dateKey: dk,
     dateTs: dateKeyToTs(dk),
     isSunday: isSundayDateKey(dk) && !isForcedWorkingDay(dk),
@@ -40828,16 +40860,50 @@ function attMgrCardHtml(){
   return foldCardHtml('attmgr', '', 'team', t('Marked by a manager'), `<span>${esc(t('Last 7 days'))} <b>${L.length}</b></span>`,
     `<p class="desc">${esc(t('Last 7 days'))}. ${esc(t('These marks were made by hand, without the Wi-Fi or the camera.'))}</p>${many.length ? `<div class="am-n">${many.map(x=>`<span><i data-no-i18n style="font-style:normal;">${esc(x.nm)}</i> × ${x.c}</span>`).join('')}</div>` : ''}${rows || `<div class="empty">${esc(t('None in the last 7 days.'))}</div>`}`);
 }
+/* ROUND 213 -- "attendance puri list ko compact bnao ... kind of dropdown": every day is one line (date + how many); a tap opens that
+   day's names, one day at a time (S.attOpenDay). Whoever is not present stands first. */
+function attDayRowHtml(e, dk){
+  const r = e.record, st = e.status, admin = S.currentUser.role === 'admin', X = [], x = h=>X.push(h);
+  if(e.outsideEmployment) x(`<span class="note" style="color:var(--danger);">⚠ ${esc(t('Outside joining/leaving dates — not counted'))}</span>`); // ROUND 81: said, not hidden, not counted
+  if(r && attSelfAbsent(r)){ x(`<span>${esc(t('Told by themselves'))}</span>`); x(`<span data-no-i18n>${esc(attAbsentWhy(r))}</span>`); } // ROUND 212
+  else if(r && r.markedByAdmin) x(attendanceMarkedByCell(r));
+  if(st === 'present'){
+    const lat = safeGeoCoord(r.lat), lng = safeGeoCoord(r.lng); // SECURITY FIX (2026-08-21 audit, finding #7) -- see safeGeoCoord's comment
+    if(r.wasAbsent) x(`<span>${esc(t('First said not coming'))} · ${esc(fmtTime(r.wasAbsent))}</span>`);
+    if(!r.markedByAdmin && lat != null && lng != null) x(`<a href="https://www.google.com/maps?q=${encodeURIComponent(lat)},${encodeURIComponent(lng)}" target="_blank" rel="noopener" title="${esc(t('Show on the map'))}" style="color:var(--success);">📍 ${esc(t('Map'))}</a>`);
+    else if(!r.markedByAdmin && !r.face && !r.wifi) x(`<span>${esc(t('no location'))}</span>`);
+    if(r.wifi) x(`<span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>`);
+    if(r.face) x(r.photo && admin && localDateKey(r.timestamp) === localDateKey(Date.now()) ? `<button type="button" class="aw-tag aw-ph" data-att-ph="${esc(r.username)}" data-nm="${esc(r.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : `<span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`);
+    if(r.fieldLocation) x(`<span>${esc(t('Field Location'))} - <span data-no-i18n>${esc(r.fieldLocation)}</span></span>`);
+  }
+  const at = r && (st === 'present' ? !r.markedByAdmin : attSelfAbsent(r)) ? fmtTime(r.timestamp) : ''; // a mark by hand has no real moment (Round 14)
+  return `<div class="ad-r"><div class="ad-p"><b data-no-i18n>${esc(e.name)}</b>${X.length ? `<div class="ad-x">${X.join('')}</div>` : ''}</div><div class="ad-s">${r ? attendanceBadgeHtml(st) : `<span class="ad-c">${esc(t('Not marked'))}</span>`}${at ? `<small>${esc(at)}</small>` : ''}</div><button type="button" class="ad-e" data-att-edit="${esc(e.username)}|${esc(dk)}" title="${esc(t('Edit'))}" aria-label="${esc(t('Edit'))} ${esc(e.name)}">${oi('edit')}</button></div>`;
+}
+function attDayHtml(p){
+  const head = esc(dateHeading(p.dateTs));
+  if(p.isSunday || p.holidayLabel) return `<div class="ad-d"><div class="ad-h ad-off"><span class="ad-t"><b>${head}</b><span class="ad-w">🏖️ ${p.holidayLabel ? `${esc(t('Holiday'))} — ${esc(p.holidayLabel)}` : esc(t('Week Off (Sunday)'))}</span></span></div></div>`;
+  const on = S.attOpenDay === p.dateKey, by = k=>p.entries.filter(e=>(isAttendanceType(e.status) ? e.status : '') === k), A = by('absent'), U = by(''), H = by('halfday'), P = by('present');
+  const chip = (L, c, l)=>L.length ? `<span class="ad-c ${c}">${L.length} ${esc(t(l))}</span>` : '';
+  // today, closed: who is missing, by name
+  const who = on || p.dateKey !== localDateKey(Date.now()) ? '' : [[A, 'Absent'], [U, 'Not marked']].filter(z=>z[0].length).map(z=>`${esc(t(z[1]))}: <span data-no-i18n>${z[0].map(e=>esc(e.name)).join(', ')}</span>`).join(' · ');
+  return `<div class="ad-d${on ? ' is-open' : ''}"><button type="button" class="ad-h" data-att-day="${esc(p.dateKey)}" aria-expanded="${on}"><span class="ad-t"><b>${head}</b><span class="ad-n">${chip(P, 'k', 'Present')}${chip(H, 'h', 'Half day')}${chip(A, 'a', 'Absent')}${chip(U, '', 'Not marked')}</span>${who ? `<span class="ad-w">${who}</span>` : ''}</span><i class="ad-v" aria-hidden="true">▾</i></button>${on ? `<div class="ad-b${p.entries.length > 5 ? ' many' : ''}">${p.forcedWorking ? `<p class="desc">🗓️ ${esc(t('Working day — set by admin'))}</p>` : ''}${A.concat(U, H, P).map(e=>attDayRowHtml(e, p.dateKey)).join('')}</div>` : ''}</div>`;
+}
+// one day open at a time; the line that was tapped stays under the finger
+function attToggleDay(dk){
+  const find = ()=>document.querySelector(`#root [data-att-day="${dk}"]`), y = find().getBoundingClientRect().top;
+  S.attOpenDay = S.attOpenDay === dk ? '' : dk; render();
+  const b = find(), c = document.querySelector('#root .content'); if(!b || !c) return;
+  const d = b.getBoundingClientRect().top - y; if(Math.abs(d) > 1){ c.style.scrollBehavior = 'auto'; c.scrollTop += d; noteProgrammaticScroll(); }
+  try{ b.focus({ preventScroll:true }); }catch(e){}
+}
 function renderAttendanceMap(){
-  const dayLimit = attendanceDayLimit();
-  const presence = computePresenceByDate(dayLimit);
-  const moreDays = !S.attendanceShowAll && dayLimit < 30;
+  const presence = computePresenceByDate(attShownFromKey());
   const todayKey = localDateKey(Date.now());
   const loginSections = groupByDate(S.loginLog.filter(l=>localDateKey(l.at)===todayKey).sort((a,b)=>b.at-a.at), l=>l.at);
   return `
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <div><h2>Attendance</h2><p class="desc">Day-wise presence — who marked attendance each day.</p></div>
+      <div><h2>Attendance</h2></div>
       <div class="row-actions" style="flex-wrap:wrap;">
         <button type="button" class="btn btn-outline btn-sm" id="markForOthersBtn">📍 Mark for someone</button>
         <button type="button" class="btn btn-outline btn-sm" id="markHolidayBtn">🗓️ ${esc(t('Set day type'))}</button>
@@ -40857,74 +40923,8 @@ function renderAttendanceMap(){
       </div>
     </div>
     <div class="note" style="margin-top:8px;">${esc(t('Self-marking'))}: ${fmtHHMMOfDay(getAttendanceSettings().selfMarkStart)}–${fmtHHMMOfDay(getAttendanceSettings().selfMarkEnd)}${attWifiOn() ? ' · ' + esc(t('Only on the factory Wi-Fi')) : ''}${faceOn() ? ' · ' + esc(t(getAttendanceSettings().attCamOnly === true ? 'Only at the camera of the TV' : 'By face at the TV too')) : ''}</div>
-    ${moreDays ? `<p class="desc">${esc(t('Showing the last'))} ${dayLimit} ${esc(t('day(s)'))} — ${attendanceRosterUsers(localDateKey(Date.now())).length} ${esc(t('people per day.'))} <button type="button" class="btn btn-sm btn-outline" style="width:auto;" id="attShowAllBtn">${esc(t('Show 30 days'))}</button></p>` : ''}
-    ${presence.length===0?`<div class="empty">No attendance marked yet.</div>`:
-      presence.map(p=>{
-        if(p.isSunday || p.holidayLabel){
-          return dateGroupHeaderHtml(dateHeading(p.dateTs)) + `<div class="empty">🏖️ ${p.holidayLabel?`Holiday — ${esc(p.holidayLabel)}`:'Week Off (Sunday)'}</div>`;
-        }
-        return dateGroupHeaderHtml(dateHeading(p.dateTs))
-        + (p.forcedWorking ? `<p class="desc" style="margin:-2px 0 6px;">🗓️ ${esc(t('Working day — set by admin'))}</p>` : '')
-        + `<table><thead><tr><th>Employee</th><th>Status</th><th>Time</th><th>Location</th><th></th></tr></thead><tbody>
-        ${p.entries.map(e=>{
-          let statusCell, locCell, timeCell;
-          // ROUND 84: three marks now -- present, halfday (its own branch
-          // below, after present) and absent; anything else is unmarked.
-          if(e.status==='present'){
-            statusCell = `<span class="badge badge-approved">Present</span>${e.record.markedByAdmin?` <span class="mono" style="font-size:0.6875rem;">(${esc(attendanceMarkedByName(e.record))})</span>`:''}`;
-            // Round 14 (user request): "admin ko Self marked attendance me
-            // location k sath time of marking b dikhni chahiye" -- only a
-            // genuine self-mark has a real "moment they tapped the button"
-            // worth showing; an admin-entered record's timestamp is just
-            // whatever the admin picked (see openMarkForOthersModal), not
-            // a real marking moment, so it stays '—' here -- same
-            // convention renderCheckin's own "Your attendance history"
-            // table already uses for the employee's own self-view.
-            timeCell = e.record.markedByAdmin ? `<span class="mono">—</span>` : `<span class="mono">${fmtTime(e.record.timestamp)}</span>`;
-            // SECURITY FIX (2026-08-21 audit, finding #7) -- see safeGeoCoord's comment.
-            const geoLatE = safeGeoCoord(e.record.lat), geoLngE = safeGeoCoord(e.record.lng);
-            const hasLoc = geoLatE!=null && geoLngE!=null;
-            const gpsLine = e.record.face && !hasLoc ? '' : e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
-            const wasLine = e.record.wasAbsent ? `<div class="note">${esc(t('First said not coming'))} · ${esc(fmtTime(e.record.wasAbsent))}</div>` : '';
-            const flLine = e.record.fieldLocation ? `<div class="mono" style="font-size:0.75rem;color:var(--ink-soft);margin-top:2px;">Field Location - ${esc(e.record.fieldLocation)}</div>` : '';
-            locCell = wasLine + gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? (e.record.photo && S.currentUser.role === 'admin' && localDateKey(e.record.timestamp) === localDateKey(Date.now()) ? ` <button type="button" class="aw-tag aw-ph" data-att-ph="${esc(e.record.username)}" data-nm="${esc(e.record.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`) : '') + flLine;
-          } else if(e.status==='halfday'){
-            // ROUND 84 -- marked by somebody, like an absence, so the
-            // "who marked it" cell is the location column's job here too
-            statusCell = `${attendanceBadgeHtml('halfday')} <span class="mono" style="font-size:0.6875rem;">(${esc(attendanceMarkedByName(e.record))})</span>`;
-            timeCell = `<span class="mono">—</span>`;
-            locCell = attendanceMarkedByCell(e.record);
-          } else if(e.status==='absent'){
-            statusCell = `<span class="badge badge-rejected">Absent</span>${attSelfAbsent(e.record) ? ` <span class="note">${esc(t('Told by themselves'))}</span>` : ''}`;
-            timeCell = `<span class="mono">${attSelfAbsent(e.record) ? fmtTime(e.record.timestamp) : '—'}</span>`;
-            locCell = attSelfAbsent(e.record) ? `<span data-no-i18n>${esc(attAbsentWhy(e.record))}</span>` : attendanceMarkedByCell(e.record); // ROUND 212
-          } else {
-            statusCell = `<span class="mono">—</span>`;
-            timeCell = `<span class="mono">—</span>`;
-            locCell = `<span class="mono">—</span>`;
-          }
-          // ROUND 33 -- "admin usko Edit zrur kr skta hai". Until now the
-          // only way to change a day was the generic "Mark for someone"
-          // modal, re-picking the person and the date by hand -- and even
-          // then it appended a second record rather than editing the first.
-          // This opens that same modal pre-filled with THIS person and THIS
-          // date, and the save now replaces the day's one document.
-          // NOTE: p.dateKey, NOT `dk`. This row is inside
-          // `presence.map(p=>...)` -> `p.entries.map(e=>...)`; there is no
-          // `dk` in scope here. Writing one threw a ReferenceError while
-          // BUILDING the attendance HTML, which took the whole Attendance
-          // tab down for admin -- and Round 33's own tests never caught it
-          // because every one of them was a regex over the source text.
-          // Nothing ever executed this template. See Round 34.
-          const editCell = `<button type="button" class="btn btn-sm btn-outline" data-att-edit="${esc(e.username)}|${esc(p.dateKey)}">${esc(t('Edit'))}</button>`;
-          // ROUND 81 -- a mark on a day this person did not work here. Said, not
-          // hidden, and not counted by the summary or the salary.
-          const outsideNote = e.outsideEmployment
-            ? `<div class="note" style="color:var(--danger);">⚠ ${esc(t('Outside joining/leaving dates — not counted'))}</div>` : '';
-          return `<tr><td>${esc(e.name)}${outsideNote}</td><td>${statusCell}</td><td>${timeCell}</td><td>${locCell}</td><td class="row-actions">${editCell}</td></tr>`;
-        }).join('')}
-        </tbody></table>`;
-      }).join('')}
+    <div class="ad-top"><span>${esc(t('Tap a day to see the names.'))}</span><select id="attDaysSel">${[7, 15, 30].map(n=>`<option value="${n}"${n === attShowDays() ? ' selected' : ''}>${esc(t(n + ' days'))}</option>`).join('')}</select></div>
+    <div class="ad">${presence.map(attDayHtml).join('')}</div>
   </div>
   ${attMgrCardHtml()}
   <div class="card">
@@ -40990,8 +40990,9 @@ function renderAttendanceMap(){
   </div>`;
 }
 function bindAttendanceMap(){
-  const attAll = document.getElementById('attShowAllBtn');
-  if(attAll) attAll.addEventListener('click', ()=>{ S.attendanceShowAll = true; render(); });
+  document.querySelectorAll('#root [data-att-day]').forEach(b=>b.addEventListener('click', ()=>attToggleDay(b.dataset.attDay))); // ROUND 213
+  const dSel = document.getElementById('attDaysSel');
+  if(dSel) dSel.addEventListener('change', ()=>{ try{ localStorage.setItem('oms:attDays', dSel.value); }catch(e){} render(); });
   const markForBtn = document.getElementById('markForOthersBtn');
   // NOTE: wrapped, not passed directly -- a click handler is called with the
   // Event as its first argument, and openMarkForOthersModal now takes
@@ -41216,7 +41217,8 @@ function openMarkForOthersModal(prefillUsername, prefillDate){
     _dateEl.min = (d.joinedOn && d.joinedOn > _loadedFrom) ? d.joinedOn : _loadedFrom;
     _dateEl.max = (d.leftOn && d.leftOn < today) ? d.leftOn : today;
   };
-  if(_sel && _dateEl){ _sel.addEventListener('change', _fitDates); _fitDates(); }
+  if(_sel && _dateEl){ _sel.addEventListener('change', _fitDates); _fitDates();
+    const old = ()=>{ if(cleanDateKey(_dateEl.value)) attOldFresh(dateKeyToTs(_dateEl.value), ()=>{ if(_dateEl.isConnected) _fitDates(); }); }; _dateEl.addEventListener('change', old); old(); } // ROUND 213
   document.getElementById('confirmMarkForBtn').addEventListener('click', ()=>{
     // BUG FIX (Round 10 audit): double-submit guard -- a plain button
     // click (not a <form submit>), same class of bug as submitRetailBtn/
@@ -41936,6 +41938,7 @@ function openMonthlySummaryModal(){
   const refresh = ()=>{
     const [y, m] = input.value.split('-').map(Number);
     renderMonthlySummary(y, m);
+    if(y && m) attOldFresh(new Date(y, m - 1, 1).getTime(), ()=>{ if(input.isConnected && input.value) renderMonthlySummary(...input.value.split('-').map(Number)); }); // ROUND 213
   };
   input.addEventListener('change', refresh);
   refresh();
