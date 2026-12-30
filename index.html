@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview238">
+<meta name="app-build" content="2026-12-30-firestore-preview239">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5586,6 +5586,8 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .ad-r{ display:flex; align-items:center; padding:5px 0; border-top:1px solid rgba(120,125,120,.18); } .ad-p{ flex:1 1 auto; min-width:0; } .ad-p > b{ font-size:.9375rem; font-weight:650; overflow-wrap:anywhere; } .ad-x{ font-size:.75rem; line-height:1.45; color:var(--ink-soft); } .ad-x > *{ margin:0 8px 0 0; } [dir=rtl] .ad-x > *{ margin:0 0 0 8px; } .ad-x .mono{ font-size:.75rem; }
   .ad-s{ flex:none; text-align:end; margin:0 8px; } .ad-s small{ display:block; font-size:.75rem; line-height:1.4; color:var(--ink-soft); white-space:nowrap; } .ad-e{ flex:none; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:1px solid rgba(120,125,120,.3); border-radius:10px; background:none; color:var(--ink); cursor:pointer; } .ad-e .oi{ width:18px; height:18px; margin:0; }
   @media (min-width:1000px){ .ad-b.many{ display:grid; grid-template-columns:1fr 1fr; grid-column-gap:28px; } .ad-b.many > .desc{ grid-column:1 / -1; } }
+  /* ROUND 214 -- live camera: the sound button */
+  .lc-snd{ display:flex; align-items:center; flex-wrap:wrap; margin:0 0 6px; } .lc-snd[hidden]{ display:none; } .lc-snd .btn{ width:auto; margin:0 10px 4px 0; } [dir=rtl] .lc-snd .btn{ margin:0 0 4px 10px; } .lc-snd > span{ flex:1 1 180px; font-size:.8125rem; line-height:1.4; color:var(--ink-soft); } .lc-snd > span.bad{ color:var(--danger); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5679,7 +5681,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview238"; // ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
+const APP_BUILD = "2026-12-30-firestore-preview239"; // ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
+// was: ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
 // ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
 // was: ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
 // was: ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
@@ -5904,6 +5907,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview239', date:'2026-12-30', items:[
+    { ico:'mic', t:"Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded." },
+  ]},
   { build:'preview238', date:'2026-12-30', items:[
     { ico:'attendance', t:"Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it." },
     { ico:'calendar', t:"Choose 7, 15 or 30 days above the list. With 7 or 15 days the app reads less from the server." },
@@ -7302,6 +7308,16 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "एडमिन: लाइव कैमरे में अब टीवी पीसी के माइक की आवाज़ भी आती है। टीवी पर लिखा आता है कि आवाज़ चालू है, और कुछ रिकॉर्ड नहीं होता।",
+    "The admin is watching and listening": "एडमिन लाइव देख और सुन रहे हैं",
+    "Nothing is recorded. The TV shows that the camera and the sound are on.": "कुछ रिकॉर्ड नहीं होता। टीवी पर लिखा आता है कि कैमरा और आवाज़ चालू हैं।",
+    "Sound is on": "आवाज़ चालू है",
+    "Sound is off": "आवाज़ बंद है",
+    "Tap to hear": "सुनने के लिए दबाएँ",
+    "Turning the microphone on. If Chrome asks on the TV PC, press Allow there once.": "माइक चालू हो रहा है। अगर टीवी पीसी पर Chrome पूछे तो वहाँ एक बार Allow दबाएँ।",
+    "No microphone was found on the TV PC.": "टीवी पीसी पर माइक नहीं मिला।",
+    "The microphone is not allowed on the TV PC. Allow it there for this site in Chrome.": "टीवी पीसी पर माइक की इजाज़त नहीं है। वहाँ Chrome में इस साइट के लिए माइक Allow करें।",
+    "The microphone of the TV PC could not be opened.": "टीवी पीसी का माइक नहीं खुला।",
     "Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it.": "एडमिन: हाज़िरी की सूची अब छोटी है। हर दिन एक लाइन में गिनती के साथ; नाम देखने के लिए दिन दबाएँ, बंद करने के लिए फिर दबाएँ।",
     "Tap a day to see the names.": "नाम देखने के लिए दिन दबाएँ।",
     "7 days": "7 दिन",
@@ -9922,6 +9938,16 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "ایڈمن: لائیو کیمرے میں اب ٹی وی پی سی کے مائیک کی آواز بھی آتی ہے۔ ٹی وی پر لکھا آتا ہے کہ آواز چالو ہے، اور کچھ ریکارڈ نہیں ہوتا۔",
+    "The admin is watching and listening": "ایڈمن لائیو دیکھ اور سن رہے ہیں",
+    "Nothing is recorded. The TV shows that the camera and the sound are on.": "کچھ ریکارڈ نہیں ہوتا۔ ٹی وی پر لکھا آتا ہے کہ کیمرہ اور آواز چالو ہیں۔",
+    "Sound is on": "آواز چالو ہے",
+    "Sound is off": "آواز بند ہے",
+    "Tap to hear": "سننے کے لیے دبائیں",
+    "Turning the microphone on. If Chrome asks on the TV PC, press Allow there once.": "مائیک چالو ہو رہا ہے۔ اگر ٹی وی پی سی پر Chrome پوچھے تو وہاں ایک بار Allow دبائیں۔",
+    "No microphone was found on the TV PC.": "ٹی وی پی سی پر مائیک نہیں ملا۔",
+    "The microphone is not allowed on the TV PC. Allow it there for this site in Chrome.": "ٹی وی پی سی پر مائیک کی اجازت نہیں ہے۔ وہاں Chrome میں اس سائٹ کے لیے مائیک Allow کریں۔",
+    "The microphone of the TV PC could not be opened.": "ٹی وی پی سی کا مائیک نہیں کھلا۔",
     "Admin: the Attendance list is short now. Every day is one line with its numbers; tap a day to see the names, tap again to close it.": "ایڈمن: حاضری کی فہرست اب چھوٹی ہے۔ ہر دن ایک لائن میں گنتی کے ساتھ؛ نام دیکھنے کے لیے دن دبائیں، بند کرنے کے لیے پھر دبائیں۔",
     "Tap a day to see the names.": "نام دیکھنے کے لیے دن دبائیں۔",
     "7 days": "7 دن",
@@ -41623,11 +41649,35 @@ function faceCamStop(who){ // the last one to leave turns it off
   if(!_fv.users.size && _fv.stream){ const s = _fv.stream; _fv.stream = null; s.getTracks().forEach(x=>{ try{ x.onended = null; x.stop(); }catch(e){} }); }
   faceChip();
 }
-function faceChip(){ // whoever stands in the factory can see that the admin is watching
+// ROUND 214 -- the microphone (the webcam's own, else the PC's): open only while an admin listens, never for the marking
+let _flMic = null, _flMicP = null;
+function faceMic(){
+  if(_flMic) return Promise.resolve(_flMic);
+  if(_flMicP) return _flMicP;
+  const md = navigator.mediaDevices, vt = _fv.stream && _fv.stream.getVideoTracks()[0], gid = vt && vt.getSettings ? vt.getSettings().groupId : '';
+  _flMicP = md.enumerateDevices().catch(()=>[]).then(l=>{
+    const m = gid && l.find(d=>d.kind === 'audioinput' && d.groupId === gid && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications'), a = { echoCancellation:true, noiseSuppression:true, autoGainControl:true };
+    if(m) a.deviceId = { ideal:m.deviceId }; return md.getUserMedia({ audio:a, video:false });
+  }).then(s=>{ _flMicP = null; _flMic = s; s.getAudioTracks().forEach(x=>{ x.onended = ()=>{ if(_flMic !== s) return; _flMic = null; Object.keys(_flPeers).forEach(id=>{ const p = _flPeers[id]; if(p.snd) faceTell(p, 'none'); }); faceChip(); }; }); faceMicSync(); if(!_flMic) throw new Error('closed'); return s; }, e=>{ _flMicP = null; throw e; });
+  return _flMicP;
+}
+function faceMicSync(){ // nobody listens any more: the microphone is really closed
+  if(_flMic && !Object.keys(_flPeers).some(id=>_flPeers[id].snd)){ const s = _flMic; _flMic = null; s.getTracks().forEach(x=>{ x.onended = null; x.stop(); }); }
+  faceChip();
+}
+function faceTell(p, x){ try{ p.ch.send('mic:' + x); }catch(e){} }
+function faceSound(p, on){
+  p.snd = on; if(!on){ if(p.aud) p.aud.sender.replaceTrack(null).catch(()=>{}); faceMicSync(); faceTell(p, 'off'); return; }
+  if(!p.aud){ faceTell(p, 'err'); return; }
+  faceTell(p, 'ask');
+  faceMic().then(s=>{ if(!p.snd) return; return p.aud.sender.replaceTrack(s.getAudioTracks()[0]).then(()=>{ if(p.snd){ faceTell(p, 'on'); faceChip(); } }); })
+    .catch(e=>{ if(!p.snd) return; console.warn('live microphone', e); p.snd = false; faceMicSync(); const n = (e && e.name) || ''; faceTell(p, n === 'NotFoundError' || n === 'OverconstrainedError' ? 'none' : n === 'NotAllowedError' ? 'no' : 'err'); });
+}
+function faceChip(){ // whoever stands in the factory can see that the admin is watching (and listening)
   const on = _fv.users.has('live') && !!_fv.stream; let c = document.getElementById('faceChip');
   if(!on){ if(c) c.remove(); return; }
   if(!c){ c = document.createElement('div'); c.id = 'faceChip'; document.body.appendChild(c); }
-  const h = `<i></i>${esc(t('Camera on: the admin is watching live'))}`; if(c._h !== h){ c._h = h; c.innerHTML = h; }
+  const h = `<i></i>${esc(t(_flMic ? 'The admin is watching and listening' : 'Camera on: the admin is watching live'))}`; if(c._h !== h){ c._h = h; c.innerHTML = h; }
 }
 
 // ---------- the TV: marking ----------
@@ -41778,11 +41828,11 @@ function faceLiveListen(){ // the TV: one document, 1 read when it starts and 1 
     faceLiveAnswer(d);
   }, e=>{ console.warn('camLive', e); _flUnsub = null; });
 }
-function faceLiveEnd(id){ const p = _flPeers[id]; if(!p) return; delete _flPeers[id]; clearTimeout(p.tm); clearTimeout(p.lost); try{ p.pc.close(); }catch(e){} if(!Object.keys(_flPeers).length) faceCamStop('live'); }
+function faceLiveEnd(id){ const p = _flPeers[id]; if(!p) return; delete _flPeers[id]; p.snd = false; clearTimeout(p.tm); clearTimeout(p.lost); try{ p.pc.close(); }catch(e){} faceMicSync(); if(!Object.keys(_flPeers).length) faceCamStop('live'); }
 function faceLiveOff(){ if(_flUnsub){ try{ _flUnsub(); }catch(e){} _flUnsub = null; } Object.keys(_flPeers).forEach(faceLiveEnd); }
 function faceLiveAnswer(d){
-  const pc = new RTCPeerConnection({ iceServers:FACE_ICE }), p = _flPeers[d.id] = { pc, tm:setTimeout(()=>faceLiveEnd(d.id), 30000), lost:null };
-  pc.ondatachannel = e=>{ e.channel.onclose = ()=>faceLiveEnd(d.id); }; // the admin closed the window
+  const pc = new RTCPeerConnection({ iceServers:FACE_ICE }), p = _flPeers[d.id] = { pc, tm:setTimeout(()=>faceLiveEnd(d.id), 30000), lost:null, ch:null, aud:null, snd:false };
+  pc.ondatachannel = e=>{ p.ch = e.channel; p.ch.onmessage = m=>{ if(_flPeers[d.id] === p && (m.data === 'snd:1' || m.data === 'snd:0')) faceSound(p, m.data === 'snd:1'); }; p.ch.onclose = ()=>faceLiveEnd(d.id); }; // closed: the admin closed the window
   pc.onconnectionstatechange = ()=>{
     clearTimeout(p.lost); const c = pc.connectionState;
     if(c === 'connected'){ clearTimeout(p.tm); p.tm = setTimeout(()=>faceLiveEnd(d.id), FACE_LIVE_MS + 15000); } // never longer than 5 minutes
@@ -41793,8 +41843,8 @@ function faceLiveAnswer(d){
   faceCam('live').then(s=>{
     if(!_flPeers[d.id]){ if(!Object.keys(_flPeers).length) faceCamStop('live'); return; }
     s.getVideoTracks().forEach(x=>pc.addTrack(x, s));
-    return pc.setRemoteDescription({ type:'offer', sdp:d.offer }).then(()=>pc.createAnswer()).then(a=>pc.setLocalDescription(a)).then(()=>{
-      pc.getSenders().forEach(x=>{ try{ const q = x.getParameters(); if(q.encodings && q.encodings[0]){ q.encodings[0].maxBitrate = 500000; x.setParameters(q).catch(()=>{}); } }catch(e){} });
+    return pc.setRemoteDescription({ type:'offer', sdp:d.offer }).then(()=>{ p.aud = pc.getTransceivers().find(x=>x.receiver.track.kind === 'audio') || null; if(p.aud) p.aud.direction = 'sendonly'; return pc.createAnswer(); }).then(a=>pc.setLocalDescription(a)).then(()=>{
+      pc.getSenders().forEach(x=>{ if(!x.track || x.track.kind !== 'video') return; try{ const q = x.getParameters(); if(q.encodings && q.encodings[0]){ q.encodings[0].maxBitrate = 500000; x.setParameters(q).catch(()=>{}); } }catch(e){} });
       return rtcReady(pc);
     }).then(()=>say({ sdp:pc.localDescription.sdp }));
   }).catch(e=>{ console.warn('live', e); say({ err:camErrText(e) }); faceLiveEnd(d.id); if(!Object.keys(_flPeers).length) faceCamStop('live'); });
@@ -41804,21 +41854,37 @@ function liveCamStop(){ const c = _lc; _lc = null; if(!c) return; clearTimeout(c
 function openLiveCamera(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return;
   showModal(`<h3>${oi('camera')} ${esc(t('Live camera'))}</h3><div class="lc-v"><video id="lcV" muted playsinline autoplay></video><div id="lcS"></div></div>
-    <p class="note">${esc(t('Nothing is recorded. The TV shows that the camera is on.'))}</p>
+    <div class="lc-snd" id="lcSnd" hidden><button type="button" class="btn btn-sm btn-outline" id="lcSndB"></button><span id="lcSndT"></span></div>
+    <p class="note">${esc(t('Nothing is recorded. The TV shows that the camera and the sound are on.'))}</p>
     <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button><button type="button" class="btn btn-primary" id="lcAgain" style="display:none;">${esc(t('Watch again'))}</button></div>`, 'lc-modal');
-  document.getElementById('lcAgain').addEventListener('click', liveCamStart); liveCamStart();
+  document.getElementById('lcAgain').addEventListener('click', liveCamStart); document.getElementById('lcSndB').addEventListener('click', liveSndTap); liveCamStart();
 }
+// ROUND 214 -- sound: on by itself when the window opens; the button turns the microphone of the TV PC off and on
+const LIVE_MIC = { ask:'Turning the microphone on. If Chrome asks on the TV PC, press Allow there once.', none:'No microphone was found on the TV PC.', no:'The microphone is not allowed on the TV PC. Allow it there for this site in Chrome.', err:'The microphone of the TV PC could not be opened.' };
+function liveSndPaint(){
+  const c = _lc, box = document.getElementById('lcSnd'), b = document.getElementById('lcSndB'), x = document.getElementById('lcSndT'); if(!box) return;
+  box.hidden = !(c && c.open); if(box.hidden) return;
+  const on = c.snd && c.mic === 'on', tap = on && c.mute;
+  b.className = 'btn btn-sm ' + (tap ? 'btn-primary' : 'btn-outline'); b.setAttribute('aria-pressed', String(on && !tap)); b.innerHTML = `${oi('mic')} ${esc(t(tap ? 'Tap to hear' : on ? 'Sound is on' : 'Sound is off'))}`;
+  x.textContent = c.snd && LIVE_MIC[c.mic] ? t(LIVE_MIC[c.mic]) : ''; x.className = c.snd && /^(none|no|err)$/.test(c.mic) ? 'bad' : '';
+}
+function liveSndPlay(){ const c = _lc, v = document.getElementById('lcV'); if(!c || !v) return; c.mute = false; v.muted = false; // a phone may refuse sound without a tap: then the picture goes on and the button asks for one
+  v.play().catch(e=>{ if(_lc !== c || (e && e.name === 'AbortError')) return; c.mute = true; v.muted = true; v.play().catch(()=>{}); liveSndPaint(); }); }
+function liveSndSend(on){ const c = _lc; c.snd = on; if(on) c.mic = 'ask'; try{ c.ch.send(on ? 'snd:1' : 'snd:0'); }catch(e){} if(!on) document.getElementById('lcV').muted = true; liveSndPaint(); }
+function liveSndTap(){ const c = _lc; if(!c || !c.open) return; if(c.snd && c.mic === 'on' && c.mute){ liveSndPlay(); liveSndPaint(); return; } liveSndSend(!(c.snd && (c.mic === 'on' || c.mic === 'ask'))); }
 function liveCamStart(){
   liveCamStop(); const $ = id=>document.getElementById(id), v = $('lcV'); if(!v) return;
   const say = (txt, again)=>{ const s = $('lcS'); if(s){ s.textContent = txt; s.hidden = !txt; } if($('lcAgain')) $('lcAgain').style.display = again ? '' : 'none'; };
-  const c = _lc = { pc:null, ch:null, un:null, tm:null, iv:null, asked:false }, mine = ()=>_lc === c, end = txt=>{ if(!mine()) return; liveCamStop(); v.srcObject = null; say(txt, true); };
+  const c = _lc = { pc:null, ch:null, un:null, tm:null, iv:null, asked:false, open:false, snd:false, mic:'', mute:false }, mine = ()=>_lc === c, end = txt=>{ if(!mine()) return; liveCamStop(); liveSndPaint(); v.srcObject = null; say(txt, true); };
   if(!camLiveOn()){ end(t('Turn on "Live camera for the admin" in Attendance → Face attendance first.')); $('lcAgain').style.display = 'none'; return; }
   if(typeof RTCPeerConnection !== 'function'){ end(t('This browser cannot show live video.')); return; }
   if(navigator.onLine === false){ end(t('No internet on this phone.')); return; }
   say(t('Calling the TV PC…'));
   const pc = c.pc = new RTCPeerConnection({ iceServers:FACE_ICE }), id = uid(); c.ch = pc.createDataChannel('live');
-  pc.addTransceiver('video', { direction:'recvonly' });
-  pc.ontrack = e=>{ if(mine()){ v.srcObject = e.streams[0] || new MediaStream([e.track]); v.play().catch(()=>{}); } };
+  pc.addTransceiver('video', { direction:'recvonly' }); pc.addTransceiver('audio', { direction:'recvonly' }); v.muted = true; liveSndPaint();
+  const all = new MediaStream(); pc.ontrack = e=>{ if(mine()){ all.addTrack(e.track); v.srcObject = all; v.play().catch(()=>{}); } };
+  c.ch.onopen = ()=>{ if(mine()){ c.open = true; liveSndSend(true); } };
+  c.ch.onmessage = m=>{ if(!mine() || !/^mic:/.test(m.data)) return; const k = m.data.slice(4); if(!c.snd && k !== 'off') return; c.mic = k; if(k === 'on') liveSndPlay(); liveSndPaint(); };
   pc.onconnectionstatechange = ()=>{
     if(!mine()) return; const s = pc.connectionState;
     if(s === 'connected'){
