@@ -28,15 +28,22 @@ service cloud.firestore {
       let p = /databases/$(database)/documents/attendanceSettings/current;
       return !(exists(p) && (get(p).data.get('attWifi', false) == true || (get(p).data.get('faceOn', false) == true && get(p).data.get('attCamOnly', false) == true))) || myRole() == 'sales'; // ROUND 209: attCamOnly = only at the camera
     }
+    // ROUND 212 -- "not coming today": everybody may always mark their OWN absence (no Wi-Fi, no camera, any hour), only on their
+    // own document and only as {type:'absent', selfAbsent:true}. It is the one mark that may give way to their own "present" later,
+    // and only where a phone may write that itself; with the Wi-Fi / camera switch on the Cloud Function does it.
+    function selfAbsent(d) { return d.get('type', '') == 'absent' && d.get('selfAbsent', false) == true && d.get('markedByAdmin', false) != true; }
+    function ownDayDoc(id) { let u = request.auth.token.username; return id.size() == u.size() + 12 && id[0:u.size() + 2] == u + '__'; }
     match /attendance/{id} {
       allow read: if signedIn();
       allow create: if isAdmin() || (signedIn() && (
         (request.resource.data.username == request.auth.token.username &&
-         request.resource.data.get('markedByAdmin', false) != true && selfMarkAllowed()) ||
+         request.resource.data.get('markedByAdmin', false) != true && (selfMarkAllowed() || (selfAbsent(request.resource.data) && ownDayDoc(id)))) ||
         (isAdmin() && request.resource.data.get('markedByAdmin', false) == true) ||
         marksForOthers()
       ));
-      allow update: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && ownDayDoc(id) && selfAbsent(resource.data) && selfMarkAllowed() &&
+        resource.data.username == request.auth.token.username && request.resource.data.username == request.auth.token.username &&
+        request.resource.data.type == 'present' && request.resource.data.get('markedByAdmin', false) != true); // ROUND 212
       allow delete: if isAdmin();
     }
     match /attWifiServer/{id} { allow read, write: if false; } // ROUND 205 -- server only

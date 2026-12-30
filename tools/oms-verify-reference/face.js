@@ -13,6 +13,8 @@ const crypto = require('crypto');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 
+// ROUND 212: somebody who told us in the morning that they are not coming may still be marked present here; an admin's / manager's mark never gives way
+const selfAbsent = x=>!!x && x.type === 'absent' && x.selfAbsent === true && x.markedByAdmin !== true;
 const DEF = { selfMarkStart:'10:00', selfMarkEnd:'12:00' }; // the same defaults as the app
 const SAME = 0.48;    // farther than this = somebody else (0.6 is the model's own limit; ours is stricter)
 const CLEAR = 0.04;   // the next person must be at least this much farther, else "not sure"
@@ -82,7 +84,8 @@ module.exports = (db, requireAdmin, clock)=>{
     if(ph) entry.photo = true;
     const r2 = await db.runTransaction(async tx=>{
       const a = await tx.get(ref);
-      if(a.exists) return { ok:false, why:'already', name, username:r.p.un, entry:a.data() };
+      if(a.exists && !selfAbsent(a.data())) return { ok:false, why:'already', name, username:r.p.un, entry:a.data() };
+      if(a.exists) entry.wasAbsent = a.data().timestamp || t;
       tx.set(ref, entry); if(ph) tx.set(photos.doc(r.p.un), { day, at:t, name, p:ph }); return { ok:true, name, username:r.p.un, entry };
     });
     if(r2.ok) try{ await clean(day); }catch(e){ console.warn('old photos', e); }

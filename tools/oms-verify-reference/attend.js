@@ -10,6 +10,8 @@ const crypto = require('crypto');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 
 const DAY = 864e5, MAX_NETS = 12, MAX_TRIES = 25, MAX_TVS = 5;
+// ROUND 212: somebody who told us in the morning that they are not coming may still be marked present here; an admin's / manager's mark never gives way
+const selfAbsent = x=>!!x && x.type === 'absent' && x.selfAbsent === true && x.markedByAdmin !== true;
 const DEF = { selfMarkStart:'10:00', selfMarkEnd:'12:00' }; // the same defaults as the app
 const sha = s=>crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 32);
 const ist = ms=>new Date(ms + 330 * 60000);
@@ -76,7 +78,7 @@ module.exports = (db, requireAdmin, clock)=>{
     const m = minIST(t);
     if(m < hhmm(st.selfMarkStart) || m > hhmm(st.selfMarkEnd)) return { ok:false, why:'window' };
     const cur = await attRef.get();
-    if(cur.exists) return { ok:false, why:'already', entry:cur.data() };
+    if(cur.exists && !selfAbsent(cur.data())) return { ok:false, why:'already', entry:cur.data() };
     const cfg = cfgOf(await cfgRef.get()), k = callerKey(req.rawRequest, cfg.hop);
     if(!k || !cfg.nets.some(n=>n.k === k)){
       await db.runTransaction(async tx=>{
@@ -93,10 +95,11 @@ module.exports = (db, requireAdmin, clock)=>{
     const entry = { id, username:me.un, name:str(me.u.name || me.un, 80), type:'present', lat:num(d.lat, 90), lng:num(d.lng, 180), timestamp:t, note:str(d.note, 60), fieldLocation:'', markedAt:t, wifi:true };
     return db.runTransaction(async tx=>{
       const a = await tx.get(attRef), ds = await tx.get(devRef);
-      if(a.exists) return { ok:false, why:'already', entry:a.data() };
+      if(a.exists && !selfAbsent(a.data())) return { ok:false, why:'already', entry:a.data() };
       const dd = ds.exists && ds.data().day === day ? ds.data() : { day, m:{} };
       const other = h && dd.m[h];
       if(st.attOnePhone !== false && other && other.u !== me.un) return { ok:false, why:'phone', name:other.name };
+      if(a.exists) entry.wasAbsent = a.data().timestamp || t;
       tx.set(attRef, entry);
       if(h) tx.set(devRef, { day, m:Object.assign({}, dd.m, { [h]:{ u:me.un, name:entry.name } }) });
       return { ok:true, entry };

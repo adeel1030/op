@@ -46,6 +46,12 @@ const TVD = 'a'.repeat(32), day = '2026-12-29';
   r = await mark('s1', JIO6); ok(r.off === true, 'sales are free');
   r = await wifi('a1', FAC, { a:'get' });
   ok(r.tries.length === 3 && r.tries.every(x=>x.u && x.name && x.at) && r.tries.find(x=>x.k === 'v4:' + HOME).n >= 1, 'the admin sees who tried from outside', r.tries);
+  // ROUND 212: "not coming today", then came after all
+  await db.doc('users/f7').set({ username:'f7', name:'N f7', role:'filling' }); await db.doc(`attendance/f7__${day}`).set({ username:'f7', type:'absent', selfAbsent:true, why:'sick', timestamp:777 });
+  r = await mark('f7', HOME); ok(r.why === 'wifi' && (await db.doc(`attendance/f7__${day}`).get()).data().type === 'absent', 'said not coming, tries from home: still absent', r);
+  r = await mark('f7', FAC); a = (await db.doc(`attendance/f7__${day}`).get()).data(); ok(r.ok && a.type === 'present' && a.wasAbsent === 777 && !a.selfAbsent, 'on the factory Wi-Fi: present', a);
+  await db.doc(`attendance/f7__${day}`).set({ username:'f7', type:'absent', selfAbsent:true, markedByAdmin:true }); r = await mark('f7', FAC); ok(r.why === 'already', 'an absence by the admin stays');
+  const n0 = (await wifi('a1', FAC, { a:'get' })).tries; ok(n0.length === 4, 'the try from home is on the admin\'s list'); 
   T += 3 * 3600e3; r = await mark('m1', FAC); ok(r.why === 'window', 'after 12:00: closed (server clock)'); T -= 3 * 3600e3;
   // the TV keeps the number current
   ok(await err(wifi('f1', HOME, { a:'tv', dev:TVD })) === 'permission-denied', 'staff cannot act as the TV');

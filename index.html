@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview236">
+<meta name="app-build" content="2026-12-30-firestore-preview237">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5562,6 +5562,17 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   .lc-v > div{ position:absolute; left:0; right:0; bottom:0; padding:10px 14px; background:#22301F; color:#fff; font-weight:600; text-align:center; } .lc-v > div[hidden]{ display:none; } .lc-modal h3[data-left]::after{ content:' · ' attr(data-left); color:var(--danger); font-size:.8em; }
   /* ROUND 210 -- the photo of a mark by face */
   .aw-ph{ border:1px solid currentColor; border-radius:8px; background:none; padding:5px 10px; min-height:32px; font:inherit; font-size:.8125rem; font-weight:700; cursor:pointer; } .lc-v img{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; } .lc-v img[hidden]{ display:none; }
+  /* ROUND 212 -- Present / Not coming today */
+  .at2{ display:grid; grid-template-columns:1fr 1fr; grid-gap:12px; margin:6px auto 0; max-width:520px; } .at2.one{ grid-template-columns:1fr; max-width:300px; }
+  .at2-b{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:138px; padding:14px 10px; border-radius:18px; border:2px solid rgba(80,90,80,.35); background:none; color:var(--ink); font:inherit; text-align:center; cursor:pointer; }
+  .at2-b .oi{ width:40px; height:40px; margin-bottom:8px; } .at2-b b{ font-size:1.125rem; line-height:1.25; } .at2-b small{ margin-top:4px; font-size:.8125rem; line-height:1.35; color:var(--ink-soft); }
+  .at2-b.p{ background:#1B6B3A; border-color:#1B6B3A; color:#fff; } .at2-b.p small{ color:#E2F3E7; } .at2-b.a{ border-color:rgba(190,60,40,.6); background:rgba(200,60,40,.07); }
+  .at2-b:disabled{ cursor:default; background:rgba(120,125,120,.14); border-color:rgba(120,125,120,.3); color:var(--ink-soft); } .at2-b:disabled small{ color:var(--ink-soft); }
+  .at2 + .aw-hint{ margin-top:14px; } .at2-link{ margin-top:14px; } .at2-link button{ border:0; background:none; color:var(--ink-soft); font:inherit; font-size:.875rem; text-decoration:underline; min-height:44px; cursor:pointer; }
+  .ab-r{ display:block; width:100%; min-height:52px; margin-top:8px; padding:10px 14px; border-radius:14px; border:2px solid rgba(80,90,80,.3); background:none; color:var(--ink); font:inherit; font-weight:700; text-align:start; cursor:pointer; } .ab-r.on{ border-color:#1B6B3A; background:rgba(27,107,58,.12); }
+  html.dark .ab-r.on{ border-color:#5CC98A; background:rgba(92,201,138,.16); }
+  .am-n{ display:flex; flex-wrap:wrap; margin:0 -3px 8px; } .am-n span{ margin:3px; padding:4px 10px; border-radius:999px; background:rgba(190,120,20,.14); font-size:.8125rem; font-weight:700; }
+  .am-d{ margin:10px 0 2px; font-size:.8125rem; font-weight:800; color:var(--ink-soft); } .am-l{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(120,125,120,.22); } .am-l > small{ color:var(--ink-soft); font-size:.8125rem; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5655,7 +5666,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview236"; // ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
+const APP_BUILD = "2026-12-30-firestore-preview237"; // ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
+// was: ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
 // was: ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
 // was: ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
 // was: ROUND 208 (2026-12-29): Classic TV: the orders are one slowly gliding list (tvBindCarousels, _tvRoll), names never cut, no room wasted (tvTidy).
@@ -5878,6 +5890,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview237', date:'2026-12-30', items:[
+    { ico:'leave', t:"Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home." },
+    { ico:'attendance', t:"Present and Not coming today are two big buttons as soon as you open the app." },
+    { ico:'team', t:"Admin: Attendance shows who said they are not coming, with the reason, and a list of everyone a manager marked." },
+  ]},
   { build:'preview236', date:'2026-12-30', items:[
     { ico:'camera', t:'Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.' },
   ]},
@@ -7267,6 +7284,37 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home.": "आज नहीं आ रहे? \"आज नहीं आना है\" दबाएँ और वजह चुनें। यह कहीं से भी चलता है, घर से भी।",
+    "Present and Not coming today are two big buttons as soon as you open the app.": "ऐप खोलते ही दो बड़े बटन: हाज़िर, और आज नहीं आना है।",
+    "Admin: Attendance shows who said they are not coming, with the reason, and a list of everyone a manager marked.": "एडमिन: हाज़िरी में दिखता है कि किसने न आने की बात बताई और क्यों, और किस-किस की हाज़िरी मैनेजर ने लगाई।",
+    "Not coming today": "आज नहीं आना है",
+    "From anywhere": "कहीं से भी",
+    "Mark present": "हाज़िर लगाएँ",
+    "Not well": "तबीयत ठीक नहीं",
+    "Work at home": "घर का काम",
+    "Another reason": "कोई और वजह",
+    "You said you are not coming today": "आपने बताया है कि आज नहीं आ रहे",
+    "Anything to add? (optional)": "कुछ और बताना है? (ज़रूरी नहीं)",
+    "Your app stays closed today. If you come after all, mark present in the factory.": "आज आपका ऐप बंद रहेगा। फिर भी आ जाएँ तो फ़ैक्टरी में हाज़िरी लगा लें।",
+    "Mark me absent today": "आज मुझे ग़ैरहाज़िर लगाएँ",
+    "Marked: not coming today": "लग गया: आज नहीं आ रहे",
+    "Only staff mark their attendance.": "हाज़िरी सिर्फ़ स्टाफ़ लगाता है।",
+    "You are not on the staff list for today.": "आज की स्टाफ़ सूची में आपका नाम नहीं है।",
+    "Today is already marked. Only an admin can change it.": "आज की हाज़िरी लग चुकी है। इसे सिर्फ़ एडमिन बदल सकता है।",
+    "In the factory after all? Stand in front of the camera of the TV, or ask an admin.": "फिर भी फ़ैक्टरी आ गए? टीवी के कैमरे के सामने खड़े हों, या एडमिन से कहें।",
+    "In the factory after all? Ask an admin to change it.": "फिर भी फ़ैक्टरी आ गए? एडमिन से बदलवा लें।",
+    "In the factory after all? Mark present here.": "फिर भी फ़ैक्टरी आ गए? यहाँ हाज़िरी लगाएँ।",
+    "At the camera of the factory TV": "फ़ैक्टरी के टीवी के कैमरे पर",
+    "I have come to work": "काम पर आ गए",
+    "I have come after all": "फ़ैक्टरी आ गए",
+    "Your attendance today": "आज की आपकी हाज़िरी",
+    "Everything opens once you are marked present.": "हाज़िरी लगते ही सब खुल जाएगा।",
+    "Told by themselves": "ख़ुद बताया",
+    "First said not coming": "पहले बताया था कि नहीं आ रहे",
+    "Marked by a manager": "मैनेजर ने लगाई",
+    "Last 7 days": "पिछले 7 दिन",
+    "These marks were made by hand, without the Wi-Fi or the camera.": "ये हाज़िरी हाथ से लगी हैं, बिना वाई-फ़ाई या कैमरे के।",
+    "None in the last 7 days.": "पिछले 7 दिन में कोई नहीं।",
     "Turn your head a little": "सिर थोड़ा घुमाएँ",
     "Left, right, up or down": "दाएँ, बाएँ, ऊपर या नीचे",
     "Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.": "चेहरे से हाज़िरी: सिर किसी भी तरफ़ थोड़ा घुमा सकते हैं, दाएँ, बाएँ, ऊपर या नीचे। कैमरे के सामने फ़ोटो दिखाने की चाल अब बहुत अच्छी तरह पकड़ी जाती है।",
@@ -9848,6 +9896,37 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Not coming today? Press \"Not coming today\" and pick the reason. It works from anywhere, also from home.": "آج نہیں آ رہے؟ \"آج نہیں آنا ہے\" دبائیں اور وجہ چنیں۔ یہ کہیں سے بھی چلتا ہے، گھر سے بھی۔",
+    "Present and Not coming today are two big buttons as soon as you open the app.": "ایپ کھولتے ہی دو بڑے بٹن: حاضر، اور آج نہیں آنا ہے۔",
+    "Admin: Attendance shows who said they are not coming, with the reason, and a list of everyone a manager marked.": "ایڈمن: حاضری میں دکھتا ہے کہ کس نے نہ آنے کا بتایا اور کیوں، اور کس کس کی حاضری مینیجر نے لگائی۔",
+    "Not coming today": "آج نہیں آنا ہے",
+    "From anywhere": "کہیں سے بھی",
+    "Mark present": "حاضر لگائیں",
+    "Not well": "طبیعت ٹھیک نہیں",
+    "Work at home": "گھر کا کام",
+    "Another reason": "کوئی اور وجہ",
+    "You said you are not coming today": "آپ نے بتایا ہے کہ آج نہیں آ رہے",
+    "Anything to add? (optional)": "کچھ اور بتانا ہے؟ (ضروری نہیں)",
+    "Your app stays closed today. If you come after all, mark present in the factory.": "آج آپ کی ایپ بند رہے گی۔ پھر بھی آ جائیں تو فیکٹری میں حاضری لگا لیں۔",
+    "Mark me absent today": "آج مجھے غیر حاضر لگائیں",
+    "Marked: not coming today": "لگ گیا: آج نہیں آ رہے",
+    "Only staff mark their attendance.": "حاضری صرف اسٹاف لگاتا ہے۔",
+    "You are not on the staff list for today.": "آج کی اسٹاف فہرست میں آپ کا نام نہیں ہے۔",
+    "Today is already marked. Only an admin can change it.": "آج کی حاضری لگ چکی ہے۔ اسے صرف ایڈمن بدل سکتا ہے۔",
+    "In the factory after all? Stand in front of the camera of the TV, or ask an admin.": "پھر بھی فیکٹری آ گئے؟ ٹی وی کے کیمرے کے سامنے کھڑے ہوں، یا ایڈمن سے کہیں۔",
+    "In the factory after all? Ask an admin to change it.": "پھر بھی فیکٹری آ گئے؟ ایڈمن سے بدلوا لیں۔",
+    "In the factory after all? Mark present here.": "پھر بھی فیکٹری آ گئے؟ یہاں حاضری لگائیں۔",
+    "At the camera of the factory TV": "فیکٹری کے ٹی وی کے کیمرے پر",
+    "I have come to work": "کام پر آ گئے",
+    "I have come after all": "فیکٹری آ گئے",
+    "Your attendance today": "آج کی آپ کی حاضری",
+    "Everything opens once you are marked present.": "حاضری لگتے ہی سب کھل جائے گا۔",
+    "Told by themselves": "خود بتایا",
+    "First said not coming": "پہلے بتایا تھا کہ نہیں آ رہے",
+    "Marked by a manager": "مینیجر نے لگائی",
+    "Last 7 days": "پچھلے 7 دن",
+    "These marks were made by hand, without the Wi-Fi or the camera.": "یہ حاضریاں ہاتھ سے لگی ہیں، بغیر وائی فائی یا کیمرے کے۔",
+    "None in the last 7 days.": "پچھلے 7 دن میں کوئی نہیں۔",
     "Turn your head a little": "سر تھوڑا گھمائیں",
     "Left, right, up or down": "دائیں، بائیں، اوپر یا نیچے",
     "Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.": "چہرے سے حاضری: سر کسی بھی طرف تھوڑا گھما سکتے ہیں، دائیں، بائیں، اوپر یا نیچے۔ کیمرے کے سامنے فوٹو دکھانے کی چال اب بہت بہتر پکڑی جاتی ہے۔",
@@ -25970,8 +26049,8 @@ function staffToday(){
   const staff = (S.users || []).filter(u=>isStaffUser(u) && isEmployedOn(u, today)).sort((a,b)=>String(a.name || '').localeCompare(String(b.name || '')));
   const recs = [].concat(S.attendance || [], S.attendanceTeam || []).filter(a=>a && localDateKey(a.timestamp) === today);
   const st = {}; recs.forEach(a=>{ st[a.username] = a.type; });
-  const anyMarked = recs.length > 0;
-  return staff.map(u=>({ u, sk:staffSkillsOf(u), state: st[u.username] ? (attendanceIsWorking(st[u.username]) ? 'present' : 'absent') : 'unmarked', counted: anyMarked ? !!(st[u.username] && attendanceIsWorking(st[u.username])) : true }));
+  const anyMarked = recs.some(a=>!attSelfAbsent(a)); // ROUND 212 -- somebody who says at 8 AM that they are not coming does not make the others absent
+  return staff.map(u=>({ u, sk:staffSkillsOf(u), state: st[u.username] ? (attendanceIsWorking(st[u.username]) ? 'present' : 'absent') : 'unmarked', counted: anyMarked ? !!(st[u.username] && attendanceIsWorking(st[u.username])) : !st[u.username] || attendanceIsWorking(st[u.username]) }));
 }
 // split today's plan between the people who are here and can do it
 function assignWork(plan){
@@ -29848,6 +29927,7 @@ function watchFindings(){
   // attendance: far from the factory, or without a location
   const fLat = Number(ws.factoryLat), fLng = Number(ws.factoryLng), hasPin = isFinite(fLat) && isFinite(fLng) && (fLat || fLng);
   [].concat(S.attendance || []).forEach(a=>{
+    if(attSelfAbsent(a) && a.timestamp >= since){ add({ id:'ab_' + a.id, type:'absent', sev:'warn', at:a.timestamp, by:a.username, title:t('Not coming today'), text:attAbsentWhy(a) }); return; } // ROUND 212
     if(!a || a.markedByAdmin || !(a.timestamp >= since) || !attendanceIsWorking(a.type)) return;
     const u = userOf(a.username); if(!u || u.role === 'admin' || u.role === 'sales' || a.fieldLocation) return;
     const lat = safeGeoCoord(a.lat), lng = safeGeoCoord(a.lng);
@@ -37726,6 +37806,7 @@ function hasMarkedPresentToday(username){
 function renderCheckin(){
   const todayKey = localDateKey(Date.now());
   const myRecord = attendanceRecordFor(S.currentUser.username, todayKey);
+  const selfAbs = attSelfAbsent(myRecord); // ROUND 212
   const already = !!myRecord; // ROUND 33: ANY mark locks the day -- present or absent, by admin or by themselves
   const isSunday = isSundayDateKey(todayKey) && !isForcedWorkingDay(todayKey); // ROUND 58 -- a Sunday the admin switched on is an ordinary working day here too
   const holidayLabel = holidayLabelFor(todayKey);
@@ -37768,7 +37849,10 @@ function renderCheckin(){
       <div style="font-size:1.25rem;font-weight:800;color:var(--ink-soft);margin-bottom:4px;">🏖️ ${holidayLabel ? `${esc(t('Holiday'))} — ${esc(holidayLabel)}` : esc(t('Week Off (Sunday)'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(t('No attendance needed today.'))}</p>
       <p class="desc" style="margin:6px 0 0;">${esc(t('Aaj kaam ho raha ho to admin is din ko Working Day bana de — phir attendance normal lagegi.'))}</p>
-    ` : (myRecord && myRecord.type==='absent') ? `
+    ` : (selfAbs && (outsideMarkWindow || camOnlyNeeded())) ? `
+      ${attSelfAbsentHtml(myRecord)}
+      <p class="desc" style="margin:10px 0 0;">${esc(t(!outsideMarkWindow && faceSaved(S.currentUser.username) ? 'In the factory after all? Stand in front of the camera of the TV, or ask an admin.' : 'In the factory after all? Ask an admin to change it.'))}</p>
+    ` : (myRecord && myRecord.type==='absent' && !selfAbs) ? `
       <div style="font-size:1.25rem;font-weight:800;color:var(--danger);margin-bottom:4px;">${esc(t('⛔ Marked absent today'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(attendanceMarkedByName(myRecord) || t('Admin'))} ${esc(t('ne aaj aapko Absent mark kiya hai. Galti lage to admin se kehkar theek karwa lijiye.'))}</p>
     ` : (myRecord && myRecord.type==='halfday') ? `
@@ -37777,18 +37861,21 @@ function renderCheckin(){
     ` : (myRecord && myRecord.markedByAdmin) ? `
       <div style="font-size:1.25rem;font-weight:800;color:var(--success);margin-bottom:4px;">${esc(t('✅ Marked present today'))}</div>
       <p class="desc" style="margin:6px 0 0;"><b>${esc(attendanceMarkedByName(myRecord))}</b> ${esc(t('ne aaj aapki attendance laga di hai — aapko dobara lagane ki zarurat nahi.'))}</p>
-    ` : already ? `
+    ` : already && !selfAbs ? `
       <div class="${_consumeAttStamp()}" style="font-size:1.25rem;font-weight:800;color:var(--success);margin-bottom:4px;">${esc(t('✅ Marked present today'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(t('You can mark attendance again tomorrow.'))}</p>
     ` : outsideMarkWindow ? `
       <div style="font-size:1.125rem;font-weight:800;color:var(--ink-soft);margin-bottom:4px;">${esc(t('⏰ Outside marking window'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(t('Attendance can only be self-marked between'))} ${fmtHHMMOfDay(attSettings.selfMarkStart)} ${esc(t('and'))} ${fmtHHMMOfDay(attSettings.selfMarkEnd)}. ${esc(t('Ask an admin to mark it for you if you missed this window.'))}</p>
+      ${attAbsentLinkHtml()}
     ` : camOnlyNeeded() ? `
       <div style="font-size:1.125rem;font-weight:800;margin-bottom:4px;">${oi('camera')} ${esc(t('Mark it at the camera of the factory TV'))}</div>
       <p class="desc" style="margin:6px 0 0;">${esc(t(faceSaved(S.currentUser.username) ? 'Stand in front of it and turn your head a little. Your name shows on the TV.' : 'Your face is not saved yet. Ask an admin to save it or to mark you.'))}</p>
+      ${attAbsentLinkHtml()}
     ` : `
+      ${selfAbs ? attSelfAbsentHtml(myRecord) + `<p class="desc" style="margin:10px 0 14px;">${esc(t('In the factory after all? Mark present here.'))}</p>` : ''}
       ${S.currentUser.role==='sales' ? `<div class="field" style="text-align:left;margin-bottom:12px;"><label>${esc(t('Field Location — where are you going for marketing today?'))}</label><input id="fieldLocationInput" placeholder="${esc(t('e.g. Karol Bagh market, Chandni Chowk'))}" required /></div>` : ''}
-      <button class="btn btn-primary" id="checkBtn" style="padding:14px 30px;font-size:0.9375rem;width:auto;" ${(isFileProtocol || attMarkingBusy())?'disabled':''}>${esc(attMarkingBusy() ? t('Getting your location…') : t('📍 Mark present'))}</button>
+      <div class="at2${selfAbs ? ' one' : ''}"><button type="button" class="at2-b p" id="checkBtn" ${(isFileProtocol || attMarkingBusy())?'disabled':''}>${attMarkingBusy() ? `<b>${esc(t('Getting your location…'))}</b>` : `${oi('attendance')}<b>${esc(t('Mark present'))}</b>`}</button>${selfAbs ? '' : attAbsentBtnHtml()}</div>
       ${attWifiNeeded() ? `<div class="aw-hint">${oi('wifi')} <span>${esc(t('Only on the factory Wi-Fi'))}${attWifiName() ? ': <b data-no-i18n>' + esc(attWifiName()) + '</b>' : ''}</span></div>` : ''}
       ${faceOn() && faceSaved(S.currentUser.username) ? `<div class="aw-hint">${oi('camera')} <span>${esc(t('Or stand in front of the camera of the factory TV'))}</span></div>` : ''}
       <div id="geoMsg" class="mono" style="font-size:0.71875rem;color:var(--ink-soft);margin-top:10px;">${attMarkingBusy() ? esc(_attMarkMsg) : ''}</div>
@@ -37808,8 +37895,8 @@ function renderCheckin(){
       // finding #5's orderLat/orderLng fix).
       const geoLatA = safeGeoCoord(a.lat), geoLngA = safeGeoCoord(a.lng);
       const hasLoc = geoLatA!=null && geoLngA!=null;
-      const locCell = a.markedByAdmin ? attendanceMarkedByCell(a) : (hasLoc?`<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatA)},${encodeURIComponent(geoLngA)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">${esc(t('📍 view'))}</a>`:`<span class="note" title="${esc(t('no location'))}">—</span>`);
-      const timeCell = (a.type==='present' && !a.markedByAdmin) ? fmtTime(a.timestamp) : '—';
+      const locCell = attSelfAbsent(a) ? `<span class="note">${esc(attAbsentWhy(a))}</span>` : a.markedByAdmin ? attendanceMarkedByCell(a) : (hasLoc?`<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatA)},${encodeURIComponent(geoLngA)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">${esc(t('📍 view'))}</a>`:`<span class="note" title="${esc(t('no location'))}">—</span>`);
+      const timeCell = ((a.type==='present' || attSelfAbsent(a)) && !a.markedByAdmin) ? fmtTime(a.timestamp) : '—';
       // ROUND 33: there was NO status column at all, so an admin marking
       // someone ABSENT showed in their own history as a row with "—" and
       // "Marked by Admin" -- visually identical to being marked present.
@@ -37829,6 +37916,45 @@ function renderCheckin(){
    mark is written, and a second arrival for a mark made a moment ago by the
    same person is quiet. */
 let _attMarking = 0, _attMarkMsg = '';
+/* ROUND 212 -- "vo apni absent to mark kr skta hai (hamesha khula) lekin present ke liye factory Wi-Fi": everybody marks their OWN
+   absence from anywhere and at any time of the day (no Wi-Fi, no camera, no marking window): {type:'absent', selfAbsent:true, why,
+   whyText}. Coming after all, they may still mark present in the usual way (factory Wi-Fi / camera / marking window), because being there
+   is the proof; the mark then carries wasAbsent. Every other change of a mark stays with the admin. */
+const ATT_WHY = { sick:'Not well', home:'Work at home', other:'Another reason' };
+function attSelfAbsent(r){ return !!(r && r.type === 'absent' && r.selfAbsent === true && !r.markedByAdmin); }
+function attAbsentWhy(r){ return t(ATT_WHY[r.why] || ATT_WHY.other) + (r.whyText ? ': ' + r.whyText : ''); }
+function attSelfAbsentHtml(r){ return `<div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;">${oi('leave')} ${esc(t('You said you are not coming today'))}</div><p class="desc" style="margin:6px 0 0;">${esc(attAbsentWhy(r))} · ${esc(fmtTime(r.timestamp))}</p>`; }
+function attAbsentBtnHtml(){ return `<button type="button" class="at2-b a" data-att-abs="1">${oi('leave')}<b>${esc(t('Not coming today'))}</b><small>${esc(t('From anywhere'))}</small></button>`; }
+function attAbsentLinkHtml(){ return `<div class="at2 one">${attAbsentBtnHtml()}</div>`; }
+function bindAttAbsent(){ document.querySelectorAll('#root [data-att-abs]').forEach(b=>b.addEventListener('click', openAttAbsent)); }
+function attAbsentRefusal(){ // why it cannot be marked now, '' = it can
+  const u = S.currentUser, day = localDateKey(Date.now()); if(!u || u.role === 'admin' || isTvUser(u)) return 'Only staff mark their attendance.';
+  if(!isWorkingDay(day)) return 'No attendance needed today.';
+  if(!isEmployedOn(liveUserRecord(u), day)) return 'You are not on the staff list for today.';
+  return attendanceRecordFor(u.username, day) ? 'Today is already marked. Only an admin can change it.' : '';
+}
+function openAttAbsent(){
+  const no = attAbsentRefusal(); if(no){ lastRenderedHtml = null; render(); showToast(t(no), true); return; }
+  let why = '';
+  showModal(`<h3>${oi('leave')} ${esc(t('Not coming today'))}</h3>
+    <p class="desc">${esc(dateHeading(Date.now()))} · ${esc(t('Why?'))}</p>
+    ${Object.keys(ATT_WHY).map(k=>`<button type="button" class="ab-r" data-ab="${k}">${esc(t(ATT_WHY[k]))}</button>`).join('')}
+    <div class="field" style="margin-top:12px;"><label>${esc(t('Anything to add? (optional)'))}</label><input id="abText" maxlength="80" /></div>
+    <p class="note">${esc(t('Your app stays closed today. If you come after all, mark present in the factory.'))}</p>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-danger" id="abOk" disabled>${esc(t('Mark me absent today'))}</button></div>`);
+  const ok = document.getElementById('abOk');
+  document.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click', ()=>{ why = b.dataset.ab; document.querySelectorAll('[data-ab]').forEach(x=>x.classList.toggle('on', x === b)); ok.disabled = false; }));
+  ok.addEventListener('click', ()=>{ if(!why || ok.disabled) return; ok.disabled = true; const text = document.getElementById('abText').value.trim().slice(0, 80); closeModal(); attSaveAbsent(why, text); });
+}
+function attSaveAbsent(why, text){
+  const no = attAbsentRefusal(); if(no){ lastRenderedHtml = null; render(); showToast(t(no), true); return; }
+  const u = S.currentUser, now = Date.now(), entry = { id:attendanceDayId(u.username, localDateKey(now)), username:u.username, name:u.name, type:'absent', selfAbsent:true, why, whyText:text || '', lat:0, lng:0, timestamp:now, note:'', fieldLocation:'', markedAt:now };
+  _attRun++; _attMarking = 0; _attMarkMsg = ''; _attNo = null; _attBack = ''; // a search for the location that is still running no longer counts
+  attPutLocal(entry); hapticTap(); lastRenderedHtml = null; render(); showToast(t('Marked: not coming today'));
+  savePartitionForItem('attendance', entry).catch(()=>{ // refused (the red message is shown already): not marked
+    S.attendance = S.attendance.filter(a=>a !== entry); invalidateAttendanceIndex(); lastRenderedHtml = null; render(); });
+}
+let _attBack = ''; // pressed on the start card: after the mark the person is back on that page
 /* ROUND 205 -- "sb usi wifi se connect ho kr hi attendance lga paye": with the admin's switch on
    (attendanceSettings/current.attWifi) the Cloud Function attMark looks at the internet connection the request comes
    from and writes the mark itself; the rules refuse one written by the phone. Sales are out in the field and stay free. */
@@ -37873,7 +37999,7 @@ function attWifiMark(entry){
     if(run !== _attRun || _attStopped === run) return;
     if(r.off){ attSaveMark(entry); return; } // switched off a moment ago: the phone writes it, as before
     if(r.ok && r.entry){ attSaveMark(r.entry, true); return; }
-    if(r.why === 'already'){ _attMarking = 0; _attMarkMsg = ''; if(r.entry) attPutLocal(r.entry); lastRenderedHtml = null; render(); return; }
+    if(r.why === 'already'){ _attMarking = 0; _attMarkMsg = ''; if(r.entry) attPutLocal(r.entry); lastRenderedHtml = null; render(); if(attSelfAbsent(r.entry)) showToast(t('Today is already marked. Only an admin can change it.'), true); return; }
     if(r.why === 'window'){ _attMarking = 0; _attMarkMsg = ''; lastRenderedHtml = null; render(); const a = getAttendanceSettings(); showToast(`${t('Attendance can only be self-marked between')} ${fmtHHMMOfDay(a.selfMarkStart)} ${t('and')} ${fmtHHMMOfDay(a.selfMarkEnd)}.`, true); return; }
     attWifiRefused(r.why === 'wifi' || r.why === 'phone' ? r.why : 'net', r.name);
   }, e=>{ if(run !== _attRun || _attStopped === run) return; console.warn('attMark', e); attWifiRefused('net'); });
@@ -37891,7 +38017,7 @@ function recordPresent(lat, lng, note, fieldLocation){
   // the extra rows. Checked again HERE, against the live record, at the
   // moment of writing.
   const existing = attendanceRecordFor(S.currentUser.username, todayKey);
-  if(existing){
+  if(existing && !attSelfAbsent(existing)){ // ROUND 212 -- their own "not coming" gives way
     render();
     // ROUND 125 -- his own mark from a moment ago (second tap, second device): it is done, not an error
     if(!existing.markedByAdmin && Date.now() - (existing.markedAt || existing.timestamp || 0) < 5*60*1000) return;
@@ -37944,16 +38070,18 @@ function recordPresent(lat, lng, note, fieldLocation){
     lat: lat, lng: lng, timestamp: Date.now(), note: note||'', fieldLocation: fieldLocation||'',
     markedAt: Date.now()
   };
+  if(existing) entry.wasAbsent = existing.timestamp; // ROUND 212
   if(attWifiNeeded()){ attWifiMark(entry); return; } // ROUND 205
   attSaveMark(entry);
 }
 function attPutLocal(entry){
-  S.attendance = S.attendance.filter(a=>a.id!==entry.id);
+  S.attendance = S.attendance.filter(a=>a.id!==entry.id); S.attendanceTeam = (S.attendanceTeam || []).filter(a=>a.id !== entry.id); // ROUND 212: an older copy in the team list would win
   S.attendance.push(entry);
   invalidateAttendanceIndex(); // the identity check would catch this anyway; being explicit at every write keeps it true if one ever mutates in place
 }
 function attSaveMark(entry, saved){ // saved: the server has written it already (ROUND 205)
   _attMarking = 0; _attMarkMsg = ''; _attNo = null;
+  if(_attBack){ if(S.view === 'checkin') S.view = _attBack; _attBack = ''; } // ROUND 212
   attPutLocal(entry);
   if(!saved) savePartitionForItem('attendance', entry);
   _attStampUntil = Date.now() + 1200;   // ROUND 68 -- see _consumeAttStamp
@@ -37965,6 +38093,7 @@ function attSaveMark(entry, saved){ // saved: the server has written it already 
 }
 function bindCheckin(){
   bindAttendanceTeamCard(); // ROUND 66 -- bound before the early return below
+  bindAttAbsent(); // ROUND 212
   const btn = document.getElementById('checkBtn');
   const setGeo = txt=>{ _attMarkMsg = txt; const m = document.getElementById('geoMsg'); if(m) m.textContent = txt; }; // ROUND 125 -- the live element, also after a redraw
   if(!btn) return; // already marked present today, holiday/Sunday, or outside the self-marking window (Round 14) -- nothing to bind in any of those cases
@@ -40381,15 +40510,24 @@ function attendanceLockCardHtml(gate){
   // something. A holiday, marked absent, already marked, or outside the
   // self-mark window: the way out is a person or a setting, not a button,
   // and saying so is kinder than a button that refuses.
-  const canSelfMark = !holidayToday && gate.state === 'unmarked' && !marked && inWindow;
+  const own = attSelfAbsent(gate.record), cam = camOnlyNeeded(); // ROUND 212
+  const canSelfMark = !holidayToday && inWindow && !cam && (own || (gate.state === 'unmarked' && !marked));
+  if(!holidayToday && (own || (gate.state === 'unmarked' && !marked))){ // ROUND 212 -- two big buttons as soon as the app opens
+    const win = `${fmtHHMMOfDay(settings.selfMarkStart)} – ${fmtHHMMOfDay(settings.selfMarkEnd)}`;
+    const sub = !inWindow ? win : cam ? t('At the camera of the factory TV') : attWifiNeeded() ? t('Only on the factory Wi-Fi') : t('I have come to work');
+    return `<div class="card" style="text-align:center;padding:30px 18px;">
+    ${own ? attSelfAbsentHtml(gate.record) : `<div style="font-size:1.375rem;font-weight:800;margin-bottom:4px;">${esc(t('Your attendance today'))}</div><p class="desc" style="margin:0;">${esc(dateHeading(Date.now()))}</p>`}
+    <div class="at2${own ? ' one' : ''}" style="margin-top:18px;"><button type="button" class="at2-b p" id="gotoCheckinBtn" ${canSelfMark ? 'data-go="1"' : 'disabled'}>${oi(cam && inWindow ? 'camera' : 'attendance')}<b>${esc(t(own ? 'I have come after all' : 'Mark present'))}</b><small>${esc(sub)}</small></button>${own ? '' : attAbsentBtnHtml()}</div>
+    <p class="desc" style="margin:16px 0 0;">${esc(own ? t('Your app stays closed today. If you come after all, mark present in the factory.') : inWindow ? t('Everything opens once you are marked present.') : `${t('Attendance can only be self-marked between')} ${win}. ${t('Ask an admin or manager to mark it for you if you missed this window.')}`)}</p>
+    <div class="at2-link"><button type="button" id="gotoHistBtn">${esc(t('Your attendance history'))}</button></div>
+  </div>`;
+  }
   return `<div class="card" style="text-align:center;padding:34px 18px;">
     <div style="font-size:2.5rem;line-height:1;margin-bottom:10px;">⛔</div>
     <div style="font-size:1.125rem;font-weight:800;color:var(--danger);margin-bottom:6px;">${esc(t('You are not present in the factory'))}</div>
     <p class="desc" style="margin:0 0 4px;">${esc(t('Aap abhi factory me present nahi hain — isliye yahan kuch nahi dikhega.'))}</p>
     <p class="desc" style="margin:0 0 16px;">${esc(why)}</p>
-    ${canSelfMark
-      ? `<button class="btn btn-primary" id="gotoCheckinBtn" style="padding:13px 26px;font-size:0.9375rem;width:auto;">${esc(t('📍 Mark my attendance'))}</button>`
-      : `<button class="btn btn-outline" id="gotoCheckinBtn" style="padding:13px 26px;font-size:0.9375rem;width:auto;">${esc(t('Open Attendance'))}</button>`}
+    <button class="btn btn-outline" id="gotoCheckinBtn" style="padding:13px 26px;font-size:0.9375rem;width:auto;">${esc(t('Open Attendance'))}</button>
   </div>`;
 }
 /* ROUND 81 -- the owner's choice for a permanent employee who resigns: past
@@ -40413,7 +40551,15 @@ function bindEmploymentEndedCard(){
 }
 function bindAttendanceLockCard(){
   const b = document.getElementById('gotoCheckinBtn');
-  if(b) b.addEventListener('click', ()=>{ S.view = 'checkin'; renderWithTransition(); }); // ROUND 104
+  if(b) b.addEventListener('click', ()=>{
+    const go = b.dataset.go === '1', from = S.view; S.view = 'checkin';
+    if(!go){ renderWithTransition(); return; } // ROUND 104
+    // ROUND 212 -- one tap marks it (sales first say where they are going)
+    _attBack = from; lastRenderedHtml = null; render();
+    const c = document.getElementById('checkBtn'), f = document.getElementById('fieldLocationInput'); if(f) f.focus(); else if(c && !c.disabled) c.click();
+  });
+  const h = document.getElementById('gotoHistBtn'); if(h) h.addEventListener('click', ()=>{ S.view = 'checkin'; renderWithTransition(); });
+  bindAttAbsent();
 }
 // ROUND 66 -- the team card. Shown on the Attendance (mark) screen to anyone
 // who holds "Mark other staff's attendance" AND is themselves present today.
@@ -40667,6 +40813,21 @@ function computePresenceByDate(limit){
     }).filter(Boolean)
   }));
 }
+// ROUND 212 -- a manager can mark somebody without the Wi-Fi or the camera (the way out when those are down): the admin sees every
+// such mark of the last 7 days, and who needs it again and again. From the attendance this device has anyway: 0 reads.
+function attMgrMarks(){
+  const role = {}; (S.users || []).forEach(u=>{ role[u.username] = u.role; }); const from = Date.now() - 7*86400000, seen = {};
+  return (S.attendance || []).filter(a=>a && a.markedByAdmin && a.markedByUsername && role[a.markedByUsername] !== 'admin' && a.timestamp >= from && !seen[a.id] && (seen[a.id] = 1)).sort((a, b)=>(b.markedAt || b.timestamp) - (a.markedAt || a.timestamp));
+}
+function attMgrCardHtml(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return '';
+  const L = attMgrMarks(), n = {}; L.filter(a=>attendanceIsWorking(a.type)).forEach(a=>{ n[a.username] = n[a.username] || { nm:a.name || a.username, c:0 }; n[a.username].c++; });
+  const many = Object.values(n).filter(x=>x.c > 1).sort((a, b)=>b.c - a.c); let day = '';
+  const rows = L.map(a=>{ const dk = localDateKey(a.timestamp), h = dk === day ? '' : `<div class="am-d">${esc(dateHeading(a.timestamp))}</div>`; day = dk;
+    return `${h}<div class="am-l"><span><b data-no-i18n>${esc(a.name || a.username)}</b> ${attendanceBadgeHtml(a.type)}</span><small>${esc(t('Marked by'))} <b data-no-i18n>${esc(attendanceMarkedByName(a))}</b> · ${esc(fmtTime(a.markedAt || a.timestamp))}</small></div>`; }).join('');
+  return foldCardHtml('attmgr', '', 'team', t('Marked by a manager'), `<span>${esc(t('Last 7 days'))} <b>${L.length}</b></span>`,
+    `<p class="desc">${esc(t('Last 7 days'))}. ${esc(t('These marks were made by hand, without the Wi-Fi or the camera.'))}</p>${many.length ? `<div class="am-n">${many.map(x=>`<span><i data-no-i18n style="font-style:normal;">${esc(x.nm)}</i> × ${x.c}</span>`).join('')}</div>` : ''}${rows || `<div class="empty">${esc(t('None in the last 7 days.'))}</div>`}`);
+}
 function renderAttendanceMap(){
   const dayLimit = attendanceDayLimit();
   const presence = computePresenceByDate(dayLimit);
@@ -40724,8 +40885,9 @@ function renderAttendanceMap(){
             const geoLatE = safeGeoCoord(e.record.lat), geoLngE = safeGeoCoord(e.record.lng);
             const hasLoc = geoLatE!=null && geoLngE!=null;
             const gpsLine = e.record.face && !hasLoc ? '' : e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
+            const wasLine = e.record.wasAbsent ? `<div class="note">${esc(t('First said not coming'))} · ${esc(fmtTime(e.record.wasAbsent))}</div>` : '';
             const flLine = e.record.fieldLocation ? `<div class="mono" style="font-size:0.75rem;color:var(--ink-soft);margin-top:2px;">Field Location - ${esc(e.record.fieldLocation)}</div>` : '';
-            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? (e.record.photo && S.currentUser.role === 'admin' && localDateKey(e.record.timestamp) === localDateKey(Date.now()) ? ` <button type="button" class="aw-tag aw-ph" data-att-ph="${esc(e.record.username)}" data-nm="${esc(e.record.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`) : '') + flLine;
+            locCell = wasLine + gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? (e.record.photo && S.currentUser.role === 'admin' && localDateKey(e.record.timestamp) === localDateKey(Date.now()) ? ` <button type="button" class="aw-tag aw-ph" data-att-ph="${esc(e.record.username)}" data-nm="${esc(e.record.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`) : '') + flLine;
           } else if(e.status==='halfday'){
             // ROUND 84 -- marked by somebody, like an absence, so the
             // "who marked it" cell is the location column's job here too
@@ -40733,9 +40895,9 @@ function renderAttendanceMap(){
             timeCell = `<span class="mono">—</span>`;
             locCell = attendanceMarkedByCell(e.record);
           } else if(e.status==='absent'){
-            statusCell = `<span class="badge badge-rejected">Absent</span>`;
-            timeCell = `<span class="mono">—</span>`;
-            locCell = attendanceMarkedByCell(e.record);
+            statusCell = `<span class="badge badge-rejected">Absent</span>${attSelfAbsent(e.record) ? ` <span class="note">${esc(t('Told by themselves'))}</span>` : ''}`;
+            timeCell = `<span class="mono">${attSelfAbsent(e.record) ? fmtTime(e.record.timestamp) : '—'}</span>`;
+            locCell = attSelfAbsent(e.record) ? `<span data-no-i18n>${esc(attAbsentWhy(e.record))}</span>` : attendanceMarkedByCell(e.record); // ROUND 212
           } else {
             statusCell = `<span class="mono">—</span>`;
             timeCell = `<span class="mono">—</span>`;
@@ -40764,6 +40926,7 @@ function renderAttendanceMap(){
         </tbody></table>`;
       }).join('')}
   </div>
+  ${attMgrCardHtml()}
   <div class="card">
     <h2>Login activity — Today</h2>
     <p class="desc">Which employee logged in today, and when.</p>
@@ -40848,6 +41011,7 @@ function bindAttendanceMap(){
   const windowBtn = document.getElementById('markingWindowBtn');
   if(windowBtn) windowBtn.addEventListener('click', openMarkingWindowModal);
   { const fb = document.getElementById('attFaceBtn'), lb = document.getElementById('attLiveBtn'); if(fb) fb.addEventListener('click', openFaceModal); if(lb) lb.addEventListener('click', openLiveCamera); document.querySelectorAll('[data-att-ph]').forEach(b=>b.addEventListener('click', ()=>openFacePhoto(b.dataset.attPh, b.dataset.nm))); } // ROUND 209
+  bindFolds(); // ROUND 212
   const awBtn = document.getElementById('attWifiBtn');
   if(awBtn) awBtn.addEventListener('click', openAttWifiModal);
   document.querySelectorAll('[data-clear-lockout]').forEach(b=>b.addEventListener('click', async ()=>{

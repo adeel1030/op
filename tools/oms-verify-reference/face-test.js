@@ -48,6 +48,8 @@ const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}_
   r = await face('tv1', { a:'mark', dev:TVD, d:[pic('x1')] }); ok(r.why === 'unknown', 'a stranger: not marked');
   r = await face('tv1', { a:'mark', dev:TVD, d:[enc(P.f1.map((x, i)=>(x + P.f2[i]) / 2 ))] }); ok(r.why === 'unsure' || r.why === 'unknown', 'halfway between two people: not marked', r);
   r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2'), pic('x1')] }); ok(!r.ok && !await at('f2'), 'two different faces in one try: not marked', r);
+  await db.doc('attendance/f2__' + day).set({ username:'f2', type:'absent', selfAbsent:true, timestamp:777 });
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.ok && (await at('f2')).type === 'present' && (await at('f2')).wasAbsent === 777, 'said not coming, stands at the camera: present', r); // ROUND 212
   await db.doc('attendance/f2__' + day).set({ username:'f2', type:'absent', markedByAdmin:true });
   r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'already' && r.entry.type === 'absent' && (await at('f2')).type === 'absent', 'marked absent by the admin: stays');
   await db.doc('attendance/f2__' + day).delete();

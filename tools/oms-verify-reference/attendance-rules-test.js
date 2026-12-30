@@ -45,6 +45,19 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await yes(live('t2').update({ ans:{ id:'x', sdp:'s' } })) && await no(live('t1').update({ offer:'other' })) && await no(live('f1').update({ ans:{} })), 'the TV writes its answer and nothing else');
   ok(await no(live('t1').delete()) && await yes(live('a1').delete()), 'the admin clears it');
   ok(await no(as('a1').doc('attWifiServer/faces').get()) && await no(as('t1').doc('attWifiServer/faces').get()), 'the saved faces are read by nobody');
+  // ROUND 212 -- "not coming today"
+  await raw(db=>db.doc('attendanceSettings/current').set({ attWifi:true, faceOn:true, attCamOnly:true }));
+  const D = '2026-12-30', at = (u, who, d)=>as(u).doc(`attendance/${who}__${d || D}`), ab = (u, x)=>Object.assign({ id:`${u}__${D}`, username:u, type:'absent', selfAbsent:true, why:'sick', whyText:'', timestamp:5 }, x), pr = (u, x)=>Object.assign({ id:`${u}__${D}`, username:u, type:'present', timestamp:6 }, x);
+  ok(await yes(at('f1', 'f1').set(ab('f1'))) && await yes(at('m1', 'm1').set(ab('m1'))), 'both switches on: staff and manager mark their own absence from anywhere');
+  ok(await no(at('p1', 'p1').set(ab('p1', { type:'present' }))) && await no(at('p1', 'p1').set(ab('p1', { type:'halfday' }))) && await no(at('p1', 'p1').set(ab('p1', { selfAbsent:false }))), 'only as an absence, nothing else slips through');
+  ok(await no(at('p1', 'f2').set(ab('f2'))) && await no(at('p1', 'f2').set(ab('p1'))) && await no(at('p1', 'p1', D + 'x').set(ab('p1'))), 'not for somebody else, not on somebody else\'s document');
+  ok(await no(at('f1', 'f1').set(pr('f1'))) && await no(at('m1', 'f1').set(pr('f1', { markedByAdmin:true, markedByUsername:'m1' }))), 'switch on: the phone cannot turn it into present, a manager neither');
+  await raw(db=>db.doc('attendanceSettings/current').set({ attWifi:false }));
+  ok(await no(at('p1', 'f1').set(pr('f1'))) && await no(at('f1', 'f1').set(pr('p1'))) && await no(at('f1', 'f1').set(pr('f1', { type:'halfday' }))), 'switch off: still only their own, only present');
+  ok(await yes(at('f1', 'f1').set(pr('f1', { wasAbsent:5 }))), 'switch off: came after all, present');
+  ok(await no(at('f1', 'f1').set(ab('f1'))) && await no(at('f1', 'f1').set(pr('f1', { timestamp:1 }))), 'present stays: no way back, no other time');
+  await raw(db=>db.doc(`attendance/p1__${D}`).set(ab('p1', { markedByAdmin:true, markedByUsername:'a1' })));
+  ok(await no(at('p1', 'p1').set(pr('p1'))), 'an absence marked by the admin does not give way');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.error(e); process.exit(1); });
