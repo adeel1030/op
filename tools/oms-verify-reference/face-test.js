@@ -54,10 +54,23 @@ const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}_
   T += 3 * 3600e3; r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'window' && !await at('f2'), 'after the marking time: no'); T -= 3 * 3600e3;
   await db.doc('users/f2').set({ leftOn:'2026-12-29' }, { merge:true }); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'notstaff' && !await at('f2'), 'left yesterday: no');
   await db.doc('users/f2').delete(); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f2')] }); ok(r.why === 'unknown', 'login deleted: no');
+  // the photo of the day
+  const J = n=>Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(n, 7)]).toString('base64'), photo = u=>db.doc('attPhotos/' + u).get().then(x=>x.exists ? x.data() : null);
+  ok(!a.photo && !await photo('f1'), 'a mark without a photo works as before');
+  const again = async p=>{ await db.doc('attendance/f1__' + day).delete(); return face('tv1', { a:'mark', dev:TVD, d:[pic('f1')], p }); };
+  await db.doc('attPhotos/old1').set({ day:'2026-12-29', p:'x' });
+  r = await again(J(9000)); let q = await photo('f1'); ok(r.ok && r.entry.photo === true && !r.entry.p && !JSON.stringify(await at('f1')).includes('/9j/') && q.day === day && q.p === J(9000), 'the photo is kept apart from the record', Object.keys(r.entry));
+  ok(!await photo('old1'), "yesterday's photo that was left over is deleted at the first mark");
+  r = await face('a1', { a:'photo', un:'f1' }); ok(r.ok && r.p === J(9000) && r.name === 'N f1' && r.at === T, 'the admin sees it');
+  ok(await err(face('m1', { a:'photo', un:'f1' })) === 'permission-denied' && await err(face('f1', { a:'photo', un:'f1' })) === 'permission-denied', 'nobody else does'); ok(!(await face('a1', { a:'photo', un:'zz' })).ok && !(await face('a1', { a:'photo' })).ok, 'no photo: says so');
+  await db.doc('attPhotos/f1').delete(); for(const bad of ['<script>' + 'a'.repeat(900), J(60000), 5, 'AAAA' + J(900)]){ r = await again(bad); if(!r.ok || r.entry.photo || await photo('f1')) ok(false, 'not a small JPEG: the mark counts, nothing is kept', String(bad).slice(0, 20)); } ok(r.ok && !await photo('f1'), 'not a small JPEG: the mark counts, nothing is kept');
+  await again(J(5000)); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('f1')], p:J(6000) }); ok(r.why === 'already' && (await photo('f1')).p === J(5000), 'already marked: the first photo stays');
+  T += 86400e3; ok(!(await face('a1', { a:'photo', un:'f1' })).ok, 'the next day it is not shown any more'); T -= 86400e3;
+  await db.doc('attPhotos/p1').set({ day, p:'x' }); ok(await F.cleanNight() === 2 && !(await db.collection('attPhotos').get()).size && await F.cleanNight() === 0, 'at night all of them are deleted'); ok(!!(await at('f1')), 'the attendance itself stays'); await again(J(5000));
   // removing
   r = await face('a1', { a:'remove', un:'f1' }); s = (await db.doc('attendanceSettings/current').get()).data(); const fs = (await db.doc('attWifiServer/faces').get()).data();
   ok(r.ok && !s.faceUsers.f1 && s.faceUsers.f2 && !fs.m.f1 && fs.m.f2, 'removed: name and numbers are gone, the others stay', Object.keys(fs.m));
-  r = await face('a1', { a:'who', d:[pic('f1')] }); ok(r.why === 'unknown', 'and no longer recognised');
+  ok(!await photo('f1'), 'the photo of today too'); r = await face('a1', { a:'who', d:[pic('f1')] }); ok(r.why === 'unknown', 'and no longer recognised');
   r = await face('a1', { a:'enrol', id:'p1', agreed:true, d:pics('p1', 5) }); ok(r.ok && await err(face('a1', { a:'zz' })) === 'invalid-argument', 'an unknown action is refused');
   // only at the camera
   await db.doc('attendanceSettings/current').set({ attCamOnly:true, attWifi:false }, { merge:true });

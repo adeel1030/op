@@ -40,6 +40,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
     match /attWifiServer/{id} { allow read, write: if false; } // ROUND 205 -- server only
+    match /attPhotos/{id} { allow read, write: if false; } // ROUND 210 -- server only
     // ROUND 209 -- live view of the TV's webcam: the admin's phone asks, the TV answers (connection data only, no picture is kept)
     function tvAt(path) { return exists(path) && (get(path).data.get('tvScreen', false) == true || get(path).data.get('role', '') == 'factory_tv'); }
     function isTv() {

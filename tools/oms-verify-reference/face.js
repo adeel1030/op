@@ -1,19 +1,24 @@
 // M A Products INDIA -- ROUND 209: attendance by face, at the webcam of the factory TV.
-//   attFace (admin)     enrol / remove / who (whose face is this? marks nothing)
+//   attFace (admin)     enrol / remove / who (whose face is this? marks nothing) / photo (today's photo of one person)
 //           (TV login)  tv (may this TV do it?) / mark (whose face is this -> writes the attendance record)
 // A face is kept as numbers only (a few times 128 numbers; no photo, no video), in attWifiServer/faces, which nobody can read:
 // the TV sends the numbers of the face it sees, the comparing is done here. Who has a face saved (names only) is in
 // attendanceSettings/current.faceUsers, so the app knows for whom the TV has to wait.
+// ROUND 210 -- "aj ka photo b save kro or End of the Day delete krdo": a mark brings one small photo (about 10 KB), kept in
+// attPhotos/{username}: one per person, so it can never grow. attPhotoClean deletes all of them at 11:55 PM; the first marks of
+// a new day delete older ones too, should a night have been missed. Nobody can read attPhotos; the admin asks this function.
 // Only a TV the admin has allowed (the same list as the factory Wi-Fi, attWifiServer/config.tvs) can mark.
 'use strict';
 const crypto = require('crypto');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { onSchedule } = require('firebase-functions/v2/scheduler');
 
 const DEF = { selfMarkStart:'10:00', selfMarkEnd:'12:00' }; // the same defaults as the app
 const SAME = 0.48;    // farther than this = somebody else (0.6 is the model's own limit; ours is stricter)
 const CLEAR = 0.04;   // the next person must be at least this much farther, else "not sure"
 const LIKE = 0.42;    // a new face this close to somebody else's saved one is refused
 const MAX_PEOPLE = 80;
+const MAX_PHOTO = 56000; // base64 characters, about 42 KB
 const sha = s=>crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 32);
 const ist = ms=>new Date(ms + 330 * 60000);
 const dayIST = ms=>ist(ms).toISOString().slice(0, 10);
@@ -39,10 +44,13 @@ function match(m, seen){
   return { p:a.p, k:Math.round(a.k * 100) / 100 };
 }
 
+const jpg = s=>typeof s === 'string' && s.length > 400 && s.length <= MAX_PHOTO && /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(s) ? s : ''; // a JPEG as base64, else nothing
+
 module.exports = (db, requireAdmin, clock)=>{
   const now = clock || (()=>Date.now()), admin = require('firebase-admin'), del = ()=>admin.firestore.FieldValue.delete();
   const cfgRef = db.collection('attWifiServer').doc('config'), faceRef = db.collection('attWifiServer').doc('faces');
   const setRef = db.collection('attendanceSettings').doc('current');
+  const photos = db.collection('attPhotos');
   const faces = s=>(s.exists && s.data().m) || {};
   const vecs = (l, min, max)=>{ const v = (Array.isArray(l) ? l : []).slice(0, max).map(vec).filter(Boolean); if(v.length < min) throw new HttpsError('invalid-argument', 'The face was not read clearly.'); return v; };
 
@@ -56,6 +64,10 @@ module.exports = (db, requireAdmin, clock)=>{
   }
   async function tvAllowed(dev){ dev = str(dev, 80); if(dev.length < 32) return false; const c = await cfgRef.get(), h = sha(dev); return ((c.exists && c.data().tvs) || []).some(x=>x.h === h && x.ok === true); }
 
+  async function clean(before){ // the photos of the days before this one
+    const q = await photos.where('day', '<', before).get(); if(q.empty) return 0;
+    const b = db.batch(); q.docs.forEach(x=>b.delete(x.ref)); await b.commit(); return q.size;
+  }
   async function mark(d){
     const t = now(), day = dayIST(t), st = Object.assign({}, DEF, (await setRef.get()).data() || {}), m = minIST(t);
     if(st.faceOn !== true) return { ok:false, why:'off' };
@@ -66,12 +78,15 @@ module.exports = (db, requireAdmin, clock)=>{
     if(!u || str(u.username, 80) !== r.p.un) return { ok:false, why:'unknown' }; // that login was deleted
     if((u.joinedOn && day < u.joinedOn) || (u.leftOn && day > u.leftOn)) return { ok:false, why:'notstaff', name:str(u.name || r.p.un, 80) };
     const id = r.p.un + '__' + day, ref = db.collection('attendance').doc(id), name = str(u.name || r.p.un, 80);
-    const entry = { id, username:r.p.un, name, type:'present', lat:null, lng:null, timestamp:t, note:'', fieldLocation:'', markedAt:t, face:true };
-    return db.runTransaction(async tx=>{
+    const entry = { id, username:r.p.un, name, type:'present', lat:null, lng:null, timestamp:t, note:'', fieldLocation:'', markedAt:t, face:true }, ph = jpg(d.p);
+    if(ph) entry.photo = true;
+    const r2 = await db.runTransaction(async tx=>{
       const a = await tx.get(ref);
       if(a.exists) return { ok:false, why:'already', name, username:r.p.un, entry:a.data() };
-      tx.set(ref, entry); return { ok:true, name, username:r.p.un, entry };
+      tx.set(ref, entry); if(ph) tx.set(photos.doc(r.p.un), { day, at:t, name, p:ph }); return { ok:true, name, username:r.p.un, entry };
     });
+    if(r2.ok) try{ await clean(day); }catch(e){ console.warn('old photos', e); }
+    return r2;
   }
   async function attFace(req){
     const d = req.data || {};
@@ -84,6 +99,10 @@ module.exports = (db, requireAdmin, clock)=>{
     if(d.a === 'who'){
       const r = match(faces(await faceRef.get()), vecs(d.d, 1, 3));
       return r.p ? { ok:true, name:r.p.name, username:r.p.un, k:r.k } : { ok:false, why:r.why };
+    }
+    if(d.a === 'photo'){
+      const s = d.un ? await photos.doc(str(d.un, 80)).get() : null, x = s && s.exists ? s.data() : null;
+      return x && x.day === dayIST(now()) ? { ok:true, p:x.p, at:x.at, name:x.name } : { ok:false };
     }
     if(d.a === 'enrol'){
       if(d.agreed !== true) throw new HttpsError('failed-precondition', 'The person has to agree first.');
@@ -108,11 +127,14 @@ module.exports = (db, requireAdmin, clock)=>{
         const m = faces(await tx.get(faceRef)), gone = {};
         Object.keys(m).filter(k=>m[k].un === un).forEach(k=>{ gone[k] = del(); });
         if(Object.keys(gone).length) tx.set(faceRef, { m:gone }, { merge:true });
-        tx.set(setRef, { faceUsers:{ [un]:del() } }, { merge:true });
+        tx.set(setRef, { faceUsers:{ [un]:del() } }, { merge:true }); tx.delete(photos.doc(un));
         return { ok:true };
       });
     }
     throw new HttpsError('invalid-argument', 'unknown action');
   }
-  return { attFace:onCall(attFace), _t:{ attFace, vec, dist, match } };
+  // every night, also when the TV PC is off. Its own region: Cloud Scheduler is surely offered in Mumbai.
+  const cleanNight = ()=>clean('9999');
+  const attPhotoClean = onSchedule({ schedule:'55 23 * * *', timeZone:'Asia/Kolkata', region:'asia-south1', retryCount:3 }, async ()=>{ console.log('photos deleted:', await cleanNight()); });
+  return { attFace:onCall(attFace), attPhotoClean, _t:{ attFace, vec, dist, match, clean, cleanNight } };
 };

@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview234">
+<meta name="app-build" content="2026-12-30-firestore-preview235">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5560,6 +5560,8 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   #faceChip{ position:fixed; z-index:901; top:.5vw; left:42%; transform:translateX(-50%); padding:.3em .8em; border-radius:20px; background:#B3261E; color:#fff; font-weight:700; font-size:1.375rem;font-size:clamp(.875rem, 1.45vw, 2.5rem); white-space:nowrap; } #faceChip i{ display:inline-block; width:.6em; height:.6em; border-radius:50%; background:#fff; margin:0 .5em 0 0; } [dir=rtl] #faceChip{ left:58%; } [dir=rtl] #faceChip i{ margin:0 0 0 .5em; } @media (max-aspect-ratio:1/1){ #faceChip{ left:50%; } }
   .lc-v{ position:relative; aspect-ratio:4/3; min-height:200px; max-height:62vh; margin:0 auto 10px; background:#1C231B; border-radius:12px; overflow:hidden; } .lc-v video{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; } .fe-v{ margin-top:10px; } .fe-v video.mir{ transform:scaleX(-1); }
   .lc-v > div{ position:absolute; left:0; right:0; bottom:0; padding:10px 14px; background:#22301F; color:#fff; font-weight:600; text-align:center; } .lc-v > div[hidden]{ display:none; } .lc-modal h3[data-left]::after{ content:' · ' attr(data-left); color:var(--danger); font-size:.8em; }
+  /* ROUND 210 -- the photo of a mark by face */
+  .aw-ph{ border:1px solid currentColor; border-radius:8px; background:none; padding:5px 10px; min-height:32px; font:inherit; font-size:.8125rem; font-weight:700; cursor:pointer; } .lc-v img{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; } .lc-v img[hidden]{ display:none; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5653,7 +5655,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview234"; // ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
+const APP_BUILD = "2026-12-30-firestore-preview235"; // ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
+// was: ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
 // was: ROUND 208 (2026-12-29): Classic TV: the orders are one slowly gliding list (tvBindCarousels, _tvRoll), names never cut, no room wasted (tvTidy).
 // was: ROUND 207 (2026-12-29): a fourth TV look "Door se" (dsHtml): one thing at a time in very large letters.
 // was: ROUND 206 (2026-12-29): the Classic TV can be read from far: Tomorrow + Later = one list of all orders (tvAheadHtml) with one order's items below (carousel "ahead"); a long order goes on in the next card (tvSplitTile) instead of getting tiny; no small text left.
@@ -5874,9 +5877,13 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview235', date:'2026-12-30', items:[
+    { ico:'camera', t:'Attendance by face: each mark keeps one small photo for the admin. All photos are deleted every night at 11:55 PM.' },
+    { ico:'attendance', t:'Admin: Attendance → tap Photo next to a name to see it.' },
+  ]},
   { build:'preview234', date:'2026-12-30', items:[
     { ico:'camera', t:'Attendance by face: in the marking time the factory TV shows its webcam in place of Today. Stand in front of it, turn your head a little, and you are marked present. When everyone is present the camera goes off by itself.' },
-    { ico:'attendance', t:'Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.' },
+    { ico:'attendance', t:'Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on.' },
     { ico:'camera', t:'Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.' },
   ]},
   { build:'preview233', date:'2026-12-29', items:[
@@ -7256,8 +7263,16 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.": "सेव किया चेहरा सिर्फ़ नंबर हैं, फ़ोटो नहीं। हर हाज़िरी की एक छोटी फ़ोटो रात (11:55 PM) तक रहती है, फिर हट जाती है। पहले व्यक्ति को बताएँ; उनकी सहमति ज़रूरी है।",
+    "This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.": "इन्हें पता है कि हाज़िरी के लिए कैमरा इस्तेमाल होगा और रोज़ एक छोटी फ़ोटो ली जाएगी जो रात को हट जाती है, और ये सहमत हैं।",
+    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on.": "एडमिन: हाज़िरी → चेहरे से हाज़िरी: टीवी को इजाज़त दें, अपने लोगों के चेहरे सेव करें, फिर चालू करें।",
+    "Attendance by face: each mark keeps one small photo for the admin. All photos are deleted every night at 11:55 PM.": "चेहरे से हाज़िरी: हर हाज़िरी की एक छोटी फ़ोटो एडमिन के लिए रहती है। सारी फ़ोटो रोज़ रात 11:55 PM पर हट जाती हैं।",
+    "Admin: Attendance → tap Photo next to a name to see it.": "एडमिन: हाज़िरी → नाम के पास फ़ोटो दबाकर देखें।",
+    "Today's photos are deleted tonight at 11:55 PM.": "आज की फ़ोटो आज रात 11:55 PM पर हट जाएँगी।",
+    "There is no photo any more.": "फ़ोटो अब नहीं है।",
+    "The photo could not be loaded. Check the internet and try again.": "फ़ोटो नहीं खुली। इंटरनेट देखें और फिर कोशिश करें।",
+    "Photo": "फ़ोटो",
     "5 minutes are over. The camera is off.": "5 मिनट पूरे हो गए। कैमरा बंद है।",
-    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.": "एडमिन: हाज़िरी → चेहरे से हाज़िरी: टीवी को इजाज़त दें, अपने लोगों के चेहरे सेव करें, फिर चालू करें। चेहरे के सिर्फ़ नंबर रखे जाते हैं, फ़ोटो नहीं।",
     "Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.": "एडमिन: हाज़िरी → लाइव कैमरा से टीवी के वेबकैम से फ़ैक्ट्री 5 मिनट तक दिखती है। कुछ रिकॉर्ड नहीं होता, और टीवी पर लिखा आता है कि कैमरा चालू है।",
     "Already marked present": "हाज़िरी पहले ही लगी है",
     "Already present": "पहले से हाज़िर",
@@ -7300,7 +7315,6 @@ const I18N = {
     "One person at a time": "एक बार में एक ही व्यक्ति",
     "Only at the camera (phones cannot mark)": "सिर्फ़ कैमरे पर (फ़ोन से हाज़िरी नहीं)",
     "Only at the camera of the TV": "सिर्फ़ टीवी के कैमरे पर",
-    "Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.": "चेहरे के सिर्फ़ नंबर रखे जाते हैं, फ़ोटो या वीडियो नहीं। पहले व्यक्ति को बताएँ; उनकी सहमति ज़रूरी है।",
     "Opening the camera…": "कैमरा खुल रहा है…",
     "Or stand in front of the camera of the factory TV": "या फ़ैक्ट्री टीवी के कैमरे के सामने खड़े हों",
     "Other camera": "दूसरा कैमरा",
@@ -7331,7 +7345,6 @@ const I18N = {
     "The pictures did not match each other. Try again.": "तस्वीरें आपस में नहीं मिलीं। फिर कोशिश करें।",
     "This browser cannot show live video.": "यह ब्राउज़र लाइव वीडियो नहीं दिखा सकता।",
     "This face is already saved for": "यह चेहरा पहले से सेव है:",
-    "This person knows that the camera is used for attendance and agrees.": "इन्हें पता है कि हाज़िरी के लिए कैमरा इस्तेमाल होगा, और ये सहमत हैं।",
     "Tick the box above, then start.": "ऊपर टिक करें, फिर शुरू करें।",
     "Turn on \"Live camera for the admin\" in Attendance → Face attendance first.": "पहले हाज़िरी → चेहरे से हाज़िरी में \"एडमिन के लिए लाइव कैमरा\" चालू करें।",
     "Turn the head very slightly": "सिर बहुत थोड़ा घुमाएँ",
@@ -9829,8 +9842,16 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.": "محفوظ چہرہ صرف نمبر ہیں، فوٹو نہیں۔ ہر حاضری کی ایک چھوٹی فوٹو رات (11:55 PM) تک رہتی ہے، پھر ہٹ جاتی ہے۔ پہلے شخص کو بتائیں؛ ان کی رضامندی ضروری ہے۔",
+    "This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.": "انہیں پتا ہے کہ حاضری کے لیے کیمرہ استعمال ہوگا اور روز ایک چھوٹی فوٹو لی جائے گی جو رات کو ہٹ جاتی ہے، اور یہ راضی ہیں۔",
+    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on.": "ایڈمن: حاضری ← چہرے سے حاضری: ٹی وی کو اجازت دیں، اپنے لوگوں کے چہرے محفوظ کریں، پھر چالو کریں۔",
+    "Attendance by face: each mark keeps one small photo for the admin. All photos are deleted every night at 11:55 PM.": "چہرے سے حاضری: ہر حاضری کی ایک چھوٹی فوٹو ایڈمن کے لیے رہتی ہے۔ ساری فوٹو روز رات 11:55 PM پر ہٹ جاتی ہیں۔",
+    "Admin: Attendance → tap Photo next to a name to see it.": "ایڈمن: حاضری ← نام کے پاس فوٹو دبا کر دیکھیں۔",
+    "Today's photos are deleted tonight at 11:55 PM.": "آج کی فوٹو آج رات 11:55 PM پر ہٹ جائیں گی۔",
+    "There is no photo any more.": "فوٹو اب نہیں ہے۔",
+    "The photo could not be loaded. Check the internet and try again.": "فوٹو نہیں کھلی۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔",
+    "Photo": "فوٹو",
     "5 minutes are over. The camera is off.": "5 منٹ پورے ہو گئے۔ کیمرہ بند ہے۔",
-    "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on. Only numbers of a face are kept, no photo.": "ایڈمن: حاضری ← چہرے سے حاضری: ٹی وی کو اجازت دیں، اپنے لوگوں کے چہرے محفوظ کریں، پھر چالو کریں۔ چہرے کے صرف نمبر رکھے جاتے ہیں، فوٹو نہیں۔",
     "Admin: Attendance → Live camera shows the factory through the webcam of the TV for up to 5 minutes. Nothing is recorded, and the TV shows that the camera is on.": "ایڈمن: حاضری ← لائیو کیمرہ سے ٹی وی کے ویب کیم سے فیکٹری 5 منٹ تک دکھتی ہے۔ کچھ ریکارڈ نہیں ہوتا، اور ٹی وی پر لکھا آتا ہے کہ کیمرہ چالو ہے۔",
     "Already marked present": "حاضری پہلے ہی لگی ہے",
     "Already present": "پہلے سے حاضر",
@@ -9873,7 +9894,6 @@ const I18N = {
     "One person at a time": "ایک بار میں ایک ہی شخص",
     "Only at the camera (phones cannot mark)": "صرف کیمرے پر (فون سے حاضری نہیں)",
     "Only at the camera of the TV": "صرف ٹی وی کے کیمرے پر",
-    "Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.": "چہرے کے صرف نمبر رکھے جاتے ہیں، فوٹو یا ویڈیو نہیں۔ پہلے شخص کو بتائیں؛ ان کی رضامندی ضروری ہے۔",
     "Opening the camera…": "کیمرہ کھل رہا ہے…",
     "Or stand in front of the camera of the factory TV": "یا فیکٹری ٹی وی کے کیمرے کے سامنے کھڑے ہوں",
     "Other camera": "دوسرا کیمرہ",
@@ -9904,7 +9924,6 @@ const I18N = {
     "The pictures did not match each other. Try again.": "تصویریں آپس میں نہیں ملیں۔ پھر کوشش کریں۔",
     "This browser cannot show live video.": "یہ براؤزر لائیو ویڈیو نہیں دکھا سکتا۔",
     "This face is already saved for": "یہ چہرہ پہلے سے محفوظ ہے:",
-    "This person knows that the camera is used for attendance and agrees.": "انہیں پتا ہے کہ حاضری کے لیے کیمرہ استعمال ہوگا، اور یہ راضی ہیں۔",
     "Tick the box above, then start.": "اوپر ٹک کریں، پھر شروع کریں۔",
     "Turn on \"Live camera for the admin\" in Attendance → Face attendance first.": "پہلے حاضری ← چہرے سے حاضری میں \"ایڈمن کے لیے لائیو کیمرہ\" چالو کریں۔",
     "Turn the head very slightly": "سر بہت تھوڑا گھمائیں",
@@ -40698,7 +40717,7 @@ function renderAttendanceMap(){
             const hasLoc = geoLatE!=null && geoLngE!=null;
             const gpsLine = e.record.face && !hasLoc ? '' : e.record.markedByAdmin ? attendanceMarkedByCell(e.record) : (hasLoc ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(geoLatE)},${encodeURIComponent(geoLngE)}" target="_blank" rel="noopener" class="mono" style="color:var(--primary);">📍 view</a>` : `<span class="note" title="${esc(t('no location'))}">—</span>`);
             const flLine = e.record.fieldLocation ? `<div class="mono" style="font-size:0.75rem;color:var(--ink-soft);margin-top:2px;">Field Location - ${esc(e.record.fieldLocation)}</div>` : '';
-            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>` : '') + flLine;
+            locCell = gpsLine + (e.record.wifi ? ` <span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>` : '') + (e.record.face ? (e.record.photo && S.currentUser.role === 'admin' && localDateKey(e.record.timestamp) === localDateKey(Date.now()) ? ` <button type="button" class="aw-tag aw-ph" data-att-ph="${esc(e.record.username)}" data-nm="${esc(e.record.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : ` <span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`) : '') + flLine;
           } else if(e.status==='halfday'){
             // ROUND 84 -- marked by somebody, like an absence, so the
             // "who marked it" cell is the location column's job here too
@@ -40820,7 +40839,7 @@ function bindAttendanceMap(){
   if(summaryBtn) summaryBtn.addEventListener('click', openMonthlySummaryModal);
   const windowBtn = document.getElementById('markingWindowBtn');
   if(windowBtn) windowBtn.addEventListener('click', openMarkingWindowModal);
-  { const fb = document.getElementById('attFaceBtn'), lb = document.getElementById('attLiveBtn'); if(fb) fb.addEventListener('click', openFaceModal); if(lb) lb.addEventListener('click', openLiveCamera); } // ROUND 209
+  { const fb = document.getElementById('attFaceBtn'), lb = document.getElementById('attLiveBtn'); if(fb) fb.addEventListener('click', openFaceModal); if(lb) lb.addEventListener('click', openLiveCamera); document.querySelectorAll('[data-att-ph]').forEach(b=>b.addEventListener('click', ()=>openFacePhoto(b.dataset.attPh, b.dataset.nm))); } // ROUND 209
   const awBtn = document.getElementById('attWifiBtn');
   if(awBtn) awBtn.addEventListener('click', openAttWifiModal);
   document.querySelectorAll('[data-clear-lockout]').forEach(b=>b.addEventListener('click', async ()=>{
@@ -41354,8 +41373,8 @@ setInterval(attWifiTvTick, 60000); window.addEventListener('online', ()=>{ _awTv
    attendance capture hoti rhe. Present all ho gya to khud camera band ho jaye. Camera sirf jb hi use ho jb attendance window ka
    time ho ya admin live dekhna chahta ho."
    - Finding a face runs in a worker (face/worker.js, loaded on first use). The TV sends the face's 128 numbers to the Cloud Function
-     attFace, which compares them with the saved ones and writes the mark. No photo and no video is ever stored; the saved numbers
-     are on the server only.
+     attFace, which compares them with the saved ones and writes the mark. The saved numbers are on the server only. ROUND 210: a mark
+     brings one small photo (about 10 KB, one per person) for the admin, deleted at 11:55 PM. No video is ever stored.
    - The camera is on in two cases: somebody is still to be marked inside the marking time, or an admin has the live view open.
      The TV always says so on the screen.
    - Live view: a direct connection from the TV to the admin's phone (WebRTC). camLive/now carries the connection data only.
@@ -41495,18 +41514,26 @@ function faceStep(r){
   const old = _fa.seen.find(x=>faceDist(x.d, r.d) < FACE_SAME);
   if(old){ faceSay(old.kind, old.big, old.small, 800); return; }
   if(st.front.length && faceDist(st.front[0].d, r.d) > .62){ _fa.st = _faNew(); return faceStep(r); } // somebody else stepped in
-  if(Math.abs(r.turn) < .09){ if(st.front.length < 3) st.front.push(r); }
+  if(Math.abs(r.turn) < .09){ if(st.front.length < 3) st.front.push(r); if(!st.ph) st.ph = facePhoto(); }
   const mid = st.front.length ? st.front.reduce((s, x)=>s + x.turn, 0) / st.front.length : 0;
   if(st.front.length && Math.abs(r.turn - mid) > FACE_TURN) st.turn.push(r);
   if(!st.front.length){ faceSay('', t('Look at the camera')); return; }
   if(!st.turn.length || st.front.length < 2){ faceSay('', t(st.turn.length ? 'Look at the camera' : 'Now turn your head a little to one side')); return; }
   return faceMark(st);
 }
+function facePhoto(){ // ROUND 210 -- the picture just looked at (320 wide), as a small JPEG
+  try{ let p = _fcCv.toDataURL('image/jpeg', .6); if(p.length > 40000) p = _fcCv.toDataURL('image/jpeg', .35); return /^data:image\/jpeg;base64,/.test(p) && p.length < 56000 ? p.slice(23) : ''; }catch(e){ return ''; }
+}
+function openFacePhoto(un, name){ // the admin: today's photo of one person. It comes from the server and is not kept on the phone.
+  showModal(`<h3>${oi('camera')} <span data-no-i18n>${esc(name || un)}</span></h3><div class="lc-v"><img id="fpI" alt="" hidden><div id="fpS">${esc(t('Loading…'))}</div></div><p class="note">${esc(t('Today\'s photos are deleted tonight at 11:55 PM.'))}</p><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>`, 'lc-modal');
+  const S1 = document.getElementById('fpS'), I = document.getElementById('fpI');
+  vtCall('attFace', { a:'photo', un }).then(r=>{ if(r && r.ok && /^[A-Za-z0-9+/=]+$/.test(r.p || '')){ I.src = 'data:image/jpeg;base64,' + r.p; I.hidden = false; S1.textContent = `${t('Present')} ${fmtAmPm(new Date(r.at))}`; } else S1.textContent = t('There is no photo any more.'); }, e=>{ console.warn('face photo', e); S1.textContent = t('The photo could not be loaded. Check the internet and try again.'); });
+}
 function faceMark(st){
   const run = _fa.run, d = st.front.map(x=>x.d), keep = (kind, big, small, ms)=>d.forEach(x=>_fa.seen.push({ d:x, kind, big, small, at:Date.now(), ms }));
   faceSay('', t('Checking…'), '', 25000); _fa.st = _faNew(); const bad = st.bad;
   let tm = null; const late = new Promise((ok, no)=>{ tm = setTimeout(()=>no(new Error('timeout')), 25000); });
-  return Promise.race([vtCall('attFace', { a:'mark', dev:attDevId(), d:d.map(faceEnc) }), late]).then(r=>{
+  return Promise.race([vtCall('attFace', { a:'mark', dev:attDevId(), d:d.map(faceEnc), p:st.ph || '' }), late]).then(r=>{
     clearTimeout(tm); if(run !== _fa.run) return; r = r || {};
     const nm = String(r.name || ''), at = x=>fmtAmPm(new Date(x.timestamp || x.markedAt || Date.now()));
     if(r.ok && r.entry){ attPutLocal(r.entry); const txt = `${t('Present')} ${at(r.entry)}`; keep('ok', nm, txt, 600000); _fa.w = faceWaiting(); faceSay('ok', nm, txt, 2600); try{ tvChime(); }catch(e){} lastRenderedHtml = null; scheduleRender(); return; }
@@ -41657,7 +41684,7 @@ function faceModalPaint(){
     <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>
       ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
       ${n ? `<button type="button" class="btn btn-outline" id="fmWho" style="margin-top:10px;">${oi('search')} ${esc(t('Check: whose face is this?'))}</button>` : ''}
-      <p class="note">${esc(t('Only numbers of the face are kept, no photo and no video. Tell the person first; they have to agree.'))}</p></div>`;
+      <p class="note">${esc(t('The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.'))}</p></div>`;
   const $ = id=>document.getElementById(id), each = (s, f)=>box.querySelectorAll(s).forEach(b=>b.addEventListener('click', ()=>f(b)));
   const save = (el, k)=>{ const v = el.checked, old = a[k] === true; el.disabled = true; saveMachineSettings({ [k]:v }).then(ok=>{ if(!ok){ S.attendanceSettings[k] = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); lastRenderedHtml = null; render(); }); };
   $('fmOn').addEventListener('change', e=>save(e.target, 'faceOn')); $('fmLive').addEventListener('change', e=>save(e.target, 'camLive'));
@@ -41677,7 +41704,7 @@ function openFaceCam(un){
   const u = un ? (S.users || []).find(x=>x.username === un) : null; if(un && !u) return;
   closeModal('instant');
   showModal(`<h3>${oi('camera')} ${esc(t(u ? 'Save face' : 'Whose face is this?'))}${u ? `: <span data-no-i18n>${esc(u.name || un)}</span>` : ''}</h3>
-    ${u ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance and agrees.'))}</span></label>` : ''}
+    ${u ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.'))}</span></label>` : ''}
     <div class="lc-v fe-v"><video id="feV" muted playsinline autoplay></video><div id="feS">${esc(t(u ? 'Tick the box above, then start.' : 'Press start.'))}</div></div>
     <p class="note">${esc(t('Good light on the face, one person, no cap or mask.'))}</p>
     <div class="modal-actions"><button type="button" class="btn btn-outline" id="feBack">${esc(t('Back'))}</button><button type="button" class="btn btn-outline" id="feFlip">${esc(t('Other camera'))}</button><button type="button" class="btn btn-primary" id="feGo"${u ? ' disabled' : ''}>${esc(t('Start'))}</button></div>`, 'lc-modal');
