@@ -16,7 +16,15 @@ async function init(m){
   await Promise.all([n.tinyFaceDetector.loadFromUri(dir), n.faceLandmark68Net.loadFromUri(dir), n.faceRecognitionNet.loadFromUri(dir)]);
   return { ok:true, backend:tf.getBackend() };
 }
-// { faces, w (width of the biggest face, 0-1 of the picture), box, turn (0 = looks straight, - / + = turned), d (128 numbers) }
+// Where the tip of the nose lies, measured along the line of the eyes (turn) and from the eyes down to the mouth (nod). A flat
+// photo keeps both, however it is tilted, turned or carried; a real head changes them as soon as it moves to any side (ROUND 211).
+function pose(p){
+  const e = p[36], ux = p[45].x - e.x, uy = p[45].y - e.y, vx = (p[48].x + p[54].x) / 2 - e.x, vy = (p[48].y + p[54].y) / 2 - e.y, nx = p[30].x - e.x, ny = p[30].y - e.y, k = ux * vy - uy * vx;
+  if(Math.abs(k) < 1) return { turn:9, nod:9, roll:90 }; // not readable
+  const a = (nx * vy - ny * vx) / k, b = (ux * ny - uy * nx) / k;
+  return { turn:a + b / 2 - .5, nod:b, roll:Math.atan2(uy, ux) * 180 / Math.PI };
+}
+// { faces, w (width of the biggest face, 0-1 of the picture), box, turn (0 = looks straight, - / + = to a side), nod (up / down), roll (degrees), d (128 numbers) }
 async function look(m){
   const tf = faceapi.tf, px = new Uint8ClampedArray(m.buf), n = m.w * m.h, rgb = new Int32Array(n * 3);
   for(let i = 0, j = 0; i < n; i++){ rgb[j++] = px[i * 4]; rgb[j++] = px[i * 4 + 1]; rgb[j++] = px[i * 4 + 2]; }
@@ -31,7 +39,7 @@ async function look(m){
       if(out.w >= (m.min || .12)){
         const crop = await faceapi.extractFaceTensors(img, [b]), lm = await faceapi.nets.faceLandmark68Net.detectLandmarks(crop[0]); crop.forEach(c=>c.dispose());
         const L = (Array.isArray(lm) ? lm[0] : lm).shiftBy(b.x, b.y), p = L.positions;
-        out.turn = (p[30].x - p[36].x) / Math.max(1, p[45].x - p[36].x) - .5; // the nose between the outer corners of the eyes: a flat photo that is tilted keeps it, a head that turns does not
+        Object.assign(out, pose(p));
         const al = await faceapi.extractFaceTensors(img, [L.align()]), d = await faceapi.nets.faceRecognitionNet.computeFaceDescriptor(al[0]); al.forEach(c=>c.dispose());
         out.d = Array.from(d.length === 128 ? d : d[0]);
       }

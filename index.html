@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview235">
+<meta name="app-build" content="2026-12-30-firestore-preview236">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5655,7 +5655,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview235"; // ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
+const APP_BUILD = "2026-12-30-firestore-preview236"; // ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
+// was: ROUND 210 (2026-12-30): a small photo of each mark by face, for the admin, deleted every night (attFace p / photo, attPhotoClean).
 // was: ROUND 209 (2026-12-30): attendance by face at the webcam of the factory TV + live camera for the admin (faceTvTick, attFace, camLive/now, face/worker.js).
 // was: ROUND 208 (2026-12-29): Classic TV: the orders are one slowly gliding list (tvBindCarousels, _tvRoll), names never cut, no room wasted (tvTidy).
 // was: ROUND 207 (2026-12-29): a fourth TV look "Door se" (dsHtml): one thing at a time in very large letters.
@@ -5877,6 +5878,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview236', date:'2026-12-30', items:[
+    { ico:'camera', t:'Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.' },
+  ]},
   { build:'preview235', date:'2026-12-30', items:[
     { ico:'camera', t:'Attendance by face: each mark keeps one small photo for the admin. All photos are deleted every night at 11:55 PM.' },
     { ico:'attendance', t:'Admin: Attendance → tap Photo next to a name to see it.' },
@@ -7263,6 +7267,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Turn your head a little": "सिर थोड़ा घुमाएँ",
+    "Left, right, up or down": "दाएँ, बाएँ, ऊपर या नीचे",
+    "Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.": "चेहरे से हाज़िरी: सिर किसी भी तरफ़ थोड़ा घुमा सकते हैं, दाएँ, बाएँ, ऊपर या नीचे। कैमरे के सामने फ़ोटो दिखाने की चाल अब बहुत अच्छी तरह पकड़ी जाती है।",
     "The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.": "सेव किया चेहरा सिर्फ़ नंबर हैं, फ़ोटो नहीं। हर हाज़िरी की एक छोटी फ़ोटो रात (11:55 PM) तक रहती है, फिर हट जाती है। पहले व्यक्ति को बताएँ; उनकी सहमति ज़रूरी है।",
     "This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.": "इन्हें पता है कि हाज़िरी के लिए कैमरा इस्तेमाल होगा और रोज़ एक छोटी फ़ोटो ली जाएगी जो रात को हट जाती है, और ये सहमत हैं।",
     "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on.": "एडमिन: हाज़िरी → चेहरे से हाज़िरी: टीवी को इजाज़त दें, अपने लोगों के चेहरे सेव करें, फिर चालू करें।",
@@ -7311,7 +7318,6 @@ const I18N = {
     "Not recognised": "पहचान नहीं हुई",
     "Not sure. Try again in better light.": "पक्का नहीं। अच्छी रोशनी में फिर कोशिश करें।",
     "Nothing is recorded. The TV shows that the camera is on.": "कुछ रिकॉर्ड नहीं होता। टीवी पर लिखा आता है कि कैमरा चालू है।",
-    "Now turn your head a little to one side": "अब सिर थोड़ा एक तरफ़ घुमाएँ",
     "One person at a time": "एक बार में एक ही व्यक्ति",
     "Only at the camera (phones cannot mark)": "सिर्फ़ कैमरे पर (फ़ोन से हाज़िरी नहीं)",
     "Only at the camera of the TV": "सिर्फ़ टीवी के कैमरे पर",
@@ -9842,6 +9848,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Turn your head a little": "سر تھوڑا گھمائیں",
+    "Left, right, up or down": "دائیں، بائیں، اوپر یا نیچے",
+    "Attendance by face: you can turn your head a little to any side, left, right, up or down. A photo held in front of the camera is refused much better.": "چہرے سے حاضری: سر کسی بھی طرف تھوڑا گھما سکتے ہیں، دائیں، بائیں، اوپر یا نیچے۔ کیمرے کے سامنے فوٹو دکھانے کی چال اب بہت بہتر پکڑی جاتی ہے۔",
     "The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.": "محفوظ چہرہ صرف نمبر ہیں، فوٹو نہیں۔ ہر حاضری کی ایک چھوٹی فوٹو رات (11:55 PM) تک رہتی ہے، پھر ہٹ جاتی ہے۔ پہلے شخص کو بتائیں؛ ان کی رضامندی ضروری ہے۔",
     "This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.": "انہیں پتا ہے کہ حاضری کے لیے کیمرہ استعمال ہوگا اور روز ایک چھوٹی فوٹو لی جائے گی جو رات کو ہٹ جاتی ہے، اور یہ راضی ہیں۔",
     "Admin: Attendance → Face attendance: allow the TV, save the faces of your people, turn it on.": "ایڈمن: حاضری ← چہرے سے حاضری: ٹی وی کو اجازت دیں، اپنے لوگوں کے چہرے محفوظ کریں، پھر چالو کریں۔",
@@ -9890,7 +9899,6 @@ const I18N = {
     "Not recognised": "پہچان نہیں ہوئی",
     "Not sure. Try again in better light.": "پکا نہیں۔ اچھی روشنی میں پھر کوشش کریں۔",
     "Nothing is recorded. The TV shows that the camera is on.": "کچھ ریکارڈ نہیں ہوتا۔ ٹی وی پر لکھا آتا ہے کہ کیمرہ چالو ہے۔",
-    "Now turn your head a little to one side": "اب سر تھوڑا ایک طرف گھمائیں",
     "One person at a time": "ایک بار میں ایک ہی شخص",
     "Only at the camera (phones cannot mark)": "صرف کیمرے پر (فون سے حاضری نہیں)",
     "Only at the camera of the TV": "صرف ٹی وی کے کیمرے پر",
@@ -41380,7 +41388,8 @@ setInterval(attWifiTvTick, 60000); window.addEventListener('online', ()=>{ _awTv
    - Live view: a direct connection from the TV to the admin's phone (WebRTC). camLive/now carries the connection data only.
    Settings (attendanceSettings/current): faceOn, attCamOnly (phones may not mark), camLive, faceUsers {username:{at}} (written by the server). */
 const FACE_SAME = .42;        // two pictures this close: the same person still (or again) in front of the camera
-const FACE_TURN = .12;        // how far the head has to turn (a flat photo stays near 0)
+const FACE_TURN = .13;        // how far the head has to move, about 13 degrees to any side (a flat photo stays near 0)
+const FACE_NEAR = .52;        // the moved head has to be the same face as the one looking straight
 const FACE_LIVE_MS = 5 * 60000;
 const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 function faceOn(){ return getAttendanceSettings().faceOn === true; }
@@ -41397,7 +41406,7 @@ function faceEngine(){
   if(_fcReady) return _fcReady;
   const drop = e=>{ const w = _fcWait; _fcWait = {}; try{ if(_fcW) _fcW.terminate(); }catch(x){} _fcW = null; _fcReady = null; Object.keys(w).forEach(k=>w[k][1](e)); }; // a later try starts it again
   _fcReady = new Promise((ok, no)=>{
-    try{ _fcW = new Worker('face/worker.js?v=1'); }catch(e){ no(e); return; }
+    try{ _fcW = new Worker('face/worker.js?v=2'); }catch(e){ no(e); return; }
     _fcW.onmessage = e=>{ const p = _fcWait[e.data.id]; delete _fcWait[e.data.id]; if(p){ if(e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.r); } };
     _fcW.onerror = e=>{ if(e && e.preventDefault) e.preventDefault(); drop(new Error((e && e.message) || 'worker')); };
     faceAsk({ t:'init' }).then(ok, no);
@@ -41462,7 +41471,7 @@ function faceWaiting(){ // everybody with a saved face who works today, and who 
   return { all, left:all.filter(u=>!got.has(u.username)) };
 }
 const _fa = { on:false, run:0, st:null, seen:[], msg:null, hold:0, box:null, w:null, endAt:0 };
-const _faNew = ()=>({ front:[], turn:[], miss:0, bad:0 });
+const _faNew = ()=>({ front:[], mv:null, off:0, miss:0, bad:0 });
 function faceTvTick(){
   let tv = false; try{ tv = !!S.currentUser && isTvUser(S.currentUser) && !_tvPreview; }catch(e){}
   if(!tv){ if(_fa.on) faceAttStop(); if(_fv.users.size) faceCamStop(); faceLiveOff(); return; }
@@ -41514,12 +41523,25 @@ function faceStep(r){
   const old = _fa.seen.find(x=>faceDist(x.d, r.d) < FACE_SAME);
   if(old){ faceSay(old.kind, old.big, old.small, 800); return; }
   if(st.front.length && faceDist(st.front[0].d, r.d) > .62){ _fa.st = _faNew(); return faceStep(r); } // somebody else stepped in
-  if(Math.abs(r.turn) < .09){ if(st.front.length < 3) st.front.push(r); if(!st.ph) st.ph = facePhoto(); }
-  const mid = st.front.length ? st.front.reduce((s, x)=>s + x.turn, 0) / st.front.length : 0;
-  if(st.front.length && Math.abs(r.turn - mid) > FACE_TURN) st.turn.push(r);
-  if(!st.front.length){ faceSay('', t('Look at the camera')); return; }
-  if(!st.turn.length || st.front.length < 2){ faceSay('', t(st.turn.length ? 'Look at the camera' : 'Now turn your head a little to one side')); return; }
-  return faceMark(st);
+  // ROUND 211 -- any side counts: left, right, up, down. Two pictures one after the other have to show the same move of the same face:
+  // a photo that is waved about gives a wrong value now and then, but not twice the same way. A head (or photo) held aslant is not used.
+  const n = st.front.length, up = Math.abs(r.roll) < 20, avg = k=>st.front.reduce((s, x)=>s + x[k], 0) / n, m = n ? { x:r.turn - avg('turn'), y:r.nod - avg('nod') } : null, far = m ? Math.hypot(m.x, m.y) : 0;
+  if(up && far > FACE_TURN){
+    st.off = 0;
+    if(n < 2){ st.front = Math.abs(r.turn) < .09 ? [r] : []; st.mv = null; } // the head was still moving: begin again from here
+    else if(Math.min(...st.front.map(x=>faceDist(x.d, r.d))) < FACE_NEAR){
+      const o = st.mv; st.mv = Object.assign(m, { far });
+      if(o && m.x * o.x + m.y * o.y > .8 * far * o.far) return faceMark(st);
+    } else st.mv = null;
+  } else {
+    st.mv = null;
+    if(up && Math.abs(r.turn) < .09){ // the straight pictures have to be of a head that is held still: whoever walks up already moving the head is not measured from there
+      if(!n || far < .06){ if(n < 3) st.front.push(r); st.off = 0; }
+      else if(n < 2 || ++st.off > 2){ st.front = [r]; st.off = 0; }
+      if(!st.ph) st.ph = facePhoto();
+    }
+  }
+  if(st.front.length < 2) faceSay('', t('Look at the camera')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
 }
 function facePhoto(){ // ROUND 210 -- the picture just looked at (320 wide), as a small JPEG
   try{ let p = _fcCv.toDataURL('image/jpeg', .6); if(p.length > 40000) p = _fcCv.toDataURL('image/jpeg', .35); return /^data:image\/jpeg;base64,/.test(p) && p.length < 56000 ? p.slice(23) : ''; }catch(e){ return ''; }
