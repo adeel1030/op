@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview239">
+<meta name="app-build" content="2026-12-30-firestore-preview240">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5681,7 +5681,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview239"; // ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
+const APP_BUILD = "2026-12-30-firestore-preview240"; // ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
+// was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
 // was: ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
 // ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
 // was: ROUND 211 (2026-12-30): attendance by face: the head may move to any side (faceStep, worker pose), a photo that is waved about no longer counts as a move.
@@ -5907,6 +5908,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview240', date:'2026-12-30', items:[
+    { ico:'camera', t:"Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded." },
+  ]},
   { build:'preview239', date:'2026-12-30', items:[
     { ico:'mic', t:"Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded." },
   ]},
@@ -7308,6 +7312,8 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded.": "एडमिन: लाइव कैमरे से देखते या सुनते समय टीवी पर अब लाल पट्टी नहीं आती। कुछ रिकॉर्ड नहीं होता।",
+    "Nothing is recorded.": "कुछ रिकॉर्ड नहीं होता।",
     "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "एडमिन: लाइव कैमरे में अब टीवी पीसी के माइक की आवाज़ भी आती है। टीवी पर लिखा आता है कि आवाज़ चालू है, और कुछ रिकॉर्ड नहीं होता।",
     "The admin is watching and listening": "एडमिन लाइव देख और सुन रहे हैं",
     "Nothing is recorded. The TV shows that the camera and the sound are on.": "कुछ रिकॉर्ड नहीं होता। टीवी पर लिखा आता है कि कैमरा और आवाज़ चालू हैं।",
@@ -9938,6 +9944,8 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded.": "ایڈمن: لائیو کیمرے سے دیکھتے یا سنتے وقت ٹی وی پر اب لال پٹی نہیں آتی۔ کچھ ریکارڈ نہیں ہوتا۔",
+    "Nothing is recorded.": "کچھ ریکارڈ نہیں ہوتا۔",
     "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "ایڈمن: لائیو کیمرے میں اب ٹی وی پی سی کے مائیک کی آواز بھی آتی ہے۔ ٹی وی پر لکھا آتا ہے کہ آواز چالو ہے، اور کچھ ریکارڈ نہیں ہوتا۔",
     "The admin is watching and listening": "ایڈمن لائیو دیکھ اور سن رہے ہیں",
     "Nothing is recorded. The TV shows that the camera and the sound are on.": "کچھ ریکارڈ نہیں ہوتا۔ ٹی وی پر لکھا آتا ہے کہ کیمرہ اور آواز چالو ہیں۔",
@@ -41673,11 +41681,8 @@ function faceSound(p, on){
   faceMic().then(s=>{ if(!p.snd) return; return p.aud.sender.replaceTrack(s.getAudioTracks()[0]).then(()=>{ if(p.snd){ faceTell(p, 'on'); faceChip(); } }); })
     .catch(e=>{ if(!p.snd) return; console.warn('live microphone', e); p.snd = false; faceMicSync(); const n = (e && e.name) || ''; faceTell(p, n === 'NotFoundError' || n === 'OverconstrainedError' ? 'none' : n === 'NotAllowedError' ? 'no' : 'err'); });
 }
-function faceChip(){ // whoever stands in the factory can see that the admin is watching (and listening)
-  const on = _fv.users.has('live') && !!_fv.stream; let c = document.getElementById('faceChip');
-  if(!on){ if(c) c.remove(); return; }
-  if(!c){ c = document.createElement('div'); c.id = 'faceChip'; document.body.appendChild(c); }
-  const h = `<i></i>${esc(t(_flMic ? 'The admin is watching and listening' : 'Camera on: the admin is watching live'))}`; if(c._h !== h){ c._h = h; c.innerHTML = h; }
+function faceChip(){ // ROUND 215 -- the owner: "Admin is watching or listening ... is Red Line ko tv se hata do (sbse consent le liya h)". No sign on the TV; one left from an older version goes.
+  const c = document.getElementById('faceChip'); if(c) c.remove();
 }
 
 // ---------- the TV: marking ----------
@@ -41855,7 +41860,7 @@ function openLiveCamera(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return;
   showModal(`<h3>${oi('camera')} ${esc(t('Live camera'))}</h3><div class="lc-v"><video id="lcV" muted playsinline autoplay></video><div id="lcS"></div></div>
     <div class="lc-snd" id="lcSnd" hidden><button type="button" class="btn btn-sm btn-outline" id="lcSndB"></button><span id="lcSndT"></span></div>
-    <p class="note">${esc(t('Nothing is recorded. The TV shows that the camera and the sound are on.'))}</p>
+    <p class="note">${esc(t('Nothing is recorded.'))}</p>
     <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button><button type="button" class="btn btn-primary" id="lcAgain" style="display:none;">${esc(t('Watch again'))}</button></div>`, 'lc-modal');
   document.getElementById('lcAgain').addEventListener('click', liveCamStart); document.getElementById('lcSndB').addEventListener('click', liveSndTap); liveCamStart();
 }
