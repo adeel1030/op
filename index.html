@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-30-firestore-preview240">
+<meta name="app-build" content="2026-12-31-firestore-preview241">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5681,7 +5681,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-30-firestore-preview240"; // ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
+const APP_BUILD = "2026-12-31-firestore-preview241"; // ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
+// was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
 // was: ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
 // ROUND 212 (2026-12-30): "Not coming today": everybody marks their own absence from anywhere; two big buttons at the start; the admin's list of marks made by a manager.
@@ -5908,6 +5909,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview241', date:'2026-12-31', items:[
+    { ico:'camera', t:"Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment." },
+  ]},
   { build:'preview240', date:'2026-12-30', items:[
     { ico:'camera', t:"Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded." },
   ]},
@@ -7312,6 +7316,9 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment.": "चेहरे से हाज़िरी धीमे टीवी पीसी पर फिर से चलती है: सिर थोड़ा घुमाएँ और एक पल वहीं रोकें।",
+    "Hold your head there": "सिर वहीं रोकें",
+    "Checking the move…": "जाँच हो रही है…",
     "Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded.": "एडमिन: लाइव कैमरे से देखते या सुनते समय टीवी पर अब लाल पट्टी नहीं आती। कुछ रिकॉर्ड नहीं होता।",
     "Nothing is recorded.": "कुछ रिकॉर्ड नहीं होता।",
     "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "एडमिन: लाइव कैमरे में अब टीवी पीसी के माइक की आवाज़ भी आती है। टीवी पर लिखा आता है कि आवाज़ चालू है, और कुछ रिकॉर्ड नहीं होता।",
@@ -9944,6 +9951,9 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment.": "چہرے سے حاضری سست ٹی وی پی سی پر پھر سے چلتی ہے: سر تھوڑا گھمائیں اور ایک لمحہ وہیں روکیں۔",
+    "Hold your head there": "سر وہیں روکیں",
+    "Checking the move…": "جانچ ہو رہی ہے…",
     "Admin: while you watch or listen with Live camera, the TV no longer shows the red sign. Nothing is recorded.": "ایڈمن: لائیو کیمرے سے دیکھتے یا سنتے وقت ٹی وی پر اب لال پٹی نہیں آتی۔ کچھ ریکارڈ نہیں ہوتا۔",
     "Nothing is recorded.": "کچھ ریکارڈ نہیں ہوتا۔",
     "Admin: Live camera now has sound from the microphone of the TV PC. The TV shows that the sound is on, and nothing is recorded.": "ایڈمن: لائیو کیمرے میں اب ٹی وی پی سی کے مائیک کی آواز بھی آتی ہے۔ ٹی وی پر لکھا آتا ہے کہ آواز چالو ہے، اور کچھ ریکارڈ نہیں ہوتا۔",
@@ -41591,6 +41601,7 @@ const FACE_SAME = .42;        // two pictures this close: the same person still 
 const FACE_TURN = .13;        // how far the head has to move, about 13 degrees to any side (a flat photo stays near 0)
 const FACE_NEAR = .52;        // the moved head has to be the same face as the one looking straight
 const FACE_LIVE_MS = 5 * 60000;
+const FACE_WIN = 2;          // ROUND 216 -- the move has to show in 2 pictures one after the other (a waved photo gives a wrong value now and then, not twice the same way); after the first one the TV says "Hold your head there" and looks again at once
 const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 function faceOn(){ return getAttendanceSettings().faceOn === true; }
 function camLiveOn(){ return getAttendanceSettings().camLive === true; }
@@ -41606,7 +41617,7 @@ function faceEngine(){
   if(_fcReady) return _fcReady;
   const drop = e=>{ const w = _fcWait; _fcWait = {}; try{ if(_fcW) _fcW.terminate(); }catch(x){} _fcW = null; _fcReady = null; Object.keys(w).forEach(k=>w[k][1](e)); }; // a later try starts it again
   _fcReady = new Promise((ok, no)=>{
-    try{ _fcW = new Worker('face/worker.js?v=2'); }catch(e){ no(e); return; }
+    try{ _fcW = new Worker('face/worker.js?v=3'); }catch(e){ no(e); return; }
     _fcW.onmessage = e=>{ const p = _fcWait[e.data.id]; delete _fcWait[e.data.id]; if(p){ if(e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.r); } };
     _fcW.onerror = e=>{ if(e && e.preventDefault) e.preventDefault(); drop(new Error((e && e.message) || 'worker')); };
     faceAsk({ t:'init' }).then(ok, no);
@@ -41692,7 +41703,7 @@ function faceWaiting(){ // everybody with a saved face who works today, and who 
   return { all, left:all.filter(u=>!got.has(u.username)) };
 }
 const _fa = { on:false, run:0, st:null, seen:[], msg:null, hold:0, box:null, w:null, endAt:0 };
-const _faNew = ()=>({ front:[], mv:null, off:0, miss:0, bad:0 });
+const _faNew = ()=>({ front:[], mv:null, off:0, miss:0, bad:0, k:0 });
 function faceTvTick(){
   let tv = false; try{ tv = !!S.currentUser && isTvUser(S.currentUser) && !_tvPreview; }catch(e){}
   if(!tv){ if(_fa.on) faceAttStop(); if(_fv.users.size) faceCamStop(); faceLiveOff(); return; }
@@ -41731,7 +41742,7 @@ function faceLoop(run){
   const next = ms=>setTimeout(()=>faceLoop(run), ms), v = document.querySelector('#faceBox video');
   if(!_fv.stream){ faceAttStop(); return; } // unplugged: the tick opens it again when it is back
   if(!v || !v.videoWidth || _fa.endAt){ next(300); return; }
-  faceLook(v).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(_fa.box ? 220 : 380)); // a little rest for the TV PC between two looks
+  faceLook(v).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(_fa.st && _fa.st.mv ? 0 : _fa.box ? 220 : 380)); // a turned head is looked at again at once (ROUND 216); else a little rest for the TV PC between two looks
 }
 function faceStep(r){
   const now = Date.now(), held = now < _fa.hold, st = _fa.st;
@@ -41747,22 +41758,26 @@ function faceStep(r){
   // ROUND 211 -- any side counts: left, right, up, down. Two pictures one after the other have to show the same move of the same face:
   // a photo that is waved about gives a wrong value now and then, but not twice the same way. A head (or photo) held aslant is not used.
   const n = st.front.length, up = Math.abs(r.roll) < 20, avg = k=>st.front.reduce((s, x)=>s + x[k], 0) / n, m = n ? { x:r.turn - avg('turn'), y:r.nod - avg('nod') } : null, far = m ? Math.hypot(m.x, m.y) : 0;
+  // ROUND 216 -- the owner: "face nhi pehchan pa raha". The TV PC takes 1-2 s a picture, so a head held turned for a moment gave one
+  // turned picture, never two in a row. Now the same move in 2 of the last 3 pictures counts, and after the first one the TV says
+  // "Hold your head there" and looks again at once.
+  st.k++; if(st.mv && st.k - st.mv.k >= FACE_WIN) st.mv = null;
   if(up && far > FACE_TURN){
     st.off = 0;
     if(n < 2){ st.front = Math.abs(r.turn) < .09 ? [r] : []; st.mv = null; } // the head was still moving: begin again from here
     else if(Math.min(...st.front.map(x=>faceDist(x.d, r.d))) < FACE_NEAR){
-      const o = st.mv; st.mv = Object.assign(m, { far });
+      const o = st.mv;
       if(o && m.x * o.x + m.y * o.y > .8 * far * o.far) return faceMark(st);
+      st.mv = Object.assign(m, { far, k:st.k });
     } else st.mv = null;
   } else {
-    st.mv = null;
     if(up && Math.abs(r.turn) < .09){ // the straight pictures have to be of a head that is held still: whoever walks up already moving the head is not measured from there
       if(!n || far < .06){ if(n < 3) st.front.push(r); st.off = 0; }
       else if(n < 2 || ++st.off > 2){ st.front = [r]; st.off = 0; }
       if(!st.ph) st.ph = facePhoto();
     }
   }
-  if(st.front.length < 2) faceSay('', t('Look at the camera')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
+  if(st.mv) faceSay('', t('Hold your head there'), t('Checking the move…')); else if(st.front.length < 2) faceSay('', t('Look at the camera')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
 }
 function facePhoto(){ // ROUND 210 -- the picture just looked at (320 wide), as a small JPEG
   try{ let p = _fcCv.toDataURL('image/jpeg', .6); if(p.length > 40000) p = _fcCv.toDataURL('image/jpeg', .35); return /^data:image\/jpeg;base64,/.test(p) && p.length < 56000 ? p.slice(23) : ''; }catch(e){ return ''; }
