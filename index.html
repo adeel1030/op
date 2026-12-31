@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-31-firestore-preview241">
+<meta name="app-build" content="2026-12-31-firestore-preview242">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5588,6 +5588,9 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   @media (min-width:1000px){ .ad-b.many{ display:grid; grid-template-columns:1fr 1fr; grid-column-gap:28px; } .ad-b.many > .desc{ grid-column:1 / -1; } }
   /* ROUND 214 -- live camera: the sound button */
   .lc-snd{ display:flex; align-items:center; flex-wrap:wrap; margin:0 0 6px; } .lc-snd[hidden]{ display:none; } .lc-snd .btn{ width:auto; margin:0 10px 4px 0; } [dir=rtl] .lc-snd .btn{ margin:0 0 4px 10px; } .lc-snd > span{ flex:1 1 180px; font-size:.8125rem; line-height:1.4; color:var(--ink-soft); } .lc-snd > span.bad{ color:var(--danger); }
+  /* ROUND 217 -- test faces */
+  .fm-tnew{ margin:10px 0 8px; }
+  .fm-ton b{ color:var(--success); }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5681,7 +5684,8 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-31-firestore-preview241"; // ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
+const APP_BUILD = "2026-12-31-firestore-preview242"; // ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+// was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
 // was: ROUND 213 (2026-12-30): Attendance page: every day is one short line that opens
@@ -5909,6 +5913,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview242', date:'2026-12-31', items:[
+    { ico:'camera', t:"Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time." },
+  ]},
   { build:'preview241', date:'2026-12-31', items:[
     { ico:'camera', t:"Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment." },
   ]},
@@ -7316,6 +7323,21 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time.": "एडमिन: चेहरे से हाज़िरी में अब किसी भी नाम से टेस्ट चेहरे हैं (Admin, Test 1 …)। टीवी उन्हें पहचानता है पर हाज़िरी नहीं लगाता। \"टीवी पर 10 मिनट टेस्ट\" से कैमरा कभी भी चालू होता है।",
+    "Test faces": "टेस्ट चेहरे",
+    "Name, e.g. Admin or Test 1": "नाम, जैसे Admin या Test 1",
+    "A test face is recognised on the TV, but no attendance is saved.": "टेस्ट चेहरा टीवी पर पहचाना जाता है, पर हाज़िरी नहीं लगती।",
+    "Test on the TV for 10 minutes": "टीवी पर 10 मिनट टेस्ट",
+    "Stop the test": "टेस्ट बंद करें",
+    "The TV camera is on for the test until": "टेस्ट के लिए टीवी का कैमरा इतने बजे तक चालू है:",
+    "Turn on attendance by face first.": "पहले चेहरे से हाज़िरी चालू करें।",
+    "Write a name.": "नाम लिखें।",
+    "Save test face": "टेस्ट चेहरा सेव करें",
+    "Test face: recognised. No attendance saved.": "टेस्ट चेहरा: पहचाना गया। हाज़िरी नहीं लगी।",
+    "Not in the marking time": "हाज़िरी का समय नहीं है",
+    "Test time: only test faces are answered.": "टेस्ट का समय: सिर्फ़ टेस्ट चेहरों का जवाब आता है।",
+    "Test until": "टेस्ट · तक",
+    "Test faces need FACE-TEST-DEPLOY.bat on the office PC first.": "टेस्ट चेहरों के लिए पहले ऑफ़िस पीसी पर FACE-TEST-DEPLOY.bat चलाएँ।",
     "Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment.": "चेहरे से हाज़िरी धीमे टीवी पीसी पर फिर से चलती है: सिर थोड़ा घुमाएँ और एक पल वहीं रोकें।",
     "Hold your head there": "सिर वहीं रोकें",
     "Checking the move…": "जाँच हो रही है…",
@@ -9951,6 +9973,21 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time.": "ایڈمن: چہرے سے حاضری میں اب کسی بھی نام سے ٹیسٹ چہرے ہیں (Admin, Test 1 …)۔ ٹی وی انہیں پہچانتا ہے مگر حاضری نہیں لگاتا۔ \"ٹی وی پر 10 منٹ ٹیسٹ\" سے کیمرہ کبھی بھی چالو ہوتا ہے۔",
+    "Test faces": "ٹیسٹ چہرے",
+    "Name, e.g. Admin or Test 1": "نام، جیسے Admin یا Test 1",
+    "A test face is recognised on the TV, but no attendance is saved.": "ٹیسٹ چہرہ ٹی وی پر پہچانا جاتا ہے، مگر حاضری نہیں لگتی۔",
+    "Test on the TV for 10 minutes": "ٹی وی پر 10 منٹ ٹیسٹ",
+    "Stop the test": "ٹیسٹ بند کریں",
+    "The TV camera is on for the test until": "ٹیسٹ کے لیے ٹی وی کا کیمرہ اس وقت تک چالو ہے:",
+    "Turn on attendance by face first.": "پہلے چہرے سے حاضری چالو کریں۔",
+    "Write a name.": "نام لکھیں۔",
+    "Save test face": "ٹیسٹ چہرہ سیو کریں",
+    "Test face: recognised. No attendance saved.": "ٹیسٹ چہرہ: پہچانا گیا۔ حاضری نہیں لگی۔",
+    "Not in the marking time": "حاضری کا وقت نہیں ہے",
+    "Test time: only test faces are answered.": "ٹیسٹ کا وقت: صرف ٹیسٹ چہروں کا جواب آتا ہے۔",
+    "Test until": "ٹیسٹ · تک",
+    "Test faces need FACE-TEST-DEPLOY.bat on the office PC first.": "ٹیسٹ چہروں کے لیے پہلے آفس پی سی پر FACE-TEST-DEPLOY.bat چلائیں۔",
     "Attendance by face works on a slow TV PC again: turn your head a little and hold it there for a moment.": "چہرے سے حاضری سست ٹی وی پی سی پر پھر سے چلتی ہے: سر تھوڑا گھمائیں اور ایک لمحہ وہیں روکیں۔",
     "Hold your head there": "سر وہیں روکیں",
     "Checking the move…": "جانچ ہو رہی ہے…",
@@ -41606,6 +41643,8 @@ const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.c
 function faceOn(){ return getAttendanceSettings().faceOn === true; }
 function camLiveOn(){ return getAttendanceSettings().camLive === true; }
 function camOnlyNeeded(){ const r = S.currentUser && S.currentUser.role; return !!r && r !== 'admin' && r !== 'sales' && faceOn() && getAttendanceSettings().attCamOnly === true; }
+function faceTests(){ const m = getAttendanceSettings().faceTests; return m && typeof m === 'object' ? m : {}; } // ROUND 217: {slug:{name, at}}, written by the server
+function faceTestUntil(){ const v = Number(getAttendanceSettings().faceTestUntil) || 0; return v > Date.now() ? v : 0; }
 function faceSaved(un){ const m = getAttendanceSettings().faceUsers; return (m && typeof m === 'object' && m[un]) || null; }
 function faceDist(a, b){ let s = 0; for(let i = 0; i < 128; i++){ const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); }
 function faceEnc(d){ const u = new Uint8Array(new Float32Array(d).buffer); let s = ''; for(let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
@@ -41711,7 +41750,8 @@ function faceTvTick(){
   if(!faceTvHas() || !faceTvAllowed()){ if(_fa.on) faceAttStop(); faceLiveOff(); return; }
   if(camLiveOn()) faceLiveListen(); else faceLiveOff();
   const a = getAttendanceSettings(), open = faceOn() && isWorkingDay(localDateKey(Date.now())) && isWithinTimeWindow(a.selfMarkStart, a.selfMarkEnd), w = open ? faceWaiting() : null;
-  if(open && w.left.length && Date.now() > _fv.off){ _fa.endAt = 0; _fa.w = w; if(!_fa.on) faceAttStart(); }
+  const test = faceOn() && !!faceTestUntil(); // ROUND 217: the admin's 10-minute test keeps the camera on, also outside the marking time
+  if((test || open && w.left.length) && Date.now() > _fv.off){ _fa.endAt = 0; _fa.w = w || faceWaiting(); if(!_fa.on) faceAttStart(); }
   else if(_fa.on){
     if(open && w.all.length && !w.left.length){ // all present: said for a few seconds, then the camera goes off by itself
       _fa.w = w; if(!_fa.endAt){ _fa.endAt = Date.now() + 6000; faceSay('ok', t('Everyone is present'), t('The camera turns off now.'), 6000); }
@@ -41794,6 +41834,8 @@ function faceMark(st){
   return Promise.race([vtCall('attFace', { a:'mark', dev:attDevId(), d:d.map(faceEnc), p:st.ph || '' }), late]).then(r=>{
     clearTimeout(tm); if(run !== _fa.run) return; r = r || {};
     const nm = String(r.name || ''), at = x=>fmtAmPm(new Date(x.timestamp || x.markedAt || Date.now()));
+    if(r.ok && r.test){ const txt = t('Test face: recognised. No attendance saved.'); keep('ok', nm + ' ✓', txt, 20000); faceSay('ok', nm + ' ✓', txt, 3000); try{ tvChime(); }catch(e){} return; } // ROUND 217
+    if(r.why === 'window' && faceTestUntil()){ keep('no', t('Not in the marking time'), t('Test time: only test faces are answered.'), 15000); faceSay('no', t('Not in the marking time'), t('Test time: only test faces are answered.'), 2600); return; }
     if(r.ok && r.entry){ attPutLocal(r.entry); const txt = `${t('Present')} ${at(r.entry)}`; keep('ok', nm, txt, 600000); _fa.w = faceWaiting(); faceSay('ok', nm, txt, 2600); try{ tvChime(); }catch(e){} lastRenderedHtml = null; scheduleRender(); return; }
     if(r.why === 'already'){
       const e = r.entry || {}, here = attendanceIsWorking(e.type); if(e.id) attPutLocal(e);
@@ -41822,7 +41864,7 @@ function faceBoxDraw(){
   const css = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(); if(b._css !== css){ b._css = css; const q = css.split(','); b.style.left = q[0] + 'px'; b.style.top = q[1] + 'px'; b.style.width = q[2] + 'px'; b.style.height = q[3] + 'px'; b.style.fontSize = Math.max(11, Math.min(q[2] / 21, q[3] / 20)).toFixed(1) + 'px'; }
   const cls = `fb-${tvTheme()} k-${(_fa.msg && _fa.msg.kind) || 'go'}`; if(b.className !== cls) b.className = cls;
   const put = (sel, v)=>{ const x = b.querySelector(sel); if(x.textContent !== v) x.textContent = v; }, a = getAttendanceSettings(), w = _fa.w || { all:[], left:[] }, m = _fa.msg || { big:'', small:'' };
-  put('.fb-h b', t('Attendance')); put('.fb-h span', `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
+  put('.fb-h b', t('Attendance')); put('.fb-h span', faceTestUntil() ? `${t('Test until')} ${fmtAmPm(new Date(faceTestUntil()), true)}` : `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
   put('.fb-m b', m.big); put('.fb-m span', m.small);
   put('.fb-l b', `${w.all.length - w.left.length} / ${w.all.length} ${t('Present')}`); put('.fb-l span', w.left.length ? `${t('Still to come')}: ${w.left.map(u=>u.name || u.username).join(', ')}` : '');
 }
@@ -41945,7 +41987,7 @@ function faceCall(data){ // an answer, or a text that says what to do
 }
 function faceModalPaint(){
   const box = document.getElementById('fmBox'); if(!box) return;
-  const a = getAttendanceSettings(), tvs = (_fmSt && _fmSt.tvs) || [], people = attendanceRosterUsers(localDateKey(Date.now())).slice().sort((x, y)=>String(x.name).localeCompare(String(y.name))), n = people.filter(u=>faceSaved(u.username)).length;
+  const ft = faceTests(), tk = Object.keys(ft).sort((x, y)=>String(ft[x].name).localeCompare(String(ft[y].name))), a = getAttendanceSettings(), tvs = (_fmSt && _fmSt.tvs) || [], people = attendanceRosterUsers(localDateKey(Date.now())).slice().sort((x, y)=>String(x.name).localeCompare(String(y.name))), n = people.filter(u=>faceSaved(u.username)).length;
   const sw = (id, on, txt, dis)=>`<label class="vt-switch"><input type="checkbox" id="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}> <span>${esc(t(txt))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>`;
   box.innerHTML = `
     <div class="aw-sec">${sw('fmOn', a.faceOn === true, 'Attendance by face on the TV')}
@@ -41958,7 +42000,12 @@ function faceModalPaint(){
     <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>
       ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
       ${n ? `<button type="button" class="btn btn-outline" id="fmWho" style="margin-top:10px;">${oi('search')} ${esc(t('Check: whose face is this?'))}</button>` : ''}
-      <p class="note">${esc(t('The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.'))}</p></div>`;
+      <p class="note">${esc(t('The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.'))}</p></div>
+    <div class="aw-sec" id="fmTests"><h4>${esc(t('Test faces'))}: ${tk.length} / 6</h4>
+      ${tk.map(k=>`<div class="aw-row"><div><b data-no-i18n>${esc(ft[k].name || k)}</b><span>${esc(t('Saved'))} · ${esc(fmtDate(ft[k].at))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm btn-outline" data-fm-tadd="${esc(ft[k].name || k)}">${esc(t('Save again'))}</button><button type="button" class="btn btn-sm btn-outline" data-fm-tdel="${esc(k)}">${esc(t('Remove'))}</button></div></div>`).join('')}
+      ${tk.length < 6 ? `<div class="field fm-tnew"><label for="fmTName">${esc(t('Name, e.g. Admin or Test 1'))}</label><input type="text" id="fmTName" maxlength="40" autocomplete="off"></div><button type="button" class="btn btn-primary" id="fmTAdd">${oi('camera')} ${esc(t('Save test face'))}</button>` : ''}
+      <p class="note">${esc(t('A test face is recognised on the TV, but no attendance is saved.'))}</p>
+      ${a.faceOn !== true ? `<p class="note">${esc(t('Turn on attendance by face first.'))}</p>` : faceTestUntil() ? `<p class="note fm-ton">${esc(t('The TV camera is on for the test until'))} <b>${esc(fmtAmPm(new Date(faceTestUntil()), true))}</b></p><button type="button" class="btn btn-outline" id="fmTStop">${esc(t('Stop the test'))}</button>` : `<button type="button" class="btn btn-outline" id="fmTGo">${oi('camera')} ${esc(t('Test on the TV for 10 minutes'))}</button>`}</div>`;
   const $ = id=>document.getElementById(id), each = (s, f)=>box.querySelectorAll(s).forEach(b=>b.addEventListener('click', ()=>f(b)));
   const save = (el, k)=>{ const v = el.checked, old = a[k] === true; el.disabled = true; saveMachineSettings({ [k]:v }).then(ok=>{ if(!ok){ S.attendanceSettings[k] = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); lastRenderedHtml = null; render(); }); };
   $('fmOn').addEventListener('change', e=>save(e.target, 'faceOn')); $('fmLive').addEventListener('change', e=>save(e.target, 'camLive'));
@@ -41969,19 +42016,29 @@ function faceModalPaint(){
   each('[data-fm-add]', b=>openFaceCam(b.dataset.fmAdd));
   each('[data-fm-del]', b=>{ const un = b.dataset.fmDel, u = people.find(x=>x.username === un); showConfirm(`${t('Remove the saved face of')} ${u ? u.name : un}?`, ()=>faceCall({ a:'remove', un }).then(()=>{ faceLocal(un, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
   if($('fmWho')) $('fmWho').addEventListener('click', ()=>openFaceCam(null));
+  // ROUND 217 -- test faces
+  const tAdd = n=>{ n = String(n || '').trim().slice(0, 40); if(!n){ showAlert(t('Write a name.')); return; } openFaceCam(null, n); };
+  if($('fmTAdd')) $('fmTAdd').addEventListener('click', ()=>tAdd($('fmTName').value));
+  if($('fmTName')) $('fmTName').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); tAdd(e.target.value); } });
+  each('[data-fm-tadd]', b=>tAdd(b.dataset.fmTadd));
+  each('[data-fm-tdel]', b=>{ const k = b.dataset.fmTdel; showConfirm(`${t('Remove the saved face of')} ${(ft[k] || {}).name || k}?`, ()=>faceCall({ a:'remove', un:'test:' + k }).then(()=>{ faceTestLocal(k, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
+  const tSet = v=>{ const old = getAttendanceSettings().faceTestUntil; saveMachineSettings({ faceTestUntil:v }).then(ok=>{ if(!ok){ S.attendanceSettings.faceTestUntil = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); }); };
+  if($('fmTGo')) $('fmTGo').addEventListener('click', ()=>tSet(Date.now() + 10 * 60000)); if($('fmTStop')) $('fmTStop').addEventListener('click', ()=>tSet(0));
 }
+function faceTestLocal(k, v){ const m = Object.assign({}, faceTests()); if(v) m[k] = v; else delete m[k]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceTests:m }); }
 function faceLocal(un, v){ const m = Object.assign({}, getAttendanceSettings().faceUsers); if(v) m[un] = v; else delete m[un]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceUsers:m }); } // the listener brings the same a moment later
 // This device's own camera: save a face (un) or ask whose it is (null)
 let _fe = null;
 function faceEnrolStop(){ const e = _fe; _fe = null; if(e && e.stream) e.stream.getTracks().forEach(x=>x.stop()); }
-function openFaceCam(un){
+function openFaceCam(un, test){ // ROUND 217: test = the name of a test face (no login)
   const u = un ? (S.users || []).find(x=>x.username === un) : null; if(un && !u) return;
+  const tn = !un && test ? String(test).trim().slice(0, 40) : '', ask = !!(u || tn);
   closeModal('instant');
-  showModal(`<h3>${oi('camera')} ${esc(t(u ? 'Save face' : 'Whose face is this?'))}${u ? `: <span data-no-i18n>${esc(u.name || un)}</span>` : ''}</h3>
-    ${u ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.'))}</span></label>` : ''}
-    <div class="lc-v fe-v"><video id="feV" muted playsinline autoplay></video><div id="feS">${esc(t(u ? 'Tick the box above, then start.' : 'Press start.'))}</div></div>
+  showModal(`<h3>${oi('camera')} ${esc(t(u ? 'Save face' : tn ? 'Save test face' : 'Whose face is this?'))}${ask ? `: <span data-no-i18n>${esc(u ? u.name || un : tn)}</span>` : ''}</h3>
+    ${ask ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.'))}</span></label>` : ''}
+    <div class="lc-v fe-v"><video id="feV" muted playsinline autoplay></video><div id="feS">${esc(t(ask ? 'Tick the box above, then start.' : 'Press start.'))}</div></div>
     <p class="note">${esc(t('Good light on the face, one person, no cap or mask.'))}</p>
-    <div class="modal-actions"><button type="button" class="btn btn-outline" id="feBack">${esc(t('Back'))}</button><button type="button" class="btn btn-outline" id="feFlip">${esc(t('Other camera'))}</button><button type="button" class="btn btn-primary" id="feGo"${u ? ' disabled' : ''}>${esc(t('Start'))}</button></div>`, 'lc-modal');
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="feBack">${esc(t('Back'))}</button><button type="button" class="btn btn-outline" id="feFlip">${esc(t('Other camera'))}</button><button type="button" class="btn btn-primary" id="feGo"${ask ? ' disabled' : ''}>${esc(t('Start'))}</button></div>`, 'lc-modal');
   const $ = id=>document.getElementById(id); let side = 'environment'; if(!/Mobi|Android/i.test(navigator.userAgent)) side = 'user';
   const say = x=>{ if($('feS')){ $('feS').textContent = x; $('feS').hidden = !x; } }, wait = ms=>new Promise(r=>setTimeout(r, ms));
   const go = async ()=>{
@@ -41992,21 +42049,22 @@ function openFaceCam(un){
       if(!mine()){ s.getTracks().forEach(x=>x.stop()); return; }
       me.stream = s; v.srcObject = s; v.classList.toggle('mir', side === 'user'); await v.play().catch(()=>{});
       say(t('Getting ready… (the first time takes a little longer)')); try{ await faceEngine(); }catch(e){ throw new Error('engine'); }
-      const got = [], want = u ? 5 : 2;
+      const got = [], want = ask ? 5 : 2;
       while(mine() && got.length < want){
         const r = await faceLook(v, .2); if(!mine()) return;
         if(!r.faces) say(t('No face seen')); else if(r.next > .5) say(t('One person at a time')); else if(!r.d) say(t('Come closer'));
         else if(Math.abs(r.turn) > .16) say(t('Look at the camera'));
-        else { got.push(r.d); say(`${t(u && got.length > 2 ? 'Turn the head very slightly' : 'Look at the camera')}  ${got.length} / ${want}`); }
-        await wait(u ? 450 : 200);
+        else { got.push(r.d); say(`${t(ask && got.length > 2 ? 'Turn the head very slightly' : 'Look at the camera')}  ${got.length} / ${want}`); }
+        await wait(ask ? 450 : 200);
       }
       if(!mine()) return; faceEnrolStop(); v.srcObject = null; say(t('Checking…'));
-      const r = await faceCall(u ? { a:'enrol', id:u.id, agreed:true, d:got.map(faceEnc) } : { a:'who', d:got.map(faceEnc) }); if(!$('feS')) return;
+      const r = await faceCall(u ? { a:'enrol', id:u.id, agreed:true, d:got.map(faceEnc) } : tn ? { a:'enrol', test:tn, agreed:true, d:got.map(faceEnc) } : { a:'who', d:got.map(faceEnc) }).catch(e=>{ throw tn && /FACE-DEPLOY/.test(e.message) ? new Error(t('Test faces need FACE-TEST-DEPLOY.bat on the office PC first.')) : e; }); if(!$('feS')) return;
+      if(tn && r.ok){ faceTestLocal(r.slug || tn.toLowerCase(), { name:tn, at:Date.now() }); showToast(`${t('Saved')}: ${tn}`); closeModal('instant'); openFaceModal(); return; }
       if(u && r.ok){ faceLocal(un, { at:Date.now() }); showToast(`${t('Saved')}: ${u.name || un}`); closeModal('instant'); openFaceModal(); return; }
       if(r.ok) say(`${r.name} ✓`);
       else say(r.why === 'like' ? `${t('This face is already saved for')} ${r.name}` : r.why === 'mixed' ? t('The pictures did not match each other. Try again.') : r.why === 'full' ? t('The list is full.') : r.why === 'unsure' ? t('Not sure. Try again in better light.') : t('Not recognised'));
     }catch(e){ if(_fe === me || !_fe){ console.warn('face cam', e); say(e && e.name && e.name !== 'Error' ? t(camErrText(e)) : e && e.message && e.message !== 'engine' ? e.message : t('The face reader could not be loaded. Check the internet and try again.')); } if(_fe === me) faceEnrolStop(); }
-    if($('feGo')){ $('feGo').disabled = !!(u && !$('feOk').checked); $('feGo').textContent = t('Try again'); }
+    if($('feGo')){ $('feGo').disabled = !!(ask && !$('feOk').checked); $('feGo').textContent = t('Try again'); }
   };
   if($('feOk')) $('feOk').addEventListener('change', e=>{ $('feGo').disabled = !e.target.checked || !!_fe; });
   $('feGo').addEventListener('click', go); $('feFlip').addEventListener('click', ()=>{ side = side === 'user' ? 'environment' : 'user'; if(_fe) go(); });

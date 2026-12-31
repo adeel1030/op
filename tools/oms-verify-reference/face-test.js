@@ -74,6 +74,24 @@ const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}_
   ok(r.ok && !s.faceUsers.f1 && s.faceUsers.f2 && !fs.m.f1 && fs.m.f2, 'removed: name and numbers are gone, the others stay', Object.keys(fs.m));
   ok(!await photo('f1'), 'the photo of today too'); r = await face('a1', { a:'who', d:[pic('f1')] }); ok(r.why === 'unknown', 'and no longer recognised');
   r = await face('a1', { a:'enrol', id:'p1', agreed:true, d:pics('p1', 5) }); ok(r.ok && await err(face('a1', { a:'zz' })) === 'invalid-argument', 'an unknown action is refused');
+  // ROUND 217: test faces (a name, no login)
+  P.t1 = unit(1); const cfg = ()=>db.doc('attendanceSettings/current').get().then(x=>x.data()), nAtt = ()=>db.collection('attendance').get().then(x=>x.size);
+  ok(await err(face('m1', { a:'enrol', test:'Test 1', agreed:true, d:pics('t1', 5) })) === 'permission-denied' && await err(face('a1', { a:'enrol', test:'Test 1', d:pics('t1', 5) })) === 'failed-precondition', 'test face: only the admin, and the person agrees');
+  ok(await err(face('a1', { a:'enrol', test:'  ', agreed:true, d:pics('t1', 5) })) === 'invalid-argument', 'test face: a name is needed');
+  r = await face('a1', { a:'enrol', test:' Test 1 ', agreed:true, d:pics('t1', 5) }); s = await cfg(); let fm = (await db.doc('attWifiServer/faces').get()).data().m;
+  ok(r.ok && r.slug === 'test-1' && s.faceTests['test-1'].name === 'Test 1' && !s.faceUsers['test:test-1'] && fm['test_test-1'].t === 1 && fm['test_test-1'].un === 'test:test-1', 'test face saved with its name, the TV does not wait for it', r);
+  let n0 = await nAtt(); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('t1'), pic('t1')] }); ok(r.ok && r.test === true && r.name === 'Test 1' && !r.entry && await nAtt() === n0, 'the TV recognises it and writes no attendance', r);
+  r = await face('a1', { a:'who', d:[pic('t1')] }); ok(r.ok && r.name === 'Test 1', 'whose face is this: the test name');
+  r = await face('a1', { a:'enrol', test:'Admin', agreed:true, d:pics('p1', 5) }); ok(r.why === 'like' && r.name === 'N p1', 'a face already saved for somebody: refused');
+  T += 3 * 3600e3; r = await face('tv1', { a:'mark', dev:TVD, d:[pic('t1')] }); ok(r.why === 'window', 'after the marking time: no answer for a test face either');
+  await db.doc('attendanceSettings/current').set({ faceTestUntil:T + 600000 }, { merge:true }); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('t1')] }); const r2 = await face('tv1', { a:'mark', dev:TVD, d:[pic('p1')] });
+  ok(r.ok && r.test && r2.why === 'window' && await nAtt() === n0, 'test time on: a test face is answered, a real face still not after the marking time', [r, r2]);
+  T -= 3 * 3600e3; await db.doc('attendanceSettings/current').set({ faceTestUntil:0 }, { merge:true });
+  for(let i = 2; i <= 6; i++){ P['t' + i] = unit(1); r = await face('a1', { a:'enrol', test:'Test ' + i, agreed:true, d:pics('t' + i, 5) }); if(!r.ok) ok(false, 'test ' + i, r); }
+  P.t7 = unit(1); r = await face('a1', { a:'enrol', test:'Test 7', agreed:true, d:pics('t7', 5) }); ok(r.why === 'full', 'at most 6 test faces', r);
+  r = await face('a1', { a:'remove', un:'test:test-1' }); s = await cfg(); fm = (await db.doc('attWifiServer/faces').get()).data().m;
+  ok(r.ok && !s.faceTests['test-1'] && s.faceTests['test-2'] && !fm['test_test-1'] && fm['test_test-2'] && s.faceUsers.p1, 'a test face removed: only that one', Object.keys(s.faceTests));
+  for(let i = 2; i <= 6; i++) await face('a1', { a:'remove', un:'test:test-' + i });
   // only at the camera
   await db.doc('attendanceSettings/current').set({ attCamOnly:true, attWifi:false }, { merge:true });
   const ph = u=>A.attMark(req(u, { step:'mark', dev:'dev-of-' + u + '-0123456789' }));

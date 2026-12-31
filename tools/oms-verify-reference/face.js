@@ -7,6 +7,10 @@
 // ROUND 210 -- "aj ka photo b save kro or End of the Day delete krdo": a mark brings one small photo (about 10 KB), kept in
 // attPhotos/{username}: one per person, so it can never grow. attPhotoClean deletes all of them at 11:55 PM; the first marks of
 // a new day delete older ones too, should a night have been missed. Nobody can read attPhotos; the admin asks this function.
+// ROUND 217 -- "Kuch faces test k liye b add kro, jese Admin, test 1, test 2 ... nam likhne ka option": a test face has a name and no
+// login (id test_<slug>, un test:<slug>, t:1). A mark finds it like any face but writes nothing: { ok:true, test:true, name }.
+// Its name is in attendanceSettings/current.faceTests {slug:{name, at}} (not faceUsers, so the TV never waits for it). While the admin's
+// faceTestUntil (time) has not passed, a test face is answered outside the marking time too.
 // Only a TV the admin has allowed (the same list as the factory Wi-Fi, attWifiServer/config.tvs) can mark.
 'use strict';
 const crypto = require('crypto');
@@ -20,6 +24,8 @@ const SAME = 0.48;    // farther than this = somebody else (0.6 is the model's o
 const CLEAR = 0.04;   // the next person must be at least this much farther, else "not sure"
 const LIKE = 0.42;    // a new face this close to somebody else's saved one is refused
 const MAX_PEOPLE = 80;
+const MAX_TESTS = 6;
+const slugOf = n=>String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
 const MAX_PHOTO = 56000; // base64 characters, about 42 KB
 const sha = s=>crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 32);
 const ist = ms=>new Date(ms + 330 * 60000);
@@ -73,8 +79,11 @@ module.exports = (db, requireAdmin, clock)=>{
   async function mark(d){
     const t = now(), day = dayIST(t), st = Object.assign({}, DEF, (await setRef.get()).data() || {}), m = minIST(t);
     if(st.faceOn !== true) return { ok:false, why:'off' };
-    if(m < hhmm(st.selfMarkStart) || m > hhmm(st.selfMarkEnd)) return { ok:false, why:'window' };
+    const testing = Number(st.faceTestUntil) > t, shut = m < hhmm(st.selfMarkStart) || m > hhmm(st.selfMarkEnd);
+    if(shut && !testing) return { ok:false, why:'window' };
     const r = match(faces(await faceRef.get()), vecs(d.d, 1, 3));
+    if(r.p && r.p.t) return { ok:true, test:true, name:str(r.p.name, 80), k:r.k }; // ROUND 217: a test face, nothing is written
+    if(shut) return { ok:false, why:'window' };
     if(!r.p) return { ok:false, why:r.why };
     const us = await db.collection('users').doc(r.p.id).get(), u = us.exists ? us.data() : null;
     if(!u || str(u.username, 80) !== r.p.un) return { ok:false, why:'unknown' }; // that login was deleted
@@ -109,6 +118,20 @@ module.exports = (db, requireAdmin, clock)=>{
     }
     if(d.a === 'enrol'){
       if(d.agreed !== true) throw new HttpsError('failed-precondition', 'The person has to agree first.');
+      if(typeof d.test === 'string'){ // ROUND 217: a test face, a name and no login
+        const name = str(d.test.trim(), 40), slug = slugOf(name); if(!slug) throw new HttpsError('invalid-argument', 'Write a name.');
+        const id = 'test_' + slug, un = 'test:' + slug, v = vecs(d.d, 3, 6), t = now();
+        if(v.some(a=>v.some(b=>dist(a, b) > 0.6))) return { ok:false, why:'mixed' };
+        return db.runTransaction(async tx=>{
+          const m = faces(await tx.get(faceRef)), st = (await tx.get(setRef)).data() || {}, tests = st.faceTests || {};
+          const other = Object.keys(m).filter(k=>k !== id).map(k=>m[k]).find(p=>far(p, v) < LIKE);
+          if(other) return { ok:false, why:'like', name:other.name };
+          if(!m[id] && (Object.keys(m).length >= MAX_PEOPLE || Object.keys(tests).length >= MAX_TESTS)) return { ok:false, why:'full' };
+          tx.set(faceRef, { m:{ [id]:{ id, un, name, t:1, d:d.d.slice(0, 6), at:t, by:str(by, 80), agreed:t } } }, { merge:true });
+          tx.set(setRef, { faceTests:{ [slug]:{ name, at:t } } }, { merge:true });
+          return { ok:true, slug };
+        });
+      }
       const id = str(d.id, 128), us = id ? await db.collection('users').doc(id).get() : null, u = us && us.exists ? us.data() : null;
       if(!u || !u.username) throw new HttpsError('not-found', 'That login was not found.');
       if(u.role === 'factory_tv' || u.tvScreen) throw new HttpsError('failed-precondition', 'A TV has no face.');
@@ -130,7 +153,8 @@ module.exports = (db, requireAdmin, clock)=>{
         const m = faces(await tx.get(faceRef)), gone = {};
         Object.keys(m).filter(k=>m[k].un === un).forEach(k=>{ gone[k] = del(); });
         if(Object.keys(gone).length) tx.set(faceRef, { m:gone }, { merge:true });
-        tx.set(setRef, { faceUsers:{ [un]:del() } }, { merge:true }); tx.delete(photos.doc(un));
+        if(un.indexOf('test:') === 0) tx.set(setRef, { faceTests:{ [un.slice(5)]:del() } }, { merge:true }); // ROUND 217
+        else { tx.set(setRef, { faceUsers:{ [un]:del() } }, { merge:true }); tx.delete(photos.doc(un)); }
         return { ok:true };
       });
     }
