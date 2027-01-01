@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-01-firestore-preview244">
+<meta name="app-build" content="2027-01-01-firestore-preview245">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5694,7 +5694,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-01-firestore-preview244"; // ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-01-firestore-preview245"; // ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5923,6 +5923,9 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview245', date:'2027-01-01', items:[
+    { ico:'factory', t:"The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off." },
+  ]},
   { build:'preview244', date:'2027-01-01', items:[
     { ico:'camera', t:"Attendance by face in a moment: the TV marks you at the first clear look, the head need not turn. It also checks that the eyes blink (a photo does not)." },
     { ico:'camera', t:"Admin: Face attendance → choose Quick, Blink or Head turn. Faces are saved only with the TV's own camera (“Save at the TV”)." },
@@ -7342,6 +7345,7 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off.": "फ़ैक्टरी TV हाज़िरी के समय के बाद फिर से तेज़ है: कैमरा बंद होने के एक मिनट बाद चेहरा पहचानने वाले इंजन अपनी मेमोरी खाली कर देते हैं।",
     "Blink your eyes": "आँखें झपकाइए",
     "Blink once": "एक बार पलक झपकाइए",
     "Blink seen: a real face.": "पलक झपकी दिखी: असली चेहरा।",
@@ -10042,6 +10046,7 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off.": "فیکٹری TV حاضری کے وقت کے بعد پھر سے تیز ہے: کیمرا بند ہونے کے ایک منٹ بعد چہرہ پہچاننے والے انجن اپنی میموری خالی کر دیتے ہیں۔",
     "Blink your eyes": "آنکھیں جھپکائیں",
     "Blink once": "ایک بار پلک جھپکائیں",
     "Blink seen: a real face.": "پلک جھپکی دکھی: اصلی چہرہ۔",
@@ -41894,6 +41899,7 @@ function faceTvTick(){
       if(Date.now() >= _fa.endAt && !_fa.lw) faceAttStop(); // ROUND 219: the last one's blink check ends first (10 s at most)
     } else faceAttStop();
   }
+  if(_fa.lw && Date.now() > _fa.lw.until + 3000) faceLiveTick(Date.now()); // ROUND 220: the eye engine stopped answering: the blink watch still ends (else the camera stayed on)
   if(_fa.on) faceBoxDraw();
 }
 function faceSay(kind, big, small, ms){ _fa.msg = { kind, big, small:small || '' }; _fa.hold = Date.now() + (ms || 0); faceBoxDraw(); }
@@ -42083,7 +42089,7 @@ function faceFrame(){
 // ---------- ROUND 219: the eye engine (MediaPipe Face Landmarker, face/eye.js): where the face is, about 8 times a second, and whether
 // the eyes blink. A printed photo or a phone held up does not blink (checked on waved photos: 0 blinks in 2 minutes; real people:
 // every blink seen, also at 5 pictures a second). On the factory PC (measured like it) about 0.09 s a picture, loaded in 2-3 s. ----------
-const _fy = { w:null, seq:0, wait:{}, ready:null, cv:null, bad:0 };
+const _fy = { w:null, seq:0, wait:{}, ready:null, cv:null, bad:0, slow:0 };
 function eyeBroken(){ return !!_fy.bad && Date.now() - _fy.bad < 30 * 60000; } // a failed engine is tried again after half an hour
 function eyeAsk(m, tr){ return new Promise((ok, no)=>{ if(!_fy.w){ no(new Error('no eye worker')); return; } m.id = ++_fy.seq; _fy.wait[m.id] = [ok, no]; _fy.w.postMessage(m, tr || []); }); }
 function eyeEngine(){
@@ -42109,9 +42115,12 @@ function eyeLoop(run){
   if(run !== _fa.run || !_fa.on || eyeBroken()) return;
   const v = document.querySelector('#faceBox video'), go = ms=>setTimeout(()=>eyeLoop(run), ms);
   if(!v || !v.videoWidth || _fa.job || _fa.endAt && !_fa.lw){ go(400); return; }
-  const t0 = Date.now();
-  eyeLook(v).then(r=>{ if(run === _fa.run) eyeStep(r || { faces:0 }); }, e=>console.warn('eye look', e)).then(()=>go(Math.max(30, (_fa.eye && _fa.eye.box ? 90 : 300) - (Date.now() - t0)))); // about 11 a second with a face (a blink is 0.1-0.3 s), 3 without
+  const t0 = Date.now(); let over = false;
+  const tm = setTimeout(()=>{ over = true; if(run === _fa.run) eyeLost(); if(++_fy.slow >= 3){ eyeDrop(); return; } go(300); }, 5000); // ROUND 220: a look that never answers (a stuck worker) no longer stops the loop; 3 in a row = the engine rests 30 min
+  eyeLook(v).then(r=>{ if(!over && run === _fa.run){ _fy.slow = 0; eyeStep(r || { faces:0 }); } }, e=>console.warn('eye look', e)).then(()=>{ if(over) return; clearTimeout(tm); go(Math.max(30, (_fa.eye && _fa.eye.box ? 90 : 300) - (Date.now() - t0))); }); // about 11 a second with a face (a blink is 0.1-0.3 s), 3 without
 }
+function eyeLost(){ const e = _fa.eye; if(e){ e.box = null; e.t0 = 0; e.h = []; e.c = null; } faceZoom(); faceLiveTick(Date.now()); } // an old box would keep the face engine resting for a person already done
+function eyeDrop(){ eyeLost(); const w = _fy.wait; _fy.wait = {}; try{ if(_fy.w) _fy.w.terminate(); }catch(x){} _fy.w = null; _fy.ready = null; _fy.slow = 0; _fy.bad = Date.now(); Object.keys(w).forEach(k=>w[k][1](new Error('eye engine stuck'))); }
 // A blink: the eyes' "closed" value jumps up from a low level (the last pictures) and comes down again. One value alone never counts.
 function eyeStep(r){
   const now = Date.now(), e = _fa.eye || (_fa.eye = { at:0, box:null, one:false, h:[], c:null, bl:0, gone:0, ms:0, ok:true });
@@ -42152,7 +42161,20 @@ function faceZoom(){
   const o = z._zm || [1, 0, 0]; if(Math.abs(o[0] - s) < .06 && Math.abs(o[1] - tx) < cw * .04 && Math.abs(o[2] - ty) < ch * .04) return;
   z._zm = [s, tx, ty]; z.style.transform = s === 1 ? '' : `translate(${Math.round(tx)}px,${Math.round(ty)}px) scale(${s.toFixed(3)})`;
 }
-setInterval(()=>{ try{ faceTvTick(); }catch(e){ console.error('face tv', e); } }, 1000);
+// ROUND 220 -- the owner: "TV me updates der se arhe h". The two engines (face-api and the eye engine) kept their memory after the camera
+// went off, all day: about 300 MB more than preview243 on a PC with 2 GB (measured like the factory PC). A minute after the camera is off
+// both are closed; the next time the camera opens they load again from the browser's cache (a few seconds).
+const FACE_FREE_MS = 60000;
+function faceFree(){
+  if(_fcW){ try{ _fcW.terminate(); }catch(e){} _fcW = null; _fcReady = null; _fcWait = {}; }
+  if(_fy.w){ try{ _fy.w.terminate(); }catch(e){} _fy.w = null; _fy.ready = null; _fy.wait = {}; }
+  _fcCv = null; _fy.cv = null;
+}
+function faceFreeTick(){
+  if(_fa.on || !(_fcW || _fy.w)){ _fa.offAt = 0; return; }
+  if(!_fa.offAt) _fa.offAt = Date.now(); else if(Date.now() - _fa.offAt >= FACE_FREE_MS){ _fa.offAt = 0; faceFree(); }
+}
+setInterval(()=>{ try{ faceTvTick(); }catch(e){ console.error('face tv', e); } try{ faceFreeTick(); }catch(e){ console.error('face free', e); } }, 1000);
 try{ if(navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', ()=>{ _fv.hasAt = 0; }); }catch(e){}
 
 // ---------- live view ----------

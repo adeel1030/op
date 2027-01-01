@@ -95,7 +95,7 @@ const M = o=>o.ev(`__marks.filter(m=>m.a === 'mark')`);
   if(SHOT){ await ev(`document.querySelector('.aw-nolive').scrollIntoView({ block:'center' })`); await o.page.screenshot({ path:SHOT + 'list.png' }); }
   ok('the log lines: no blink, stuck waiting for a blink, the TV speed', await ev(`faceLogWhy({ w:'live', ms:430 }) === 'Marked, but no blink was seen · TV 0.4 s' && /^No blink was seen · 12 s/.test(faceLogWhy({ w:'stuck', s:'blink', sec:12, ms:900 })) && /TV 0\\.7 s$/.test(faceLogWhy({ w:'unknown', k:.55, ms:700 }))`), await ev(`[faceLogWhy({ w:'live', ms:430 }), faceLogWhy({ w:'stuck', s:'blink', sec:12, ms:900 })]`));
   ok('new texts in hi and ur', await ev(`(()=>{ const L = S.language, r = ['hi', 'ur'].every(l=>{ S.language = l; return ['Blink your eyes', 'Blink once', 'No blink — check the photo', 'How the TV checks a face', 'Quick: marks at once, then looks for a blink', 'Save at the TV', WHATS_NEW.find(x=>x.build === 'preview244').items[0].t].every(k=>t(k) !== k); }); S.language = L; return r; })()`));
-  ok("What's new has preview244 on top", await ev(`WHATS_NEW[0].build === 'preview244' && WHATS_NEW[0].items.length === 3`));
+  ok("What's new has preview244 (3 lines)", await ev(`(WHATS_NEW.find(w=>w.build === 'preview244') || { items:[] }).items.length === 3`));
   ok('no page errors (admin)', !o.errs.length, o.errs); await o.b.close();
 
   console.log(`RESULT ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
