@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-01-firestore-preview243">
+<meta name="app-build" content="2027-01-01-firestore-preview244">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5596,6 +5596,11 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
 .fm-job > span{ font-size:.86em; opacity:.85; } .fm-job .bad{ color:var(--danger, #c0392b); opacity:1; } .fm-job button{ align-self:flex-start; margin-top:4px; }
 .fm-job.ok{ background:rgba(22,163,74,.1); border-color:rgba(22,163,74,.4); }
 .fm-tbtn{ display:flex; flex-wrap:wrap; gap:8px; } html.no-fgap .fm-tbtn > *{ margin:0 8px 8px 0; }
+/* ROUND 219 -- the picture follows the face; the admin's blink tag */
+#faceBox .fb-z{ position:absolute; top:0; left:0; right:0; bottom:0; transform-origin:0 0; transition:transform .6s ease-out; will-change:transform; }
+html.tv-lite #faceBox .fb-z{ transition:none; }
+.aw-tag.aw-nolive{ color:#B3261E; font-weight:700; } html.dark .aw-tag.aw-nolive{ color:#FF8A80; }
+.fm-mode{ margin-top:10px; } .fm-mode select{ width:100%; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5689,7 +5694,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-01-firestore-preview243"; // ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-01-firestore-preview244"; // ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5918,6 +5923,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview244', date:'2027-01-01', items:[
+    { ico:'camera', t:"Attendance by face in a moment: the TV marks you at the first clear look, the head need not turn. It also checks that the eyes blink (a photo does not)." },
+    { ico:'camera', t:"Admin: Face attendance → choose Quick, Blink or Head turn. Faces are saved only with the TV's own camera (“Save at the TV”)." },
+    { ico:'attendance', t:"The attendance list shows “Blink seen” or “No blink — check the photo” next to a mark by face." },
+  ]},
   { build:'preview243', date:'2027-01-01', items:[
     { ico:'camera', t:"Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\"." },
     { ico:'camera', t:"Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where." },
@@ -7332,6 +7342,25 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Blink your eyes": "आँखें झपकाइए",
+    "Blink once": "एक बार पलक झपकाइए",
+    "Blink seen: a real face.": "पलक झपकी दिखी: असली चेहरा।",
+    "No blink seen. A photo?": "पलक नहीं झपकी। फ़ोटो है?",
+    "Blink seen": "पलक झपकी दिखी",
+    "No blink — check the photo": "पलक नहीं झपकी — फ़ोटो देखें",
+    "Marked, but no blink was seen": "हाज़िरी लगी, पर पलक नहीं झपकी",
+    "No blink was seen": "पलक झपकती नहीं दिखी",
+    "How the TV checks a face": "TV चेहरा कैसे जाँचे",
+    "Quick: marks at once, then looks for a blink": "तेज़: तुरंत हाज़िरी, फिर पलक देखे",
+    "Blink: marks after the eyes blink (1-3 s)": "पलक: पलक झपकने के बाद हाज़िरी (1-3 सेकंड)",
+    "Head turn (as before)": "सिर घुमाना (पहले जैसा)",
+    "A photo or a phone screen does not blink. With Quick such a mark shows “No blink” in the attendance list, next to its photo.": "फ़ोटो या फ़ोन की स्क्रीन पलक नहीं झपकाती। तेज़ में ऐसी हाज़िरी के आगे हाज़िरी सूची में “पलक नहीं झपकी” और उसकी फ़ोटो दिखेगी।",
+    "Faces are saved only with the camera of the TV. Turn on attendance by face and allow the TV first.": "चेहरे सिर्फ़ TV के कैमरे से सेव होते हैं। पहले चेहरे से हाज़िरी चालू करें और TV को अनुमति दें।",
+    "Save at the TV": "TV पर सेव करें",
+    "Save again at the TV": "TV पर फिर से सेव करें",
+    "Attendance by face in a moment: the TV marks you at the first clear look, the head need not turn. It also checks that the eyes blink (a photo does not).": "चेहरे से हाज़िरी पल भर में: TV पहली साफ़ नज़र में हाज़िरी लगा देता है, सिर घुमाने की ज़रूरत नहीं। साथ में देखता है कि पलक झपकी (फ़ोटो नहीं झपकाती)।",
+    "Admin: Face attendance → choose Quick, Blink or Head turn. Faces are saved only with the TV's own camera (“Save at the TV”).": "एडमिन: Face attendance → तेज़, पलक या सिर घुमाना चुनें। चेहरे सिर्फ़ TV के अपने कैमरे से सेव होते हैं (“TV पर सेव करें”)।",
+    "The attendance list shows “Blink seen” or “No blink — check the photo” next to a mark by face.": "हाज़िरी सूची में चेहरे वाली हाज़िरी के आगे “पलक झपकी दिखी” या “पलक नहीं झपकी — फ़ोटो देखें” दिखता है।",
     "That login was not found.": "वह लॉगिन नहीं मिला।",
     "Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\".": "चेहरे से हाज़िरी अब आसान: थोड़ा साइड में खड़े हो सकते हैं, और सिर घुमाने पर फिर से \"कैमरे में देखें\" पर नहीं भेजा जाता।",
     "Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where.": "एडमिन: चेहरे से हाज़िरी → \"टीवी पर\" टीवी के अपने कैमरे से चेहरा सेव करता है, और \"आज: कैमरे पर हाज़िरी नहीं लगी\" दिखाता है कि कौन कहाँ अटका।",
@@ -10013,6 +10042,25 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Blink your eyes": "آنکھیں جھپکائیں",
+    "Blink once": "ایک بار پلک جھپکائیں",
+    "Blink seen: a real face.": "پلک جھپکی دکھی: اصلی چہرہ۔",
+    "No blink seen. A photo?": "پلک نہیں جھپکی۔ تصویر ہے؟",
+    "Blink seen": "پلک جھپکی دکھی",
+    "No blink — check the photo": "پلک نہیں جھپکی — تصویر دیکھیں",
+    "Marked, but no blink was seen": "حاضری لگی، مگر پلک نہیں جھپکی",
+    "No blink was seen": "پلک جھپکتی نہیں دکھی",
+    "How the TV checks a face": "TV چہرہ کیسے جانچے",
+    "Quick: marks at once, then looks for a blink": "تیز: فوراً حاضری، پھر پلک دیکھے",
+    "Blink: marks after the eyes blink (1-3 s)": "پلک: پلک جھپکنے کے بعد حاضری (1-3 سیکنڈ)",
+    "Head turn (as before)": "سر گھمانا (پہلے جیسا)",
+    "A photo or a phone screen does not blink. With Quick such a mark shows “No blink” in the attendance list, next to its photo.": "تصویر یا فون کی اسکرین پلک نہیں جھپکاتی۔ تیز میں ایسی حاضری کے آگے حاضری فہرست میں “پلک نہیں جھپکی” اور اس کی تصویر دکھے گی۔",
+    "Faces are saved only with the camera of the TV. Turn on attendance by face and allow the TV first.": "چہرے صرف TV کے کیمرے سے محفوظ ہوتے ہیں۔ پہلے چہرے سے حاضری چالو کریں اور TV کو اجازت دیں۔",
+    "Save at the TV": "TV پر محفوظ کریں",
+    "Save again at the TV": "TV پر دوبارہ محفوظ کریں",
+    "Attendance by face in a moment: the TV marks you at the first clear look, the head need not turn. It also checks that the eyes blink (a photo does not).": "چہرے سے حاضری پل بھر میں: TV پہلی صاف نظر میں حاضری لگا دیتا ہے، سر گھمانے کی ضرورت نہیں۔ ساتھ میں دیکھتا ہے کہ پلک جھپکی (تصویر نہیں جھپکاتی)۔",
+    "Admin: Face attendance → choose Quick, Blink or Head turn. Faces are saved only with the TV's own camera (“Save at the TV”).": "ایڈمن: Face attendance → تیز، پلک یا سر گھمانا چنیں۔ چہرے صرف TV کے اپنے کیمرے سے محفوظ ہوتے ہیں (“TV پر محفوظ کریں”)۔",
+    "The attendance list shows “Blink seen” or “No blink — check the photo” next to a mark by face.": "حاضری فہرست میں چہرے والی حاضری کے آگے “پلک جھپکی دکھی” یا “پلک نہیں جھپکی — تصویر دیکھیں” دکھتا ہے۔",
     "That login was not found.": "وہ لاگ ان نہیں ملا۔",
     "Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\".": "چہرے سے حاضری اب آسان: تھوڑا سائیڈ میں کھڑے ہو سکتے ہیں، اور سر گھمانے پر پھر سے \"کیمرے میں دیکھیں\" پر نہیں بھیجا جاتا۔",
     "Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where.": "ایڈمن: چہرے سے حاضری → \"ٹی وی پر\" ٹی وی کے اپنے کیمرے سے چہرہ محفوظ کرتا ہے، اور \"آج: کیمرے پر حاضری نہیں لگی\" دکھاتا ہے کہ کون کہاں اٹکا۔",
@@ -41026,6 +41074,7 @@ function attDayRowHtml(e, dk){
     else if(!r.markedByAdmin && !r.face && !r.wifi) x(`<span>${esc(t('no location'))}</span>`);
     if(r.wifi) x(`<span class="aw-tag">${oi('wifi')} ${esc(t('Factory Wi-Fi'))}</span>`);
     if(r.face) x(r.photo && admin && localDateKey(r.timestamp) === localDateKey(Date.now()) ? `<button type="button" class="aw-tag aw-ph" data-att-ph="${esc(r.username)}" data-nm="${esc(r.name || '')}">${oi('camera')} ${esc(t('Photo'))}</button>` : `<span class="aw-tag">${oi('camera')} ${esc(t('By face'))}</span>`);
+    if(r.face && r.live && typeof r.live === 'object') x(r.live.ok ? `<span class="aw-tag aw-live">${oi('check')} ${esc(t('Blink seen'))}</span>` : `<span class="aw-tag aw-nolive">${oi('warn')} ${esc(t('No blink — check the photo'))}</span>`); // ROUND 219
     if(r.fieldLocation) x(`<span>${esc(t('Field Location'))} - <span data-no-i18n>${esc(r.fieldLocation)}</span></span>`);
   }
   const at = r && (st === 'present' ? !r.markedByAdmin : attSelfAbsent(r)) ? fmtTime(r.timestamp) : ''; // a mark by hand has no real moment (Round 14)
@@ -41712,6 +41761,8 @@ const FACE_STRAIGHT = .15;    // ROUND 218: how straight the first pictures have
 var FACE_STUCK_MS = 25000;    // ROUND 218: somebody in front of the camera this long without a mark goes into the admin's list once (var: a test may shorten it)
 const FACE_LIVE_MS = 5 * 60000;
 const FACE_WIN = 2;          // ROUND 216 -- the move has to show in 2 pictures one after the other (a waved photo gives a wrong value now and then, not twice the same way); after the first one the TV says "Hold your head there" and looks again at once
+const FACE_MODES = ['quick', 'blink', 'turn']; // ROUND 219: quick = marks at the first clear look, then looks for a blink; blink = marks after a blink; turn = the head turn of ROUND 211-218
+function faceMode(){ const m = getAttendanceSettings().faceMode, k = FACE_MODES.indexOf(m) >= 0 ? m : 'quick'; return k === 'blink' && eyeBroken() ? 'turn' : k; } // a blink needs the eye engine: without it the head turn
 const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 function faceOn(){ return getAttendanceSettings().faceOn === true; }
 function camLiveOn(){ return getAttendanceSettings().camLive === true; }
@@ -41729,7 +41780,7 @@ function faceEngine(){
   if(_fcReady) return _fcReady;
   const drop = e=>{ const w = _fcWait; _fcWait = {}; try{ if(_fcW) _fcW.terminate(); }catch(x){} _fcW = null; _fcReady = null; Object.keys(w).forEach(k=>w[k][1](e)); }; // a later try starts it again
   _fcReady = new Promise((ok, no)=>{
-    try{ _fcW = new Worker('face/worker.js?v=3'); }catch(e){ no(e); return; }
+    try{ _fcW = new Worker('face/worker.js?v=4'); }catch(e){ no(e); return; }
     _fcW.onmessage = e=>{ const p = _fcWait[e.data.id]; delete _fcWait[e.data.id]; if(p){ if(e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.r); } };
     _fcW.onerror = e=>{ if(e && e.preventDefault) e.preventDefault(); drop(new Error((e && e.message) || 'worker')); };
     faceAsk({ t:'init' }).then(ok, no);
@@ -41737,13 +41788,22 @@ function faceEngine(){
   _fcReady.catch(e=>drop(e));
   return _fcReady;
 }
-function faceLook(video, min){ // one picture from the video -> what the worker saw
+function faceLook(video, min, roi){ // one picture from the video -> what the worker saw. ROUND 219: roi = only that part of the picture (px of the video), read at full size
   const vw = video.videoWidth, vh = video.videoHeight; if(!vw || !vh) return Promise.resolve({ faces:0 });
-  const c = _fcCv || (_fcCv = document.createElement('canvas')), k = 320 / Math.max(vw, vh); c.width = Math.round(vw * k); c.height = Math.round(vh * k);
-  const x = c.getContext('2d', { willReadFrequently:true }); x.drawImage(video, 0, 0, c.width, c.height);
+  const q = roi || { x:0, y:0, w:vw, h:vh }, c = _fcCv || (_fcCv = document.createElement('canvas')), k = 320 / Math.max(q.w, q.h); c.width = Math.round(q.w * k); c.height = Math.round(q.h * k);
+  const x = c.getContext('2d', { willReadFrequently:true }); x.drawImage(video, q.x, q.y, q.w, q.h, 0, 0, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height);
-  return faceAsk({ t:'look', buf:d.data.buffer, w:c.width, h:c.height, min:min || .16 }, [d.data.buffer]);
+  return faceAsk({ t:'look', buf:d.data.buffer, w:c.width, h:c.height, min:roi ? FACE_ROI_MIN * vw / q.w : min || .16 }, [d.data.buffer]).then(r=>roi ? faceRoiBack(r, q, vw, vh) : r);
 }
+// ROUND 219 -- the part of the picture around the face the eye engine just saw: a face a little farther away is read at full size
+// (the webcam gives 640 x 480; the whole picture is read at 320). Only for one face of a fair size.
+const FACE_ROI_MIN = .1; // face width as a part of the whole picture, at least (64 px of 640)
+function faceRoi(vw, vh, b){
+  if(!b || !(b.w >= FACE_ROI_MIN) || b.w > .42) return null;
+  const s = Math.min(vw, vh, Math.max(200, b.w * vw * 2.6)), cx = (b.x + b.w / 2) * vw, cy = (b.y + b.h / 2) * vh;
+  return { x:Math.max(0, Math.min(vw - s, cx - s / 2)), y:Math.max(0, Math.min(vh - s, cy - s / 2)), w:s, h:s };
+}
+function faceRoiBack(r, q, vw, vh){ if(r && r.box){ const b = r.box; r.box = { x:(q.x + b.x * q.w) / vw, y:(q.y + b.y * q.h) / vh, w:b.w * q.w / vw, h:b.h * q.h / vh }; r.w = r.box.w; r.roi = 1; } return r; }
 function camErrText(e){
   const n = (e && e.name) || '';
   return n === 'NotAllowedError' ? 'The camera is not allowed. Allow it for this site in the browser.' : n === 'NotReadableError' ? 'Another program is using the camera. Close it.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'No camera was found.' : 'The camera could not be opened.';
@@ -41831,7 +41891,7 @@ function faceTvTick(){
   else if(_fa.on){
     if(open && w.all.length && !w.left.length){ // all present: said for a few seconds, then the camera goes off by itself
       _fa.w = w; if(!_fa.endAt){ _fa.endAt = Date.now() + 6000; faceSay('ok', t('Everyone is present'), t('The camera turns off now.'), 6000); }
-      if(Date.now() >= _fa.endAt) faceAttStop();
+      if(Date.now() >= _fa.endAt && !_fa.lw) faceAttStop(); // ROUND 219: the last one's blink check ends first (10 s at most)
     } else faceAttStop();
   }
   if(_fa.on) faceBoxDraw();
@@ -41844,11 +41904,11 @@ function faceAttStart(){
   faceCam('att').then(s=>{
     if(run !== _fa.run) return;
     faceBoxDraw(); const v = document.querySelector('#faceBox video'); if(v && v.srcObject !== s){ v.srcObject = s; v.play().catch(()=>{}); }
-    return faceEngine().then(()=>{ if(run === _fa.run) faceLoop(run); });
+    return faceEngine().then(()=>{ if(run !== _fa.run) return; faceLoop(run); eyeEngine().then(()=>{ if(run === _fa.run) eyeLoop(run); }, e=>console.warn('eye engine', e)); }); // ROUND 219: the eye engine after the face engine (the slow PC loads one at a time)
   }).catch(e=>{ if(run !== _fa.run) return; console.warn('face', e); faceSay('no', t(e && e.name ? camErrText(e) : 'The camera could not be opened.'), t('It tries again by itself.'), 20000); _fv.off = Date.now() + 20000; setTimeout(()=>{ if(run === _fa.run) faceAttStop(); }, 19000); });
 }
 function faceAttStop(){
-  _fa.on = false; _fa.run++; _fa.endAt = 0; _fa.msg = null; _fa.box = null; _fa.hold = 0;
+  _fa.on = false; _fa.run++; _fa.endAt = 0; _fa.msg = null; _fa.box = null; _fa.hold = 0; _fa.eye = null; _fa.lw = null; _fa.done = null;
   document.documentElement.classList.remove('face-on');
   const b = document.getElementById('faceBox'); if(b){ const v = b.querySelector('video'); if(v) v.srcObject = null; b.remove(); }
   faceCamStop('att');
@@ -41858,8 +41918,20 @@ function faceLoop(run){
   const next = ms=>setTimeout(()=>faceLoop(run), ms), v = document.querySelector('#faceBox video');
   if(!_fv.stream){ faceAttStop(); return; } // unplugged: the tick opens it again when it is back
   if(!v || !v.videoWidth || _fa.endAt){ next(300); return; }
-  const st = _fa.st, job = !!_fa.job; // ROUND 218: once the straight pictures are there a turned (narrower) face still counts from a little farther away
-  faceLook(v, job ? .18 : st && st.front.length >= 2 ? .13 : 0).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(job ? 450 : _fa.st && _fa.st.mv ? 0 : _fa.box ? 220 : 380)); // a turned head is looked at again at once (ROUND 216); else a little rest for the TV PC between two looks
+  const st = _fa.st, job = !!_fa.job, mode = faceMode(), e = _fa.eye, t0 = Date.now(); // ROUND 218: once the straight pictures are there a turned (narrower) face still counts from a little farther away
+  // ROUND 219: the slow TV PC has one engine at a time to spare. While the eye engine follows the person just marked, or (Blink) the
+  // person whose face is read and who has only to blink, the face engine rests, so the eyes are watched about 3x as often.
+  if(!job && mode !== 'turn' && e && e.box && e.t0){
+    if(_fa.done && e.t0 === _fa.done.t){ next(250); return; }
+    if(mode === 'blink' && st && st.front.length && st.tk === e.t0 && !_fa.endAt){
+      if(t0 < _fa.hold){ next(150); return; }
+      if(faceBlinkSince(st.t0)){ faceMark(st).catch(er=>console.warn('face mark', er)).then(()=>next(60)); return; }
+      faceSay('', t('Blink your eyes'), t('Look at the camera')); faceStuckDue(st, t0); next(120); return;
+    }
+  }
+  const roi = !job && mode !== 'turn' && e && e.box && e.one && t0 - e.at < 600 ? faceRoi(v.videoWidth, v.videoHeight, e.box) : null; // ROUND 219
+  faceLook(v, job ? .18 : st && st.front.length >= 2 ? .13 : 0, roi).then(r=>{ const ms = Date.now() - t0; _fa.ms = _fa.ms ? _fa.ms * .7 + ms * .3 : ms; if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e))
+    .then(()=>next(job ? 450 : _fa.st && _fa.st.mv ? 0 : _fa.box ? (mode === 'turn' ? 220 : 60) : 380)); // a turned head is looked at again at once (ROUND 216); ROUND 219: a face in front is looked at again nearly at once (quick / blink); else a little rest for the TV PC
 }
 function faceStep(r){
   if(_fa.job) return faceEnrolStep(r); // ROUND 218: saving a face at the TV
@@ -41873,6 +41945,10 @@ function faceStep(r){
   st.last = r.d; _fa.seen = _fa.seen.filter(x=>now - x.at < x.ms);
   const old = _fa.seen.find(x=>faceDist(x.d, r.d) < FACE_SAME);
   if(old){ faceSay(old.kind, old.big, old.small, 800); return; }
+  const mode = faceMode(), e = _fa.eye, dn = _fa.done;
+  // ROUND 219: the person just answered is still in front (the eye engine followed the face all the time): not sent again
+  if(mode !== 'turn' && dn && e && e.t0 && e.t0 === dn.t && e.box && faceDist(dn.d, r.d) < .62){ faceSay(dn.kind, dn.big, dn.small, 800); return; }
+  if(mode !== 'turn') return faceQuickStep(r, st, now, mode); // ROUND 219
   // ROUND 211 -- any side counts: left, right, up, down. Two pictures one after the other have to show the same move of the same face:
   // a photo that is waved about gives a wrong value now and then, but not twice the same way. A head (or photo) held aslant is not used.
   const n = st.front.length, up = Math.abs(r.roll) < 20, avg = k=>st.front.reduce((s, x)=>s + x[k], 0) / n, m = n ? { x:r.turn - avg('turn'), y:r.nod - avg('nod') } : null, far = m ? Math.hypot(m.x, m.y) : 0;
@@ -41900,12 +41976,23 @@ function faceStep(r){
   if(st.mv) faceSay('', t('Hold your head there'), t('Checking the move…')); else if(st.front.length < 2) faceSay('', t('Look at the camera'), t('Stand still for a moment')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
   faceStuckDue(st, now);
 }
+// ROUND 219 -- the owner: "Kuch hi mili seconds me attendance lag jye"; "samne insaan ate hi recognition kro, bhale hi chehra hile ya nhi".
+// Quick: the first clear look (not turned away) goes to the server at once. Blink: the same, once the eye engine saw a blink.
+function faceQuickStep(r, st, now, mode){
+  if(Math.abs(r.roll) >= 25 || Math.abs(r.turn) > .3){ faceSay('', t('Look at the camera'), ''); faceStuckDue(st, now); return; }
+  if(st.front.length && faceDist(st.front[0].d, r.d) > .62){ faceStuckSend(st); _fa.st = _faNew(); _fa.st.bad = st.bad; return faceStep(r); } // somebody else stepped in
+  if(!st.ph) st.ph = facePhoto();
+  if(st.front.length < 3) st.front.push(r); if(!st.tk) st.tk = (_fa.eye && _fa.eye.t0) || 0; // the eye engine's track of this person
+  if(st.bad && st.front.length < 2){ faceSay('', t('Look at the camera'), t('Stand still for a moment')); return; } // after "Not recognised": two pictures this time
+  if(mode === 'blink' && !faceBlinkSince(st.t0)){ faceSay('', t('Blink your eyes'), t('Look at the camera')); faceStuckDue(st, now); return; }
+  return faceMark(st);
+}
 function faceStuckDue(st, now){ if(!st.sent && st.t0 && now - st.t0 > FACE_STUCK_MS) faceStuckSend(st); }
 function faceStuckSend(st){ // ROUND 218: who stood in front of the camera without being marked, and where it stopped, for the admin's list (once a person, at most every 20 s)
   const now = Date.now(); if(!st || st.sent || st.n < 4 || !st.t0 || now - st.t0 < Math.min(12000, FACE_STUCK_MS / 2)) return; st.sent = true;
   if(now - (_fa.stuckAt || 0) < 20000) return; _fa.stuckAt = now;
-  const step = st.front.length >= 2 ? 'turn' : st.nd * 2 > st.n ? 'far' : 'front', d = (st.front.length ? st.front.map(x=>x.d) : st.last ? [st.last] : []).slice(0, 3);
-  vtCall('attFace', { a:'stuck', dev:attDevId(), step, d:d.map(faceEnc), tf:st.tf, nf:st.nf, sec:Math.round((now - st.t0) / 1000) }).catch(e=>console.warn('face stuck', e));
+  const mode = faceMode(), step = st.nd * 2 > st.n ? 'far' : mode === 'blink' && st.front.length ? 'blink' : mode === 'turn' && st.front.length >= 2 ? 'turn' : 'front', d = (st.front.length ? st.front.map(x=>x.d) : st.last ? [st.last] : []).slice(0, 3);
+  vtCall('attFace', { a:'stuck', dev:attDevId(), step, d:d.map(faceEnc), tf:st.tf, nf:st.nf, sec:Math.round((now - st.t0) / 1000), ms:Math.round(_fa.ms || 0) }).catch(e=>console.warn('face stuck', e));
 }
 // ROUND 218 -- saving a face AT the TV: the admin starts it (attendanceSettings/current.faceEnrol), the person stands in front of the TV,
 // the TV takes 5 straight pictures of one face and the server saves them for the name of the admin's job. Same camera, same light.
@@ -41941,15 +42028,20 @@ function openFacePhoto(un, name){ // the admin: today's photo of one person. It 
   vtCall('attFace', { a:'photo', un }).then(r=>{ if(r && r.ok && /^[A-Za-z0-9+/=]+$/.test(r.p || '')){ I.src = 'data:image/jpeg;base64,' + r.p; I.hidden = false; S1.textContent = `${t('Present')} ${fmtAmPm(new Date(r.at))}`; } else S1.textContent = t('There is no photo any more.'); }, e=>{ console.warn('face photo', e); S1.textContent = t('The photo could not be loaded. Check the internet and try again.'); });
 }
 function faceMark(st){
-  const run = _fa.run, d = st.front.map(x=>x.d), keep = (kind, big, small, ms)=>d.forEach(x=>_fa.seen.push({ d:x, kind, big, small, at:Date.now(), ms }));
-  faceSay('', t('Checking…'), '', 25000); _fa.st = _faNew(); const bad = st.bad;
+  const run = _fa.run, d = st.front.map(x=>x.d), keep = (kind, big, small, ms)=>{ d.forEach(x=>_fa.seen.push({ d:x, kind, big, small, at:Date.now(), ms })); const tr = (_fa.eye && _fa.eye.t0) || 0; if(kind === 'ok' && tr) _fa.done = { t:tr, d:d[0], kind, big, small }; }; // ROUND 219: done = the eye engine's track of this person (when the answer came)
+  faceSay('', t('Checking…'), '', 25000); _fa.st = _faNew(); const bad = st.bad, t0 = st.t0 || Date.now();
+  const eye = !!(_fa.eye && _fa.eye.ok), lv = eye && faceBlinkSince(t0) ? 1 : 0, q = { a:'mark', dev:attDevId(), d:d.map(faceEnc), p:st.ph || '', ms:Math.round(_fa.ms || 0) }; if(lv) q.lv = 1; // ROUND 219: a blink already seen goes with the mark
   let tm = null; const late = new Promise((ok, no)=>{ tm = setTimeout(()=>no(new Error('timeout')), 25000); });
-  return Promise.race([vtCall('attFace', { a:'mark', dev:attDevId(), d:d.map(faceEnc), p:st.ph || '' }), late]).then(r=>{
+  return Promise.race([vtCall('attFace', q), late]).then(r=>{
     clearTimeout(tm); if(run !== _fa.run) return; r = r || {};
     const nm = String(r.name || ''), at = x=>fmtAmPm(new Date(x.timestamp || x.markedAt || Date.now()));
-    if(r.ok && r.test){ const txt = t('Test face: recognised. No attendance saved.'); keep('ok', nm + ' ✓', txt, 20000); faceSay('ok', nm + ' ✓', txt, 3000); try{ tvChime(); }catch(e){} return; } // ROUND 217
+    if(r.ok && r.test){ const txt = t('Test face: recognised. No attendance saved.'); keep('ok', nm + ' ✓', txt, 20000);
+      if(eye && !lv){ faceLiveStart({ test:true, name:nm, t0, txt }); faceSay('ok', nm + ' ✓', `${txt} ${t('Blink once')}`, 8000); } else faceSay('ok', nm + ' ✓', eye ? `${txt} ${t('Blink seen: a real face.')}` : txt, 3000); // ROUND 219: the test shows the blink check too
+      try{ tvChime(); }catch(e){} return; } // ROUND 217
     if(r.why === 'window' && faceTestUntil()){ keep('no', t('Not in the marking time'), t('Test time: only test faces are answered.'), 15000); faceSay('no', t('Not in the marking time'), t('Test time: only test faces are answered.'), 2600); return; }
-    if(r.ok && r.entry){ attPutLocal(r.entry); const txt = `${t('Present')} ${at(r.entry)}`; keep('ok', nm, txt, 600000); _fa.w = faceWaiting(); faceSay('ok', nm, txt, 2600); try{ tvChime(); }catch(e){} lastRenderedHtml = null; scheduleRender(); return; }
+    if(r.ok && r.entry){ attPutLocal(r.entry); const txt = `${t('Present')} ${at(r.entry)}`; keep('ok', nm, txt, 600000); _fa.w = faceWaiting();
+      if(eye && !lv && !_fa.liveBad){ faceLiveStart({ un:String(r.username || r.entry.username || ''), name:nm, t0, txt }); faceSay('ok', nm, `${txt} · ${t('Blink once')}`, 2600); } else faceSay('ok', nm, txt, 2600); // ROUND 219
+      try{ tvChime(); }catch(e){} lastRenderedHtml = null; scheduleRender(); return; }
     if(r.why === 'already'){
       const e = r.entry || {}, here = attendanceIsWorking(e.type); if(e.id) attPutLocal(e);
       const txt = here ? (e.markedByAdmin ? t('Already marked present') : `${t('Already present')} ${at(e)}`) : t('Marked absent by the admin. Talk to the admin.');
@@ -41969,7 +42061,7 @@ function faceBoxDraw(){
   let b = document.getElementById('faceBox');
   if(!b){
     b = document.createElement('div'); b.id = 'faceBox'; b.setAttribute('data-no-i18n', '');
-    b.innerHTML = '<div class="fb-h"><b></b><span></span><em></em></div><div class="fb-c"><video muted playsinline autoplay></video><div class="fb-f"></div><div class="fb-m"><b></b><span></span></div></div><div class="fb-l"><b></b><span></span></div>';
+    b.innerHTML = '<div class="fb-h"><b></b><span></span><em></em></div><div class="fb-c"><div class="fb-z"><video muted playsinline autoplay></video><div class="fb-f"></div></div><div class="fb-m"><b></b><span></span></div></div><div class="fb-l"><b></b><span></span></div>';
     document.body.appendChild(b); if(_fv.stream) b.querySelector('video').srcObject = _fv.stream;
   }
   const el = document.querySelector('.tv [data-tvpart="today"]') || document.querySelector('.tv [data-tvpart="pages"]'), W = innerWidth, H = innerHeight; let r = el && el.getBoundingClientRect();
@@ -41978,15 +42070,87 @@ function faceBoxDraw(){
   const cls = `fb-${tvTheme()} k-${(_fa.msg && _fa.msg.kind) || 'go'}`; if(b.className !== cls) b.className = cls;
   const put = (sel, v)=>{ const x = b.querySelector(sel); if(x.textContent !== v) x.textContent = v; }, a = getAttendanceSettings(), w = _fa.w || { all:[], left:[] }, m = _fa.msg || { big:'', small:'' };
   const job = _fa.job ? faceEnrolJob() : null; // ROUND 218
-  put('.fb-h b', t(job ? 'Saving a face' : 'Attendance')); put('.fb-h span', job ? `${t('until')} ${fmtAmPm(new Date(Number(job.until)), true)}` : faceTestUntil() ? `${t('Test until')} ${fmtAmPm(new Date(faceTestUntil()), true)}` : `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
+  put('.fb-h b', t(job ? 'Saving a face' : 'Attendance')); put('.fb-h span', job ? `${t('until')} ${fmtAmPm(new Date(Number(job.until)), true)}` : faceTestUntil() ? `${t('Test until')} ${fmtAmPm(new Date(faceTestUntil()), true)}` : `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on') + (_fa.ms >= 50 && !job ? ` · ${(_fa.ms / 1000).toFixed(1)} s` : '')); // ROUND 219: how long the TV takes for one look
   put('.fb-m b', m.big); put('.fb-m span', m.small);
   put('.fb-l b', `${w.all.length - w.left.length} / ${w.all.length} ${t('Present')}`); put('.fb-l span', w.left.length ? `${t('Still to come')}: ${w.left.map(u=>u.name || u.username).join(', ')}` : '');
 }
 function faceFrame(){
   const b = document.getElementById('faceBox'); if(!b) return;
-  const f = b.querySelector('.fb-f'), v = b.querySelector('video'), q = _fa.box; if(!q || !v.videoWidth){ f.style.display = 'none'; return; }
+  const f = b.querySelector('.fb-f'), v = b.querySelector('video'), e = _fa.eye, q = e && e.box && Date.now() - e.at < 600 ? e.box : _fa.box; if(!q || !v.videoWidth){ f.style.display = 'none'; return; } // ROUND 219: the eye engine's box is newer
   const c = v.parentNode, k = Math.max(c.clientWidth / v.videoWidth, c.clientHeight / v.videoHeight), W = v.videoWidth * k, H = v.videoHeight * k, w = q.w * W, x = (c.clientWidth - W) / 2 + q.x * W;
   f.style.display = 'block'; f.style.left = Math.round(c.clientWidth - x - w) + 'px'; f.style.top = Math.round((c.clientHeight - H) / 2 + q.y * H) + 'px'; f.style.width = Math.round(w) + 'px'; f.style.height = Math.round(q.h * H) + 'px'; // the picture is mirrored
+}
+// ---------- ROUND 219: the eye engine (MediaPipe Face Landmarker, face/eye.js): where the face is, about 8 times a second, and whether
+// the eyes blink. A printed photo or a phone held up does not blink (checked on waved photos: 0 blinks in 2 minutes; real people:
+// every blink seen, also at 5 pictures a second). On the factory PC (measured like it) about 0.09 s a picture, loaded in 2-3 s. ----------
+const _fy = { w:null, seq:0, wait:{}, ready:null, cv:null, bad:0 };
+function eyeBroken(){ return !!_fy.bad && Date.now() - _fy.bad < 30 * 60000; } // a failed engine is tried again after half an hour
+function eyeAsk(m, tr){ return new Promise((ok, no)=>{ if(!_fy.w){ no(new Error('no eye worker')); return; } m.id = ++_fy.seq; _fy.wait[m.id] = [ok, no]; _fy.w.postMessage(m, tr || []); }); }
+function eyeEngine(){
+  if(_fy.ready) return _fy.ready; if(eyeBroken()) return Promise.reject(new Error('eye engine failed'));
+  const drop = e=>{ const w = _fy.wait; _fy.wait = {}; try{ if(_fy.w) _fy.w.terminate(); }catch(x){} _fy.w = null; _fy.ready = null; _fy.bad = Date.now(); Object.keys(w).forEach(k=>w[k][1](e)); };
+  _fy.ready = new Promise((ok, no)=>{
+    try{ _fy.w = new Worker('face/eye.js?v=1'); }catch(e){ no(e); return; }
+    _fy.w.onmessage = e=>{ const p = _fy.wait[e.data.id]; delete _fy.wait[e.data.id]; if(p){ if(e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.r); } };
+    _fy.w.onerror = e=>{ if(e && e.preventDefault) e.preventDefault(); drop(new Error((e && e.message) || 'eye worker')); };
+    eyeAsk({ t:'init' }).then(ok, no);
+  });
+  _fy.ready.catch(e=>drop(e));
+  return _fy.ready;
+}
+function eyeLook(video){
+  const vw = video.videoWidth, vh = video.videoHeight; if(!vw || !vh) return Promise.resolve({ faces:0 });
+  const c = _fy.cv || (_fy.cv = document.createElement('canvas')), k = 320 / Math.max(vw, vh); c.width = Math.round(vw * k); c.height = Math.round(vh * k);
+  const x = c.getContext('2d', { willReadFrequently:true }); x.drawImage(video, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height);
+  return eyeAsk({ t:'look', buf:d.data.buffer, w:c.width, h:c.height, ts:performance.now() }, [d.data.buffer]);
+}
+function eyeLoop(run){
+  if(run !== _fa.run || !_fa.on || eyeBroken()) return;
+  const v = document.querySelector('#faceBox video'), go = ms=>setTimeout(()=>eyeLoop(run), ms);
+  if(!v || !v.videoWidth || _fa.job || _fa.endAt && !_fa.lw){ go(400); return; }
+  const t0 = Date.now();
+  eyeLook(v).then(r=>{ if(run === _fa.run) eyeStep(r || { faces:0 }); }, e=>console.warn('eye look', e)).then(()=>go(Math.max(30, (_fa.eye && _fa.eye.box ? 90 : 300) - (Date.now() - t0)))); // about 11 a second with a face (a blink is 0.1-0.3 s), 3 without
+}
+// A blink: the eyes' "closed" value jumps up from a low level (the last pictures) and comes down again. One value alone never counts.
+function eyeStep(r){
+  const now = Date.now(), e = _fa.eye || (_fa.eye = { at:0, box:null, one:false, h:[], c:null, bl:0, gone:0, ms:0, ok:true });
+  e.ms = e.ms ? e.ms * .8 + (r.ms || 0) * .2 : r.ms || 0;
+  if(!r.faces || !r.box){ if(!e.gone) e.gone = now; if(now - e.gone > 1200){ e.box = null; e.h = []; e.c = null; e.bl = 0; e.t0 = 0; } faceZoom(); faceLiveTick(now); return; }
+  const b = r.box, o = e.box; // a face far from the last one: somebody else, the blink count starts again
+  if(o && Math.hypot(b.x + b.w / 2 - o.x - o.w / 2, b.y + b.h / 2 - o.y - o.h / 2) > Math.max(b.w, o.w) * 1.2){ e.h = []; e.c = null; e.bl = 0; e.t0 = 0; }
+  if(!e.t0) e.t0 = now; e.gone = 0; e.at = now; e.box = b; e.one = !(r.next > .5);
+  const s = Number(r.blink) || 0;
+  if(e.c){ if(s > e.c.s) e.c.s = s; if(s <= e.c.s - .25){ e.bl = now; e.c = null; e.h = [s]; } else if(now - e.c.t > 1500) e.c = null; }
+  else { const h = e.h.slice(-3).sort((x, y)=>x - y), base = h.length < 2 ? null : h.length === 2 ? (h[0] + h[1]) / 2 : h[1];
+    if(base != null && base < .35 && s >= .5 && s - base >= .35) e.c = { t:now, s }; else { e.h.push(s); if(e.h.length > 6) e.h.shift(); } }
+  faceZoom(); faceFrame(); faceLiveTick(now);
+}
+function faceBlinkSince(t0){ const e = _fa.eye; return !!(e && e.bl && e.bl >= Math.min(t0 || Infinity, e.t0 || Infinity) - 300); } // since the person came: the eye engine often sees them before the face engine does
+// After a mark without a blink yet: up to 10 s (or until the person walks away) a blink is looked for; the server keeps the answer on the mark
+function faceLiveStart(x){ _fa.lw = Object.assign(x, { until:Date.now() + 10000 }); }
+function faceLiveTick(now){
+  const w = _fa.lw; if(!w) return;
+  const e = _fa.eye, seen = faceBlinkSince(w.t0), gone = !e || !e.box;
+  if(!seen && !gone && now < w.until) return;
+  _fa.lw = null; const here = _fa.msg && _fa.msg.big === (w.test ? w.name + ' ✓' : w.name);
+  if(w.test){ faceSay(seen ? 'ok' : 'no', w.name + ' ✓', `${w.txt} ${t(seen ? 'Blink seen: a real face.' : 'No blink seen. A photo?')}`, 4000); return; }
+  if(seen && here) faceSay('ok', w.name, `${w.txt} ✓`, Math.max(800, _fa.hold - now));
+  if(!w.un || _fa.liveBad) return;
+  vtCall('attFace', { a:'live', dev:attDevId(), un:w.un, ok:seen, ms:Math.round(_fa.ms || 0) }).catch(er=>{ console.warn('face live', er); if(/permission-denied|invalid-argument/.test(String(er && er.code))) _fa.liveBad = 1; }); // an older server: not asked again
+}
+// The picture follows the face and comes closer (the webcam itself cannot move): zoom from the eye engine's box, the face a little above the middle
+function faceZoom(){
+  const b = document.getElementById('faceBox'), z = b && b.querySelector('.fb-z'), v = z && z.querySelector('video'); if(!v || !v.videoWidth) return;
+  const e = _fa.eye, cw = z.clientWidth, ch = z.clientHeight; let s = 1, tx = 0, ty = 0;
+  if(e && e.box && e.one && !_fa.job && cw && ch){
+    const q = e.box, k = Math.max(cw / v.videoWidth, ch / v.videoHeight), W = v.videoWidth * k, H = v.videoHeight * k;
+    const fw = q.w * W, cx = cw - ((cw - W) / 2 + (q.x + q.w / 2) * W), cy = (ch - H) / 2 + (q.y + q.h / 2) * H; // the picture is mirrored
+    s = Math.max(1, Math.min(2.2, cw * .45 / Math.max(1, fw)));
+    tx = Math.min(0, Math.max(cw - s * cw, cw / 2 - s * cx)); ty = Math.min(0, Math.max(ch - s * ch, ch * .42 - s * cy));
+  }
+  const o = z._zm || [1, 0, 0]; if(Math.abs(o[0] - s) < .06 && Math.abs(o[1] - tx) < cw * .04 && Math.abs(o[2] - ty) < ch * .04) return;
+  z._zm = [s, tx, ty]; z.style.transform = s === 1 ? '' : `translate(${Math.round(tx)}px,${Math.round(ty)}px) scale(${s.toFixed(3)})`;
 }
 setInterval(()=>{ try{ faceTvTick(); }catch(e){ console.error('face tv', e); } }, 1000);
 try{ if(navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', ()=>{ _fv.hasAt = 0; }); }catch(e){}
@@ -42112,17 +42276,19 @@ function faceModalPaint(){
     <div class="aw-sec">${sw('fmOn', a.faceOn === true, 'Attendance by face on the TV')}
       ${sw('fmOnly', a.attCamOnly === true, 'Only at the camera (phones cannot mark)', a.faceOn !== true)}
       ${sw('fmLive', a.camLive === true, 'Live camera for the admin')}
+      <div class="field fm-mode"><label for="fmMode">${esc(t('How the TV checks a face'))}</label><select id="fmMode">${[['quick', 'Quick: marks at once, then looks for a blink'], ['blink', 'Blink: marks after the eyes blink (1-3 s)'], ['turn', 'Head turn (as before)']].map(o=>`<option value="${o[0]}"${(FACE_MODES.indexOf(a.faceMode) >= 0 ? a.faceMode : 'quick') === o[0] ? ' selected' : ''}>${esc(t(o[1]))}</option>`).join('')}</select></div>
+      <p class="note">${esc(t('A photo or a phone screen does not blink. With Quick such a mark shows “No blink” in the attendance list, next to its photo.'))}</p>
       <p class="note">${esc(t('Marking time'))}: ${fmtHHMMOfDay(a.selfMarkStart)} – ${fmtHHMMOfDay(a.selfMarkEnd)}. ${esc(t('Sales can always mark on their phone.'))}</p></div>
     <div class="aw-sec"><h4>${esc(t('The TV with the webcam'))}</h4>
       ${_fmErr ? `<p class="note">${esc(t(_fmErr))}</p>` : !_fmSt ? `<p class="note">${esc(t('Loading…'))}</p>` : tvs.length ? tvs.map(x=>`<div class="aw-row"><div><b data-no-i18n>${esc(x.name)}</b><span>${x.ok ? esc(t('Allowed')) : esc(t('Waiting: allow it only if this is the TV in the factory'))} · ${esc(fmtDate(x.at))}</span></div><div class="aw-acts">${x.ok ? '' : `<button type="button" class="btn btn-sm btn-primary" data-fm-tv="${esc(x.h)}">${esc(t('Allow'))}</button>`}<button type="button" class="btn btn-sm btn-outline" data-fm-tvno="${esc(x.h)}">${esc(t('Remove'))}</button></div></div>`).join('')
         : `<p class="note">${esc(t(a.faceOn || a.camLive || a.attWifi ? 'Open OMS on the factory TV. It shows here within a few minutes.' : 'Turn the switch on, then open OMS on the factory TV.'))}</p>`}</div>
     <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>${faceJobHtml()}
-      ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts">${tvOk ? `<button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-attv="${esc(u.username)}">${oi('camera')} ${esc(t('At the TV'))}</button>` : ''}<button type="button" class="btn btn-sm ${f || tvOk ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
-      ${n ? `<button type="button" class="btn btn-outline" id="fmWho" style="margin-top:10px;">${oi('search')} ${esc(t('Check: whose face is this?'))}</button>` : ''}
+      ${tvOk ? '' : `<p class="note fm-notv">${esc(t('Faces are saved only with the camera of the TV. Turn on attendance by face and allow the TV first.'))}</p>`}
+      ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-attv="${esc(u.username)}"${tvOk ? '' : ' disabled'}>${oi('camera')} ${esc(t(f ? 'Save again at the TV' : 'Save at the TV'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
       <p class="note">${esc(t('The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.'))}</p></div>
     <div class="aw-sec" id="fmTests"><h4>${esc(t('Test faces'))}: ${tk.length} / 6</h4>
-      ${tk.map(k=>`<div class="aw-row"><div><b data-no-i18n>${esc(ft[k].name || k)}</b><span>${esc(t('Saved'))} · ${esc(fmtDate(ft[k].at))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm btn-outline" data-fm-tadd="${esc(ft[k].name || k)}">${esc(t('Save again'))}</button><button type="button" class="btn btn-sm btn-outline" data-fm-tdel="${esc(k)}">${esc(t('Remove'))}</button></div></div>`).join('')}
-      ${tk.length < 6 ? `<div class="field fm-tnew"><label for="fmTName">${esc(t('Name, e.g. Admin or Test 1'))}</label><input type="text" id="fmTName" maxlength="40" autocomplete="off"></div><div class="fm-tbtn"><button type="button" class="btn btn-primary" id="fmTAdd">${oi('camera')} ${esc(t('Save test face'))}</button>${tvOk ? `<button type="button" class="btn btn-outline" id="fmTTv">${oi('camera')} ${esc(t('At the TV'))}</button>` : ''}</div>` : ''}
+      ${tk.map(k=>`<div class="aw-row"><div><b data-no-i18n>${esc(ft[k].name || k)}</b><span>${esc(t('Saved'))} · ${esc(fmtDate(ft[k].at))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm btn-outline" data-fm-tattv="${esc(ft[k].name || k)}"${tvOk ? '' : ' disabled'}>${oi('camera')} ${esc(t('Save again at the TV'))}</button><button type="button" class="btn btn-sm btn-outline" data-fm-tdel="${esc(k)}">${esc(t('Remove'))}</button></div></div>`).join('')}
+      ${tk.length < 6 ? `<div class="field fm-tnew"><label for="fmTName">${esc(t('Name, e.g. Admin or Test 1'))}</label><input type="text" id="fmTName" maxlength="40" autocomplete="off"></div><div class="fm-tbtn"><button type="button" class="btn btn-primary" id="fmTTv"${tvOk ? '' : ' disabled'}>${oi('camera')} ${esc(t('Save at the TV'))}</button></div>` : ''}
       <p class="note">${esc(t('A test face is recognised on the TV, but no attendance is saved.'))}</p>
       ${a.faceOn !== true ? `<p class="note">${esc(t('Turn on attendance by face first.'))}</p>` : faceTestUntil() ? `<p class="note fm-ton">${esc(t('The TV camera is on for the test until'))} <b>${esc(fmtAmPm(new Date(faceTestUntil()), true))}</b></p><button type="button" class="btn btn-outline" id="fmTStop">${esc(t('Stop the test'))}</button>` : `<button type="button" class="btn btn-outline" id="fmTGo">${oi('camera')} ${esc(t('Test on the TV for 10 minutes'))}</button>`}</div>
     <div class="aw-sec" id="fmLog"><h4>${esc(t('Today: not marked at the camera'))}</h4>${faceLogHtml()}</div>`;
@@ -42134,20 +42300,18 @@ function faceModalPaint(){
     if(!el.checked){ save(el, 'attCamOnly'); return; }
     showConfirm(`${t('From now on staff can mark attendance only at the camera of the TV. Turn it on?')}${miss.length ? `\n\n${t('No face saved yet')}: ${miss.join(', ')}` : ''}`, ()=>save(el, 'attCamOnly'), { danger:false }, ()=>faceModalPaint()); });
   each('[data-fm-tv]', b=>faceModalTv({ a:'tvok', h:b.dataset.fmTv, ok:true })); each('[data-fm-tvno]', b=>showConfirm(t('Remove this TV?'), ()=>faceModalTv({ a:'tvok', h:b.dataset.fmTvno, ok:false })));
-  each('[data-fm-add]', b=>openFaceCam(b.dataset.fmAdd));
+  if($('fmMode')) $('fmMode').addEventListener('change', e=>{ const v = e.target.value, old = a.faceMode; saveMachineSettings({ faceMode:v }).then(ok=>{ if(!ok){ S.attendanceSettings.faceMode = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); }); }); // ROUND 219
   each('[data-fm-del]', b=>{ const un = b.dataset.fmDel, u = people.find(x=>x.username === un); showConfirm(`${t('Remove the saved face of')} ${u ? u.name : un}?`, ()=>faceCall({ a:'remove', un }).then(()=>{ faceLocal(un, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
-  if($('fmWho')) $('fmWho').addEventListener('click', ()=>openFaceCam(null));
-  // ROUND 217 -- test faces
-  const tAdd = n=>{ n = String(n || '').trim().slice(0, 40); if(!n){ showAlert(t('Write a name.')); return; } openFaceCam(null, n); };
-  if($('fmTAdd')) $('fmTAdd').addEventListener('click', ()=>tAdd($('fmTName').value));
-  if($('fmTName')) $('fmTName').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); tAdd(e.target.value); } });
-  each('[data-fm-tadd]', b=>tAdd(b.dataset.fmTadd));
+  // ROUND 217 -- test faces. ROUND 219 (owner: "Face add krne ka Option Sirf TV me hi dalna hai ... Camera TV ka hi use ho bs"): saved only with the TV's camera
+  const tTv = n=>{ n = String(n || '').trim().slice(0, 40); if(!n){ showAlert(t('Write a name.')); return; } if(tvOk) faceTvJob({ test:n, name:n }); };
+  if($('fmTName')) $('fmTName').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); tTv(e.target.value); } });
+  each('[data-fm-tattv]', b=>tTv(b.dataset.fmTattv));
   each('[data-fm-tdel]', b=>{ const k = b.dataset.fmTdel; showConfirm(`${t('Remove the saved face of')} ${(ft[k] || {}).name || k}?`, ()=>faceCall({ a:'remove', un:'test:' + k }).then(()=>{ faceTestLocal(k, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
   const tSet = v=>{ const old = getAttendanceSettings().faceTestUntil; saveMachineSettings({ faceTestUntil:v }).then(ok=>{ if(!ok){ S.attendanceSettings.faceTestUntil = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); }); };
   if($('fmTGo')) $('fmTGo').addEventListener('click', ()=>tSet(Date.now() + 10 * 60000)); if($('fmTStop')) $('fmTStop').addEventListener('click', ()=>tSet(0));
   // ROUND 218 -- saving at the TV, and today's tries without a mark
   each('[data-fm-attv]', b=>{ const u = people.find(x=>x.username === b.dataset.fmAttv); if(u) faceTvJob({ id:u.id, un:u.username, name:u.name || u.username }); });
-  if($('fmTTv')) $('fmTTv').addEventListener('click', ()=>{ const v = String($('fmTName').value || '').trim().slice(0, 40); if(!v){ showAlert(t('Write a name.')); return; } faceTvJob({ test:v, name:v }); });
+  if($('fmTTv')) $('fmTTv').addEventListener('click', ()=>tTv($('fmTName').value));
   if($('fmJobStop')) $('fmJobStop').addEventListener('click', ()=>{ saveMachineSettings({ faceEnrol:{ until:0 } }).then(()=>faceModalPaint()); });
   if($('fmLogGo')) $('fmLogGo').addEventListener('click', faceLogLoad);
 }
@@ -42169,9 +42333,11 @@ function faceLogLoad(){
   vtCall('attFace', { a:'log' }).then(r=>{ _fmLog = (r && Array.isArray(r.l) ? r.l : []).slice().reverse(); faceModalPaint(); }, e=>{ console.warn('face log', e); _fmLogErr = /invalid-argument/.test(String(e && e.code)) ? 'Needs FACE-TV-DEPLOY.bat on the office PC first.' : 'The list could not be loaded. Check the internet and open this again.'; faceModalPaint(); });
 }
 function faceLogWhy(x){
-  if(x.w === 'stuck') return t(x.s === 'turn' ? 'The head turn was not seen' : x.s === 'far' ? 'Stood too far from the camera' : 'Did not look straight at the camera') + (x.sec ? ` · ${x.sec} s` : '');
-  if(x.w === 'unsure') return `${t('Not sure, looks like')} ${x.n || ''}${x.o ? ' / ' + x.o : ''}`;
-  return t('Face not recognised') + (x.k != null ? ` (${x.k})` : '');
+  const sp = x.ms ? ` · ${t('TV')} ${(x.ms / 1000).toFixed(1)} s` : ''; // ROUND 219: how long the TV took for one look
+  if(x.w === 'live') return t('Marked, but no blink was seen') + sp;
+  if(x.w === 'stuck') return t(x.s === 'turn' ? 'The head turn was not seen' : x.s === 'blink' ? 'No blink was seen' : x.s === 'far' ? 'Stood too far from the camera' : 'Did not look straight at the camera') + (x.sec ? ` · ${x.sec} s` : '') + sp;
+  if(x.w === 'unsure') return `${t('Not sure, looks like')} ${x.n || ''}${x.o ? ' / ' + x.o : ''}` + sp;
+  return t('Face not recognised') + (x.k != null ? ` (${x.k})` : '') + sp;
 }
 function faceLogHtml(){
   if(_fmLogErr) return `<p class="note">${esc(t(_fmLogErr))}</p>`;
@@ -42182,49 +42348,7 @@ function faceLogHtml(){
 }
 function faceTestLocal(k, v){ const m = Object.assign({}, faceTests()); if(v) m[k] = v; else delete m[k]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceTests:m }); }
 function faceLocal(un, v){ const m = Object.assign({}, getAttendanceSettings().faceUsers); if(v) m[un] = v; else delete m[un]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceUsers:m }); } // the listener brings the same a moment later
-// This device's own camera: save a face (un) or ask whose it is (null)
-let _fe = null;
-function faceEnrolStop(){ const e = _fe; _fe = null; if(e && e.stream) e.stream.getTracks().forEach(x=>x.stop()); }
-function openFaceCam(un, test){ // ROUND 217: test = the name of a test face (no login)
-  const u = un ? (S.users || []).find(x=>x.username === un) : null; if(un && !u) return;
-  const tn = !un && test ? String(test).trim().slice(0, 40) : '', ask = !!(u || tn);
-  closeModal('instant');
-  showModal(`<h3>${oi('camera')} ${esc(t(u ? 'Save face' : tn ? 'Save test face' : 'Whose face is this?'))}${ask ? `: <span data-no-i18n>${esc(u ? u.name || un : tn)}</span>` : ''}</h3>
-    ${ask ? `<label class="vt-switch"><input type="checkbox" id="feOk"> <span>${esc(t('This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.'))}</span></label>` : ''}
-    <div class="lc-v fe-v"><video id="feV" muted playsinline autoplay></video><div id="feS">${esc(t(ask ? 'Tick the box above, then start.' : 'Press start.'))}</div></div>
-    <p class="note">${esc(t('Good light on the face, one person, no cap or mask.'))}</p>
-    <div class="modal-actions"><button type="button" class="btn btn-outline" id="feBack">${esc(t('Back'))}</button><button type="button" class="btn btn-outline" id="feFlip">${esc(t('Other camera'))}</button><button type="button" class="btn btn-primary" id="feGo"${ask ? ' disabled' : ''}>${esc(t('Start'))}</button></div>`, 'lc-modal');
-  const $ = id=>document.getElementById(id); let side = 'environment'; if(!/Mobi|Android/i.test(navigator.userAgent)) side = 'user';
-  const say = x=>{ if($('feS')){ $('feS').textContent = x; $('feS').hidden = !x; } }, wait = ms=>new Promise(r=>setTimeout(r, ms));
-  const go = async ()=>{
-    faceEnrolStop(); const me = _fe = { stream:null }, mine = ()=>_fe === me && $('feV'), v = $('feV'); $('feGo').disabled = true; say(t('Opening the camera…'));
-    try{
-      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error(), { name:'NotFoundError' });
-      const s = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:side, width:{ ideal:640 }, height:{ ideal:480 } } });
-      if(!mine()){ s.getTracks().forEach(x=>x.stop()); return; }
-      me.stream = s; v.srcObject = s; v.classList.toggle('mir', side === 'user'); await v.play().catch(()=>{});
-      say(t('Getting ready… (the first time takes a little longer)')); try{ await faceEngine(); }catch(e){ throw new Error('engine'); }
-      const got = [], want = ask ? 5 : 2;
-      while(mine() && got.length < want){
-        const r = await faceLook(v, .2); if(!mine()) return;
-        if(!r.faces) say(t('No face seen')); else if(r.next > .5) say(t('One person at a time')); else if(!r.d) say(t('Come closer'));
-        else if(Math.abs(r.turn) > .16) say(t('Look at the camera'));
-        else { got.push(r.d); say(`${t(ask && got.length > 2 ? 'Turn the head very slightly' : 'Look at the camera')}  ${got.length} / ${want}`); }
-        await wait(ask ? 450 : 200);
-      }
-      if(!mine()) return; faceEnrolStop(); v.srcObject = null; say(t('Checking…'));
-      const r = await faceCall(u ? { a:'enrol', id:u.id, agreed:true, d:got.map(faceEnc) } : tn ? { a:'enrol', test:tn, agreed:true, d:got.map(faceEnc) } : { a:'who', d:got.map(faceEnc) }).catch(e=>{ throw tn && /FACE-DEPLOY/.test(e.message) ? new Error(t('Test faces need FACE-TEST-DEPLOY.bat on the office PC first.')) : e; }); if(!$('feS')) return;
-      if(tn && r.ok){ faceTestLocal(r.slug || tn.toLowerCase(), { name:tn, at:Date.now() }); showToast(`${t('Saved')}: ${tn}`); closeModal('instant'); openFaceModal(); return; }
-      if(u && r.ok){ faceLocal(un, { at:Date.now() }); showToast(`${t('Saved')}: ${u.name || un}`); closeModal('instant'); openFaceModal(); return; }
-      if(r.ok) say(`${r.name} ✓`);
-      else say(r.why === 'like' ? `${t('This face is already saved for')} ${r.name}` : r.why === 'mixed' ? t('The pictures did not match each other. Try again.') : r.why === 'full' ? t('The list is full.') : r.why === 'unsure' ? t('Not sure. Try again in better light.') : t('Not recognised'));
-    }catch(e){ if(_fe === me || !_fe){ console.warn('face cam', e); say(e && e.name && e.name !== 'Error' ? t(camErrText(e)) : e && e.message && e.message !== 'engine' ? e.message : t('The face reader could not be loaded. Check the internet and try again.')); } if(_fe === me) faceEnrolStop(); }
-    if($('feGo')){ $('feGo').disabled = !!(ask && !$('feOk').checked); $('feGo').textContent = t('Try again'); }
-  };
-  if($('feOk')) $('feOk').addEventListener('change', e=>{ $('feGo').disabled = !e.target.checked || !!_fe; });
-  $('feGo').addEventListener('click', go); $('feFlip').addEventListener('click', ()=>{ side = side === 'user' ? 'environment' : 'user'; if(_fe) go(); });
-  $('feBack').addEventListener('click', ()=>{ closeModal('instant'); openFaceModal(); });
-}
+// ROUND 219: faces are saved only with the TV's camera (owner: "Hum apna camera use q hi kre .. Camera TV ka hi use ho bs"); the admin's own camera window (openFaceCam) is gone
 function openMonthlySummaryModal(){
   const now = new Date();
   showModal(`
@@ -42856,7 +42980,7 @@ function showModal(innerHtml, extraClass){
 // closeModal() calls racing) via the 'closing' class check.
 function closeModal(mode){
   setTimeout(syncAllSessionsListener, 500); // ROUND 112 -- the Firebase reads window may have just closed
-  try{ liveCamStop(); faceEnrolStop(); }catch(e){} // ROUND 209
+  try{ liveCamStop(); }catch(e){} // ROUND 209
   try{ stopCameraScan(); closeCartonListener(); }catch(e){} // ROUND 89 -- never leave the camera on behind a closed window
   const o = document.getElementById('modalOverlay');
   if(!o) return;

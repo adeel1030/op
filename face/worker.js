@@ -1,6 +1,7 @@
 /* M A Products INDIA -- ROUND 209: finds a face in a picture and turns it into 128 numbers, in a worker, so the screen
    never waits. Loaded only when a camera is used (factory TV in the attendance time, admin saving a face).
-   Library: @vladmandic/face-api 1.7.15 (MIT), TensorFlow.js WASM 4.22. Nothing leaves the device from here. */
+   Library: @vladmandic/face-api 1.7.15 (MIT), TensorFlow.js WASM 4.22. Nothing leaves the device from here.
+   ROUND 219: says how long each look took (ms), for the TV's own speed. */
 /* global faceapi */
 importScripts('face-api.js');
 function None(){}
@@ -26,7 +27,7 @@ function pose(p){
 }
 // { faces, w (width of the biggest face, 0-1 of the picture), box, turn (0 = looks straight, - / + = to a side), nod (up / down), roll (degrees), d (128 numbers) }
 async function look(m){
-  const tf = faceapi.tf, px = new Uint8ClampedArray(m.buf), n = m.w * m.h, rgb = new Int32Array(n * 3);
+  const t0 = Date.now(), tf = faceapi.tf, px = new Uint8ClampedArray(m.buf), n = m.w * m.h, rgb = new Int32Array(n * 3);
   for(let i = 0, j = 0; i < n; i++){ rgb[j++] = px[i * 4]; rgb[j++] = px[i * 4 + 1]; rgb[j++] = px[i * 4 + 2]; }
   const img = tf.tensor3d(rgb, [m.h, m.w, 3], 'int32'), out = { faces:0 };
   try{
@@ -45,6 +46,7 @@ async function look(m){
       }
     }
   } finally { img.dispose(); }
+  out.ms = Date.now() - t0;
   return out;
 }
 self.onmessage = e=>{ const m = e.data; (m.t === 'init' ? init(m) : look(m)).then(r=>self.postMessage({ id:m.id, r }), er=>self.postMessage({ id:m.id, err:String((er && er.message) || er) })); };

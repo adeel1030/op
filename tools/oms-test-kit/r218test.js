@@ -69,7 +69,7 @@ const walk = async(file, LAT, p, ms)=>{ const o = await tv(file); await o.ev(per
   // the admin's window
   o = await openOms(F, { viewport:{ width:390, height:844 } }); await o.ev(CAM); await o.ev(SRV); await o.login('a1'); await o.ev(`saveMachineSettings({ faceOn:true })`);
   await o.ev(`openFaceModal()`); await until(o, `!!document.querySelector('[data-fm-attv]')`, 5000);
-  ok('an allowed TV and the switch on: every person has "At the TV"', await o.ev(`document.querySelectorAll('[data-fm-attv]').length === document.querySelectorAll('[data-fm-add]').length && document.querySelectorAll('[data-fm-attv]').length > 2`));
+  ok('an allowed TV and the switch on: every person has "At the TV"', await o.ev(`document.querySelectorAll('[data-fm-attv]:not([disabled])').length > 2 && !document.querySelector('[data-fm-add]')`));
   await o.ev(`document.querySelector('[data-fm-attv="f1"]').click()`); await o.page.waitForTimeout(400);
   ok('it asks first (the person agrees)', await o.ev(`/agrees/.test(document.querySelector('.app-alert-overlay').textContent) && /factory TV/.test(document.querySelector('.app-alert-overlay').textContent)`));
   await o.ev(`document.getElementById('appConfirmOkBtn').click()`); await o.page.waitForTimeout(700);
@@ -88,7 +88,7 @@ const walk = async(file, LAT, p, ms)=>{ const o = await tv(file); await o.ev(per
   ok("today's tries: newest first, with who and where it stopped", await o.ev(`document.querySelectorAll('.fm-lg').length`) === 3 && /Unknown face[\s\S]*Packer One[\s\S]*Face not recognised \(0\.53\)[\s\S]*Filler One[\s\S]*The head turn was not seen · 31 s/.test(tx), tx);
   await o.ev(`__log = 'old'`); await o.ev(`document.getElementById('fmLogGo').click()`); await o.page.waitForTimeout(800);
   ok('an older server: says which .bat is missing', /FACE-TV-DEPLOY/.test(await o.ev(`document.getElementById('fmLog').textContent`)));
-  await o.ev(`closeModal('instant'); __tvOk = false; openFaceModal()`); await o.page.waitForTimeout(1500); ok('no allowed TV: no "At the TV"', !await o.ev(`!!document.querySelector('[data-fm-attv]')`) && !await o.ev(`!!document.getElementById('fmTTv')`));
+  await o.ev(`closeModal('instant'); __tvOk = false; openFaceModal()`); await o.page.waitForTimeout(1500); ok('no allowed TV: "Save at the TV" cannot be pressed, says why', await o.ev(`![...document.querySelectorAll('[data-fm-attv]')].some(b=>!b.disabled) && document.getElementById('fmTTv').disabled && !!document.querySelector('.fm-notv')`));
   ok("build + What's new 243 (en, hi, ur)", await o.ev(`Number(/preview(\\d+)$/.exec(APP_BUILD)[1]) >= 243 && document.querySelector('meta[name=app-build]').content === APP_BUILD && (e=>!!e && ['hi', 'ur'].every(l=>{ S.language = l; const ok = e.items.concat(['Stand still for a moment', 'Saving the face of', 'Face saved.', 'At the TV', 'Today: not marked at the camera', 'The head turn was not seen', 'Unknown face', 'Saving at the TV needs FACE-TV-DEPLOY.bat on the office PC first.'].map(t=>({ t }))).every(i=>t(i.t) !== i.t); S.language = 'en'; return ok; }))(WHATS_NEW.find(x=>x.build === 'preview243'))`));
   ok('no page errors in the admin window', !o.errs.length, o.errs); await o.b.close();
   console.log(`RESULT ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0); })();

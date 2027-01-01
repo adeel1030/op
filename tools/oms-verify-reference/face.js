@@ -16,6 +16,10 @@
 // the job, not the TV, says whose face it is. (B) every clear mark keeps one picture of the TV (l, the last 4), so the saved face
 // learns the TV's camera and light. (D) attWifiServer/faceLog {day, l:[...]}: today's tries that gave no mark (not recognised here,
 // or stuck on the TV: {a:'stuck'}); the admin reads it with {a:'log'}.
+// ROUND 219 -- "kuch hi mili seconds me attendance lag jye": the TV may mark at the first clear look (one picture, no head turn) and
+// watches the eyes for a blink. A mark brings lv:1 when a blink was already seen; else {a:'live', un, ok} follows within ~8 s and is
+// kept on that day's record as live {ok, at} (only on a mark by face of the last 3 minutes that has none yet). No blink = a line in
+// the log (w:'live'). ms = how long the TV takes for one look, kept in the log lines.
 // Only a TV the admin has allowed (the same list as the factory Wi-Fi, attWifiServer/config.tvs) can mark.
 'use strict';
 const crypto = require('crypto');
@@ -97,13 +101,14 @@ module.exports = (db, requireAdmin, clock)=>{
     const r = match(faces(await faceRef.get()), vecs(d.d, 1, 3));
     if(r.p && r.p.t) return { ok:true, test:true, name:str(r.p.name, 80), k:r.k }; // ROUND 217: a test face, nothing is written
     if(shut) return { ok:false, why:'window' };
-    if(!r.p){ await addLog({ w:r.why, n:r.near || '', o:r.other || '', k:r.k == null ? null : r.k }); return { ok:false, why:r.why }; }
+    if(!r.p){ await addLog({ w:r.why, n:r.near || '', o:r.other || '', k:r.k == null ? null : r.k, ms:msOf(d) }); return { ok:false, why:r.why }; }
     const us = await db.collection('users').doc(r.p.id).get(), u = us.exists ? us.data() : null;
     if(!u || str(u.username, 80) !== r.p.un) return { ok:false, why:'unknown' }; // that login was deleted
     if((u.joinedOn && day < u.joinedOn) || (u.leftOn && day > u.leftOn)) return { ok:false, why:'notstaff', name:str(u.name || r.p.un, 80) };
     const id = r.p.un + '__' + day, ref = db.collection('attendance').doc(id), name = str(u.name || r.p.un, 80);
     const entry = { id, username:r.p.un, name, type:'present', lat:null, lng:null, timestamp:t, note:'', fieldLocation:'', markedAt:t, face:true }, ph = jpg(d.p);
     if(ph) entry.photo = true;
+    if(d.lv === 1) entry.live = { ok:true, at:t }; // ROUND 219: the TV saw a blink before the mark
     const r2 = await db.runTransaction(async tx=>{
       const a = await tx.get(ref);
       if(a.exists && !selfAbsent(a.data())) return { ok:false, why:'already', name, username:r.p.un, entry:a.data() };
@@ -114,6 +119,18 @@ module.exports = (db, requireAdmin, clock)=>{
     });
     if(r2.ok) try{ await clean(day); }catch(e){ console.warn('old photos', e); }
     return r2;
+  }
+  const msOf = d=>Math.max(0, Math.min(99999, Math.round(Number(d.ms) || 0))); // ROUND 219
+  async function live(d){ // ROUND 219: the blink check after a mark
+    const un = str(d.un, 80), t = now(); if(!un || un.indexOf('/') >= 0) return { ok:false };
+    const ref = db.collection('attendance').doc(un + '__' + dayIST(t)), ok = d.ok === true;
+    const r = await db.runTransaction(async tx=>{
+      const a = await tx.get(ref), x = a.exists ? a.data() : null;
+      if(!x || x.face !== true || x.live || !(t - (Number(x.markedAt) || 0) < 3 * 60000)) return null;
+      tx.update(ref, { live:{ ok, at:t } }); return x;
+    });
+    if(r && !ok) await addLog({ w:'live', n:str(r.name || un, 80), ms:msOf(d) });
+    return { ok:!!r };
   }
   async function enrol(d, by, agreed){ // {id} a login, {test} a name; d.d = the pictures
     if(typeof d.test === 'string'){ // ROUND 217: a test face, a name and no login
@@ -156,13 +173,14 @@ module.exports = (db, requireAdmin, clock)=>{
   }
   async function attFace(req){
     const d = req.data || {};
-    if(d.a === 'tv' || d.a === 'mark' || d.a === 'stuck' || (d.a === 'enrol' && d.tv === true)){
+    if(d.a === 'tv' || d.a === 'mark' || d.a === 'stuck' || d.a === 'live' || (d.a === 'enrol' && d.tv === true)){
       await tvLogin(req);
       if(!await tvAllowed(d.dev)) return { ok:false, why:'tv' };
       if(d.a === 'enrol') return tvEnrol(d);
+      if(d.a === 'live') return live(d);
       if(d.a === 'stuck'){ // ROUND 218: somebody stood in front of the TV and was not marked; who it was goes in the log
         const v = (Array.isArray(d.d) ? d.d : []).slice(0, 3).map(vec).filter(Boolean), r = v.length ? match(faces(await faceRef.get()), v) : {};
-        await addLog({ w:'stuck', s:['front', 'turn', 'far'].indexOf(d.step) >= 0 ? d.step : 'front', n:r.p ? str(r.p.name, 80) : '', near:r.p ? '' : r.near || '', k:r.k == null ? null : r.k, tf:Math.min(99, Number(d.tf) || 0), nf:Math.min(99, Number(d.nf) || 0), sec:Math.min(999, Number(d.sec) || 0) });
+        await addLog({ w:'stuck', s:['front', 'turn', 'far', 'blink'].indexOf(d.step) >= 0 ? d.step : 'front', n:r.p ? str(r.p.name, 80) : '', near:r.p ? '' : r.near || '', k:r.k == null ? null : r.k, tf:Math.min(99, Number(d.tf) || 0), nf:Math.min(99, Number(d.nf) || 0), sec:Math.min(999, Number(d.sec) || 0), ms:msOf(d) });
         return { ok:true };
       }
       return d.a === 'tv' ? { ok:true } : mark(d);

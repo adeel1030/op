@@ -17,7 +17,7 @@ const run = async(LAT, HOLD, script, ms)=>{ const o = await openOms(F, { viewpor
   const r = { m, s:((Date.now() - t0) / 1000).toFixed(1), said:await o.ev(`__said`), errs:o.errs }; await o.b.close(); return r; };
 (async()=>{
   const html = fs.readFileSync(F, 'utf8');
-  ok('the worker is asked for as a new file (?v=3)', /new Worker\('face\/worker\.js\?v=3'\)/.test(html) && !/worker\.js\?v=2/.test(html));
+  ok('the worker is asked for as a new file (?v=3 or later)', /new Worker\('face\/worker\.js\?v=[3-9]'\)/.test(html) && !/worker\.js\?v=2/.test(html));
   ok('the worker gives turn, nod and roll (ROUND 211)', /nod:b, roll:/.test(fs.readFileSync(__dirname + '/../../face/worker.js', 'utf8')));
   let r = await run(1500, 1000, null, 30000); ok('slow TV PC (1.5 s a picture), the head turned for a second: marked', r.m === 1, r); ok('it said "Hold your head there"', r.said.includes('Hold your head there'), r.said);
   r = await run(2500, 600, null, 40000); ok('very slow TV PC (2.5 s a picture), a quick turn: marked', r.m === 1, r);

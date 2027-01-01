@@ -105,6 +105,20 @@ const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}_
   const sh = unit(.5), tvq = ()=>enc(add(add(P.q1, sh), unit(.1)));
   await face('a1', { a:'enrol', id:'q1', agreed:true, d:pics('q1', 5) }); r = await face('a1', { a:'who', d:[tvq()] }); ok(r.why === 'unknown', "the TV's camera far from the saved face: not recognised", r);
   await db.doc('attWifiServer/faces').set({ m:{ q1:{ l:[tvq(), tvq()] } } }, { merge:true }); r = await face('a1', { a:'who', d:[tvq()] }); ok(r.ok && r.username === 'q1', 'with learned pictures of the TV: recognised', r);
+  // ROUND 219: one picture, the blink check after the mark
+  await db.doc('attWifiServer/faceLog').delete(); await dayDel('p1');
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('p1')], ms:430 }); let E = await at('p1'); ok(r.ok && E.face && !E.live, 'one picture marks; no blink yet: nothing said', E);
+  r = await face('tv1', { a:'live', dev:TVD, un:'p1', ok:false, ms:430 }); E = await at('p1'); let G0 = await logs();
+  ok(r.ok && E.live.ok === false && E.live.at === T && G0.length === 1 && G0[0].w === 'live' && G0[0].n === 'N p1' && G0[0].ms === 430, 'no blink: kept on the mark, a line in the log', [E.live, G0]);
+  r = await face('tv1', { a:'live', dev:TVD, un:'p1', ok:true }); ok(!r.ok && (await at('p1')).live.ok === false, 'said once: not changed later');
+  await dayDel('p1'); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('p1')], lv:1 }); E = await at('p1'); ok(r.ok && E.live.ok === true, 'a blink seen before the mark goes with it', E.live);
+  await dayDel('p1'); await face('tv1', { a:'mark', dev:TVD, d:[pic('p1')] }); T += 181000; r = await face('tv1', { a:'live', dev:TVD, un:'p1', ok:true }); ok(!r.ok && !(await at('p1')).live, 'after 3 minutes: not kept'); T -= 181000;
+  r = await face('tv1', { a:'live', dev:TVD, un:'p1', ok:true }); ok(r.ok && (await at('p1')).live.ok === true, 'within 3 minutes: kept');
+  await db.doc(`attendance/f2__${day}`).set({ username:'f2', type:'present', markedAt:T, timestamp:T }); r = await face('tv1', { a:'live', dev:TVD, un:'f2', ok:false }); ok(!r.ok && !(await at('f2')).live, 'not a mark by face: untouched'); await dayDel('f2');
+  ok(await err(face('f1', { a:'live', dev:TVD, un:'p1', ok:true })) === 'permission-denied' && (await face('tv1', { a:'live', dev:'c'.repeat(32), un:'p1', ok:false })).why === 'tv' && !(await face('tv1', { a:'live', dev:TVD, un:'../x', ok:false })).ok, 'only the allowed TV, a plain name');
+  r = await face('tv1', { a:'stuck', dev:TVD, step:'blink', d:[pic('p1')], ms:900 }); G0 = await logs(); ok(G0[G0.length - 1].s === 'blink' && G0[G0.length - 1].ms === 900, 'stuck waiting for a blink: in the log', G0[G0.length - 1]);
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('x1')], ms:700 }); G0 = await logs(); ok(r.why === 'unknown' && G0[G0.length - 1].ms === 700, 'not recognised: the TV speed in the log');
+  await dayDel('p1');
   // the log
   await db.doc('attWifiServer/faceLog').delete();
   r = await face('tv1', { a:'mark', dev:TVD, d:[enc(add(P.q1, unit(.62)))] }); let G = await logs();
