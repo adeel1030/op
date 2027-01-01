@@ -11,6 +11,11 @@
 // login (id test_<slug>, un test:<slug>, t:1). A mark finds it like any face but writes nothing: { ok:true, test:true, name }.
 // Its name is in attendanceSettings/current.faceTests {slug:{name, at}} (not faceUsers, so the TV never waits for it). While the admin's
 // faceTestUntil (time) has not passed, a test face is answered outside the marking time too.
+// ROUND 218 -- "kuch employees ke face recognition me abhi b problem": (A) a face can be saved AT the TV: the admin sets
+// attendanceSettings/current.faceEnrol {at, until, by, id | test, name}; the TV takes 5 pictures and sends {a:'enrol', tv:true, at};
+// the job, not the TV, says whose face it is. (B) every clear mark keeps one picture of the TV (l, the last 4), so the saved face
+// learns the TV's camera and light. (D) attWifiServer/faceLog {day, l:[...]}: today's tries that gave no mark (not recognised here,
+// or stuck on the TV: {a:'stuck'}); the admin reads it with {a:'log'}.
 // Only a TV the admin has allowed (the same list as the factory Wi-Fi, attWifiServer/config.tvs) can mark.
 'use strict';
 const crypto = require('crypto');
@@ -25,6 +30,8 @@ const CLEAR = 0.04;   // the next person must be at least this much farther, els
 const LIKE = 0.42;    // a new face this close to somebody else's saved one is refused
 const MAX_PEOPLE = 80;
 const MAX_TESTS = 6;
+const LEARN = 0.40;   // ROUND 218: a mark this clear keeps one picture of the TV for the person (at most MAX_L)
+const MAX_L = 4, MAX_LOG = 60;
 const slugOf = n=>String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
 const MAX_PHOTO = 56000; // base64 characters, about 42 KB
 const sha = s=>crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 32);
@@ -44,11 +51,12 @@ function vec(s){
 }
 const dist = (a, b)=>{ let s = 0; for(let i = 0; i < 128; i++){ const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); };
 // how far a person is from the faces just seen: the average over them of that person's nearest saved one
-function far(p, seen){ const own = (p.d || []).map(vec).filter(Boolean); return own.length ? seen.reduce((s, v)=>s + Math.min(...own.map(o=>dist(o, v))), 0) / seen.length : 9; }
+function far(p, seen){ const own = (p.d || []).concat(p.l || []).map(vec).filter(Boolean); return own.length ? seen.reduce((s, v)=>s + Math.min(...own.map(o=>dist(o, v))), 0) / seen.length : 9; }
 function match(m, seen){
   const l = Object.keys(m).map(k=>({ p:m[k], k:far(m[k], seen) })).sort((a, b)=>a.k - b.k), a = l[0], b = l[1];
-  if(!a || a.k > SAME) return { why:'unknown' };
-  if(b && b.k - a.k < CLEAR) return { why:'unsure' };
+  const near = a ? { near:str(a.p.name, 80), k:Math.round(a.k * 100) / 100 } : {}; // ROUND 218: for the log
+  if(!a || a.k > SAME) return Object.assign({ why:'unknown' }, near);
+  if(b && b.k - a.k < CLEAR) return Object.assign({ why:'unsure', other:str(b.p.name, 80) }, near);
   return { p:a.p, k:Math.round(a.k * 100) / 100 };
 }
 
@@ -76,6 +84,11 @@ module.exports = (db, requireAdmin, clock)=>{
     const q = await photos.where('day', '<', before).get(); if(q.empty) return 0;
     const b = db.batch(); q.docs.forEach(x=>b.delete(x.ref)); await b.commit(); return q.size;
   }
+  const logRef = db.collection('attWifiServer').doc('faceLog');
+  async function addLog(e){ // ROUND 218: today's tries without a mark
+    try{ await db.runTransaction(async tx=>{ const t = now(), day = dayIST(t), s = await tx.get(logRef), x = s.exists ? s.data() : {};
+      tx.set(logRef, { day, l:(x.day === day && Array.isArray(x.l) ? x.l : []).concat(Object.assign({ at:t }, e)).slice(-MAX_LOG) }); }); }catch(er){ console.warn('face log', er); }
+  }
   async function mark(d){
     const t = now(), day = dayIST(t), st = Object.assign({}, DEF, (await setRef.get()).data() || {}), m = minIST(t);
     if(st.faceOn !== true) return { ok:false, why:'off' };
@@ -84,7 +97,7 @@ module.exports = (db, requireAdmin, clock)=>{
     const r = match(faces(await faceRef.get()), vecs(d.d, 1, 3));
     if(r.p && r.p.t) return { ok:true, test:true, name:str(r.p.name, 80), k:r.k }; // ROUND 217: a test face, nothing is written
     if(shut) return { ok:false, why:'window' };
-    if(!r.p) return { ok:false, why:r.why };
+    if(!r.p){ await addLog({ w:r.why, n:r.near || '', o:r.other || '', k:r.k == null ? null : r.k }); return { ok:false, why:r.why }; }
     const us = await db.collection('users').doc(r.p.id).get(), u = us.exists ? us.data() : null;
     if(!u || str(u.username, 80) !== r.p.un) return { ok:false, why:'unknown' }; // that login was deleted
     if((u.joinedOn && day < u.joinedOn) || (u.leftOn && day > u.leftOn)) return { ok:false, why:'notstaff', name:str(u.name || r.p.un, 80) };
@@ -95,19 +108,67 @@ module.exports = (db, requireAdmin, clock)=>{
       const a = await tx.get(ref);
       if(a.exists && !selfAbsent(a.data())) return { ok:false, why:'already', name, username:r.p.un, entry:a.data() };
       if(a.exists) entry.wasAbsent = a.data().timestamp || t;
-      tx.set(ref, entry); if(ph) tx.set(photos.doc(r.p.un), { day, at:t, name, p:ph }); return { ok:true, name, username:r.p.un, entry };
+      tx.set(ref, entry); if(ph) tx.set(photos.doc(r.p.un), { day, at:t, name, p:ph });
+      if(r.k < LEARN && typeof d.d[0] === 'string' && vec(d.d[0])) tx.set(faceRef, { m:{ [r.p.id]:{ l:(r.p.l || []).concat(d.d[0]).slice(-MAX_L) } } }, { merge:true }); // ROUND 218: learns the TV
+      return { ok:true, name, username:r.p.un, entry };
     });
     if(r2.ok) try{ await clean(day); }catch(e){ console.warn('old photos', e); }
     return r2;
   }
+  async function enrol(d, by, agreed){ // {id} a login, {test} a name; d.d = the pictures
+    if(typeof d.test === 'string'){ // ROUND 217: a test face, a name and no login
+      const name = str(d.test.trim(), 40), slug = slugOf(name); if(!slug) throw new HttpsError('invalid-argument', 'Write a name.');
+      const id = 'test_' + slug, un = 'test:' + slug, v = vecs(d.d, 3, 6), t = now();
+      if(v.some(a=>v.some(b=>dist(a, b) > 0.6))) return { ok:false, why:'mixed' };
+      return db.runTransaction(async tx=>{
+        const m = faces(await tx.get(faceRef)), st = (await tx.get(setRef)).data() || {}, tests = st.faceTests || {};
+        const other = Object.keys(m).filter(k=>k !== id).map(k=>m[k]).find(p=>far(p, v) < LIKE);
+        if(other) return { ok:false, why:'like', name:other.name };
+        if(!m[id] && (Object.keys(m).length >= MAX_PEOPLE || Object.keys(tests).length >= MAX_TESTS)) return { ok:false, why:'full' };
+        tx.set(faceRef, { m:{ [id]:{ id, un, name, t:1, d:d.d.slice(0, 6), l:[], at:t, by:str(by, 80), agreed } } }, { merge:true });
+        tx.set(setRef, { faceTests:{ [slug]:{ name, at:t } } }, { merge:true });
+        return { ok:true, slug, name };
+      });
+    }
+    const id = str(d.id, 128), us = id ? await db.collection('users').doc(id).get() : null, u = us && us.exists ? us.data() : null;
+    if(!u || !u.username) throw new HttpsError('not-found', 'That login was not found.');
+    if(u.role === 'factory_tv' || u.tvScreen) throw new HttpsError('failed-precondition', 'A TV has no face.');
+    const v = vecs(d.d, 3, 6), un = str(u.username, 80), name = str(u.name || un, 80), t = now();
+    if(v.some(a=>v.some(b=>dist(a, b) > 0.6))) return { ok:false, why:'mixed' };
+    return db.runTransaction(async tx=>{
+      const m = faces(await tx.get(faceRef));
+      const other = Object.keys(m).filter(k=>k !== id).map(k=>m[k]).find(p=>far(p, v) < LIKE);
+      if(other) return { ok:false, why:'like', name:other.name };
+      if(!m[id] && Object.keys(m).length >= MAX_PEOPLE) return { ok:false, why:'full' };
+      tx.set(faceRef, { m:{ [id]:{ id, un, name, d:d.d.slice(0, 6), l:[], at:t, by:str(by, 80), agreed } } }, { merge:true });
+      tx.set(setRef, { faceUsers:{ [un]:{ at:t } } }, { merge:true });
+      return { ok:true, name };
+    });
+  }
+  async function tvEnrol(d){ // ROUND 218: the admin's job says whose face; the TV only brings the pictures
+    const t = now(), st = (await setRef.get()).data() || {}, j = st.faceEnrol;
+    if(st.faceOn !== true || !j || typeof j !== 'object' || (j.done && j.done.j === j.at) || !(Number(j.until) > t) || Number(d.at) !== Number(j.at)) return { ok:false, why:'nojob' }; // done / last carry the job's time: the admin's next job is merged over the old one
+    let r; try{ r = await enrol({ id:j.test ? '' : j.id, test:j.test ? String(j.test) : undefined, d:d.d }, 'tv:' + str(j.by, 80), Number(j.at) || t); }
+    catch(e){ r = { ok:false, why:e.code === 'invalid-argument' ? 'unclear' : 'nologin' }; }
+    const res = { ok:!!r.ok, why:r.why || '', name:str(r.name || j.name, 80), at:t, j:j.at };
+    await setRef.set({ faceEnrol:r.ok ? { done:res, until:0 } : { last:res } }, { merge:true });
+    return Object.assign({}, r, { name:res.name });
+  }
   async function attFace(req){
     const d = req.data || {};
-    if(d.a === 'tv' || d.a === 'mark'){
+    if(d.a === 'tv' || d.a === 'mark' || d.a === 'stuck' || (d.a === 'enrol' && d.tv === true)){
       await tvLogin(req);
       if(!await tvAllowed(d.dev)) return { ok:false, why:'tv' };
+      if(d.a === 'enrol') return tvEnrol(d);
+      if(d.a === 'stuck'){ // ROUND 218: somebody stood in front of the TV and was not marked; who it was goes in the log
+        const v = (Array.isArray(d.d) ? d.d : []).slice(0, 3).map(vec).filter(Boolean), r = v.length ? match(faces(await faceRef.get()), v) : {};
+        await addLog({ w:'stuck', s:['front', 'turn', 'far'].indexOf(d.step) >= 0 ? d.step : 'front', n:r.p ? str(r.p.name, 80) : '', near:r.p ? '' : r.near || '', k:r.k == null ? null : r.k, tf:Math.min(99, Number(d.tf) || 0), nf:Math.min(99, Number(d.nf) || 0), sec:Math.min(999, Number(d.sec) || 0) });
+        return { ok:true };
+      }
       return d.a === 'tv' ? { ok:true } : mark(d);
     }
     const by = await requireAdmin(req);
+    if(d.a === 'log'){ const s = await logRef.get(), x = s.exists ? s.data() : {}; return { ok:true, l:x.day === dayIST(now()) && Array.isArray(x.l) ? x.l : [] }; } // ROUND 218
     if(d.a === 'who'){
       const r = match(faces(await faceRef.get()), vecs(d.d, 1, 3));
       return r.p ? { ok:true, name:r.p.name, username:r.p.un, k:r.k } : { ok:false, why:r.why };
@@ -118,34 +179,7 @@ module.exports = (db, requireAdmin, clock)=>{
     }
     if(d.a === 'enrol'){
       if(d.agreed !== true) throw new HttpsError('failed-precondition', 'The person has to agree first.');
-      if(typeof d.test === 'string'){ // ROUND 217: a test face, a name and no login
-        const name = str(d.test.trim(), 40), slug = slugOf(name); if(!slug) throw new HttpsError('invalid-argument', 'Write a name.');
-        const id = 'test_' + slug, un = 'test:' + slug, v = vecs(d.d, 3, 6), t = now();
-        if(v.some(a=>v.some(b=>dist(a, b) > 0.6))) return { ok:false, why:'mixed' };
-        return db.runTransaction(async tx=>{
-          const m = faces(await tx.get(faceRef)), st = (await tx.get(setRef)).data() || {}, tests = st.faceTests || {};
-          const other = Object.keys(m).filter(k=>k !== id).map(k=>m[k]).find(p=>far(p, v) < LIKE);
-          if(other) return { ok:false, why:'like', name:other.name };
-          if(!m[id] && (Object.keys(m).length >= MAX_PEOPLE || Object.keys(tests).length >= MAX_TESTS)) return { ok:false, why:'full' };
-          tx.set(faceRef, { m:{ [id]:{ id, un, name, t:1, d:d.d.slice(0, 6), at:t, by:str(by, 80), agreed:t } } }, { merge:true });
-          tx.set(setRef, { faceTests:{ [slug]:{ name, at:t } } }, { merge:true });
-          return { ok:true, slug };
-        });
-      }
-      const id = str(d.id, 128), us = id ? await db.collection('users').doc(id).get() : null, u = us && us.exists ? us.data() : null;
-      if(!u || !u.username) throw new HttpsError('not-found', 'That login was not found.');
-      if(u.role === 'factory_tv' || u.tvScreen) throw new HttpsError('failed-precondition', 'A TV has no face.');
-      const v = vecs(d.d, 3, 6), un = str(u.username, 80), name = str(u.name || un, 80), t = now();
-      if(v.some(a=>v.some(b=>dist(a, b) > 0.6))) return { ok:false, why:'mixed' };
-      return db.runTransaction(async tx=>{
-        const m = faces(await tx.get(faceRef));
-        const other = Object.keys(m).filter(k=>k !== id).map(k=>m[k]).find(p=>far(p, v) < LIKE);
-        if(other) return { ok:false, why:'like', name:other.name };
-        if(!m[id] && Object.keys(m).length >= MAX_PEOPLE) return { ok:false, why:'full' };
-        tx.set(faceRef, { m:{ [id]:{ id, un, name, d:d.d.slice(0, 6), at:t, by:str(by, 80), agreed:t } } }, { merge:true });
-        tx.set(setRef, { faceUsers:{ [un]:{ at:t } } }, { merge:true });
-        return { ok:true };
-      });
+      const r = await enrol(d, by, now()); if(r.ok) delete r.name; return r;
     }
     if(d.a === 'remove'){
       const un = str(d.un, 80); if(!un) throw new HttpsError('invalid-argument', 'who?');
@@ -163,5 +197,5 @@ module.exports = (db, requireAdmin, clock)=>{
   // every night, also when the TV PC is off. Its own region: Cloud Scheduler is surely offered in Mumbai.
   const cleanNight = ()=>clean('9999');
   const attPhotoClean = onSchedule({ schedule:'55 23 * * *', timeZone:'Asia/Kolkata', region:'asia-south1', retryCount:3 }, async ()=>{ console.log('photos deleted:', await cleanNight()); });
-  return { attFace:onCall(attFace), attPhotoClean, _t:{ attFace, vec, dist, match, clean, cleanNight } };
+  return { attFace:onCall(attFace), attPhotoClean, _t:{ attFace, vec, dist, match, clean, cleanNight, LEARN } };
 };

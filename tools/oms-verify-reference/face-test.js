@@ -92,6 +92,48 @@ const TVD = 'b'.repeat(32), day = '2026-12-30', at = u=>db.doc(`attendance/${u}_
   r = await face('a1', { a:'remove', un:'test:test-1' }); s = await cfg(); fm = (await db.doc('attWifiServer/faces').get()).data().m;
   ok(r.ok && !s.faceTests['test-1'] && s.faceTests['test-2'] && !fm['test_test-1'] && fm['test_test-2'] && s.faceUsers.p1, 'a test face removed: only that one', Object.keys(s.faceTests));
   for(let i = 2; i <= 6; i++) await face('a1', { a:'remove', un:'test:test-' + i });
+  // ROUND 218: learning the TV, the log of tries, saving a face at the TV
+  const fm2 = ()=>db.doc('attWifiServer/faces').get().then(x=>x.data().m), logs = async ()=>(await face('a1', { a:'log' })).l, dayDel = u=>db.doc(`attendance/${u}__${day}`).delete();
+  for(const u of ['l1','q1','z1','z2']){ P[u] = unit(1); await db.doc('users/' + u).set({ username:u, name:'N ' + u, role:'filling' }); }
+  r = await face('a1', { a:'enrol', id:'l1', agreed:true, d:pics('l1', 5) }); ok(r.ok && !r.name && Array.isArray((await fm2()).l1.l) && !(await fm2()).l1.l.length, 'saved: nothing learned yet, the answer as before', r);
+  r = await face('tv1', { a:'mark', dev:TVD, d:[pic('l1', .1), pic('l1', .1)] }); let L = (await fm2()).l1.l;
+  ok(r.ok && L.length === 1 && F.vec(L[0]), 'a clear mark keeps one picture of the TV', L.length);
+  await dayDel('l1'); r = await face('tv1', { a:'mark', dev:TVD, d:[pic('l1', .42)] }); ok(r.ok && (await fm2()).l1.l.length === 1, 'a less clear mark: marked, nothing learned', r);
+  let last = ''; for(let i = 0; i < 5; i++){ await dayDel('l1'); last = pic('l1', .1); await face('tv1', { a:'mark', dev:TVD, d:[last] }); }
+  L = (await fm2()).l1.l; ok(L.length === 4 && L[3] === last, 'at most the last 4 are kept', L.length);
+  r = await face('a1', { a:'enrol', id:'l1', agreed:true, d:pics('l1', 5) }); ok(r.ok && !(await fm2()).l1.l.length, 'saved again: the learned ones go');
+  const sh = unit(.5), tvq = ()=>enc(add(add(P.q1, sh), unit(.1)));
+  await face('a1', { a:'enrol', id:'q1', agreed:true, d:pics('q1', 5) }); r = await face('a1', { a:'who', d:[tvq()] }); ok(r.why === 'unknown', "the TV's camera far from the saved face: not recognised", r);
+  await db.doc('attWifiServer/faces').set({ m:{ q1:{ l:[tvq(), tvq()] } } }, { merge:true }); r = await face('a1', { a:'who', d:[tvq()] }); ok(r.ok && r.username === 'q1', 'with learned pictures of the TV: recognised', r);
+  // the log
+  await db.doc('attWifiServer/faceLog').delete();
+  r = await face('tv1', { a:'mark', dev:TVD, d:[enc(add(P.q1, unit(.62)))] }); let G = await logs();
+  ok(r.why === 'unknown' && G.length === 1 && G[0].w === 'unknown' && G[0].n === 'N q1' && G[0].k > .48 && G[0].at === T, 'not recognised: in the log with the nearest name', G);
+  r = await face('tv1', { a:'stuck', dev:TVD, step:'turn', d:[pic('p1'), pic('p1')], tf:3, nf:1, sec:31 }); G = await logs();
+  ok(r.ok && G.length === 2 && G[1].w === 'stuck' && G[1].s === 'turn' && G[1].n === 'N p1' && G[1].tf === 3 && G[1].nf === 1 && G[1].sec === 31, 'stuck on the TV: who and where', G[1]);
+  await face('tv1', { a:'stuck', dev:TVD, step:'<b>', d:[] }); await face('tv1', { a:'stuck', dev:TVD, step:'far', d:[pic('x1')] }); G = await logs();
+  ok(G[2].s === 'front' && G[2].n === '' && G[3].s === 'far' && G[3].n === '', 'no picture / a stranger: no name', G.slice(2));
+  ok(await err(face('f1', { a:'stuck', dev:TVD, d:[] })) === 'permission-denied' && (await face('tv1', { a:'stuck', dev:'c'.repeat(32), d:[] })).why === 'tv' && (await logs()).length === 4, 'only the allowed TV writes the log');
+  ok(await err(face('m1', { a:'log' })) === 'permission-denied', 'only the admin reads the log');
+  for(let i = 0; i < 64; i++) await face('tv1', { a:'stuck', dev:TVD, step:'front', d:[] }); ok((await logs()).length === 60, 'the log keeps the last 60');
+  T += 86400e3; ok((await logs()).length === 0, 'the next day the log starts empty'); T -= 86400e3;
+  // saving a face at the TV
+  const job = x=>db.doc('attendanceSettings/current').set({ faceEnrol:Object.assign({ at:T, until:T + 180000, by:'a1', id:null, test:null, done:null, last:null }, x) }, { merge:true }), tvE = (d, x)=>face('tv1', Object.assign({ a:'enrol', tv:true, dev:TVD, at:T, d }, x));
+  await db.doc('attendanceSettings/current').set({ faceEnrol:null }, { merge:true });
+  r = await tvE(pics('z1', 5)); ok(r.why === 'nojob' && !(await fm2()).z1, 'no job from the admin: nothing saved', r);
+  await job({ id:'z1', name:'N z1' });
+  ok((await tvE(pics('z1', 5), { at:T - 1 })).why === 'nojob', 'another job: no');
+  ok(await err(face('f1', { a:'enrol', tv:true, dev:TVD, at:T, d:pics('z1', 5) })) === 'permission-denied' && (await tvE(pics('z1', 5), { dev:'c'.repeat(32) })).why === 'tv', 'only the allowed TV');
+  T += 181000; ok((await tvE(pics('z1', 5))).why === 'nojob', 'after 3 minutes: no'); T -= 181000;
+  r = await tvE(pics('z1', 2)); s = await cfg(); ok(r.why === 'unclear' && s.faceEnrol.last.why === 'unclear' && s.faceEnrol.until > T, 'too few pictures: said, the job stays open', s.faceEnrol);
+  r = await tvE(pics('p1', 5)); s = await cfg(); ok(r.why === 'like' && r.name === 'N p1' && s.faceEnrol.last.why === 'like' && !(await fm2()).z1, "somebody else's face: refused", r);
+  r = await tvE(pics('z1', 5)); s = await cfg(); let z = (await fm2()).z1;
+  ok(r.ok && r.name === 'N z1' && s.faceEnrol.done.ok && s.faceEnrol.until === 0 && s.faceUsers.z1.at === T && z.by === 'tv:a1' && z.agreed === T && z.d.length === 5, 'saved at the TV for the login of the job', [s.faceEnrol, z.by]);
+  ok((await tvE(pics('z2', 5))).why === 'nojob' && !(await fm2()).z2, 'a job is used once');
+  T += 1000; await job({ test:'Admin', name:'Admin' }); r = await tvE(pics('z2', 5)); s = await cfg(); ok(r.ok && s.faceTests.admin.name === 'Admin' && (await fm2()).test_admin.t === 1, 'a test face at the TV', r);
+  await face('a1', { a:'remove', un:'test:admin' }); T -= 1000;
+  await db.doc('attendanceSettings/current').set({ faceEnrol:{ at:T + 5, until:T + 180000, id:'z2', test:null, name:'N z2', by:'a1' } }, { merge:true }); r = await face('tv1', { a:'enrol', tv:true, dev:TVD, at:T + 5, d:pics('z2', 5) }); ok(r.ok && r.name === 'N z2', 'a new job over an old done one (merged): works', r); await face('a1', { a:'remove', un:'z2' });
+  await db.doc('attendanceSettings/current').set({ faceOn:false }, { merge:true }); await job({ id:'z2', name:'N z2' }); ok((await tvE(pics('z2', 5))).why === 'nojob', 'the face switch off: no'); await db.doc('attendanceSettings/current').set({ faceOn:true, faceEnrol:null }, { merge:true });
   // only at the camera
   await db.doc('attendanceSettings/current').set({ attCamOnly:true, attWifi:false }, { merge:true });
   const ph = u=>A.attMark(req(u, { step:'mark', dev:'dev-of-' + u + '-0123456789' }));

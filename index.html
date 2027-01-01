@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2026-12-31-firestore-preview242">
+<meta name="app-build" content="2027-01-01-firestore-preview243">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5591,6 +5591,11 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
   /* ROUND 217 -- test faces */
   .fm-tnew{ margin:10px 0 8px; }
   .fm-ton b{ color:var(--success); }
+/* ROUND 218 -- face: the TV's saving job, today's tries */
+.fm-job{ display:flex; flex-direction:column; gap:4px; margin:6px 0 10px; padding:10px 12px; border-radius:12px; background:rgba(37,99,235,.08); border:1px solid rgba(37,99,235,.35); }
+.fm-job > span{ font-size:.86em; opacity:.85; } .fm-job .bad{ color:var(--danger, #c0392b); opacity:1; } .fm-job button{ align-self:flex-start; margin-top:4px; }
+.fm-job.ok{ background:rgba(22,163,74,.1); border-color:rgba(22,163,74,.4); }
+.fm-tbtn{ display:flex; flex-wrap:wrap; gap:8px; } html.no-fgap .fm-tbtn > *{ margin:0 8px 8px 0; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5684,7 +5689,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2026-12-31-firestore-preview242"; // ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-01-firestore-preview243"; // ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5913,6 +5918,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview243', date:'2027-01-01', items:[
+    { ico:'camera', t:"Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\"." },
+    { ico:'camera', t:"Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where." },
+  ]},
   { build:'preview242', date:'2026-12-31', items:[
     { ico:'camera', t:"Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time." },
   ]},
@@ -7323,6 +7332,37 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "That login was not found.": "वह लॉगिन नहीं मिला।",
+    "Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\".": "चेहरे से हाज़िरी अब आसान: थोड़ा साइड में खड़े हो सकते हैं, और सिर घुमाने पर फिर से \"कैमरे में देखें\" पर नहीं भेजा जाता।",
+    "Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where.": "एडमिन: चेहरे से हाज़िरी → \"टीवी पर\" टीवी के अपने कैमरे से चेहरा सेव करता है, और \"आज: कैमरे पर हाज़िरी नहीं लगी\" दिखाता है कि कौन कहाँ अटका।",
+    "Stand still for a moment": "एक पल रुके रहें",
+    "Saving the face of": "चेहरा सेव हो रहा है:",
+    "Saving a face": "चेहरा सेव",
+    "Face saved.": "चेहरा सेव हो गया।",
+    "Already saved for somebody else": "किसी और के नाम पहले से सेव है",
+    "The face was not clear. Try again.": "चेहरा साफ़ नहीं दिखा। फिर कोशिश करें।",
+    "The admin has to start it again.": "एडमिन को फिर से शुरू करना होगा।",
+    "This TV is not allowed.": "इस टीवी की अनुमति नहीं है।",
+    "Saving at the TV needs FACE-TV-DEPLOY.bat on the office PC first.": "टीवी पर सेव करने के लिए पहले ऑफिस पीसी पर FACE-TV-DEPLOY.bat चलानी होगी।",
+    "Needs FACE-TV-DEPLOY.bat on the office PC first.": "पहले ऑफिस पीसी पर FACE-TV-DEPLOY.bat चलानी होगी।",
+    "At the TV": "टीवी पर",
+    "Then they stand in front of the factory TV for a few seconds. The TV saves the face by itself.": "फिर वह कुछ सेकंड फ़ैक्टरी टीवी के सामने खड़े हों। टीवी खुद चेहरा सेव कर लेगा।",
+    "Yes, start": "हाँ, शुरू करें",
+    "The TV is saving the face of": "टीवी चेहरा सेव कर रहा है:",
+    "Stand in front of the factory TV and look at the camera.": "फ़ैक्टरी टीवी के सामने खड़े होकर कैमरे में देखें।",
+    "Saved at the TV": "टीवी पर सेव हुआ",
+    "Today: not marked at the camera": "आज: कैमरे पर हाज़िरी नहीं लगी",
+    "Who stood in front of the TV camera today and was not marked, and where it stopped.": "आज कौन टीवी कैमरे के सामने खड़ा हुआ और हाज़िरी नहीं लगी, और कहाँ अटका।",
+    "Nobody so far.": "अभी तक कोई नहीं।",
+    "Unknown face": "अनजान चेहरा",
+    "Did not look straight at the camera": "कैमरे में सीधा नहीं देखा",
+    "The head turn was not seen": "सिर घुमाना नहीं दिखा",
+    "Stood too far from the camera": "कैमरे से बहुत दूर खड़े थे",
+    "Face not recognised": "चेहरा पहचाना नहीं गया",
+    "Not sure, looks like": "पक्का नहीं, लगता है",
+    "If a name comes here often, save that face again with “At the TV”.": "अगर कोई नाम यहाँ बार-बार आए, तो उसका चेहरा “टीवी पर” से दोबारा सेव करें।",
+    "The list could not be loaded. Check the internet and open this again.": "लिस्ट नहीं खुली। इंटरनेट देखें और फिर खोलें।",
+    "Show": "दिखाएँ",
     "Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time.": "एडमिन: चेहरे से हाज़िरी में अब किसी भी नाम से टेस्ट चेहरे हैं (Admin, Test 1 …)। टीवी उन्हें पहचानता है पर हाज़िरी नहीं लगाता। \"टीवी पर 10 मिनट टेस्ट\" से कैमरा कभी भी चालू होता है।",
     "Test faces": "टेस्ट चेहरे",
     "Name, e.g. Admin or Test 1": "नाम, जैसे Admin या Test 1",
@@ -9973,6 +10013,37 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "That login was not found.": "وہ لاگ ان نہیں ملا۔",
+    "Attendance by face is easier: you may stand a little to the side, and a turned head no longer sends you back to \"Look at the camera\".": "چہرے سے حاضری اب آسان: تھوڑا سائیڈ میں کھڑے ہو سکتے ہیں، اور سر گھمانے پر پھر سے \"کیمرے میں دیکھیں\" پر نہیں بھیجا جاتا۔",
+    "Admin: Face attendance → \"At the TV\" saves a face with the TV's own camera, and \"Today: not marked at the camera\" shows who got stuck and where.": "ایڈمن: چہرے سے حاضری → \"ٹی وی پر\" ٹی وی کے اپنے کیمرے سے چہرہ محفوظ کرتا ہے، اور \"آج: کیمرے پر حاضری نہیں لگی\" دکھاتا ہے کہ کون کہاں اٹکا۔",
+    "Stand still for a moment": "ایک لمحہ رکے رہیں",
+    "Saving the face of": "چہرہ محفوظ ہو رہا ہے:",
+    "Saving a face": "چہرہ محفوظ",
+    "Face saved.": "چہرہ محفوظ ہو گیا۔",
+    "Already saved for somebody else": "کسی اور کے نام پہلے سے محفوظ ہے",
+    "The face was not clear. Try again.": "چہرہ صاف نہیں دکھا۔ پھر کوشش کریں۔",
+    "The admin has to start it again.": "ایڈمن کو پھر سے شروع کرنا ہوگا۔",
+    "This TV is not allowed.": "اس ٹی وی کی اجازت نہیں ہے۔",
+    "Saving at the TV needs FACE-TV-DEPLOY.bat on the office PC first.": "ٹی وی پر محفوظ کرنے کے لیے پہلے آفس پی سی پر FACE-TV-DEPLOY.bat چلانی ہوگی۔",
+    "Needs FACE-TV-DEPLOY.bat on the office PC first.": "پہلے آفس پی سی پر FACE-TV-DEPLOY.bat چلانی ہوگی۔",
+    "At the TV": "ٹی وی پر",
+    "Then they stand in front of the factory TV for a few seconds. The TV saves the face by itself.": "پھر وہ چند سیکنڈ فیکٹری ٹی وی کے سامنے کھڑے ہوں۔ ٹی وی خود چہرہ محفوظ کر لے گا۔",
+    "Yes, start": "ہاں، شروع کریں",
+    "The TV is saving the face of": "ٹی وی چہرہ محفوظ کر رہا ہے:",
+    "Stand in front of the factory TV and look at the camera.": "فیکٹری ٹی وی کے سامنے کھڑے ہو کر کیمرے میں دیکھیں۔",
+    "Saved at the TV": "ٹی وی پر محفوظ ہوا",
+    "Today: not marked at the camera": "آج: کیمرے پر حاضری نہیں لگی",
+    "Who stood in front of the TV camera today and was not marked, and where it stopped.": "آج کون ٹی وی کیمرے کے سامنے کھڑا ہوا اور حاضری نہیں لگی، اور کہاں اٹکا۔",
+    "Nobody so far.": "ابھی تک کوئی نہیں۔",
+    "Unknown face": "نامعلوم چہرہ",
+    "Did not look straight at the camera": "کیمرے میں سیدھا نہیں دیکھا",
+    "The head turn was not seen": "سر گھمانا نہیں دکھا",
+    "Stood too far from the camera": "کیمرے سے بہت دور کھڑے تھے",
+    "Face not recognised": "چہرہ پہچانا نہیں گیا",
+    "Not sure, looks like": "پکا نہیں، لگتا ہے",
+    "If a name comes here often, save that face again with “At the TV”.": "اگر کوئی نام یہاں بار بار آئے تو اس کا چہرہ “ٹی وی پر” سے دوبارہ محفوظ کریں۔",
+    "The list could not be loaded. Check the internet and open this again.": "فہرست نہیں کھلی۔ انٹرنیٹ دیکھیں اور پھر کھولیں۔",
+    "Show": "دکھائیں",
     "Admin: Face attendance has test faces with any name (Admin, Test 1 …). The TV recognises them but saves no attendance. \"Test on the TV for 10 minutes\" turns its camera on at any time.": "ایڈمن: چہرے سے حاضری میں اب کسی بھی نام سے ٹیسٹ چہرے ہیں (Admin, Test 1 …)۔ ٹی وی انہیں پہچانتا ہے مگر حاضری نہیں لگاتا۔ \"ٹی وی پر 10 منٹ ٹیسٹ\" سے کیمرہ کبھی بھی چالو ہوتا ہے۔",
     "Test faces": "ٹیسٹ چہرے",
     "Name, e.g. Admin or Test 1": "نام، جیسے Admin یا Test 1",
@@ -41636,7 +41707,9 @@ setInterval(attWifiTvTick, 60000); window.addEventListener('online', ()=>{ _awTv
    Settings (attendanceSettings/current): faceOn, attCamOnly (phones may not mark), camLive, faceUsers {username:{at}} (written by the server). */
 const FACE_SAME = .42;        // two pictures this close: the same person still (or again) in front of the camera
 const FACE_TURN = .13;        // how far the head has to move, about 13 degrees to any side (a flat photo stays near 0)
-const FACE_NEAR = .52;        // the moved head has to be the same face as the one looking straight
+const FACE_NEAR = .62;        // the moved head has to be the same face as the one looking straight. ROUND 218: was .52; a real head turned that far is .43-.67 away from its own straight pictures (measured on real videos), so 1 turned picture in 5 was thrown away
+const FACE_STRAIGHT = .15;    // ROUND 218: how straight the first pictures have to be (was .09): somebody standing a little to the side of the camera never got past "Look at the camera"
+var FACE_STUCK_MS = 25000;    // ROUND 218: somebody in front of the camera this long without a mark goes into the admin's list once (var: a test may shorten it)
 const FACE_LIVE_MS = 5 * 60000;
 const FACE_WIN = 2;          // ROUND 216 -- the move has to show in 2 pictures one after the other (a waved photo gives a wrong value now and then, not twice the same way); after the first one the TV says "Hold your head there" and looks again at once
 const FACE_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
@@ -41742,7 +41815,7 @@ function faceWaiting(){ // everybody with a saved face who works today, and who 
   return { all, left:all.filter(u=>!got.has(u.username)) };
 }
 const _fa = { on:false, run:0, st:null, seen:[], msg:null, hold:0, box:null, w:null, endAt:0 };
-const _faNew = ()=>({ front:[], mv:null, off:0, miss:0, bad:0, k:0 });
+const _faNew = ()=>({ front:[], mv:null, off:0, miss:0, bad:0, k:0, t0:0, n:0, nd:0, tf:0, nf:0, last:null, sent:false }); // ROUND 218: t0 / n / nd (too far) / tf (turns seen) / nf (turned, not the same face) for the admin's list
 function faceTvTick(){
   let tv = false; try{ tv = !!S.currentUser && isTvUser(S.currentUser) && !_tvPreview; }catch(e){}
   if(!tv){ if(_fa.on) faceAttStop(); if(_fv.users.size) faceCamStop(); faceLiveOff(); return; }
@@ -41751,7 +41824,10 @@ function faceTvTick(){
   if(camLiveOn()) faceLiveListen(); else faceLiveOff();
   const a = getAttendanceSettings(), open = faceOn() && isWorkingDay(localDateKey(Date.now())) && isWithinTimeWindow(a.selfMarkStart, a.selfMarkEnd), w = open ? faceWaiting() : null;
   const test = faceOn() && !!faceTestUntil(); // ROUND 217: the admin's 10-minute test keeps the camera on, also outside the marking time
-  if((test || open && w.left.length) && Date.now() > _fv.off){ _fa.endAt = 0; _fa.w = w || faceWaiting(); if(!_fa.on) faceAttStart(); }
+  let job = faceOn() ? faceEnrolJob() : null; if(job && job.at === _fa.jobBad) job = null; // ROUND 218: the admin asked to save a face here
+  if(job && _fa.job !== job.at){ _fa.job = job.at; _fa.jobName = String(job.name || ''); _fa.eg = null; _fa.hold = 0; if(_fa.on) _fa.st = _faNew(); }
+  else if(!job && _fa.job){ _fa.job = 0; _fa.eg = null; if(_fa.on) _fa.st = _faNew(); }
+  if((job || test || Date.now() < (_fa.doneUntil || 0) || open && w.left.length) && Date.now() > _fv.off){ _fa.endAt = 0; _fa.w = w || faceWaiting(); if(!_fa.on) faceAttStart(); }
   else if(_fa.on){
     if(open && w.all.length && !w.left.length){ // all present: said for a few seconds, then the camera goes off by itself
       _fa.w = w; if(!_fa.endAt){ _fa.endAt = Date.now() + 6000; faceSay('ok', t('Everyone is present'), t('The camera turns off now.'), 6000); }
@@ -41782,42 +41858,79 @@ function faceLoop(run){
   const next = ms=>setTimeout(()=>faceLoop(run), ms), v = document.querySelector('#faceBox video');
   if(!_fv.stream){ faceAttStop(); return; } // unplugged: the tick opens it again when it is back
   if(!v || !v.videoWidth || _fa.endAt){ next(300); return; }
-  faceLook(v).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(_fa.st && _fa.st.mv ? 0 : _fa.box ? 220 : 380)); // a turned head is looked at again at once (ROUND 216); else a little rest for the TV PC between two looks
+  const st = _fa.st, job = !!_fa.job; // ROUND 218: once the straight pictures are there a turned (narrower) face still counts from a little farther away
+  faceLook(v, job ? .18 : st && st.front.length >= 2 ? .13 : 0).then(r=>{ if(run === _fa.run && !_fa.endAt) return faceStep(r); }).catch(e=>console.warn('face look', e)).then(()=>next(job ? 450 : _fa.st && _fa.st.mv ? 0 : _fa.box ? 220 : 380)); // a turned head is looked at again at once (ROUND 216); else a little rest for the TV PC between two looks
 }
 function faceStep(r){
+  if(_fa.job) return faceEnrolStep(r); // ROUND 218: saving a face at the TV
   const now = Date.now(), held = now < _fa.hold, st = _fa.st;
   _fa.box = r.box || null; faceFrame();
-  if(!r.faces){ if(++st.miss > 2){ _fa.st = _faNew(); _fa.st.bad = st.bad; if(!held) faceSay('', t('Stand in front of the camera'), t('One person at a time')); } return; }
-  st.miss = 0; if(held) return;
-  if(!r.d){ faceSay('', t('Come closer')); return; }
+  // ROUND 218: a turned head is lost by the finder now and then; once the straight pictures are there they stay for 5 pictures without a face
+  if(!r.faces){ if(++st.miss > (st.front.length >= 2 ? 5 : 2)){ faceStuckSend(st); _fa.st = _faNew(); _fa.st.bad = st.bad; if(!held) faceSay('', t('Stand in front of the camera'), t('One person at a time')); } return; }
+  st.miss = 0; if(!st.t0) st.t0 = now; st.n++; if(held) return;
+  if(!r.d){ st.nd++; faceSay('', t('Come closer')); faceStuckDue(st, now); return; }
   if(r.next > .75){ faceSay('', t('One person at a time')); return; }
-  _fa.seen = _fa.seen.filter(x=>now - x.at < x.ms);
+  st.last = r.d; _fa.seen = _fa.seen.filter(x=>now - x.at < x.ms);
   const old = _fa.seen.find(x=>faceDist(x.d, r.d) < FACE_SAME);
   if(old){ faceSay(old.kind, old.big, old.small, 800); return; }
-  if(st.front.length && faceDist(st.front[0].d, r.d) > .62){ _fa.st = _faNew(); return faceStep(r); } // somebody else stepped in
   // ROUND 211 -- any side counts: left, right, up, down. Two pictures one after the other have to show the same move of the same face:
   // a photo that is waved about gives a wrong value now and then, but not twice the same way. A head (or photo) held aslant is not used.
   const n = st.front.length, up = Math.abs(r.roll) < 20, avg = k=>st.front.reduce((s, x)=>s + x[k], 0) / n, m = n ? { x:r.turn - avg('turn'), y:r.nod - avg('nod') } : null, far = m ? Math.hypot(m.x, m.y) : 0;
+  // somebody else stepped in. ROUND 218: only a picture that is not turned says so; a turned head is far from its own straight pictures too, and that sent people back to "Look at the camera"
+  if(n && far <= FACE_TURN && faceDist(st.front[0].d, r.d) > .62){ faceStuckSend(st); _fa.st = _faNew(); return faceStep(r); }
   // ROUND 216 -- the owner: "face nhi pehchan pa raha". The TV PC takes 1-2 s a picture, so a head held turned for a moment gave one
   // turned picture, never two in a row. Now the same move in 2 of the last 3 pictures counts, and after the first one the TV says
   // "Hold your head there" and looks again at once.
   st.k++; if(st.mv && st.k - st.mv.k >= FACE_WIN) st.mv = null;
   if(up && far > FACE_TURN){
     st.off = 0;
-    if(n < 2){ st.front = Math.abs(r.turn) < .09 ? [r] : []; st.mv = null; } // the head was still moving: begin again from here
+    if(n < 2){ st.front = Math.abs(r.turn) < FACE_STRAIGHT ? [r] : []; st.mv = null; } // the head was still moving: begin again from here
     else if(Math.min(...st.front.map(x=>faceDist(x.d, r.d))) < FACE_NEAR){
-      const o = st.mv;
+      const o = st.mv; st.tf++;
       if(o && m.x * o.x + m.y * o.y > .8 * far * o.far) return faceMark(st);
       st.mv = Object.assign(m, { far, k:st.k });
-    } else st.mv = null;
+    } else { st.nf++; st.mv = null; }
   } else {
-    if(up && Math.abs(r.turn) < .09){ // the straight pictures have to be of a head that is held still: whoever walks up already moving the head is not measured from there
+    if(up && Math.abs(r.turn) < FACE_STRAIGHT){ // the straight pictures have to be of a head that is held still: whoever walks up already moving the head is not measured from there
       if(!n || far < .06){ if(n < 3) st.front.push(r); st.off = 0; }
       else if(n < 2 || ++st.off > 2){ st.front = [r]; st.off = 0; }
       if(!st.ph) st.ph = facePhoto();
     }
   }
-  if(st.mv) faceSay('', t('Hold your head there'), t('Checking the move…')); else if(st.front.length < 2) faceSay('', t('Look at the camera')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
+  if(st.mv) faceSay('', t('Hold your head there'), t('Checking the move…')); else if(st.front.length < 2) faceSay('', t('Look at the camera'), t('Stand still for a moment')); else faceSay('', t('Turn your head a little'), t('Left, right, up or down'));
+  faceStuckDue(st, now);
+}
+function faceStuckDue(st, now){ if(!st.sent && st.t0 && now - st.t0 > FACE_STUCK_MS) faceStuckSend(st); }
+function faceStuckSend(st){ // ROUND 218: who stood in front of the camera without being marked, and where it stopped, for the admin's list (once a person, at most every 20 s)
+  const now = Date.now(); if(!st || st.sent || st.n < 4 || !st.t0 || now - st.t0 < Math.min(12000, FACE_STUCK_MS / 2)) return; st.sent = true;
+  if(now - (_fa.stuckAt || 0) < 20000) return; _fa.stuckAt = now;
+  const step = st.front.length >= 2 ? 'turn' : st.nd * 2 > st.n ? 'far' : 'front', d = (st.front.length ? st.front.map(x=>x.d) : st.last ? [st.last] : []).slice(0, 3);
+  vtCall('attFace', { a:'stuck', dev:attDevId(), step, d:d.map(faceEnc), tf:st.tf, nf:st.nf, sec:Math.round((now - st.t0) / 1000) }).catch(e=>console.warn('face stuck', e));
+}
+// ROUND 218 -- saving a face AT the TV: the admin starts it (attendanceSettings/current.faceEnrol), the person stands in front of the TV,
+// the TV takes 5 straight pictures of one face and the server saves them for the name of the admin's job. Same camera, same light.
+function faceEnrolJob(){ const j = getAttendanceSettings().faceEnrol; return j && typeof j === 'object' && Number(j.at) && Number(j.until) > Date.now() && !(j.done && j.done.j === j.at) ? j : null; }
+function faceEnrolWhy(x){ const w = x && x.why; return w === 'like' ? 'Already saved for somebody else' : w === 'mixed' ? 'The pictures did not match each other. Try again.' : w === 'unclear' ? 'The face was not clear. Try again.' : w === 'nojob' ? 'The admin has to start it again.' : w === 'tv' ? 'This TV is not allowed.' : w === 'full' ? 'The list is full.' : w === 'nologin' ? 'That login was not found.' : 'Not saved. Check the internet and try again.'; }
+function faceEnrolStep(r){
+  const nm = _fa.jobName, e = _fa.eg || (_fa.eg = { got:[], busy:false });
+  _fa.box = r.box || null; faceFrame(); if(e.busy || Date.now() < _fa.hold) return;
+  const say = small=>faceSay('', `${t('Saving the face of')} ${nm}`, small);
+  if(!r.faces){ say(t('Stand in front of the camera')); return; }
+  if(r.next > .5){ say(t('One person at a time')); return; }
+  if(!r.d){ say(t('Come closer')); return; }
+  if(Math.abs(r.turn) > .2 || Math.abs(r.roll) > 20){ say(t('Look at the camera')); return; }
+  if(e.got.length && faceDist(e.got[0], r.d) > .6) e.got = []; // somebody else
+  e.got.push(r.d); say(`${t('Look at the camera')}  ${e.got.length} / 5`);
+  if(e.got.length < 5) return;
+  const job = _fa.job; e.busy = true; say(t('Checking…'));
+  vtCall('attFace', { a:'enrol', tv:true, dev:attDevId(), at:job, d:e.got.map(faceEnc) }).then(x=>{
+    x = x || {}; e.busy = false; e.got = []; if(_fa.job !== job) return;
+    if(x.ok){ const a = getAttendanceSettings(); S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceEnrol:Object.assign({}, a.faceEnrol, { until:0, done:{ ok:true, at:Date.now(), j:job, name:x.name || nm } }) });
+      _fa.job = 0; _fa.st = _faNew(); _fa.doneUntil = Date.now() + 6000; faceSay('ok', `${x.name || nm} ✓`, t('Face saved.'), 6000); try{ tvChime(); }catch(er){} return; }
+    faceSay('no', t(faceEnrolWhy(x)), x.why === 'like' && x.name ? `${t('This face is already saved for')} ${x.name}` : t('Look at the camera'), 3000);
+  }, er=>{ e.busy = false; e.got = []; console.warn('face enrol tv', er);
+    if(/permission-denied|invalid-argument/.test(String(er && er.code))){ _fa.jobBad = job; faceSay('no', t('Saving at the TV needs FACE-TV-DEPLOY.bat on the office PC first.'), '', 8000); return; } // the server is older than this page
+    faceSay('no', t('The internet did not answer'), t('It tries again by itself.'), 3000); });
 }
 function facePhoto(){ // ROUND 210 -- the picture just looked at (320 wide), as a small JPEG
   try{ let p = _fcCv.toDataURL('image/jpeg', .6); if(p.length > 40000) p = _fcCv.toDataURL('image/jpeg', .35); return /^data:image\/jpeg;base64,/.test(p) && p.length < 56000 ? p.slice(23) : ''; }catch(e){ return ''; }
@@ -41864,7 +41977,8 @@ function faceBoxDraw(){
   const css = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(); if(b._css !== css){ b._css = css; const q = css.split(','); b.style.left = q[0] + 'px'; b.style.top = q[1] + 'px'; b.style.width = q[2] + 'px'; b.style.height = q[3] + 'px'; b.style.fontSize = Math.max(11, Math.min(q[2] / 21, q[3] / 20)).toFixed(1) + 'px'; }
   const cls = `fb-${tvTheme()} k-${(_fa.msg && _fa.msg.kind) || 'go'}`; if(b.className !== cls) b.className = cls;
   const put = (sel, v)=>{ const x = b.querySelector(sel); if(x.textContent !== v) x.textContent = v; }, a = getAttendanceSettings(), w = _fa.w || { all:[], left:[] }, m = _fa.msg || { big:'', small:'' };
-  put('.fb-h b', t('Attendance')); put('.fb-h span', faceTestUntil() ? `${t('Test until')} ${fmtAmPm(new Date(faceTestUntil()), true)}` : `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
+  const job = _fa.job ? faceEnrolJob() : null; // ROUND 218
+  put('.fb-h b', t(job ? 'Saving a face' : 'Attendance')); put('.fb-h span', job ? `${t('until')} ${fmtAmPm(new Date(Number(job.until)), true)}` : faceTestUntil() ? `${t('Test until')} ${fmtAmPm(new Date(faceTestUntil()), true)}` : `${t('until')} ${fmtHHMMOfDay(a.selfMarkEnd)}`); put('.fb-h em', t('Camera on'));
   put('.fb-m b', m.big); put('.fb-m span', m.small);
   put('.fb-l b', `${w.all.length - w.left.length} / ${w.all.length} ${t('Present')}`); put('.fb-l span', w.left.length ? `${t('Still to come')}: ${w.left.map(u=>u.name || u.username).join(', ')}` : '');
 }
@@ -41971,9 +42085,12 @@ function liveCamStart(){
 
 // ---------- the admin: Attendance -> Face attendance ----------
 let _fmSt = null, _fmErr = '';
+let _fmLog = null, _fmLogErr = '', _fmSig = '', _fmTick = null;
+function faceFmSig(){ const j = getAttendanceSettings().faceEnrol; return JSON.stringify(j || null) + (faceEnrolJob() ? 1 : 0) + Object.keys(getAttendanceSettings().faceUsers || {}).length; }
 function openFaceModal(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return;
-  _fmSt = null; _fmErr = '';
+  _fmSt = null; _fmErr = ''; _fmLog = null; _fmLogErr = '';
+  clearInterval(_fmTick); _fmTick = setInterval(()=>{ if(!document.getElementById('fmBox')){ clearInterval(_fmTick); _fmTick = null; return; } if(faceFmSig() !== _fmSig) faceModalPaint(); }, 1500); // ROUND 218: the TV's answer to "At the TV" comes in the settings
   showModal(`<h3>${oi('camera')} ${esc(t('Face attendance'))}</h3>
     <p class="desc" style="margin-top:-6px;">${esc(t('In the marking time the factory TV shows its webcam in place of Today and marks who stands in front of it. When everyone is present, the camera goes off.'))}</p>
     <div id="fmBox"></div><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button></div>`);
@@ -41987,7 +42104,9 @@ function faceCall(data){ // an answer, or a text that says what to do
 }
 function faceModalPaint(){
   const box = document.getElementById('fmBox'); if(!box) return;
+  const keepName = document.getElementById('fmTName') ? document.getElementById('fmTName').value : ''; _fmSig = faceFmSig();
   const ft = faceTests(), tk = Object.keys(ft).sort((x, y)=>String(ft[x].name).localeCompare(String(ft[y].name))), a = getAttendanceSettings(), tvs = (_fmSt && _fmSt.tvs) || [], people = attendanceRosterUsers(localDateKey(Date.now())).slice().sort((x, y)=>String(x.name).localeCompare(String(y.name))), n = people.filter(u=>faceSaved(u.username)).length;
+  const tvOk = a.faceOn === true && tvs.some(x=>x.ok); // ROUND 218: "At the TV" needs the switch and an allowed TV
   const sw = (id, on, txt, dis)=>`<label class="vt-switch"><input type="checkbox" id="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}> <span>${esc(t(txt))}: <b>${esc(t(on ? 'On' : 'Off'))}</b></span></label>`;
   box.innerHTML = `
     <div class="aw-sec">${sw('fmOn', a.faceOn === true, 'Attendance by face on the TV')}
@@ -41997,15 +42116,17 @@ function faceModalPaint(){
     <div class="aw-sec"><h4>${esc(t('The TV with the webcam'))}</h4>
       ${_fmErr ? `<p class="note">${esc(t(_fmErr))}</p>` : !_fmSt ? `<p class="note">${esc(t('Loading…'))}</p>` : tvs.length ? tvs.map(x=>`<div class="aw-row"><div><b data-no-i18n>${esc(x.name)}</b><span>${x.ok ? esc(t('Allowed')) : esc(t('Waiting: allow it only if this is the TV in the factory'))} · ${esc(fmtDate(x.at))}</span></div><div class="aw-acts">${x.ok ? '' : `<button type="button" class="btn btn-sm btn-primary" data-fm-tv="${esc(x.h)}">${esc(t('Allow'))}</button>`}<button type="button" class="btn btn-sm btn-outline" data-fm-tvno="${esc(x.h)}">${esc(t('Remove'))}</button></div></div>`).join('')
         : `<p class="note">${esc(t(a.faceOn || a.camLive || a.attWifi ? 'Open OMS on the factory TV. It shows here within a few minutes.' : 'Turn the switch on, then open OMS on the factory TV.'))}</p>`}</div>
-    <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>
-      ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
+    <div class="aw-sec"><h4>${esc(t('Saved faces'))}: ${n} / ${people.length}</h4>${faceJobHtml()}
+      ${people.map(u=>{ const f = faceSaved(u.username); return `<div class="aw-row"><div><b data-no-i18n>${esc(u.name || u.username)}</b><span>${f ? `${esc(t('Saved'))} · ${esc(fmtDate(f.at))}` : esc(t('No face saved yet'))}</span></div><div class="aw-acts">${tvOk ? `<button type="button" class="btn btn-sm ${f ? 'btn-outline' : 'btn-primary'}" data-fm-attv="${esc(u.username)}">${oi('camera')} ${esc(t('At the TV'))}</button>` : ''}<button type="button" class="btn btn-sm ${f || tvOk ? 'btn-outline' : 'btn-primary'}" data-fm-add="${esc(u.username)}">${esc(t(f ? 'Save again' : 'Save face'))}</button>${f ? `<button type="button" class="btn btn-sm btn-outline" data-fm-del="${esc(u.username)}">${esc(t('Remove'))}</button>` : ''}</div></div>`; }).join('')}
       ${n ? `<button type="button" class="btn btn-outline" id="fmWho" style="margin-top:10px;">${oi('search')} ${esc(t('Check: whose face is this?'))}</button>` : ''}
       <p class="note">${esc(t('The saved face is only numbers, no photo. Each mark keeps one small photo until the night (11:55 PM), then it is deleted. Tell the person first; they have to agree.'))}</p></div>
     <div class="aw-sec" id="fmTests"><h4>${esc(t('Test faces'))}: ${tk.length} / 6</h4>
       ${tk.map(k=>`<div class="aw-row"><div><b data-no-i18n>${esc(ft[k].name || k)}</b><span>${esc(t('Saved'))} · ${esc(fmtDate(ft[k].at))}</span></div><div class="aw-acts"><button type="button" class="btn btn-sm btn-outline" data-fm-tadd="${esc(ft[k].name || k)}">${esc(t('Save again'))}</button><button type="button" class="btn btn-sm btn-outline" data-fm-tdel="${esc(k)}">${esc(t('Remove'))}</button></div></div>`).join('')}
-      ${tk.length < 6 ? `<div class="field fm-tnew"><label for="fmTName">${esc(t('Name, e.g. Admin or Test 1'))}</label><input type="text" id="fmTName" maxlength="40" autocomplete="off"></div><button type="button" class="btn btn-primary" id="fmTAdd">${oi('camera')} ${esc(t('Save test face'))}</button>` : ''}
+      ${tk.length < 6 ? `<div class="field fm-tnew"><label for="fmTName">${esc(t('Name, e.g. Admin or Test 1'))}</label><input type="text" id="fmTName" maxlength="40" autocomplete="off"></div><div class="fm-tbtn"><button type="button" class="btn btn-primary" id="fmTAdd">${oi('camera')} ${esc(t('Save test face'))}</button>${tvOk ? `<button type="button" class="btn btn-outline" id="fmTTv">${oi('camera')} ${esc(t('At the TV'))}</button>` : ''}</div>` : ''}
       <p class="note">${esc(t('A test face is recognised on the TV, but no attendance is saved.'))}</p>
-      ${a.faceOn !== true ? `<p class="note">${esc(t('Turn on attendance by face first.'))}</p>` : faceTestUntil() ? `<p class="note fm-ton">${esc(t('The TV camera is on for the test until'))} <b>${esc(fmtAmPm(new Date(faceTestUntil()), true))}</b></p><button type="button" class="btn btn-outline" id="fmTStop">${esc(t('Stop the test'))}</button>` : `<button type="button" class="btn btn-outline" id="fmTGo">${oi('camera')} ${esc(t('Test on the TV for 10 minutes'))}</button>`}</div>`;
+      ${a.faceOn !== true ? `<p class="note">${esc(t('Turn on attendance by face first.'))}</p>` : faceTestUntil() ? `<p class="note fm-ton">${esc(t('The TV camera is on for the test until'))} <b>${esc(fmtAmPm(new Date(faceTestUntil()), true))}</b></p><button type="button" class="btn btn-outline" id="fmTStop">${esc(t('Stop the test'))}</button>` : `<button type="button" class="btn btn-outline" id="fmTGo">${oi('camera')} ${esc(t('Test on the TV for 10 minutes'))}</button>`}</div>
+    <div class="aw-sec" id="fmLog"><h4>${esc(t('Today: not marked at the camera'))}</h4>${faceLogHtml()}</div>`;
+  if(keepName && document.getElementById('fmTName')) document.getElementById('fmTName').value = keepName;
   const $ = id=>document.getElementById(id), each = (s, f)=>box.querySelectorAll(s).forEach(b=>b.addEventListener('click', ()=>f(b)));
   const save = (el, k)=>{ const v = el.checked, old = a[k] === true; el.disabled = true; saveMachineSettings({ [k]:v }).then(ok=>{ if(!ok){ S.attendanceSettings[k] = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); lastRenderedHtml = null; render(); }); };
   $('fmOn').addEventListener('change', e=>save(e.target, 'faceOn')); $('fmLive').addEventListener('change', e=>save(e.target, 'camLive'));
@@ -42024,6 +42145,40 @@ function faceModalPaint(){
   each('[data-fm-tdel]', b=>{ const k = b.dataset.fmTdel; showConfirm(`${t('Remove the saved face of')} ${(ft[k] || {}).name || k}?`, ()=>faceCall({ a:'remove', un:'test:' + k }).then(()=>{ faceTestLocal(k, null); showToast(t('Removed')); faceModalPaint(); }, e=>showAlert(e.message))); });
   const tSet = v=>{ const old = getAttendanceSettings().faceTestUntil; saveMachineSettings({ faceTestUntil:v }).then(ok=>{ if(!ok){ S.attendanceSettings.faceTestUntil = old; showAlert(t('Not saved. Check the internet and try again.')); } else showToast(t('Saved')); faceModalPaint(); }); };
   if($('fmTGo')) $('fmTGo').addEventListener('click', ()=>tSet(Date.now() + 10 * 60000)); if($('fmTStop')) $('fmTStop').addEventListener('click', ()=>tSet(0));
+  // ROUND 218 -- saving at the TV, and today's tries without a mark
+  each('[data-fm-attv]', b=>{ const u = people.find(x=>x.username === b.dataset.fmAttv); if(u) faceTvJob({ id:u.id, un:u.username, name:u.name || u.username }); });
+  if($('fmTTv')) $('fmTTv').addEventListener('click', ()=>{ const v = String($('fmTName').value || '').trim().slice(0, 40); if(!v){ showAlert(t('Write a name.')); return; } faceTvJob({ test:v, name:v }); });
+  if($('fmJobStop')) $('fmJobStop').addEventListener('click', ()=>{ saveMachineSettings({ faceEnrol:{ until:0 } }).then(()=>faceModalPaint()); });
+  if($('fmLogGo')) $('fmLogGo').addEventListener('click', faceLogLoad);
+}
+function faceTvJob(x){
+  showConfirm(`${t('This person knows that the camera is used for attendance, with a small photo each day that is deleted at night, and agrees.')}\n\n${t('Then they stand in front of the factory TV for a few seconds. The TV saves the face by itself.')}`, ()=>{
+    const now = Date.now(), job = { at:now, until:now + 3 * 60000, by:(S.currentUser && S.currentUser.username) || '', id:x.id || null, un:x.un || null, test:x.test || null, name:String(x.name || ''), done:null, last:null };
+    saveMachineSettings({ faceEnrol:job }).then(ok=>{ if(!ok) showAlert(t('Not saved. Check the internet and try again.')); faceModalPaint(); });
+  }, { danger:false, confirmLabel:t('Yes, start'), cancelLabel:t('Cancel') });
+}
+function faceJobHtml(){
+  const j = getAttendanceSettings().faceEnrol, on = faceEnrolJob(); if(!j || typeof j !== 'object') return '';
+  const last = j.last && j.last.j === j.at ? j.last : null, done = j.done && j.done.j === j.at && Date.now() - Number(j.done.at) < 10 * 60000 ? j.done : null;
+  if(on) return `<div class="fm-job"><b>${esc(t('The TV is saving the face of'))} <span data-no-i18n>${esc(j.name || '')}</span></b><span>${esc(t('Stand in front of the factory TV and look at the camera.'))} ${esc(t('until'))} ${esc(fmtAmPm(new Date(Number(j.until)), true))}</span>${last ? `<span class="bad">${esc(t(faceEnrolWhy(last)))}${last.why === 'like' && last.name ? `: <span data-no-i18n>${esc(last.name)}</span>` : ''}</span>` : ''}<button type="button" class="btn btn-sm btn-outline" id="fmJobStop">${esc(t('Cancel'))}</button></div>`;
+  if(done) return `<div class="fm-job ok"><b>${esc(t('Saved at the TV'))}: <span data-no-i18n>${esc(done.name || j.name || '')}</span> ✓</b></div>`;
+  return '';
+}
+function faceLogLoad(){
+  _fmLogErr = ''; _fmLog = _fmLog || null; const b = document.getElementById('fmLogGo'); if(b){ b.disabled = true; b.textContent = t('Loading…'); }
+  vtCall('attFace', { a:'log' }).then(r=>{ _fmLog = (r && Array.isArray(r.l) ? r.l : []).slice().reverse(); faceModalPaint(); }, e=>{ console.warn('face log', e); _fmLogErr = /invalid-argument/.test(String(e && e.code)) ? 'Needs FACE-TV-DEPLOY.bat on the office PC first.' : 'The list could not be loaded. Check the internet and open this again.'; faceModalPaint(); });
+}
+function faceLogWhy(x){
+  if(x.w === 'stuck') return t(x.s === 'turn' ? 'The head turn was not seen' : x.s === 'far' ? 'Stood too far from the camera' : 'Did not look straight at the camera') + (x.sec ? ` · ${x.sec} s` : '');
+  if(x.w === 'unsure') return `${t('Not sure, looks like')} ${x.n || ''}${x.o ? ' / ' + x.o : ''}`;
+  return t('Face not recognised') + (x.k != null ? ` (${x.k})` : '');
+}
+function faceLogHtml(){
+  if(_fmLogErr) return `<p class="note">${esc(t(_fmLogErr))}</p>`;
+  if(!_fmLog) return `<button type="button" class="btn btn-outline" id="fmLogGo">${oi('search')} ${esc(t('Show'))}</button><p class="note">${esc(t('Who stood in front of the TV camera today and was not marked, and where it stopped.'))}</p>`;
+  if(!_fmLog.length) return `<p class="note">${esc(t('Nobody so far.'))}</p><button type="button" class="btn btn-sm btn-outline" id="fmLogGo">${esc(t('Show'))}</button>`;
+  return _fmLog.slice(0, 30).map(x=>{ const who = x.w === 'unsure' ? '' : x.n || (x.near ? `≈ ${x.near}` : ''); return `<div class="aw-row fm-lg"><div><b>${who ? `<span data-no-i18n>${esc(who)}</span>` : esc(t('Unknown face'))}</b><span>${esc(fmtAmPm(new Date(x.at), true))} · <span data-no-i18n>${esc(faceLogWhy(x))}</span></span></div></div>`; }).join('')
+    + `<p class="note">${esc(t('If a name comes here often, save that face again with “At the TV”.'))}</p><button type="button" class="btn btn-sm btn-outline" id="fmLogGo">${esc(t('Show'))}</button>`;
 }
 function faceTestLocal(k, v){ const m = Object.assign({}, faceTests()); if(v) m[k] = v; else delete m[k]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceTests:m }); }
 function faceLocal(un, v){ const m = Object.assign({}, getAttendanceSettings().faceUsers); if(v) m[un] = v; else delete m[un]; S.attendanceSettings = Object.assign({}, S.attendanceSettings || {}, { faceUsers:m }); } // the listener brings the same a moment later
