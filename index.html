@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-02-firestore-preview249">
+<meta name="app-build" content="2027-01-02-firestore-preview250">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5628,6 +5628,11 @@ html.tv-lite #faceBox .fb-z{ transition:none; }
 .ctn-hrow .nm{flex:1;min-width:0;display:flex;flex-direction:column;} .ctn-hrow .nm span{font-size:.8125rem;opacity:.8;} .ctn-hrow em{font-style:normal;font-weight:800;font-size:1.15rem;color:#b71c1c;white-space:nowrap;}
 html.dark .ctn-hrow{background:rgba(220,70,70,.12);} html.dark .ctn-hrow em{color:#ffb4b4;} html.dark .ctn-who-c.is-short{background:rgba(220,70,70,.18);color:#ffb4b4;}
 .modal .scan-video.scan-top{position:sticky;top:-10px;z-index:4;margin:-2px 0 10px;max-height:38vh;box-shadow:0 6px 14px rgba(0,0,0,.25);} .modal .modal-x{z-index:6;}
+.ctn-shl{font-size:.85rem;padding:4px 2px;} .ctn-shl.is-short{color:#a15c00;}
+html.dark .ctn-shl.is-short{color:#ffc46b;}
+.ctn-next{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:#eef3f1;font-size:.9rem;} .ctn-next>b:first-child{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#546e7a;color:#fff;}
+.ctn-next.is-open{background:#fff1dc;} .ctn-next.is-open>b:first-child{background:#e08a00;} .ctn-next.is-ok{background:var(--success-bg);} .ctn-next.is-ok>b:first-child{background:#1e8e4a;}
+html.dark .ctn-next{background:rgba(255,255,255,.06);} html.dark .ctn-next.is-open{background:rgba(230,150,40,.18);} html.dark .ctn-next.is-ok{background:rgba(60,160,100,.18);}
 .ck-grp{margin:8px 0;padding:8px 10px;border:1px solid var(--border);border-radius:12px;} .ck-gh{display:flex;align-items:center;gap:8px;margin-bottom:6px;} .ck-grp .ctn-code{cursor:pointer;font:inherit;}
 .ck-acts{position:sticky;bottom:0;background:var(--surface, #fff);padding:8px 0;border-top:1px solid var(--border);} html.dark .ck-acts{background:#1b2523;}
 .ctn-why{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;} .sh-set{display:flex;gap:6px;margin-top:6px;} .sh-set input{width:90px;}
@@ -5760,7 +5765,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-02-firestore-preview249"; // ROUND 224 (2027-01-02): Cartons tab for manager and packers (Scan a carton, cases without a label, godown tools); permission entry_carton_fix (manager): correct a label's item / batch, batch of many cases; delete and print / reprint stay admin only (owner: "Manager ki delet krne ka haq nahi. Na Hi label print ya Reprint ka"). ROUND 223 (2027-01-02): cases packed without a label: Home card for packers / manager / admin (whose cases still have none), a new label at Ready to Dispatch goes on that packing entry (an old case without a record: admin / manager only), godown check lists them apart, fewer cases / delete of a labelled entry = admin only (its labels go), switch: no new packing entry while own labels are 2 h late; open a case in the godown (loose / damaged / sample / other); loose pieces shelf (pack a full case of loose pieces, admin sets the count); the admin edits a label and closes an entry without labels (owner: "jb tk unhone bar code nhi lagaaye"; "kiska case h kiska nhi"; "loose hi jata h"; "koi carton agr khulta h"; "admin ko powers do editing krne ki"). ROUND 222 (2027-01-02): Ready to Dispatch scan: a case of another item of the order is taken and said so (that item goes on top); Total No. of Cases at dispatch comes from the scan and cannot be typed (admin skip aside); the order tile shows what is scanned and what is left (order.ctnScan, one write after the scans) (owner: "agr vo order me h to Bta k Ok kr de ... No Of Cases Khud hi aaye ... Kch b km ho to Order me dikha do"). ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-02-firestore-preview250"; // ROUND 225 (2027-01-02): carton process made simpler: the loose box says its next step and a short shelf makes the scan open the case (no button to find, no new label before it); the first 7 days of carton stock every scanner may pick the item of an old case; the carton buttons are on the Cartons tab only (owner: "koi kam complicated to nhi h"). ROUND 224 (2027-01-02): Cartons tab for manager and packers (Scan a carton, cases without a label, godown tools); permission entry_carton_fix (manager): correct a label's item / batch, batch of many cases; delete and print / reprint stay admin only (owner: "Manager ki delet krne ka haq nahi. Na Hi label print ya Reprint ka"). ROUND 223 (2027-01-02): cases packed without a label: Home card for packers / manager / admin (whose cases still have none), a new label at Ready to Dispatch goes on that packing entry (an old case without a record: admin / manager only), godown check lists them apart, fewer cases / delete of a labelled entry = admin only (its labels go), switch: no new packing entry while own labels are 2 h late; open a case in the godown (loose / damaged / sample / other); loose pieces shelf (pack a full case of loose pieces, admin sets the count); the admin edits a label and closes an entry without labels (owner: "jb tk unhone bar code nhi lagaaye"; "kiska case h kiska nhi"; "loose hi jata h"; "koi carton agr khulta h"; "admin ko powers do editing krne ki"). ROUND 222 (2027-01-02): Ready to Dispatch scan: a case of another item of the order is taken and said so (that item goes on top); Total No. of Cases at dispatch comes from the scan and cannot be typed (admin skip aside); the order tile shows what is scanned and what is left (order.ctnScan, one write after the scans) (owner: "agr vo order me h to Bta k Ok kr de ... No Of Cases Khud hi aaye ... Kch b km ho to Order me dikha do"). ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5989,6 +5994,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview250', date:'2027-01-02', items:[
+    { ico:'cartons', t:"Loose box: the app says each step; when the shelf is short, scanning the case you open does it." },
+    { ico:'cartons', t:"The first 7 days of carton stock, everybody may pick the item of an old case; the carton buttons are on the Cartons tab only." },
+  ]},
   { build:'preview249', date:'2027-01-02', items:[
     { ico:'cartons', t:"Cartons tab for the manager and the packers: scan a case, cases without a label, godown tools." },
     { ico:'edit', t:"The manager can correct a label's item and batch; deleting and printing labels stay with the admin." },
@@ -7434,6 +7443,14 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "The shelf is short. First scan the label of a case of":"शेल्फ़ पर कम है। पहले इस आइटम के केस का लेबल स्कैन करें:",
+    "This label has no case in the godown.":"इस लेबल का कोई केस गोदाम में नहीं।",
+    "Shelf is short. Open a case of":"शेल्फ़ पर कम है। इसका एक केस खोलें:",
+    "and scan its label.":"और उसका लेबल स्कैन करें।",
+    "Then stick a NEW label on the loose box and scan it.":"फिर खुले डिब्बे पर नया लेबल लगाकर स्कैन करें।",
+    "Take the pieces from the shelf, stick a NEW label on the loose box and scan it.":"शेल्फ़ से पीस लें, खुले डिब्बे पर नया लेबल लगाकर स्कैन करें।",
+    "Loose box: the app says each step; when the shelf is short, scanning the case you open does it.":"खुला डिब्बा: ऐप हर कदम बताता है; शेल्फ़ पर कम हो तो खोले जाने वाले केस को स्कैन करना ही काफ़ी है।",
+    "The first 7 days of carton stock, everybody may pick the item of an old case; the carton buttons are on the Cartons tab only.":"कार्टन स्टॉक के पहले 7 दिन हर कोई पुराने केस का आइटम चुन सकता है; कार्टन के बटन सिर्फ़ कार्टन टैब में।",
     "Fix carton labels (item / batch)":"कार्टन लेबल ठीक करना (आइटम / बैच)",
     "Scan any case to see its item, batch, who packed it and on which order it went.":"कोई भी केस स्कैन करें: आइटम, बैच, किसने पैक किया और किस ऑर्डर पर गया।",
     "Carton stock is off (the admin turns it on).":"कार्टन स्टॉक बंद है (एडमिन चालू करता है)।",
@@ -10368,6 +10385,14 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "The shelf is short. First scan the label of a case of":"شیلف پر کم ہے۔ پہلے اس آئٹم کے کیس کا لیبل اسکین کریں:",
+    "This label has no case in the godown.":"اس لیبل کا کوئی کیس گودام میں نہیں۔",
+    "Shelf is short. Open a case of":"شیلف پر کم ہے۔ اس کا ایک کیس کھولیں:",
+    "and scan its label.":"اور اس کا لیبل اسکین کریں۔",
+    "Then stick a NEW label on the loose box and scan it.":"پھر کھلے ڈبے پر نیا لیبل لگا کر اسکین کریں۔",
+    "Take the pieces from the shelf, stick a NEW label on the loose box and scan it.":"شیلف سے پیس لیں، کھلے ڈبے پر نیا لیبل لگا کر اسکین کریں۔",
+    "Loose box: the app says each step; when the shelf is short, scanning the case you open does it.":"کھلا ڈبہ: ایپ ہر قدم بتاتی ہے؛ شیلف پر کم ہو تو کھولے جانے والے کیس کو اسکین کرنا ہی کافی ہے۔",
+    "The first 7 days of carton stock, everybody may pick the item of an old case; the carton buttons are on the Cartons tab only.":"کارٹن اسٹاک کے پہلے 7 دن ہر کوئی پرانے کیس کا آئٹم چن سکتا ہے؛ کارٹن کے بٹن صرف کارٹن ٹیب میں۔",
     "Fix carton labels (item / batch)":"کارٹن لیبل ٹھیک کرنا (آئٹم / بیچ)",
     "Scan any case to see its item, batch, who packed it and on which order it went.":"کوئی بھی کیس اسکین کریں: آئٹم، بیچ، کس نے پیک کیا اور کس آرڈر پر گیا۔",
     "Carton stock is off (the admin turns it on).":"کارٹن اسٹاک بند ہے (ایڈمن چالو کرتا ہے)۔",
@@ -40321,11 +40346,13 @@ function openCartonScanModal(orderId, opts){
     box.querySelectorAll('[data-lp-on]').forEach(cb=>cb.addEventListener('change', ()=>{
       lpTouched = true; const k = cb.dataset.lpOn; lp[k].on = cb.checked; cb.closest('.lp-row').classList.toggle('on', cb.checked);
       if(cb.checked && !(Number(lp[k].pcs) > 0)){ const inp = box.querySelector(`[data-lp-pcs="${CSS.escape(k)}"]`); if(inp) inp.focus(); }
+      shelfRedraw(); // ROUND 225
     }));
     box.querySelectorAll('[data-lp-pcs]').forEach(inp=>inp.addEventListener('input', ()=>{
       lpTouched = true; const k = inp.dataset.lpPcs; lp[k].pcs = inp.value;
       const on = Number(inp.value) > 0; lp[k].on = on;
       const cb = box.querySelector(`[data-lp-on="${CSS.escape(k)}"]`); if(cb) cb.checked = on; inp.closest('.lp-row').classList.toggle('on', on);
+      shelfRedraw(); // ROUND 225
     }));
     const ob = box.querySelector('#ctnOpenBtn'); // ROUND 221 -- "case khol kr loose"
     if(ob){ ob._b = 1; } if(ob) ob.addEventListener('click', ()=>{ openMode = !openMode; ob.classList.toggle('btn-primary', openMode); ob.classList.toggle('btn-outline', !openMode);
@@ -40333,6 +40360,7 @@ function openCartonScanModal(orderId, opts){
       else { const f = document.getElementById('ctnRdFlash'); if(f) f.hidden = true; }
       const inp = document.getElementById('cartonScanInput'); if(inp) try{ inp.focus({ preventScroll:true }); }catch(e){} });
   };
+  const shelfRedraw = ()=>{ const bx = document.getElementById('ctnShelfBox'); if(bx){ bx.outerHTML = ctnShelfBoxHtml(need.filter(n=>looseStill(n) > 0 || (lp[n.key] && lp[n.key].on)), shelf, lp, openMode); drawLoosePickBind(); } };
   const askShelf = ()=>{ if(!ctn || shelfAsked) return; shelfAsked = true;
     ctnShelfGet(need.filter(n=>n.loose).map(n=>n.key)).then(m=>{ shelf = Object.assign({}, m, shelf); const bx = document.getElementById('ctnShelfBox');
       if(bx){ bx.outerHTML = ctnShelfBoxHtml(need.filter(n=>looseStill(n) > 0 || (lp[n.key] && lp[n.key].on)), shelf, lp, openMode); drawLoosePickBind(); } }); };
@@ -40408,23 +40436,28 @@ function openCartonScanModal(orderId, opts){
     const pick = document.getElementById('cartonLoosePick'); if(pick) pick.hidden = kind !== 'loose';
     if(kind === 'loose') askShelf(); else if(openMode){ openMode = false; lpTouched = false; drawLoosePick(); drawLoosePickBind(); }
   }));
-  bindScanner('cartonScan', async code=>{
-    if(ctn && openMode){ // ROUND 221 -- the case opened for loose pieces
+  // ROUND 225 -- the case opened for loose pieces (by the button, or by itself when the shelf is short)
+  async function ctnRdOpen(code, keys, guide){
       if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('ctnRdFlash', 'bad', code, t('is not a carton number.')); return; }
       try{
-        const r = await ctnOpenCase(code, orderId, need.map(n=>n.key));
+        const r = await ctnOpenCase(code, orderId, keys || need.map(n=>n.key));
         if(r.opened){ const pc = Number(r.opened.pcs) || ctnCaseSize(r.opened.itemKey); shelf[r.opened.itemKey] = (Number(shelf[r.opened.itemKey]) || 0) + pc;
           openMode = false; lpTouched = false; drawLoosePick(); drawLoosePickBind(); scanFeedback('ok');
           ctnFlash('ctnRdFlash', 'ok', `${code} ${t('opened')} · ${r.opened.itemLabel || ''}`, `${pc} ${t('pc')} → ${t('loose pieces shelf')}. ${t('Now scan a NEW label for the loose box.')}`); return; }
         scanFeedback('bad');
-        if(r.none) ctnFlash('ctnRdFlash', 'bad', code, t('No case with this label is in the godown.'));
+        if(r.none) ctnFlash('ctnRdFlash', 'bad', code, guide ? `${t('The shelf is short. First scan the label of a case of')} ${guide}. ${t('This label has no case in the godown.')}` : t('No case with this label is in the godown.'));
         else if(r.notIn) ctnFlash('ctnRdFlash', 'bad', `${code} · ${r.notIn.itemLabel || ''}`, t('This item is not in this order.'));
         else if(r.notStock) ctnFlash('ctnRdFlash', 'bad', code, ctnWhereText(r.notStock));
       }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
-      return;
-    }
+  }
+  bindScanner('cartonScan', async code=>{
+    if(ctn && openMode) return ctnRdOpen(code, null, '');
     if(kind === 'loose'){
       const parts = looseParts(); if(!parts){ scanFeedback('bad'); return; }
+      if(ctn){ // ROUND 225 -- owner: "koi kam complicated to nhi": a short shelf needs a case opened first, the scan does it (no button to find)
+        const short = parts.filter(p=>shelf[p.key] != null && Number(shelf[p.key]) < p.pcs);
+        if(short.length) return ctnRdOpen(code, short.map(p=>p.key), short.map(p=>p.label).join(', '));
+      }
       const r = await addCartonToOrder(code, orderId, parts[0].key, 'loose', parts);
       if(r && r.ok){ if(ctn){ parts.forEach(p=>{ ctnShelfAdd(p.key, -p.pcs); shelf[p.key] = Math.max(0, (Number(shelf[p.key]) || 0) - p.pcs); });
           ctnFlash('ctnRdFlash', 'ok', `${code} · ${t('Loose box')}`, parts.map(p=>`${p.label} × ${p.pcs} ${t('pc')}`).join(' + ')); }
@@ -40461,7 +40494,7 @@ function openCartonScanModal(orderId, opts){
       // ROUND 223 -- a new label stuck at Ready to Dispatch: it must be one of the cases packed without a label (its packing entry says
       // which item); an old case without any record: only the admin / a manager may pick its item.
       const left = need.filter(n=>n.full > cartons.filter(c=>c.kind !== 'loose' && c.itemKey === n.key).length);
-      const mgr = ctnCanCheck(S.currentUser && S.currentUser.role);
+      const mgr = ctnCanCheck(S.currentUser && S.currentUser.role) || ctnGrace(); // ROUND 225: the first 7 days anybody
       const withE = left.map(n=>({ n, es: ctnShortEntries(n.key) })).filter(x=>x.es.length), noE = left.filter(n=>!withE.some(x=>x.n === n));
       scanFeedback(left.length && (withE.length || mgr) ? 'warn' : 'bad');
       if(!left.length){ ctnFlash('ctnRdFlash', 'warn', `${code} — ${t('no packing record')}`, t('All full cases of this order are scanned.')); return; }
@@ -40941,10 +40974,15 @@ function ctnShelfBoxHtml(list, shelf, lp, openMode){
   const rows = (list || []).map(n=>{
     const want = lp && lp[n.key] && lp[n.key].on ? Math.round(Number(lp[n.key].pcs) || 0) : 0, sh = shelf ? shelf[n.key] : undefined;
     const known = sh != null;
-    return `<div class="ctn-step"><div class="s${known && want && sh >= want ? ' d' : ''}">${known ? sh : '…'}</div><div><b>${esc(n.label)}</b><div class="note">${esc(t('Loose pieces shelf'))}: ${known ? `${sh} ${esc(t('pc'))}` : esc(t('Loading…'))}${known && want > sh ? ` — ${esc(t('short'))} ${want - sh} ${esc(t('pc'))}: ${esc(t('open a case'))}` : ''}</div></div></div>`;
+    // ROUND 225: a plain line (the round badges are the steps now)
+    return `<div class="ctn-shl${known && want > sh ? ' is-short' : ''}">🗃️ <b>${esc(n.label)}</b> · ${esc(t('Loose pieces shelf'))}: ${known ? `<b>${sh} ${esc(t('pc'))}</b>` : esc(t('Loading…'))}${known && want > sh ? ` · ${esc(t('short'))} ${want - sh} ${esc(t('pc'))}` : ''}</div>`;
   }).join('');
-  return `<div class="ctn-box" id="ctnShelfBox">${rows}<button type="button" class="btn btn-sm ${openMode ? 'btn-primary' : 'btn-outline'}" id="ctnOpenBtn" style="width:100%;margin-top:8px;">📦 ${esc(t('Open a case for loose pieces'))}</button>
-    <p class="note" style="margin:6px 2px 0;">${esc(t('Take the pieces from the shelf first. Short? Tap Open a case and scan the case you open, then scan a NEW label for the loose box.'))}</p></div>`;
+  // ROUND 225 -- the next step in one line: open a case (the scan does it) or stick the new label
+  const short = (list || []).filter(n=>{ const want = lp && lp[n.key] && lp[n.key].on ? Math.round(Number(lp[n.key].pcs) || 0) : 0, sh = shelf ? shelf[n.key] : undefined; return sh != null && want > sh; });
+  const next = short.length
+    ? `<div class="ctn-next is-open"><b>1</b><span>${esc(t('Shelf is short. Open a case of'))} <b>${short.map(n=>esc(n.label)).join(', ')}</b> ${esc(t('and scan its label.'))}</span></div><div class="ctn-next"><b>2</b><span>${esc(t('Then stick a NEW label on the loose box and scan it.'))}</span></div>`
+    : `<div class="ctn-next is-ok"><b>✓</b><span>${esc(t('Take the pieces from the shelf, stick a NEW label on the loose box and scan it.'))}</span></div>`;
+  return `<div class="ctn-box" id="ctnShelfBox">${next}${rows}<button type="button" class="btn btn-sm ${openMode ? 'btn-primary' : 'btn-outline'}" id="ctnOpenBtn" style="width:100%;margin-top:8px;">📦 ${esc(t('Open a case for loose pieces'))}</button></div>`;
 }
 // ---- 3) godown check ----
 const _ctnChk = { loaded:false, loading:false, list:[] };
@@ -41258,6 +41296,9 @@ function ctnShortEntries(key){
   return (S.activityLog || []).filter(e=>e && e.kind === 'packaging' && (!key || e.key === key) && ctnPackShort(e) > 0)
     .sort((a, b)=>(Number(a.at) || 0) - (Number(b.at) || 0));
 }
+// ROUND 225 -- the first 7 days after the switch went on, every scanner may pick the item of an old case without a record
+const CTN_GRACE_MS = 7 * 864e5;
+function ctnGrace(){ const at = Number((S.attendanceSettings || {}).ctnOnAt) || 0; return !!at && Date.now() - at < CTN_GRACE_MS; }
 function ctnDayStart(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
 // Home: whose cases carry a label and whose do not (packers, manager, admin)
 function ctnHomeCardHtml(){
@@ -41922,10 +41963,11 @@ function stockToolsCardHtml(){
     const waiting = isAdmin ? (S.stockCounts || []).filter(c=>c.status !== 'applied').length : 0;
     btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolStockCount">📋 ${esc(t('Stock count'))}${waiting ? ` <span class="badge">${waiting}</span>` : ''}</button>`);
   }
-  if(ctnOn() && ctnCanCheck(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolGodownCheck">🔍 ${esc(t('Godown check'))}</button>`); // ROUND 221
-  if(ctnOn() && canScanCartons(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolOldCases">🏷️ ${esc(t('Label the old cases'))}</button>`);
-  if(ctnOn() && canScanCartons(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolOpenCase">📦 ${esc(t('Open a case'))}</button>`); // ROUND 223
-  if(ctnOn() && (canScanCartons(role) || ctnCanCheck(role))) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolShelf">🗃️ ${esc(t('Loose pieces shelf'))}</button>`);
+  const noCt = !(ROLES[role] && ROLES[role].tabs.includes('cartons')); // ROUND 225: the carton tools live on the Cartons tab
+  if(ctnOn() && noCt && ctnCanCheck(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolGodownCheck">🔍 ${esc(t('Godown check'))}</button>`); // ROUND 221
+  if(ctnOn() && noCt && canScanCartons(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolOldCases">🏷️ ${esc(t('Label the old cases'))}</button>`);
+  if(ctnOn() && noCt && canScanCartons(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolOpenCase">📦 ${esc(t('Open a case'))}</button>`); // ROUND 223
+  if(ctnOn() && noCt && (canScanCartons(role) || ctnCanCheck(role))) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolShelf">🗃️ ${esc(t('Loose pieces shelf'))}</button>`);
   if(!btns.length) return '';
   return `<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;">${btns.join('')}</div></div>`;
 }

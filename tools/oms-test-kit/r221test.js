@@ -59,6 +59,7 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   ok('a case of another item: red "not in this order"', /is-bad/.test(await flash('ctnRdFlash')) && /not in this order/.test(await flash('ctnRdFlash')) && (await doc('cartons', 'MAP000010')).st === 'stock', await flash('ctnRdFlash'));
   await scan('cartonScan', 'MAP000001'); await W(500);
   ok('the same case again: amber "already scanned"', /is-warn/.test(await flash('ctnRdFlash')));
+  await ev(`fsDb.collection('attendanceSettings').doc('current').set({ ctnOnAt: Date.now() - 8 * 864e5 }, { merge:true })`); await W(400); // ROUND 225: past the first 7 days
   await scan('cartonScan', 'MAP000099'); await W(500);
   ok('an unknown label, packer: red, no old-case way (ROUND 223)', /is-bad/.test(await flash('ctnRdFlash')) && /no packing record/.test(await flash('ctnRdFlash')) && await ev(`!document.querySelector('[data-ctn-old]')`), await flash('ctnRdFlash'));
   await as('m1'); await scan('cartonScan', 'MAP000099'); await W(500);

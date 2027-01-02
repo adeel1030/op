@@ -187,7 +187,7 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
 
   // ---- 14) tools and switch ----
   await ev(`(()=>{ S.view = 'stock'; render(); })()`); await W(700);
-  ok('Stock tools: Open a case + Loose pieces shelf', await ev(`!!document.getElementById('toolOpenCase') && !!document.getElementById('toolShelf')`));
+  ok('Stock tools: no carton buttons any more (Cartons tab, ROUND 225)', await ev(`!document.getElementById('toolOpenCase') && !document.getElementById('toolShelf') && !document.getElementById('toolGodownCheck')`));
   ok("What's new preview248 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview248'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
   ok('no page errors', o.errs.length === 0, o.errs); await o.b.close(); console.log(`RESULT ${pass} passed, ${fail} failed`);
 })();
