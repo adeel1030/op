@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-01-firestore-preview245">
+<meta name="app-build" content="2027-01-02-firestore-preview246">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5601,6 +5601,56 @@ html.dark .ci-hide-tag, [data-theme="dark"] .ci-hide-tag{ background:rgba(251,19
 html.tv-lite #faceBox .fb-z{ transition:none; }
 .aw-tag.aw-nolive{ color:#B3261E; font-weight:700; } html.dark .aw-tag.aw-nolive{ color:#FF8A80; }
 .fm-mode{ margin-top:10px; } .fm-mode select{ width:100%; }
+/* ROUND 221 -- carton stock: big scan windows, one look from a distance */
+.ctn-modal .ctn-sub{margin-top:-4px;}
+.ctn-flash{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;margin:8px 0 10px;color:#fff;background:#546e7a;}
+.ctn-flash.is-ok{background:#1b8a4b;} .ctn-flash.is-bad{background:#c62828;} .ctn-flash.is-warn{background:#d9822b;} .ctn-flash.is-info{background:#1565c0;}
+.ctn-flash .ctn-fi{font-size:2rem;font-weight:900;line-height:1;min-width:30px;text-align:center;}
+.ctn-flash .ctn-ft{min-width:0;flex:1;} .ctn-flash .ctn-ft b{display:block;font-size:1.15rem;line-height:1.25;word-break:break-word;} .ctn-flash .ctn-ft span{display:block;font-size:.85rem;opacity:.95;margin-top:2px;}
+.ctn-flash .ctn-fbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .ctn-flash .btn{background:#fff;color:#333;border-color:#fff;}
+.ctn-flash .ctn-fbtn{margin-top:8px;}
+.ctn-now{border:2px solid var(--primary);border-radius:16px;padding:12px;margin:6px 0 10px;text-align:center;}
+.ctn-now.is-done{border-color:#1b8a4b;background:var(--success-bg);}
+.ctn-now .l{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:800;}
+.ctn-now .n{font-size:1.45rem;font-weight:900;margin:2px 0;line-height:1.2;}
+.ctn-now .c{font-size:2.3rem;font-weight:900;color:var(--primary);line-height:1.1;}
+.ctn-now.is-done .c{color:#1b8a4b;}
+.ctn-rows{margin-bottom:8px;}
+.ctn-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;background:var(--surface);}
+.ctn-row .nm{flex:1;min-width:0;} .ctn-row .nm b{display:block;font-size:1.05rem;line-height:1.25;word-break:break-word;} .ctn-row .nm span{display:block;font-size:.8rem;color:var(--text-muted);}
+.ctn-row .q{font-weight:900;font-size:1.1rem;white-space:nowrap;text-align:right;}
+.ctn-row.is-done{background:var(--success-bg);border-color:#7bc597;} .ctn-row.is-cur{border:2px solid var(--primary);}
+.ctn-row.is-bad{border-color:#e57373;background:#fdecea;} .ctn-row.is-bad .q{color:#b71c1c;}
+.ctn-row.is-warn{border-color:#f0b160;background:#fff5e6;} .ctn-row.is-info{border-color:#90caf9;}
+html.dark .ctn-row.is-bad{background:rgba(229,115,115,.15);} html.dark .ctn-row.is-warn{background:rgba(240,177,96,.14);}
+.ctn-row[data-ctn-ck]{cursor:pointer;}
+.ctn-bar{height:6px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden;} .ctn-bar i{display:block;height:100%;background:var(--primary);}
+.ctn-row.is-done .ctn-bar i{background:#1b8a4b;}
+.ctn-codes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.ctn-code{font-family:var(--font-mono, ui-monospace, monospace);font-size:.82rem;padding:4px 8px;border-radius:8px;border:1px solid var(--border);}
+.ctn-code.is-ok{background:var(--success-bg);border-color:#7bc597;color:#136b3a;font-weight:700;}
+.ctn-code.is-wait{color:var(--text-muted);}
+html.dark .ctn-code.is-ok{color:#8fe0ae;}
+.ctn-h{font-weight:800;margin:12px 0 4px;font-size:.9rem;}
+.ctn-box{border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:10px;}
+.ctn-step{display:flex;gap:10px;align-items:flex-start;margin-top:6px;}
+.ctn-step .s{min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--primary);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.ctn-step .s.d{background:#1b8a4b;}
+.ctn-tl{border-left:3px solid var(--border);margin:6px 0 0 8px;padding-left:14px;}
+.ctn-tl > div{position:relative;margin-bottom:10px;} .ctn-tl > div:before{content:'';position:absolute;left:-21px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--primary);}
+.ctn-tl > div.is-bad:before{background:#c62828;} .ctn-tl b{display:block;} .ctn-tl span{font-size:.8rem;color:var(--text-muted);}
+.dwr-tag.ctn-tag{cursor:pointer;font:inherit;font-size:.75rem;} .dwr-tag.ctn-tag.is-short{background:#fdecea;color:#b71c1c;border-color:#e57373;} .dwr-tag.ctn-tag.is-ok{background:var(--success-bg);color:#136b3a;}
+.ctn-skip{margin-top:10px;} .ctn-skip summary{cursor:pointer;color:var(--text-muted);font-size:.85rem;}
+html.no-fgap .ctn-flash > * + *, html.no-fgap .ctn-row > * + *{margin-left:10px;}
+  /* ROUND 221 -- faster scanning: torch / zoom buttons, tap-to-focus ring */
+  .scan-video .scan-tools{ position:absolute; left:8px; bottom:8px; display:flex; gap:6px; flex-wrap:wrap; max-width:calc(100% - 140px); }
+  .scan-video .scan-tool{ display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:5px 9px; border-radius:17px; border:1px solid rgba(255,255,255,.55); background:rgba(0,0,0,.45); color:#fff; font-weight:700; font-size:.82rem; }
+  .scan-video .scan-tool .oi{ width:18px; height:18px; }
+  .scan-video .scan-tool.on{ background:#FACC15; border-color:#FACC15; color:#1a1a1a; }
+  .scan-video .scan-focus{ position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border:2px solid #FACC15; border-radius:50%; pointer-events:none; animation:scanFocus .7s ease-out forwards; }
+  @keyframes scanFocus{ from{ transform:scale(1.5); opacity:1; } to{ transform:scale(1); opacity:0; } }
+  html.no-fgap .scan-video .scan-tool{ margin-right:6px; }
+  .scan-video .scan-fps{ display:none; }
 </style>
 <!--
   OneSignal Web Push SDK -- staff-only push notifications (new order,
@@ -5694,7 +5744,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-01-firestore-preview245"; // ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-02-firestore-preview246"; // ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5923,6 +5973,11 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview246', date:'2027-01-02', items:[
+    { ico:'cartons', t:"Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused." },
+    { ico:'truck', t:"Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing." },
+    { ico:'scan', t:"Faster camera scanning on every phone, also through shiny plastic: a better reader, light and zoom buttons, tap to focus." },
+  ]},
   { build:'preview245', date:'2027-01-01', items:[
     { ico:'factory', t:"The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off." },
   ]},
@@ -7345,6 +7400,126 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Plastic shining? Tilt the box a little or use the light.": "पन्नी चमक रही है? डिब्बे को थोड़ा तिरछा करें या लाइट जलाएँ।",
+    "Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused.": "कार्टन स्टॉक (Cartons में स्विच): पैकिंग पर हर केस पर लेबल लगता है; Ready to Dispatch पर आइटम लेबल से अपने आप आता है और गलत केस रुक जाता है।",
+    "Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing.": "Processed & Dispatched तभी खुलेगा जब ऑर्डर का हर बॉक्स स्कैन हो जाए। गोदाम चेक (एडमिन, मैनेजर) बताता है कि लेबल वाला कौन सा केस गायब है।",
+    "Faster camera scanning on every phone, also through shiny plastic: a better reader, light and zoom buttons, tap to focus.": "हर फ़ोन पर कैमरे से तेज़ स्कैनिंग, चमकती पन्नी के ऊपर से भी: बेहतर रीडर, लाइट और ज़ूम बटन, टैप करके फ़ोकस।",
+    "Godown check (admin, manager): pick an item, scan its cases and see which labelled case is missing, who packed it and when.": "गोदाम जाँच (एडमिन, मैनेजर): आइटम चुनें, उसके केस स्कैन करें और देखें कौन सा लेबल वाला केस गायब है, किसने और कब पैक किया।",
+    "Admin: dispatch without the full scan": "एडमिन: पूरे स्कैन के बिना भेजें",
+    "All cases are labelled": "सभी केस पर लेबल लग गया",
+    "All cases found": "सभी केस मिल गए",
+    "All full cases of this order are scanned.": "इस ऑर्डर के सभी पूरे केस स्कैन हो चुके हैं।",
+    "All scanned — Dispatch": "सब स्कैन — भेजें",
+    "Already on another order": "पहले से दूसरे ऑर्डर पर",
+    "Also scanned": "और स्कैन हुए",
+    "An old case without a label record?": "बिना लेबल रिकॉर्ड का पुराना केस?",
+    "An old case without a label record? Tap its item:": "बिना लेबल रिकॉर्ड का पुराना केस? उसका आइटम दबाएँ:",
+    "Another item": "दूसरा आइटम",
+    "Carton stock": "कार्टन स्टॉक",
+    "Carton stock is off": "कार्टन स्टॉक बंद",
+    "Carton stock is on": "कार्टन स्टॉक चालू",
+    "Cases (by label)": "केस (लेबल नंबर से)",
+    "Cases found": "मिले केस",
+    "Cases get their label at packing and stay in the godown list until they are scanned on an order. At Ready to Dispatch the item comes from the label. Godown check: admin and manager.": "पैकिंग पर हर केस पर लेबल लगता है और जब तक किसी ऑर्डर पर स्कैन न हो, गोदाम की लिस्ट में रहता है। Ready to Dispatch पर आइटम लेबल से आता है। गोदाम जाँच: एडमिन और मैनेजर।",
+    "Cases labelled": "केस पर लेबल",
+    "Check another item": "दूसरा आइटम जाँचें",
+    "Dispatch anyway": "फिर भी भेजें",
+    "Dispatched without scanning every box": "सारे बॉक्स स्कैन किए बिना भेजा",
+    "Finish check": "जाँच पूरी करें",
+    "Found in the godown check": "गोदाम जाँच में मिला",
+    "Godown check": "गोदाम जाँच",
+    "Godown check — result": "गोदाम जाँच — नतीजा",
+    "Includes goods kept for orders that are not dispatched yet.": "इसमें उन ऑर्डर का माल भी है जो अभी भेजे नहीं गए।",
+    "Its pieces go to the loose pieces shelf; then put this order's pieces in the loose box.": "इसके पीस लूज़ शेल्फ पर जाएँगे; फिर इस ऑर्डर के पीस लूज़ बॉक्स में रखें।",
+    "Label it as": "इसे लेबल करें:",
+    "Label the cases": "केस पर लेबल लगाएँ",
+    "Label the old cases": "पुराने केस पर लेबल",
+    "Labelled as an old case and counted.": "पुराने केस के रूप में लेबल हुआ और गिना गया।",
+    "Labelled now": "अभी लेबल हुए",
+    "Labels at packing + godown check": "पैकिंग पर लेबल + गोदाम जाँच",
+    "Last godown checks": "पिछली गोदाम जाँच",
+    "Left to scan": "स्कैन बाकी",
+    "Loose": "लूज़",
+    "Loose pieces shelf": "लूज़ पीस शेल्फ",
+    "Loose pieces shelf — count by hand": "लूज़ पीस शेल्फ — हाथ से गिनें",
+    "Missing": "गायब",
+    "Missing in the godown check": "गोदाम जाँच में नहीं मिला",
+    "No case with this label is in the godown.": "इस लेबल का कोई केस गोदाम में नहीं है।",
+    "No labelled case of this item is in the godown by the app.": "ऐप के हिसाब से इस आइटम का कोई लेबल वाला केस गोदाम में नहीं है।",
+    "Not every box of this order is scanned": "इस ऑर्डर के सारे बॉक्स स्कैन नहीं हुए",
+    "Now scan a NEW label for the loose box.": "अब लूज़ बॉक्स के लिए नया लेबल स्कैन करें।",
+    "Off: cartons are scanned only at Ready to Dispatch, as before.": "बंद: कार्टन पहले की तरह सिर्फ Ready to Dispatch पर स्कैन होते हैं।",
+    "Old case added to this order.": "पुराना केस इस ऑर्डर में जुड़ गया।",
+    "Old case labelled": "पुराने केस पर लेबल लगा",
+    "Once, for the cases already in the godown without a label: pick the item and the batch, stick a label on each case and scan it.": "एक बार, गोदाम में बिना लेबल वाले केस के लिए: आइटम और बैच चुनें, हर केस पर लेबल लगाएँ और स्कैन करें।",
+    "Only the admin or a manager can do a godown check.": "गोदाम जाँच सिर्फ एडमिन या मैनेजर कर सकते हैं।",
+    "Open a case for loose pieces": "लूज़ पीस के लिए केस खोलें",
+    "Opened for loose pieces": "लूज़ पीस के लिए खोला",
+    "Packaging recorded": "पैकिंग दर्ज हो गई",
+    "Packed by": "पैक किया",
+    "Packed cases without a label": "बिना लेबल के पैक केस",
+    "Pick the item, then scan every case of it in the godown. The list shows which cases must be there.": "आइटम चुनें, फिर गोदाम में उसका हर केस स्कैन करें। लिस्ट बताती है कौन से केस होने चाहिए।",
+    "Processed & Dispatched opens once every carton and loose box is scanned.": "Processed & Dispatched तभी खुलेगा जब सारे कार्टन और लूज़ बॉक्स स्कैन हों।",
+    "Processed & Dispatched opens once every carton and loose box of this order is scanned.": "Processed & Dispatched तभी खुलेगा जब इस ऑर्डर के सारे कार्टन और लूज़ बॉक्स स्कैन हों।",
+    "Ready stock in the app": "ऐप में रेडी स्टॉक",
+    "Saved in Nigrani for the admins": "एडमिन के लिए निगरानी में सेव",
+    "Scan every box before dispatch": "भेजने से पहले हर बॉक्स स्कैन करें",
+    "Scan later": "बाद में स्कैन",
+    "Scan the boxes": "बॉक्स स्कैन करें",
+    "Scan the boxes first": "पहले बॉक्स स्कैन करें",
+    "Scan the case you open": "जो केस खोल रहे हैं उसे स्कैन करें",
+    "Share on WhatsApp": "WhatsApp पर भेजें",
+    "Should be in the godown": "गोदाम में होने चाहिए",
+    "Stick a label on every case and scan it": "हर केस पर लेबल लगाएँ और स्कैन करें",
+    "Take case": "केस",
+    "Take the pieces from the shelf first. Short? Tap Open a case and scan the case you open, then scan a NEW label for the loose box.": "पहले शेल्फ से पीस लें। कम पड़ें? \"केस खोलें\" दबाएँ और खोला गया केस स्कैन करें, फिर लूज़ बॉक्स का नया लेबल स्कैन करें।",
+    "The app says": "ऐप के हिसाब से",
+    "The app's ready stock is about": "ऐप का रेडी स्टॉक लगभग",
+    "The trail of this case": "इस केस का पूरा सफ़र",
+    "This entry has only": "इस एंट्री में सिर्फ",
+    "This item has no case size.": "इस आइटम का केस साइज़ नहीं है।",
+    "This item is not in this order.": "यह आइटम इस ऑर्डर में नहीं है।",
+    "This item is not in this order. Put the case back.": "यह आइटम इस ऑर्डर में नहीं है। केस वापस रखें।",
+    "This order needs only": "इस ऑर्डर को सिर्फ",
+    "This order needs this item only loose — use Loose box (open the case there).": "इस ऑर्डर को यह आइटम सिर्फ लूज़ चाहिए — लूज़ बॉक्स में जाएँ (वहाँ केस खोलें)।",
+    "Why? (saved, shown in Nigrani)": "क्यों? (सेव होगा, निगरानी में दिखेगा)",
+    "Write why the boxes are not scanned.": "लिखें कि बॉक्स स्कैन क्यों नहीं हुए।",
+    "already counted": "पहले ही गिना गया",
+    "already scanned on this entry": "इस एंट्री पर पहले ही स्कैन",
+    "case missing": "केस गायब",
+    "case was not scanned. Finish and mark it missing?": "केस स्कैन नहीं हुआ। जाँच पूरी करें और इसे गायब मानें?",
+    "cases found": "केस मिले",
+    "cases missing": "केस गायब",
+    "cases scanned": "केस स्कैन हुए",
+    "cases were not scanned. Finish and mark them missing?": "केस स्कैन नहीं हुए। जाँच पूरी करें और इन्हें गायब मानें?",
+    "e.g. old goods without labels": "जैसे: बिना लेबल का पुराना माल",
+    "found": "मिले",
+    "go to the loose pieces shelf": "लूज़ पीस शेल्फ पर जाएँगे",
+    "in the godown": "गोदाम में",
+    "it should not be here": "यह यहाँ नहीं होना चाहिए",
+    "label by": "लेबल",
+    "loose pieces shelf": "लूज़ पीस शेल्फ",
+    "missing": "गायब",
+    "no packing record": "पैकिंग का रिकॉर्ड नहीं",
+    "no record of this label": "इस लेबल का कोई रिकॉर्ड नहीं",
+    "not dispatched yet": "अभी भेजा नहीं गया",
+    "not scanned at packing": "पैकिंग पर स्कैन नहीं हुए",
+    "of it — all are scanned.": "चाहिए — सब स्कैन हो चुके।",
+    "off this order? It goes back to the godown list.": "इस ऑर्डर से हटाएँ? यह गोदाम की लिस्ट में वापस जाएगा।",
+    "old case": "पुराना केस",
+    "on order": "ऑर्डर पर",
+    "open a case": "केस खोलें",
+    "opened": "खोला",
+    "opened for loose pieces": "लूज़ पीस के लिए खोला",
+    "packed by": "पैक किया",
+    "pc loose": "पीस लूज़",
+    "this label is already used": "यह लेबल पहले से इस्तेमाल हो चुका",
+    "was dispatched with": "भेजा जा चुका:",
+    "In the godown": "गोदाम में",
+    "Opened": "खोला गया",
+    "This is a full case label. To open it for loose pieces, tap Open a case first.": "यह पूरे केस का लेबल है। लूज़ पीस के लिए खोलना हो तो पहले \"केस खोलें\" दबाएँ।",
+    "Use a new label.": "नया लेबल लगाएँ।",
+    "short": "कम",
     "The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off.": "फ़ैक्टरी TV हाज़िरी के समय के बाद फिर से तेज़ है: कैमरा बंद होने के एक मिनट बाद चेहरा पहचानने वाले इंजन अपनी मेमोरी खाली कर देते हैं।",
     "Blink your eyes": "आँखें झपकाइए",
     "Blink once": "एक बार पलक झपकाइए",
@@ -10046,6 +10221,126 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Plastic shining? Tilt the box a little or use the light.": "پنّی چمک رہی ہے؟ ڈبے کو تھوڑا ترچھا کریں یا لائٹ جلائیں۔",
+    "Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused.": "کارٹن اسٹاک (Cartons میں سوئچ): پیکنگ پر ہر کیس پر لیبل لگتا ہے؛ Ready to Dispatch پر آئٹم لیبل سے خود آتا ہے اور غلط کیس رک جاتا ہے۔",
+    "Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing.": "Processed & Dispatched تبھی کھلے گا جب آرڈر کا ہر باکس اسکین ہو جائے۔ گودام چیک (ایڈمن، مینیجر) بتاتا ہے کہ لیبل والا کون سا کیس غائب ہے۔",
+    "Faster camera scanning on every phone, also through shiny plastic: a better reader, light and zoom buttons, tap to focus.": "ہر فون پر کیمرے سے تیز اسکیننگ، چمکتی پنّی کے اوپر سے بھی: بہتر ریڈر، لائٹ اور زوم بٹن، ٹیپ کر کے فوکس۔",
+    "Godown check (admin, manager): pick an item, scan its cases and see which labelled case is missing, who packed it and when.": "گودام چیک (ایڈمن، مینیجر): آئٹم چنیں، اس کے کیس اسکین کریں اور دیکھیں کون سا لیبل والا کیس غائب ہے، کس نے اور کب پیک کیا۔",
+    "Admin: dispatch without the full scan": "ایڈمن: پورے اسکین کے بغیر بھیجیں",
+    "All cases are labelled": "سبھی کیس پر لیبل لگ گیا",
+    "All cases found": "سبھی کیس مل گئے",
+    "All full cases of this order are scanned.": "اس آرڈر کے سبھی پورے کیس اسکین ہو چکے ہیں۔",
+    "All scanned — Dispatch": "سب اسکین — بھیجیں",
+    "Already on another order": "پہلے سے دوسرے آرڈر پر",
+    "Also scanned": "اور اسکین ہوئے",
+    "An old case without a label record?": "بغیر لیبل ریکارڈ کا پرانا کیس؟",
+    "An old case without a label record? Tap its item:": "بغیر لیبل ریکارڈ کا پرانا کیس؟ اس کا آئٹم دبائیں:",
+    "Another item": "دوسرا آئٹم",
+    "Carton stock": "کارٹن اسٹاک",
+    "Carton stock is off": "کارٹن اسٹاک بند",
+    "Carton stock is on": "کارٹن اسٹاک چالو",
+    "Cases (by label)": "کیس (لیبل نمبر سے)",
+    "Cases found": "ملے کیس",
+    "Cases get their label at packing and stay in the godown list until they are scanned on an order. At Ready to Dispatch the item comes from the label. Godown check: admin and manager.": "پیکنگ پر ہر کیس پر لیبل لگتا ہے اور جب تک کسی آرڈر پر اسکین نہ ہو، گودام کی لسٹ میں رہتا ہے۔ Ready to Dispatch پر آئٹم لیبل سے آتا ہے۔ گودام چیک: ایڈمن اور مینیجر۔",
+    "Cases labelled": "کیس پر لیبل",
+    "Check another item": "دوسرا آئٹم چیک کریں",
+    "Dispatch anyway": "پھر بھی بھیجیں",
+    "Dispatched without scanning every box": "سارے باکس اسکین کیے بغیر بھیجا",
+    "Finish check": "چیک مکمل کریں",
+    "Found in the godown check": "گودام چیک میں ملا",
+    "Godown check": "گودام چیک",
+    "Godown check — result": "گودام چیک — نتیجہ",
+    "Includes goods kept for orders that are not dispatched yet.": "اس میں ان آرڈر کا مال بھی ہے جو ابھی بھیجے نہیں گئے۔",
+    "Its pieces go to the loose pieces shelf; then put this order's pieces in the loose box.": "اس کے پیس لوز شیلف پر جائیں گے؛ پھر اس آرڈر کے پیس لوز باکس میں رکھیں۔",
+    "Label it as": "اسے لیبل کریں:",
+    "Label the cases": "کیس پر لیبل لگائیں",
+    "Label the old cases": "پرانے کیس پر لیبل",
+    "Labelled as an old case and counted.": "پرانے کیس کے طور پر لیبل ہوا اور گنا گیا۔",
+    "Labelled now": "ابھی لیبل ہوئے",
+    "Labels at packing + godown check": "پیکنگ پر لیبل + گودام چیک",
+    "Last godown checks": "پچھلے گودام چیک",
+    "Left to scan": "اسکین باقی",
+    "Loose": "لوز",
+    "Loose pieces shelf": "لوز پیس شیلف",
+    "Loose pieces shelf — count by hand": "لوز پیس شیلف — ہاتھ سے گنیں",
+    "Missing": "غائب",
+    "Missing in the godown check": "گودام چیک میں نہیں ملا",
+    "No case with this label is in the godown.": "اس لیبل کا کوئی کیس گودام میں نہیں ہے۔",
+    "No labelled case of this item is in the godown by the app.": "ایپ کے حساب سے اس آئٹم کا کوئی لیبل والا کیس گودام میں نہیں ہے۔",
+    "Not every box of this order is scanned": "اس آرڈر کے سارے باکس اسکین نہیں ہوئے",
+    "Now scan a NEW label for the loose box.": "اب لوز باکس کے لیے نیا لیبل اسکین کریں۔",
+    "Off: cartons are scanned only at Ready to Dispatch, as before.": "بند: کارٹن پہلے کی طرح صرف Ready to Dispatch پر اسکین ہوتے ہیں۔",
+    "Old case added to this order.": "پرانا کیس اس آرڈر میں جڑ گیا۔",
+    "Old case labelled": "پرانے کیس پر لیبل لگا",
+    "Once, for the cases already in the godown without a label: pick the item and the batch, stick a label on each case and scan it.": "ایک بار، گودام میں بغیر لیبل والے کیس کے لیے: آئٹم اور بیچ چنیں، ہر کیس پر لیبل لگائیں اور اسکین کریں۔",
+    "Only the admin or a manager can do a godown check.": "گودام چیک صرف ایڈمن یا مینیجر کر سکتے ہیں۔",
+    "Open a case for loose pieces": "لوز پیس کے لیے کیس کھولیں",
+    "Opened for loose pieces": "لوز پیس کے لیے کھولا",
+    "Packaging recorded": "پیکنگ درج ہو گئی",
+    "Packed by": "پیک کیا",
+    "Packed cases without a label": "بغیر لیبل کے پیک کیس",
+    "Pick the item, then scan every case of it in the godown. The list shows which cases must be there.": "آئٹم چنیں، پھر گودام میں اس کا ہر کیس اسکین کریں۔ لسٹ بتاتی ہے کون سے کیس ہونے چاہئیں۔",
+    "Processed & Dispatched opens once every carton and loose box is scanned.": "Processed & Dispatched تبھی کھلے گا جب سارے کارٹن اور لوز باکس اسکین ہوں۔",
+    "Processed & Dispatched opens once every carton and loose box of this order is scanned.": "Processed & Dispatched تبھی کھلے گا جب اس آرڈر کے سارے کارٹن اور لوز باکس اسکین ہوں۔",
+    "Ready stock in the app": "ایپ میں ریڈی اسٹاک",
+    "Saved in Nigrani for the admins": "ایڈمن کے لیے نگرانی میں محفوظ",
+    "Scan every box before dispatch": "بھیجنے سے پہلے ہر باکس اسکین کریں",
+    "Scan later": "بعد میں اسکین",
+    "Scan the boxes": "باکس اسکین کریں",
+    "Scan the boxes first": "پہلے باکس اسکین کریں",
+    "Scan the case you open": "جو کیس کھول رہے ہیں اسے اسکین کریں",
+    "Share on WhatsApp": "WhatsApp پر بھیجیں",
+    "Should be in the godown": "گودام میں ہونے چاہئیں",
+    "Stick a label on every case and scan it": "ہر کیس پر لیبل لگائیں اور اسکین کریں",
+    "Take case": "کیس",
+    "Take the pieces from the shelf first. Short? Tap Open a case and scan the case you open, then scan a NEW label for the loose box.": "پہلے شیلف سے پیس لیں۔ کم پڑیں؟ \"کیس کھولیں\" دبائیں اور کھولا گیا کیس اسکین کریں، پھر لوز باکس کا نیا لیبل اسکین کریں۔",
+    "The app says": "ایپ کے حساب سے",
+    "The app's ready stock is about": "ایپ کا ریڈی اسٹاک تقریباً",
+    "The trail of this case": "اس کیس کا پورا سفر",
+    "This entry has only": "اس اینٹری میں صرف",
+    "This item has no case size.": "اس آئٹم کا کیس سائز نہیں ہے۔",
+    "This item is not in this order.": "یہ آئٹم اس آرڈر میں نہیں ہے۔",
+    "This item is not in this order. Put the case back.": "یہ آئٹم اس آرڈر میں نہیں ہے۔ کیس واپس رکھیں۔",
+    "This order needs only": "اس آرڈر کو صرف",
+    "This order needs this item only loose — use Loose box (open the case there).": "اس آرڈر کو یہ آئٹم صرف لوز چاہیے — لوز باکس میں جائیں (وہاں کیس کھولیں)۔",
+    "Why? (saved, shown in Nigrani)": "کیوں؟ (محفوظ ہوگا، نگرانی میں دکھے گا)",
+    "Write why the boxes are not scanned.": "لکھیں کہ باکس اسکین کیوں نہیں ہوئے۔",
+    "already counted": "پہلے ہی گنا گیا",
+    "already scanned on this entry": "اس اینٹری پر پہلے ہی اسکین",
+    "case missing": "کیس غائب",
+    "case was not scanned. Finish and mark it missing?": "کیس اسکین نہیں ہوا۔ چیک مکمل کریں اور اسے غائب مانیں؟",
+    "cases found": "کیس ملے",
+    "cases missing": "کیس غائب",
+    "cases scanned": "کیس اسکین ہوئے",
+    "cases were not scanned. Finish and mark them missing?": "کیس اسکین نہیں ہوئے۔ چیک مکمل کریں اور انہیں غائب مانیں؟",
+    "e.g. old goods without labels": "جیسے: بغیر لیبل کا پرانا مال",
+    "found": "ملے",
+    "go to the loose pieces shelf": "لوز پیس شیلف پر جائیں گے",
+    "in the godown": "گودام میں",
+    "it should not be here": "یہ یہاں نہیں ہونا چاہیے",
+    "label by": "لیبل",
+    "loose pieces shelf": "لوز پیس شیلف",
+    "missing": "غائب",
+    "no packing record": "پیکنگ کا ریکارڈ نہیں",
+    "no record of this label": "اس لیبل کا کوئی ریکارڈ نہیں",
+    "not dispatched yet": "ابھی بھیجا نہیں گیا",
+    "not scanned at packing": "پیکنگ پر اسکین نہیں ہوئے",
+    "of it — all are scanned.": "چاہئیں — سب اسکین ہو چکے۔",
+    "off this order? It goes back to the godown list.": "اس آرڈر سے ہٹائیں؟ یہ گودام کی لسٹ میں واپس جائے گا۔",
+    "old case": "پرانا کیس",
+    "on order": "آرڈر پر",
+    "open a case": "کیس کھولیں",
+    "opened": "کھولا",
+    "opened for loose pieces": "لوز پیس کے لیے کھولا",
+    "packed by": "پیک کیا",
+    "pc loose": "پیس لوز",
+    "this label is already used": "یہ لیبل پہلے سے استعمال ہو چکا",
+    "was dispatched with": "بھیجا جا چکا:",
+    "In the godown": "گودام میں",
+    "Opened": "کھولا گیا",
+    "This is a full case label. To open it for loose pieces, tap Open a case first.": "یہ پورے کیس کا لیبل ہے۔ لوز پیس کے لیے کھولنا ہو تو پہلے \"کیس کھولیں\" دبائیں۔",
+    "Use a new label.": "نیا لیبل لگائیں۔",
+    "short": "کم",
     "The factory TV is quicker again after the attendance time: the face camera's engines now free their memory a minute after the camera goes off.": "فیکٹری TV حاضری کے وقت کے بعد پھر سے تیز ہے: کیمرا بند ہونے کے ایک منٹ بعد چہرہ پہچاننے والے انجن اپنی میموری خالی کر دیتے ہیں۔",
     "Blink your eyes": "آنکھیں جھپکائیں",
     "Blink once": "ایک بار پلک جھپکائیں",
@@ -21760,6 +22055,18 @@ function openDispatchModal(orderId){
   // modal had nothing behind it. Guarded now, on the same permission.
   if(!canMoveOrderStage(S.currentUser.role)) return;
   const o = S.orders.find(x=>x.id===orderId); if(!o) return;
+  // ROUND 221 -- owner: "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo" (Ready to Dispatch stays
+  // skippable): with carton stock on, every carton and loose box of the order must be scanned first.
+  const ctnPass = _ctnGatePass && _ctnGatePass.id === orderId ? _ctnGatePass : null; _ctnGatePass = null;
+  if(ctnOn() && !ctnPass){
+    fsDb.collection('cartons').where('orderId', '==', orderId).get().then(q=>{
+      const cs = q.docs.map(d=>Object.assign({}, d.data(), { code: d.id }));
+      const cv = ctnOrderCover(o, cs);
+      if(cv.ok){ _ctnGatePass = { id: orderId }; openDispatchModal(orderId); return; }
+      ctnDispatchGate(o, cv);
+    }).catch(err=>{ fsReportWriteError(err, 'cartons'); });
+    return;
+  }
   const cust = liveCustomerFor(o);
   const prefillTransport = (cust && cust.transport) || '';
   showModal(`
@@ -21873,6 +22180,7 @@ function openDispatchModal(orderId){
     o.dispatchedAt = Date.now();
     if(journeyWriter()) o.dispatchedBy = S.currentUser.name || S.currentUser.username; // ROUND 97 -- journey (admin/manager only; see journeyWriter)
     o.status = 'processed';
+    if(ctnPass && ctnPass.skip) o.ctnSkip = ctnPass.skip; // ROUND 221 -- the admin dispatched without the full carton scan
     o.processedAt = Date.now(); // tracking link expires 7 days after this
     o.updatedByUsername = S.currentUser.username;
     savePartitionForItem('orders', o);
@@ -22697,7 +23005,7 @@ function renderDailyWork(){
       const totalDisplay = e.totalAfter!=null ? (it && it.caseSize ? fmtCase(e.totalAfter, it.caseSize) : `${e.totalAfter} pc`) : null;
       const q = qtySplit(qtyDisplay);
       return dwRow({ title: esc(e.itemLabel), sub: totalDisplay ? `${esc(t('Stock after:'))} ${esc(String(totalDisplay).replace(/<[^>]*>/g, ''))}` : '', fig: q.fig, figNote: q.note,
-        by: mineOnly ? '' : e.by, at: e.at, tags: (e.batch ? `<span class="dwr-tag dwr-batch">🏷 ${esc(t('Batch no-'))} ${esc(e.batch)}</span>` : '') + (e.note ? `<span class="dwr-tag">${e.batch ? '' : esc(t('Batch no-')) + ' '}${esc(e.note)}</span>` : '') + tallyChipHtml(e) /* ROUND 182 */, booked: e.booked, actions: actionCell(e,'activityLog',true) });
+        by: mineOnly ? '' : e.by, at: e.at, tags: (e.batch ? `<span class="dwr-tag dwr-batch">🏷 ${esc(t('Batch no-'))} ${esc(e.batch)}</span>` : '') + (e.note ? `<span class="dwr-tag">${e.batch ? '' : esc(t('Batch no-')) + ' '}${esc(e.note)}</span>` : '') + tallyChipHtml(e) /* ROUND 182 */ + ctnPackTagHtml(e) /* ROUND 221 */, booked: e.booked, actions: actionCell(e,'activityLog',true) });
     }).join('')}</div>`}
   </div>`;
 
@@ -23243,6 +23551,7 @@ function openEntryWindowModal(){
   );
 }
 function bindDailyWork(){
+  document.querySelectorAll('[data-ctn-pack]').forEach(b=>b.addEventListener('click', ev=>{ ev.stopPropagation(); openPackCartonModal(b.dataset.ctnPack); })); // ROUND 221
   const printBtn = document.getElementById('dwPrintBtn');
   if(printBtn) printBtn.addEventListener('click', printDailyWork);
   const entryWindowBtn = document.getElementById('dwEntryWindowBtn');
@@ -30186,6 +30495,17 @@ function watchFindings(){
       add({ id:'an_' + a.id, type:'noloc', sev:'warn', at:a.timestamp, by:a.username, title:t('Attendance without a location'), text:t('The phone did not give its location.') });
     }
   });
+  // ROUND 221 -- carton stock: cases missing in a godown check, packing whose cases were not labelled, dispatch without the full scan
+  if(ctnOn()){
+    ctnChecksEnsure();
+    _ctnChk.list.forEach(ck=>{ if(!(ck.at >= since)) return; const miss = ck.miss || [], bad = (ck.odd || []).filter(x=>x.s === 'bad');
+      if(miss.length || bad.length) add({ id:'ctnk_' + ck.id, type:'ctn', sev:'bad', at:ck.at, by:ck.byUsername, title:`${t('Godown check')}: ${ck.label || ck.key}`,
+        text:[miss.length ? `${miss.length} ${t(miss.length === 1 ? 'case missing' : 'cases missing')} (${miss.map(m=>m.c).join(', ')})` : '', bad.map(x=>`${x.c}: ${x.w}`).join('; ')].filter(Boolean).join(' · ') }); });
+    (S.activityLog || []).forEach(e=>{ if(!e || !(e.at >= since) || e.at > Date.now() - 30 * 60000) return; const sh = ctnPackShort(e);
+      if(sh) add({ id:'ctnl_' + e.id + '_' + ctnPackGot(e), type:'ctnlbl', sev:'warn', at:e.at, by:e.byUsername, title:t('Packed cases without a label'), text:`${e.itemLabel || ''}: ${sh} ${t(sh === 1 ? 'case' : 'cases')} ${t('not scanned at packing')}` }); });
+    (S.orders || []).forEach(o=>{ const k = o && o.ctnSkip; if(!k || !(k.at >= since)) return;
+      add({ id:'ctns_' + o.id, type:'ctn', sev:'bad', at:k.at, by:k.by, title:`${t('Dispatched without scanning every box')}: ${orderDisplayLabel(o)}`, text:`${k.left || ''}${k.why ? ' — ' + k.why : ''}` }); });
+  }
   // ROUND 166 -- orders the plan says may be late (one line a day per order)
   try{ const td = localDateKey(Date.now()), at0 = ppAt(td, planRules().planShiftStart); ppLateList().forEach(x=>add({ id:'late_' + x.o.id + '_' + td, type:'late', sev:'bad', at:at0, by:'', title:t('Order may be late') + ': ' + orderDisplayLabel(x.o), text:ppLateLineText(x) + ' · ' + ppLateWhyText(x) })); }catch(e){}
   return out.map(f=>Object.assign(f, { who: nameOf(f.by) })).sort((a,b)=>b.at - a.at);
@@ -30228,7 +30548,7 @@ function watchAutoMark(){
   }, 4000);
 }
 ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e=>document.addEventListener(e, ()=>{ const idle = Date.now() - _watchTouch > 60000; _watchTouch = Date.now(); if(idle && S.view === 'watch') watchAutoMark(); }, { passive:true, capture:true }));
-const WATCH_ICON = { late:'truck', stock:'stock', order_del:'trash', order_edit:'edit', entry_del:'trash', entry_edit:'edit', odd:'clock', expense:'wallet', far:'pin', noloc:'pin' };
+const WATCH_ICON = { ctn:'cartons', ctnlbl:'cartons', late:'truck', stock:'stock', order_del:'trash', order_edit:'edit', entry_del:'trash', entry_edit:'edit', odd:'clock', expense:'wallet', far:'pin', noloc:'pin' };
 function renderWatchTab(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return `<div class="card"><div class="empty">${esc(t('Only admin can open this.'))}</div></div>`;
   if(fsLazyNeeded('stockMovementLog')) setTimeout(()=>fsEnsureLazy('stockMovementLog'), 0);
@@ -35620,13 +35940,14 @@ function cartonTabRowData(c){
   return {
     code: c.code, kind: c.kind === 'loose' ? t('Loose box') : t('Carton'), item: cartonPartsText(c), pcs: Number(c.pcs) || '',
     orderNo: c.orderNumber || (o && o.orderNumber) || '', party: c.customerName || (o && o.customerName) || '', city: (o && o.customerCity) || '',
-    status: o ? t(ORDER_STAGE_LABEL[o.status] || o.status) : '', transport: (o && o.transportName) || '', lr: (o && o.lrNumber) || '',
+    status: o ? t(ORDER_STAGE_LABEL[o.status] || o.status) : !c.orderId ? t(ctnSt(c) === 'open' ? 'Opened' : 'In the godown') : '', transport: (o && o.transportName) || '', lr: (o && o.lrNumber) || '',
     dispatched: o && o.dispatchedAt ? fmtDate(o.dispatchedAt) : '', by: c.scannedByName || c.scannedByUsername || '', at: c.scannedAt ? fmtDate(c.scannedAt) : '',
   };
 }
 function renderCartonsTab(){
   if(!S.currentUser || S.currentUser.role !== 'admin') return `<div class="card"><div class="empty">${esc(t('Only admin can open this.'))}</div></div>`;
   if(!_cartonTab.loaded && !_cartonTab.loading) setTimeout(()=>loadCartonTabData(), 0);
+  ctnChecksEnsure(); // ROUND 221
   const rows = _cartonTab.rows;
   const loose = rows.filter(r=>r.kind === 'loose').length;
   const printed = _cartonTab.series.filter(x=>x.kind !== 'reprint').reduce((sum, x)=>sum + (Number(x.count) || 0), 0); // ROUND 97 -- a reprint is not new labels
@@ -35644,6 +35965,7 @@ function renderCartonsTab(){
       <button type="button" class="btn btn-outline btn-sm" id="ctRefresh">↻ ${esc(t('Refresh'))}</button>
     </div>
   </div>
+  ${ctnCardHtml()}
   <div class="card">
     <div class="today-grid cols-3">
       <div class="today-cell"><div class="n num">${rows.length.toLocaleString('en-IN')}</div><div class="l">${esc(t('Boxes scanned'))}</div></div>
@@ -35680,6 +36002,7 @@ function renderCartonsTab(){
 function bindCartonsTab(){
   const on = (id, fn)=>{ const b = document.getElementById(id); if(b) b.addEventListener('click', fn); };
   on('ctScan', openCartonLookupModal);
+  bindCtnCard(); // ROUND 221
   on('ctLabels', async ()=>{ await openCartonLabelsModal(); });
   on('ctReprint', async ()=>{ await openCartonLabelsModal({ mode:'reprint' }); }); // ROUND 97
   document.querySelectorAll('[data-ct-reprint]').forEach(b=>b.addEventListener('click', async ()=>{
@@ -37251,6 +37574,10 @@ function openPackagingModal(prefillKey, prefillQty){
     // step still marked "pending".
     syncStockTasksFromAlerts();
     autoAdvanceOrders();
+    // ROUND 221 -- carton stock: the loose pieces go to the shelf, and the window to label the cases opens
+    const _ctnCan = ctnOn() && canScanCartons(S.currentUser.role), _ctnCs = ctnCaseSize(key);
+    if(_ctnCan && _ctnCs && qty % _ctnCs) ctnShelfAdd(key, qty % _ctnCs);
+    if(_ctnCan && ctnPackNeed(_pe) > 0 && _form.isConnected){ entrySavedNote(_slow); render(); closeModal('instant'); openPackCartonModal(_pe.id); showToast(t('Packaging recorded')); return; }
     entrySavedNote(_slow); if(!_form.isConnected){ render(); showToast(t('Packaging recorded')); return; } // ROUND 179
     render(); celebrateEntrySaved('Packaging recorded', { kind:'pack', data:{ key, qty, label: it ? `${it.name} ${it.size}` : key } }); // Round 15 follow-up: paper-airplane + green success dialog for a new entry
   }));
@@ -39311,6 +39638,78 @@ function loadZxingOnce(){
 const CAMERA_SCAN_VIDEO = { facingMode:'environment', width:{ ideal:1920 }, height:{ ideal:1080 } };
 let _activeCamera = null; // { stop() }
 function stopCameraScan(){ if(_activeCamera){ try{ _activeCamera.stop(); }catch(e){} _activeCamera = null; } }
+// ROUND 221 (part 2) -- owner: "Bar code scan krne ka Fast or kuch better option b dal dena kuch phone me der se scan hote h
+// ... camera khud color ya or kuch adjust kr k aesa kr de ke Bar code agar panni ke andr b h to b dekhte hi scan ho jaye".
+// (1) A phone without the built-in reader (Samsung Internet, iPhone, phones without Google services) used ZXing-js, one
+// frame every 140 ms plus the decode itself: now zxing-wasm (zxing-cpp, MIT, files in scan/ on this site, loaded once,
+// about 1 MB) is tried first, ZXing-js stays as the last way. A built-in reader that cannot read Code 128 (some phones
+// report an empty list) is no longer used. When the built-in reader finds nothing for 2.5 s, zxing-wasm joins in.
+// (2) Every other frame is read again with its contrast stretched (a label behind plastic looks grey and flat).
+// (3) The camera: continuous focus / exposure / white balance, a little zoom (held further away = sharp), a torch button,
+// zoom buttons, tap to focus; while nothing is read the exposure steps down and up (the shine of the plastic burns the
+// bars white, a darker picture brings them back) and a hint says to tilt the box.
+const ZXW_JS = 'scan/zxing-reader.js?v=1', ZXW_WASM = 'scan/zxing_reader.wasm?v=1';
+let _zxwLoading = null;
+function loadZxwOnce(){
+  if(_zxwLoading) return _zxwLoading;
+  _zxwLoading = new Promise((resolve, reject)=>{
+    let done = false;
+    const fail = e=>{ if(done) return; done = true; _zxwLoading = null; reject(e || new Error('zxing-wasm did not load')); };
+    const ok = Z=>{ if(done) return; done = true; resolve(Z); };
+    const go = ()=>{
+      try{
+        const Z = window.ZXingWASM; if(!Z || !Z.prepareZXingModule) return fail();
+        const wasmUrl = new URL(ZXW_WASM, location.href).href;
+        Promise.resolve(Z.prepareZXingModule({ overrides:{ locateFile:(p, pre)=> /\.wasm$/.test(p) ? wasmUrl : pre + p }, fireImmediately:true }))
+          .then(()=>ok(Z), fail);
+      }catch(e){ fail(e); }
+    };
+    setTimeout(()=>fail(new Error('zxing-wasm timeout')), 20000);
+    if(window.ZXingWASM) return go();
+    const sc = document.createElement('script'); sc.src = ZXW_JS; sc.async = true; sc.onload = go; sc.onerror = ()=>fail(); document.head.appendChild(sc);
+  });
+  return _zxwLoading;
+}
+// contrast stretch in place: grey, the darkest 2% black, the brightest 2% (below burnt white) white
+function scanStretch(img){
+  const d = img.data, n = d.length, hist = new Uint32Array(256); let cnt = 0;
+  for(let i = 0; i < n; i += 16){ const y = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; if(y < 250){ hist[y]++; cnt++; } }
+  if(!cnt) return img;
+  let lo = 0, hi = 249, acc = 0; const cut = cnt * 0.02;
+  for(let v = 0; v < 250; v++){ acc += hist[v]; if(acc > cut){ lo = v; break; } }
+  acc = 0; for(let v = 249; v >= 0; v--){ acc += hist[v]; if(acc > cut){ hi = v; break; } }
+  if(hi - lo < 8) return img;
+  const lut = new Uint8ClampedArray(256), k = 255 / (hi - lo);
+  for(let v = 0; v < 256; v++) lut[v] = v >= 250 ? 255 : (v - lo) * k;
+  for(let i = 0; i < n; i += 4){ const y = lut[(d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8]; d[i] = d[i + 1] = d[i + 2] = y; }
+  return img;
+}
+// local contrast along each line (the shine of plastic changes slowly, bars change fast): every pixel set between the
+// darkest and brightest of about 3 blocks around it; every 2nd line only (a 1D barcode reads along the lines). Measured on
+// a label behind hazy plastic with a shine on it: not read raw, read on every frame this way.
+function scanLocalNorm(img){
+  const W = img.width, H = img.height, d = img.data, oh = Math.max(1, H >> 1), out = new ImageData(W, oh), o = out.data;
+  const B = Math.max(8, Math.round(W / 80)), nb = Math.ceil(W / B), g = new Uint8Array(W), bmn = new Uint8Array(nb), bmx = new Uint8Array(nb);
+  for(let yo = 0; yo < oh; yo++){
+    const row = (yo << 1) * W * 4;
+    for(let x = 0; x < W; x++){ const i = row + (x << 2); g[x] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; }
+    for(let b = 0; b < nb; b++){ let mn = 255, mx = 0; const e = Math.min(W, (b + 1) * B); for(let x = b * B; x < e; x++){ const v = g[x]; if(v < mn) mn = v; if(v > mx) mx = v; } bmn[b] = mn; bmx[b] = mx; }
+    const orow = yo * W * 4;
+    for(let x = 0; x < W; x++){
+      const b = (x / B) | 0, b0 = b > 0 ? b - 1 : 0, b1 = b < nb - 1 ? b + 1 : b;
+      let mn = bmn[b0], mx = bmx[b0];
+      for(let k = b0 + 1; k <= b1; k++){ if(bmn[k] < mn) mn = bmn[k]; if(bmx[k] > mx) mx = bmx[k]; }
+      const v = mx - mn < 6 ? 255 : ((g[x] - mn) * 255 / (mx - mn)) | 0, j = orow + (x << 2);
+      o[j] = o[j + 1] = o[j + 2] = v; o[j + 3] = 255;
+    }
+  }
+  return out;
+}
+const SCAN_ZOOM_KEY = 'oms:scanZoom';
+function scanZoomPref(){ try{ const v = Number(localStorage.getItem(SCAN_ZOOM_KEY)); return v > 0 ? v : 1.5; }catch(e){ return 1.5; } }
+function camCaps(track){ try{ return (track && track.getCapabilities) ? (track.getCapabilities() || {}) : {}; }catch(e){ return {}; } }
+function camApply(track, c){ try{ return track.applyConstraints({ advanced:[c] }).then(()=>true, ()=>false); }catch(e){ return Promise.resolve(false); } }
+function camInRange(cap, v){ if(!cap || typeof cap.min !== 'number') return v; return Math.max(cap.min, Math.min(cap.max, v)); }
 // ROUND 114 -- opts.mode 'qr': reads QR codes (whole frame, a square to aim at) and hands back the raw text.
 async function startCameraScan(box, onCode, opts){
   opts = opts || {};
@@ -39319,12 +39718,15 @@ async function startCameraScan(box, onCode, opts){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ showAlert(t('This device cannot open the camera here. Use a scanner or type the number.')); return; }
   box.hidden = false;
   box.classList.toggle('scan-qr', qr);
-  box.innerHTML = `<video playsinline muted autoplay></video>${qr ? '<div class="scan-frame"></div>' : '<div class="scan-line"></div>'}<div class="scan-hint">${esc(t(qr ? 'Hold the QR code inside the square.' : 'Hold the barcode close — it should cover most of the red line.'))}</div><button type="button" class="btn btn-sm btn-outline scan-stop">${esc(t('Stop camera'))}</button>`;
-  const video = box.querySelector('video');
-  let stopped = false, lastCode = '', lastAt = 0, stream = null, timer = 0;
+  const hint0 = t(qr ? 'Hold the QR code inside the square.' : 'Hold the barcode close — it should cover most of the red line.');
+  box.innerHTML = `<video playsinline muted autoplay></video>${qr ? '<div class="scan-frame"></div>' : '<div class="scan-line"></div>'}<div class="scan-hint">${esc(hint0)}</div><div class="scan-tools"></div><span class="scan-fps" aria-hidden="true"></span><button type="button" class="btn btn-sm btn-outline scan-stop">${esc(t('Stop camera'))}</button>`;
+  const video = box.querySelector('video'), hintEl = box.querySelector('.scan-hint'), tools = box.querySelector('.scan-tools');
+  let stopped = false, lastCode = '', lastAt = 0, stream = null, timer = 0, track = null, caps = {};
+  let lastHitAt = Date.now();
   const hit = raw=>{
     const code = qr ? String(raw || '').trim() : normalizeCartonCode(raw);
     const now = Date.now();
+    lastHitAt = now;
     if(!code || (code === lastCode && now - lastAt < 2500)) return; // the same carton held in view
     lastCode = code; lastAt = now;
     onCode(code); // ROUND 108 -- beep / vibration / flash come from the outcome (scanFeedback)
@@ -39338,66 +39740,130 @@ async function startCameraScan(box, onCode, opts){
   _activeCamera = { stop };
   box.querySelector('.scan-stop').addEventListener('click', stopCameraScan);
   try{
-    // ROUND 90 -- ONE loop for both readers, on frames this code takes
-    // itself. ZXing's own "decode continuously from a camera" helper sizes
-    // its canvas once, before the camera has reported its real size, and
-    // then read a cropped corner of every frame: the test camera showed a
-    // clean label for 20 seconds and it never decoded, while the very same
-    // frame decoded at once when read as a picture. Here the canvas follows
-    // the video's size on every frame.
-    let useNative = 'BarcodeDetector' in window;
-    let detector = null, ZX = null, zxReader = null, zxHints = null;
-    if(useNative){
+    // ROUND 90 -- ONE loop for every reader, on frames this code takes itself (the canvas follows the video's size).
+    let reader = '', detector = null, zxw = null, zxwTried = false, ZX = null, zxReader = null, zxHints = null;
+    if('BarcodeDetector' in window){
       try{
-        if(qr && typeof window.BarcodeDetector.getSupportedFormats === 'function'){
-          const fm = await window.BarcodeDetector.getSupportedFormats();
-          if(!fm.includes('qr_code')) useNative = false;
-        }
-        if(useNative) detector = new window.BarcodeDetector({ formats:[qr ? 'qr_code' : 'code_128'] });
-      }catch(e){ useNative = false; }
+        let fm = null;
+        if(typeof window.BarcodeDetector.getSupportedFormats === 'function') fm = await window.BarcodeDetector.getSupportedFormats();
+        if(!fm || fm.includes(qr ? 'qr_code' : 'code_128')){ detector = new window.BarcodeDetector({ formats:[qr ? 'qr_code' : 'code_128'] }); reader = 'native'; }
+      }catch(e){ detector = null; }
     }
-    if(!useNative){
+    if(!reader){
+      try{ zxw = await loadZxwOnce(); reader = 'wasm'; }catch(e){ zxw = null; }
+      zxwTried = true;
+    }
+    if(!reader){
       ZX = await loadZxingOnce();
       zxHints = new Map();
       zxHints.set(ZX.DecodeHintType.POSSIBLE_FORMATS, [qr ? ZX.BarcodeFormat.QR_CODE : ZX.BarcodeFormat.CODE_128]);
       zxHints.set(ZX.DecodeHintType.TRY_HARDER, true);
       zxReader = new ZX.MultiFormatReader();
+      reader = 'zxjs';
     }
+    box.dataset.reader = reader;
     if(stopped) return;
     stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA_SCAN_VIDEO, audio:false });
     if(stopped){ stream.getTracks().forEach(tr=>tr.stop()); return; }
     video.srcObject = stream; await video.play().catch(()=>{});
+    track = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+    caps = camCaps(track);
+    // the camera: keep focusing, exposing and balancing by itself; a little zoom
+    const base = {};
+    ['focusMode', 'exposureMode', 'whiteBalanceMode'].forEach(k=>{ if(Array.isArray(caps[k]) && caps[k].includes('continuous')) base[k] = 'continuous'; });
+    if(Object.keys(base).length) camApply(track, base);
+    let zoomNow = 1;
+    const setZoom = z=>{
+      if(!caps.zoom) return;
+      zoomNow = camInRange(caps.zoom, z);
+      camApply(track, { zoom: zoomNow });
+      tools.querySelectorAll('[data-scan-z]').forEach(b=>b.classList.toggle('on', Math.abs(Number(b.dataset.scanZ) - zoomNow) < 0.05));
+    };
+    let torchOn = false;
+    const zs = caps.zoom ? [1, 1.5, 2].filter(z=>z >= caps.zoom.min - 0.01 && z <= caps.zoom.max + 0.01) : [];
+    tools.innerHTML = (caps.torch ? `<button type="button" class="scan-tool scan-torch" aria-label="${esc(t('Light'))}">${oi('bulb')}<span>${esc(t('Light'))}</span></button>` : '')
+      + (zs.length > 1 ? zs.map(z=>`<button type="button" class="scan-tool scan-z" data-scan-z="${z}">${z}x</button>`).join('') : '');
+    const tb = tools.querySelector('.scan-torch');
+    if(tb) tb.addEventListener('click', e=>{ e.stopPropagation(); torchOn = !torchOn; camApply(track, { torch: torchOn }); tb.classList.toggle('on', torchOn); lastHitAt = Date.now(); });
+    tools.querySelectorAll('[data-scan-z]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); const z = Number(b.dataset.scanZ); try{ localStorage.setItem(SCAN_ZOOM_KEY, String(z)); }catch(x){} setZoom(z); }));
+    if(caps.zoom) setZoom(scanZoomPref());
+    // tap the picture = focus there
+    video.addEventListener('click', e=>{
+      const r = video.getBoundingClientRect(); if(!r.width) return;
+      const p = { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
+      const c = {};
+      if(caps.pointsOfInterest !== undefined || 'pointsOfInterest' in caps) c.pointsOfInterest = [p];
+      if(Array.isArray(caps.focusMode) && caps.focusMode.includes('single-shot')) c.focusMode = 'single-shot';
+      if(Object.keys(c).length) camApply(track, c).then(()=>setTimeout(()=>{ if(!stopped && base.focusMode) camApply(track, { focusMode:'continuous' }); }, 1500));
+      const ring = document.createElement('span'); ring.className = 'scan-focus'; ring.style.left = (e.clientX - r.left) + 'px'; ring.style.top = (e.clientY - r.top) + 'px';
+      box.appendChild(ring); setTimeout(()=>ring.remove(), 700);
+    });
+    // exposure steps while nothing is read (the plastic's shine)
+    const ec = caps.exposureCompensation && typeof caps.exposureCompensation.min === 'number' ? caps.exposureCompensation : null;
+    const evSteps = ec ? [0, -1, -2, 0.7].map(v=>camInRange(ec, v)) : [];
+    let evIdx = 0, evAt = Date.now(), hinted = false;
     const canvas = document.createElement('canvas');
     const cx = canvas.getContext('2d', { willReadFrequently:true });
+    const lc = document.createElement('canvas'), lcx = lc.getContext('2d');
+    const grab = enh=>{
+      const vw = video.videoWidth, vh = video.videoHeight;
+      let sx = 0, sy = 0, sw = vw, sh = vh, cw, ch;
+      if(qr){ const sc = Math.min(1, 1280 / vw); cw = Math.round(vw * sc); ch = Math.round(vh * sc); }
+      else { sh = Math.round(vh * 0.6); sy = Math.round((vh - sh) / 2); cw = vw; ch = sh; } // the middle band, where the red line is
+      if(canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+      cx.drawImage(video, sx, sy, sw, sh, 0, 0, cw, ch);
+      if(!enh) return null;
+      if(enh === 'loc' && !qr){
+        const li = scanLocalNorm(cx.getImageData(0, 0, cw, ch));
+        if(lc.width !== li.width || lc.height !== li.height){ lc.width = li.width; lc.height = li.height; }
+        lcx.putImageData(li, 0, 0); li._cv = lc;
+        return li;
+      }
+      const img = scanStretch(cx.getImageData(0, 0, cw, ch));
+      cx.putImageData(img, 0, 0); img._cv = canvas;
+      return img;
+    };
+    const zxwOpts = enh=>({ formats:[qr ? 'QRCode' : 'Code128'], tryHarder:true, tryRotate:!enh, tryInvert:false, tryDownscale:true, maxNumberOfSymbols:1, binarizer: enh ? 'GlobalHistogram' : 'LocalAverage' });
+    let n = 0, fpsN = 0, fpsAt = Date.now();
+    const fpsEl = box.querySelector('.scan-fps');
     const tick = async ()=>{
       if(stopped) return;
       try{
         const vw = video.videoWidth, vh = video.videoHeight;
-        if(vw && vh){
-          if(useNative){
-            const found = await detector.detect(video);
-            if(found && found[0]) hit(found[0].rawValue);
-          } else {
-            if(qr){
-              // the whole frame, at most 1280 wide (a QR needs no fine bars, and smaller is quicker)
-              const sc = Math.min(1, 1280 / vw), cw = Math.round(vw * sc), ch = Math.round(vh * sc);
-              if(canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
-              cx.drawImage(video, 0, 0, vw, vh, 0, 0, cw, ch);
-            } else {
-            // the middle band of the frame, where the red line is
-            const bh = Math.round(vh * 0.6), by = Math.round((vh - bh) / 2);
-            if(canvas.width !== vw || canvas.height !== bh){ canvas.width = vw; canvas.height = bh; }
-            cx.drawImage(video, 0, by, vw, bh, 0, 0, vw, bh);
-            }
+        if(vw && vh && video.readyState >= 2){
+          n++; fpsN++;
+          // frames in turn: as it is, local contrast (shine of plastic), stretched contrast (hazy plastic)
+          const enh = n % 3 === 1 ? 'loc' : n % 3 === 2 ? 'str' : '';
+          if(reader === 'native' && (!zxw || n % 2 === 1)){
+            let src = video;
+            if(enh){ const im = grab(enh); src = im._cv; }
+            const found = await detector.detect(src);
+            if(found && found[0] && found[0].rawValue) hit(found[0].rawValue);
+          } else if(zxw){
+            let img = grab(enh);
+            if(!img) img = cx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = await zxw.readBarcodes(img, zxwOpts(enh));
+            const r0 = res && res.find(r=>r && r.isValid !== false && r.text);
+            if(r0) hit(r0.text);
+          } else if(zxReader){
+            const im = grab(enh);
             try{
-              const bmp = new ZX.BinaryBitmap(new ZX.HybridBinarizer(new ZX.HTMLCanvasElementLuminanceSource(canvas)));
+              const bmp = new ZX.BinaryBitmap(new ZX.HybridBinarizer(new ZX.HTMLCanvasElementLuminanceSource(im ? im._cv : canvas)));
               const res = zxReader.decode(bmp, zxHints);
               if(res) hit(res.getText());
             }catch(e){ /* no barcode in this frame */ }
           }
         }
       }catch(e){}
-      if(!stopped) timer = setTimeout(tick, 140);
+      if(stopped) return;
+      const now = Date.now(), idle = now - lastHitAt;
+      // the built-in reader found nothing for 2.5 s: zxing-wasm reads every other frame too
+      if(reader === 'native' && !zxw && !zxwTried && idle > 2500){ zxwTried = true; loadZxwOnce().then(Z=>{ if(!stopped){ zxw = Z; box.dataset.reader = 'native+wasm'; } }, ()=>{}); }
+      if(evSteps.length > 1 && idle > 1400 && now - evAt > 1400){ evAt = now; evIdx = (evIdx + 1) % evSteps.length; camApply(track, { exposureCompensation: evSteps[evIdx] }); box.dataset.ev = String(evSteps[evIdx]); }
+      if(!hinted && idle > 4000){ hinted = true; hintEl.textContent = t('Plastic shining? Tilt the box a little or use the light.'); }
+      else if(hinted && idle < 1000){ hinted = false; hintEl.textContent = hint0; }
+      if(now - fpsAt > 1000){ box.dataset.fps = String(Math.round(fpsN * 1000 / (now - fpsAt))); fpsN = 0; fpsAt = now; }
+      timer = setTimeout(tick, reader === 'zxjs' ? 90 : 15);
     };
     tick();
   }catch(err){
@@ -39522,6 +39988,10 @@ function openCartonScanModal(orderId, opts){
   if(!canScanCartons(role)){ showAlert(t('You do not have permission to scan cartons.')); return; }
   if(o.status === 'hold'){ showAlert(t('This order is on hold. Take it off hold first.')); return; } // ROUND 109
   const packFlow = !!(opts && opts.flow === 'pack' && typeof opts.onContinue === 'function');
+  // ROUND 221 -- carton stock on: the item comes from the label; loose pieces come from the shelf or an opened case.
+  // flow 'dispatch': the window the Dispatch gate opened (every box must be scanned before Processed & Dispatched).
+  const ctn = ctnOn(), dispFlow = !!(opts && opts.flow === 'dispatch' && typeof opts.onContinue === 'function');
+  let openMode = false, shelf = {}, shelfAsked = false;
   let cartons = [];
   const need = orderCaseNeed(o);
   let pickKey = (need[0] || {}).key || '';
@@ -39543,7 +40013,8 @@ function openCartonScanModal(orderId, opts){
         <label class="lp-name"><input type="checkbox" data-lp-on="${esc(n.key)}"${lp[n.key].on ? ' checked' : ''} /><span><b>${esc(n.label)}</b>${n.loose ? `<span class="note"> · ${looseStill(n)} ${esc(t('left loose'))}</span>` : ''}</span></label>
         <input type="number" class="lp-pcs" data-lp-pcs="${esc(n.key)}" min="1" max="${n.qty}" inputmode="numeric" placeholder="${esc(t('pc'))}" value="${lp[n.key].pcs}" aria-label="${esc(n.label)} ${esc(t('pc'))}" />
         <span class="note">${esc(t('pc'))}</span></div>`).join('')}
-      <p class="note" style="margin:8px 2px 0;">💡 ${esc(t('Loose pieces need more than one box? Write only the pieces in THIS box and scan its label. What is left comes up for the next loose box.'))}</p>`;
+      <p class="note" style="margin:8px 2px 0;">💡 ${esc(t('Loose pieces need more than one box? Write only the pieces in THIS box and scan its label. What is left comes up for the next loose box.'))}</p>
+      ${ctn ? ctnShelfBoxHtml(need.filter(n=>looseStill(n) > 0 || (lp[n.key] && lp[n.key].on)), shelf, lp, openMode) : ''}`;
     box.querySelectorAll('[data-lp-on]').forEach(cb=>cb.addEventListener('change', ()=>{
       lpTouched = true; const k = cb.dataset.lpOn; lp[k].on = cb.checked; cb.closest('.lp-row').classList.toggle('on', cb.checked);
       if(cb.checked && !(Number(lp[k].pcs) > 0)){ const inp = box.querySelector(`[data-lp-pcs="${CSS.escape(k)}"]`); if(inp) inp.focus(); }
@@ -39553,7 +40024,18 @@ function openCartonScanModal(orderId, opts){
       const on = Number(inp.value) > 0; lp[k].on = on;
       const cb = box.querySelector(`[data-lp-on="${CSS.escape(k)}"]`); if(cb) cb.checked = on; inp.closest('.lp-row').classList.toggle('on', on);
     }));
+    const ob = box.querySelector('#ctnOpenBtn'); // ROUND 221 -- "case khol kr loose"
+    if(ob){ ob._b = 1; } if(ob) ob.addEventListener('click', ()=>{ openMode = !openMode; ob.classList.toggle('btn-primary', openMode); ob.classList.toggle('btn-outline', !openMode);
+      if(openMode) ctnFlash('ctnRdFlash', 'info', t('Scan the case you open'), t('Its pieces go to the loose pieces shelf; then put this order\'s pieces in the loose box.'));
+      else { const f = document.getElementById('ctnRdFlash'); if(f) f.hidden = true; }
+      const inp = document.getElementById('cartonScanInput'); if(inp) try{ inp.focus({ preventScroll:true }); }catch(e){} });
   };
+  const askShelf = ()=>{ if(!ctn || shelfAsked) return; shelfAsked = true;
+    ctnShelfGet(need.filter(n=>n.loose).map(n=>n.key)).then(m=>{ shelf = Object.assign({}, m, shelf); const bx = document.getElementById('ctnShelfBox');
+      if(bx){ bx.outerHTML = ctnShelfBoxHtml(need.filter(n=>looseStill(n) > 0 || (lp[n.key] && lp[n.key].on)), shelf, lp, openMode); drawLoosePickBind(); } }); };
+  const drawLoosePickBind = ()=>{ const box = document.getElementById('cartonLoosePick'); const ob = box && box.querySelector('#ctnOpenBtn'); if(ob && !ob._b){ ob._b = 1; ob.addEventListener('click', ()=>{ lpTouched = true; openMode = !openMode; ob.classList.toggle('btn-primary', openMode); ob.classList.toggle('btn-outline', !openMode);
+      if(openMode) ctnFlash('ctnRdFlash', 'info', t('Scan the case you open'), t('Its pieces go to the loose pieces shelf; then put this order\'s pieces in the loose box.'));
+      else { const f = document.getElementById('ctnRdFlash'); if(f) f.hidden = true; } }); } };
   const looseParts = ()=>{
     const parts = need.filter(n=>lp[n.key] && lp[n.key].on && Math.round(Number(lp[n.key].pcs) || 0) > 0)
       .map(n=>({ key: n.key, label: n.label, pcs: Math.round(Number(lp[n.key].pcs)), max: n.qty }));
@@ -39578,8 +40060,8 @@ function openCartonScanModal(orderId, opts){
     const anyLoose = need.some(n=>n.loose);
     if(!lpTouched) drawLoosePick();
     const body = document.getElementById('cartonScanBody'); if(!body) return;
-    body.innerHTML = `
-      <table data-no-stack><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Cartons'))}</th>${anyLoose ? `<th class="num">${esc(t('Loose box'))}</th>` : ''}</tr></thead><tbody>
+    body.innerHTML = (ctn ? ctnOrderRowsHtml(need, full, loosePcs, looseLeft) : '') + `
+      <table data-no-stack${ctn ? ' hidden' : ''}><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Cartons'))}</th>${anyLoose ? `<th class="num">${esc(t('Loose box'))}</th>` : ''}</tr></thead><tbody>
         ${need.map(n=>{ const done = (full[n.key] || 0) >= n.full && looseStill(n) === 0;
           return `<tr${done ? ' style="background:var(--success-bg);"' : ''}><td><b>${esc(n.label)}</b><div class="note">${n.qty} ${esc(t('pc'))}${n.caseSize ? ` · ${n.caseSize}/${esc(t('case'))}` : ''}</div></td>
           <td class="num">${full[n.key] || 0}/${n.full}</td>${anyLoose ? `<td class="num">${n.loose ? `${Math.min(loosePcs[n.key] || 0, looseLeft(n))}/${looseLeft(n)} ${esc(t('pc'))}${(loose[n.key] || 0) > 1 ? `<div class="note">${loose[n.key]} ${esc(t('boxes'))}</div>` : ''}` : '—'}</td>` : ''}</tr>`; }).join('')}
@@ -39587,16 +40069,19 @@ function openCartonScanModal(orderId, opts){
       <p class="note" style="margin:6px 0 10px;"><b>${cartons.length}/${totalNeed}</b> ${esc(t('boxes scanned'))}${cartons.length >= totalNeed && totalNeed ? ' ✅' : ''}</p>
       ${cartons.length ? `<table data-no-stack><tbody>${cartons.slice().sort((a,b)=>(b.scannedAt||0)-(a.scannedAt||0)).map(c=>`<tr><td><b class="mono">${esc(c.code)}</b> ${c.kind === 'loose' ? `<span class="badge">${esc(t('Loose box'))}</span>` : ''}<div class="note">${esc(cartonPartsText(c))} · ${esc(c.scannedByName || '')} · ${esc(fmtTime(c.scannedAt))}</div></td>
           <td class="row-actions" style="width:1%;">${(!locked && (role === 'admin' || c.scannedByUsername === S.currentUser.username)) ? `<button type="button" class="btn btn-sm btn-outline" data-carton-remove="${esc(c.code)}">${esc(t('↩ Undo'))}</button>` : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="empty" style="padding:14px;">${esc(t('No carton scanned yet.'))}</div>`}`;
-    body.querySelectorAll('[data-carton-remove]').forEach(b=>b.addEventListener('click', ()=>removeCartonFromOrder(b.dataset.cartonRemove, orderId)));
+    body.querySelectorAll('[data-carton-remove]').forEach(b=>b.addEventListener('click', ()=>removeCartonFromOrder(b.dataset.cartonRemove, orderId, cartons.find(c=>c.code === b.dataset.cartonRemove))));
     const scanArea = document.getElementById('cartonScanArea'); if(scanArea) scanArea.hidden = locked;
     const lockNote = document.getElementById('cartonLockNote'); if(lockNote) lockNote.hidden = !locked;
-    const go = document.getElementById('cartonFlowGo'); if(go) go.textContent = cartons.length ? `✓ ${t('Done — Ready to Dispatch')}` : t('Skip — Ready to Dispatch');
+    const go = document.getElementById('cartonFlowGo'); if(go && packFlow) go.textContent = cartons.length ? `✓ ${t('Done — Ready to Dispatch')}` : t('Skip — Ready to Dispatch');
+    if(go && dispFlow){ const cv = ctnOrderCover(live, cartons); go.disabled = !cv.ok; go.textContent = cv.ok ? `✓ ${t('All scanned — Dispatch')}` : `${t('Processed & Dispatched')} (${cv.left.length} ${t('left')})`; }
   };
   showModal(`
     <h3>📦 ${esc(t('Cartons & loose boxes'))} — ${esc(orderDisplayLabel(o))}</h3>
     ${packFlow ? `<p class="desc" style="margin-top:-6px;">${esc(t('Scan the label on every carton and loose box going out with this order. You can also skip this and scan later from the order.'))}</p>` : (o.orderNumber ? `<p class="desc mono" style="margin-top:-6px;">${esc(o.orderNumber)}</p>` : '')}
+    ${dispFlow ? `<div class="ctn-flash is-warn"><div class="ctn-fi">!</div><div class="ctn-ft"><b>${esc(t('Scan every box before dispatch'))}</b><span>${esc(t('Processed & Dispatched opens once every carton and loose box of this order is scanned.'))}</span></div></div>` : ''}
     <div id="cartonScanArea">
-      ${need.length > 1 ? `<div class="field" id="cartonItemField" style="margin-bottom:8px;"><label>${esc(t('Item in this box'))}</label><select id="cartonItemSel">${need.map(n=>`<option value="${esc(n.key)}">${esc(n.label)}</option>`).join('')}</select></div>` : ''}
+      ${ctn ? `<div class="ctn-flash" id="ctnRdFlash" hidden></div>` : ''}
+      ${need.length > 1 && !ctn ? `<div class="field" id="cartonItemField" style="margin-bottom:8px;"><label>${esc(t('Item in this box'))}</label><select id="cartonItemSel">${need.map(n=>`<option value="${esc(n.key)}">${esc(n.label)}</option>`).join('')}</select></div>` : ''}
       <div class="seg-toggle" role="group" style="display:flex;gap:6px;margin-bottom:8px;">
         <button type="button" class="btn btn-sm btn-primary" data-box-kind="carton" style="flex:1;">📦 ${esc(t('Full carton'))}</button>
         <button type="button" class="btn btn-sm btn-outline" data-box-kind="loose" style="flex:1;">🗃️ ${esc(t('Loose box'))}</button>
@@ -39606,8 +40091,8 @@ function openCartonScanModal(orderId, opts){
     </div>
     <p class="note" id="cartonLockNote" hidden>${esc(t('This order is dispatched — its cartons can no longer change.'))}</p>
     <div id="cartonScanBody" style="margin-top:10px;"></div>
-    <div class="modal-actions">${packFlow
-      ? `<button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-success" id="cartonFlowGo">${esc(t('Skip — Ready to Dispatch'))}</button>`
+    <div class="modal-actions">${packFlow || dispFlow
+      ? `<button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-success" id="cartonFlowGo">${esc(t(dispFlow ? 'Processed & Dispatched' : 'Skip — Ready to Dispatch'))}</button>`
       : `<button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Close'))}</button>`}</div>`);
   const sel = document.getElementById('cartonItemSel');
   if(sel) sel.addEventListener('change', ()=>{ pickKey = sel.value; });
@@ -39616,18 +40101,69 @@ function openCartonScanModal(orderId, opts){
     document.querySelectorAll('[data-box-kind]').forEach(x=>{ const on = x.dataset.boxKind === kind; x.classList.toggle('btn-primary', on); x.classList.toggle('btn-outline', !on); });
     const itemField = document.getElementById('cartonItemField'); if(itemField) itemField.hidden = kind === 'loose';
     const pick = document.getElementById('cartonLoosePick'); if(pick) pick.hidden = kind !== 'loose';
+    if(kind === 'loose') askShelf(); else if(openMode){ openMode = false; lpTouched = false; drawLoosePick(); drawLoosePickBind(); }
   }));
   bindScanner('cartonScan', async code=>{
+    if(ctn && openMode){ // ROUND 221 -- the case opened for loose pieces
+      if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('ctnRdFlash', 'bad', code, t('is not a carton number.')); return; }
+      try{
+        const r = await ctnOpenCase(code, orderId, need.map(n=>n.key));
+        if(r.opened){ const pc = Number(r.opened.pcs) || ctnCaseSize(r.opened.itemKey); shelf[r.opened.itemKey] = (Number(shelf[r.opened.itemKey]) || 0) + pc;
+          openMode = false; lpTouched = false; drawLoosePick(); drawLoosePickBind(); scanFeedback('ok');
+          ctnFlash('ctnRdFlash', 'ok', `${code} ${t('opened')} · ${r.opened.itemLabel || ''}`, `${pc} ${t('pc')} → ${t('loose pieces shelf')}. ${t('Now scan a NEW label for the loose box.')}`); return; }
+        scanFeedback('bad');
+        if(r.none) ctnFlash('ctnRdFlash', 'bad', code, t('No case with this label is in the godown.'));
+        else if(r.notIn) ctnFlash('ctnRdFlash', 'bad', `${code} · ${r.notIn.itemLabel || ''}`, t('This item is not in this order.'));
+        else if(r.notStock) ctnFlash('ctnRdFlash', 'bad', code, ctnWhereText(r.notStock));
+      }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
+      return;
+    }
     if(kind === 'loose'){
       const parts = looseParts(); if(!parts){ scanFeedback('bad'); return; }
       const r = await addCartonToOrder(code, orderId, parts[0].key, 'loose', parts);
-      if(r && r.ok){ lpTouched = false; drawLoosePick(); }
+      if(r && r.ok){ if(ctn){ parts.forEach(p=>{ ctnShelfAdd(p.key, -p.pcs); shelf[p.key] = Math.max(0, (Number(shelf[p.key]) || 0) - p.pcs); });
+          ctnFlash('ctnRdFlash', 'ok', `${code} · ${t('Loose box')}`, parts.map(p=>`${p.label} × ${p.pcs} ${t('pc')}`).join(' + ')); }
+        lpTouched = false; drawLoosePick(); drawLoosePickBind(); }
       return;
     }
+    if(ctn) return ctnRdScan(code);
     addCartonToOrder(code, orderId, sel ? sel.value : pickKey, kind);
   });
+  // ROUND 221 -- a full case: the item and the batch come from its label
+  async function ctnRdScan(code){
+    if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('ctnRdFlash', 'bad', code, t('is not a carton number.')); return; }
+    const needMap = {};
+    need.forEach(n=>{ needMap[n.key] = { full: n.full, have: cartons.filter(c=>c.kind !== 'loose' && c.itemKey === n.key).length }; });
+    let r;
+    try{ r = await ctnAssignCarton(code, orderId, needMap); }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); return; }
+    if(r.added){
+      const c = r.added; scanFeedback('ok');
+      if(!cartons.some(x=>x.code === c.code)){ cartons.push(c); draw(); }
+      const n = needMap[c.itemKey];
+      ctnFlash('ctnRdFlash', 'ok', `${code} · ${c.itemLabel || ''}`, `${[c.batch ? t('Batch') + ' ' + c.batch : '', c.packedByName ? t('packed by') + ' ' + c.packedByName + ' ' + ctnDay(c.packedAt) : ''].filter(Boolean).join(' · ')} · ${Math.min(n.full, n.have + 1)} / ${n.full}`);
+      return;
+    }
+    if(r.on){ const same = r.on.orderId === orderId; scanFeedback(same ? 'warn' : 'bad'); ctnFlash('ctnRdFlash', same ? 'warn' : 'bad', `${code} · ${r.on.itemLabel || ''}`, same ? t('already scanned on this order') : `${t('Already on another order')}: ${cartonOrderRef(r.on)}${cartonPartyText(r.on)}`); return; }
+    if(r.opened){ scanFeedback('bad'); ctnFlash('ctnRdFlash', 'bad', code, ctnWhereText(r.opened)); return; }
+    if(r.notIn){ scanFeedback('bad'); ctnFlash('ctnRdFlash', 'bad', `${code} · ${r.notIn.itemLabel || ''}`, r.loose ? t('This order needs this item only loose — use Loose box (open the case there).') : t('This item is not in this order. Put the case back.')); return; }
+    if(r.full){ scanFeedback('warn'); ctnFlash('ctnRdFlash', 'warn', `${code} · ${r.full.itemLabel || ''}`, `${t('This order needs only')} ${r.n.full} ${t(r.n.full === 1 ? 'case' : 'cases')} ${t('of it — all are scanned.')}`); return; }
+    if(r.none){
+      const left = need.filter(n=>n.full > cartons.filter(c=>c.kind !== 'loose' && c.itemKey === n.key).length);
+      scanFeedback('warn');
+      ctnFlash('ctnRdFlash', 'warn', `${code} — ${t('no packing record')}`, left.length ? t('An old case without a label record? Tap its item:') : t('All full cases of this order are scanned.'),
+        `<div class="ctn-fbtns">${left.map(n=>`<button type="button" class="btn btn-sm btn-outline" data-ctn-old="${esc(n.key)}">${esc(n.label)}</button>`).join('')}</div>`);
+      document.querySelectorAll('[data-ctn-old]').forEach(b=>b.addEventListener('click', async ()=>{
+        b.disabled = true;
+        const res = await addCartonToOrder(code, orderId, b.dataset.ctnOld, 'carton');
+        if(res && res.ok) ctnFlash('ctnRdFlash', 'ok', `${code} · ${(need.find(n=>n.key === b.dataset.ctnOld) || {}).label || ''}`, t('Old case added to this order.'));
+      }));
+    }
+  }
   const goBtn = document.getElementById('cartonFlowGo');
-  if(goBtn) goBtn.addEventListener('click', ()=>{ closeModal('instant'); opts.onContinue(); });
+  if(goBtn) goBtn.addEventListener('click', ()=>{ if(goBtn.disabled) return;
+    if(dispFlow){ _ctnGatePass = { id: orderId }; opts.onContinue(); return; } // every box scanned here: the dispatch form replaces this window (no back step)
+    closeModal('instant'); opts.onContinue(); });
+  drawLoosePickBind();
   closeCartonListener();
   const _cms = {}; // ROUND 112
   _cartonModalUnsub = fsDb.collection('cartons').where('orderId', '==', orderId).onSnapshot(snap=>{
@@ -39667,6 +40203,7 @@ async function addCartonToOrder(code, orderId, itemKey, kind, parts){
     if(res.exists){
       scanFeedback(res.exists.orderId === orderId ? 'warn' : 'bad'); // ROUND 108
       if(res.exists.orderId === orderId) showToast(`${code} — ${t('already scanned on this order')}`);
+      else if(ctnSt(res.exists) !== 'order') showAlert(`${code}: ${ctnWhereText(res.exists)}. ${t(ctnSt(res.exists) === 'stock' ? 'This is a full case label. To open it for loose pieces, tap Open a case first.' : 'Use a new label.')}`); // ROUND 221
       else showAlert(`${code} ${t('is already on another order')}: ${cartonOrderRef(res.exists)}${cartonPartyText(res.exists)}`);
       return { error:'duplicate', existing: res.exists };
     }
@@ -39675,9 +40212,11 @@ async function addCartonToOrder(code, orderId, itemKey, kind, parts){
     return { ok:true };
   }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); return { error:'write' }; }
 }
-function removeCartonFromOrder(code, orderId){
+function removeCartonFromOrder(code, orderId, c){
   const o = S.orders.find(x=>x.id === orderId);
   if(cartonOrderLocked(o)){ showAlert(t('This order is dispatched — its cartons can no longer change.')); return; }
+  // ROUND 221 -- a case that came from the godown goes back to the godown list; a label made on the order is deleted
+  if(ctnFromStock(c)){ showConfirm(`${t('Take case')} ${code} ${t('off this order? It goes back to the godown list.')}`, ()=>{ ctnBackToStock(c).catch(err=>fsReportWriteError(err, 'cartons')); }); return; }
   showConfirm(`${t('Remove carton')} ${code}?`, ()=>{
     fsDb.collection('cartons').doc(code).delete().catch(err=>fsReportWriteError(err, 'cartons'));
   });
@@ -39689,7 +40228,8 @@ function removeCartonFromOrder(code, orderId){
 function releaseCartonsOfOrder(orderId){
   if(!orderId || !S.currentUser || S.currentUser.role !== 'admin') return Promise.resolve(0);
   return fsDb.collection('cartons').where('orderId', '==', orderId).get().then(q=>{
-    q.docs.forEach(d=>{ fsDb.collection('cartons').doc(d.id).delete().catch(()=>{}); });
+    q.docs.forEach(d=>{ const c = Object.assign({}, d.data(), { code: d.id }); // ROUND 221 -- a case from the godown goes back there
+      (ctnFromStock(c) ? ctnBackToStock(c) : fsDb.collection('cartons').doc(d.id).delete()).catch(()=>{}); });
     return q.docs.length;
   }).catch(()=>0);
 }
@@ -39698,6 +40238,7 @@ async function lookupCarton(code){
   const snap = await fsDb.collection('cartons').doc(code).get();
   if(!snap.exists) return { found:false, code };
   const c = Object.assign({}, snap.data(), { code });
+  if(!c.orderId) return { found:true, code, carton: c, order: null, cartons: [], stock: true }; // ROUND 221 -- in the godown / opened
   let o = S.orders.find(x=>x.id === c.orderId) || null;
   if(!o && c.orderId){ try{ const os = await fsDb.collection('orders').doc(c.orderId).get(); if(os.exists) o = Object.assign({}, os.data(), { id: os.id }); }catch(e){} }
   let all = [];
@@ -39710,6 +40251,7 @@ async function lookupCarton(code){
 function cartonBillHtml(r){
   if(!r.found) return `<div class="alert-banner">${esc(r.code)} — ${esc(t('this carton number has not been used on any order yet.'))}</div>`;
   const c = r.carton, o = r.order;
+  if(r.stock) return ctnStockCardHtml(c); // ROUND 221
   if(!o) return `<div class="alert-banner">${esc(r.code)} — ${esc(t('the order for this carton is no longer in the system.'))} (${esc(cartonOrderRef(c))}${esc(cartonPartyText(c))})</div>
     ${S.currentUser.role === 'admin' ? `<button type="button" class="btn btn-outline btn-sm" data-carton-release="${esc(r.code)}" style="margin-top:8px;">${esc(t('Free this label for reuse'))}</button>` : ''}`;
   const lines = (o.items || []).filter(i=>!i.cancelled);
@@ -39724,6 +40266,7 @@ function cartonBillHtml(r){
           ? `<b>${parts.length} ${esc(t('items'))}</b>${c.pcs ? ` (${c.pcs} ${esc(t('pc'))})` : ''}<div class="box-parts">${parts.map(p=>`<div>• <b>${esc(p.label)}</b>${p.pcs ? ` — ${p.pcs} ${esc(t('pc'))}` : ''}</div>`).join('')}</div>`
           : `<b>${esc(c.itemLabel || '')}</b>${c.pcs ? ` (${c.pcs} ${esc(t('pc'))})` : ''}`; })()}</div>
       <div class="note">${esc(t('Scanned by'))} ${esc(c.scannedByName || '')} · ${esc(fmtDate(c.scannedAt))}</div>
+      ${ctnTrailHtml(c, o)}
     </div>
     <h4 style="margin:4px 0 6px;">${esc(t('Everything in this order'))}</h4>
     <table><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Qty'))}</th></tr></thead><tbody>
@@ -39767,6 +40310,500 @@ function openCartonLookupModal(){
     }
     catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
   });
+}
+
+// ---------- ROUND 221: carton stock ---------------------------------
+// Owner: "Packing me jb Cases Banenge... Vo scan kr k rkho... Or uska Data rkho ke Is is bar code kr Cartons Stock me
+// Available Hain abhi. Phir Jb Dispatch ho to Hum Bar scan kre to vo vo wle Carton Humare stock me se hat Jaye.. or Mal
+// Us Party ko map ho jaye ... Item ko set ni Krna pdega kya Item h... For Loose Items bs ye pucho kitne Loose Items bne h
+// or unme kya kya h"; "godown check b bna do (wha ye b btana ke item select kre hum to is is bar code number wle cases
+// Godown me hone chahiye)"; "Kbi kbi Koi Loose item jata hai case khol kr"; "godown check admin or manager dono kr ske".
+// Switch attendanceSettings/current.ctnOn (admin, Cartons tab; off = everything as before). A carton doc keeps its state
+// in `st`: 'stock' (labelled at packing or an old case labelled later, in the godown), 'order' (on an order: Ready to
+// Dispatch), 'open' (opened for loose pieces). A doc without `st` (before this round) is 'order' when it has an orderId.
+// Loose pieces of an item: cartonShelf/{itemKey}.pcs (packing leftovers and opened cases add, loose boxes take away,
+// the godown check sets the counted figure). A godown check is one cartonChecks/{id} doc. 0 listeners.
+function ctnOn(){ return !!(S.attendanceSettings || {}).ctnOn; }
+function ctnSt(c){ if(!c) return ''; if(c.st) return c.st; return c.orderId ? 'order' : 'stock'; }
+function ctnCanCheck(role){ return role === 'admin' || role === 'manager'; }
+function ctnCaseSize(key){ const it = findItem(key); return Number(it && it.caseSize) || 0; }
+function ctnMe(){ const u = S.currentUser || {}; return { un: u.username || '', nm: u.name || u.username || '' }; }
+function ctnDay(ts){ return ts ? fmtDate(ts) : ''; }
+// where a label is now, in one line (for the red / amber messages)
+function ctnWhereText(c){
+  const st = ctnSt(c);
+  if(st === 'stock') return `${c.itemLabel || c.itemKey || ''} · ${t('in the godown')}${c.packedByName ? ` (${t('packed by')} ${c.packedByName} ${ctnDay(c.packedAt)})` : ''}`;
+  if(st === 'open') return `${c.itemLabel || ''} · ${t('opened for loose pieces')} ${ctnDay(c.openedAt)}${c.openedByName ? ` · ${c.openedByName}` : ''}`;
+  const o = S.orders.find(x=>x.id === c.orderId);
+  return `${t('on order')} ${cartonOrderRef(c)}${cartonPartyText(c)}${o && o.status === 'processed' ? ` · ${t('dispatched')} ${ctnDay(o.dispatchedAt)}` : ''}`;
+}
+// a big coloured message at the top of a scan window: sev ok / warn / bad / info
+function ctnFlash(id, sev, title, sub, extra){
+  const box = document.getElementById(id); if(!box) return;
+  box.hidden = false; box.className = 'ctn-flash is-' + sev;
+  const ico = sev === 'ok' ? '✓' : sev === 'bad' ? '✗' : sev === 'info' ? 'i' : '!';
+  box.innerHTML = `<div class="ctn-fi" aria-hidden="true">${ico}</div><div class="ctn-ft"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${extra || ''}</div>`;
+  try{ translateTextNodesIn(box); }catch(e){}
+}
+// ---- loose pieces shelf ----
+function ctnShelfAdd(key, delta){
+  const n = Math.round(Number(delta) || 0); if(!key || !n) return Promise.resolve();
+  const it = findItem(key) || {}, me = ctnMe();
+  fsMeterWrite('cartonShelf');
+  return fsDb.collection('cartonShelf').doc(String(key)).set({ key: String(key), label: it.name ? `${it.name} ${it.size}` : String(key),
+    pcs: firebase.firestore.FieldValue.increment(n), at: Date.now(), byUsername: me.un, byName: me.nm }, { merge:true })
+    .catch(err=>{ fsReportWriteError(err, 'cartonShelf'); });
+}
+function ctnShelfGet(keys){
+  const out = {};
+  return Promise.all((keys || []).map(k=>fsDb.collection('cartonShelf').doc(String(k)).get()
+    .then(s=>{ out[k] = s.exists ? Math.max(0, Math.round(Number(s.data().pcs) || 0)) : 0; }).catch(()=>{ out[k] = null; }))).then(()=>out);
+}
+// ---- 1) labels at packing ----
+function ctnPackNeed(e){ const cs = e ? ctnCaseSize(e.key) : 0; return cs > 0 ? Math.floor((Number(e.qty) || 0) / cs) : 0; }
+function ctnPackGot(e){ return e && e.ctn ? Math.round(Number(e.ctn.got) || 0) : 0; }
+// a packing entry whose cases were not all labelled (entries made before the switch went on are left alone)
+function ctnPackShort(e){
+  if(!e || e.kind !== 'packaging' || !ctnOn()) return 0;
+  const n = ctnPackNeed(e); if(!n) return 0;
+  const onAt = Number((S.attendanceSettings || {}).ctnOnAt) || 0;
+  if(!e.ctn && !(e.at >= onAt && onAt)) return 0;
+  return Math.max(0, n - ctnPackGot(e));
+}
+function ctnPackTagHtml(e){
+  if(!ctnOn() || !e || e.kind !== 'packaging') return '';
+  const n = ctnPackNeed(e); if(!n) return '';
+  const g = Math.min(n, ctnPackGot(e)), can = !!(S.currentUser && canScanCartons(S.currentUser.role));
+  const txt = `🏷 ${t('Cases labelled')} ${g}/${n}`, cls = `dwr-tag ctn-tag ${g < n ? 'is-short' : 'is-ok'}`;
+  return can ? `<button type="button" class="${cls}" data-ctn-pack="${esc(e.id)}">${esc(txt)}</button>` : `<span class="${cls}">${esc(txt)}</span>`;
+}
+function openPackCartonModal(entryId){
+  const e = (S.activityLog || []).find(x=>x && x.id === entryId); if(!e) return;
+  if(!S.currentUser || !canScanCartons(S.currentUser.role)){ showAlert(t('You do not have permission to scan cartons.')); return; }
+  const need = ctnPackNeed(e), cs = ctnCaseSize(e.key), loose = cs ? (Number(e.qty) || 0) % cs : 0;
+  let codes = [], loaded = false;
+  const startGot = ctnPackGot(e);
+  showModal(`
+    <h3>📦 ${esc(t('Label the cases'))}</h3>
+    <p class="desc ctn-sub"><b>${esc(e.itemLabel || '')}</b> · ${Number(e.qty) || 0} ${esc(t('pc'))} = <b>${need} ${esc(t(need === 1 ? 'case' : 'cases'))}</b>${loose ? ` + ${loose} ${esc(t('pc loose'))}` : ''}${e.batch ? ` · ${esc(t('Batch'))} ${esc(e.batch)}` : ''}</p>
+    <div class="ctn-now" id="ctnPkNow"></div>
+    <div class="ctn-flash" id="ctnPkFlash" hidden></div>
+    ${scannerHtml('ctnPk')}
+    <div id="ctnPkList" class="ctn-codes"></div>
+    ${loose ? `<p class="note">🗃️ ${loose} ${esc(t('pc'))} ${esc(t('go to the loose pieces shelf'))} (${esc(e.itemLabel || '')}).</p>` : ''}
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="ctnPkLater">${esc(t('Scan later'))}</button><button type="button" class="btn btn-success" id="ctnPkDone">${esc(t('Done'))}</button></div>`, 'ctn-modal');
+  const draw = ()=>{
+    const now = document.getElementById('ctnPkNow'), list = document.getElementById('ctnPkList'); if(!now || !list) return;
+    const g = Math.min(need, codes.length), done = g >= need;
+    now.className = 'ctn-now' + (done ? ' is-done' : '');
+    now.innerHTML = `<div class="l">${esc(t(done ? 'All cases are labelled' : 'Stick a label on every case and scan it'))}</div><div class="n">${esc(e.itemLabel || '')}</div><div class="c">${g} / ${need}</div><div class="note">${esc(t('cases scanned'))}${loaded ? '' : ' · ' + esc(t('Loading…'))}</div>`;
+    const chips = codes.map(c=>`<span class="ctn-code is-ok">${esc(c)} ✓</span>`);
+    for(let i = codes.length; i < need; i++) chips.push(`<span class="ctn-code is-wait">—</span>`);
+    list.innerHTML = chips.join('');
+  };
+  const finish = ()=>{
+    const got = Math.min(need, codes.length);
+    if(e.ctn && ctnPackGot(e) === got && Number(e.ctn.n) === need) return;
+    if(!loaded && got <= startGot) return;
+    const ctn = { n: need, got, at: Date.now() };
+    fsMeterWrite('activityLog');
+    fsDb.collection('activityLog').doc(String(e.id)).update({ ctn }).then(()=>{ e.ctn = ctn; scheduleRender(); }).catch(()=>{}); // refused (booked, another's entry) = the tag stays as it was
+    e.ctn = ctn;
+  };
+  closeCartonListener(); _cartonModalUnsub = finish; // runs when this window closes or is replaced
+  fsDb.collection('cartons').where('entryId', '==', String(e.id)).get().then(q=>{
+    q.docs.forEach(d=>{ if(!codes.includes(d.id)) codes.push(d.id); }); loaded = true; draw();
+  }).catch(()=>{ loaded = true; draw(); });
+  draw();
+  const me = ctnMe();
+  bindScanner('ctnPk', async code=>{
+    if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('ctnPkFlash', 'bad', code, t('is not a carton number.')); return; }
+    if(codes.includes(code)){ scanFeedback('warn'); ctnFlash('ctnPkFlash', 'warn', code, t('already scanned on this entry')); return; }
+    if(codes.length >= need){ scanFeedback('warn'); ctnFlash('ctnPkFlash', 'warn', t('All cases are labelled'), `${t('This entry has only')} ${need} ${t(need === 1 ? 'case' : 'cases')}.`); return; }
+    const ref = fsDb.collection('cartons').doc(code);
+    try{
+      const r = await fsDb.runTransaction(async tx=>{
+        const sn = await tx.get(ref);
+        if(sn.exists) return { exists: Object.assign({}, sn.data(), { code }) };
+        const now = Date.now();
+        const rec = { code, st:'stock', itemKey: e.key, itemLabel: e.itemLabel || e.key, pcs: cs, batch: e.batch || '', entryId: String(e.id),
+          packedAt: Number(e.at) || now, packedByUsername: e.byUsername || me.un, packedByName: e.by || me.nm,
+          lblAt: now, lblByUsername: me.un, lblByName: me.nm, scannedAt: now, scannedByUsername: me.un, scannedByName: me.nm };
+        tx.set(ref, rec); return { added: rec };
+      });
+      if(r.exists){
+        if(r.exists.entryId === String(e.id)){ if(!codes.includes(code)) codes.push(code); draw(); scanFeedback('warn'); ctnFlash('ctnPkFlash', 'warn', code, t('already scanned on this entry')); return; }
+        scanFeedback('bad'); ctnFlash('ctnPkFlash', 'bad', `${code} — ${t('this label is already used')}`, ctnWhereText(r.exists)); return;
+      }
+      codes.push(code); draw(); scanFeedback('ok');
+      ctnFlash('ctnPkFlash', 'ok', `${code} · ${e.itemLabel || ''}`, `${Math.min(need, codes.length)} / ${need} · ${t('in the godown')}`);
+    }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
+  });
+  const close = ()=>closeModal();
+  const a = document.getElementById('ctnPkLater'); if(a) a.addEventListener('click', close);
+  const b = document.getElementById('ctnPkDone'); if(b) b.addEventListener('click', close);
+  const inp = document.getElementById('ctnPkInput'); if(inp) setTimeout(()=>{ try{ inp.focus({ preventScroll:true }); }catch(x){} }, 60); // a scanner gun types straight in
+}
+// ---- 2) Ready to Dispatch: the item comes from the label ----
+async function ctnAssignCarton(code, orderId, needMap){
+  const o = S.orders.find(x=>x.id === orderId);
+  if(!o) return { error:'no-order' };
+  const ref = fsDb.collection('cartons').doc(code), me = ctnMe();
+  return fsDb.runTransaction(async tx=>{
+    const sn = await tx.get(ref);
+    if(!sn.exists) return { none:true };
+    const c = Object.assign({}, sn.data(), { code });
+    const st = ctnSt(c);
+    if(st === 'order') return { on: c };
+    if(st === 'open') return { opened: c };
+    const n = needMap[c.itemKey];
+    if(!n || !n.full) return { notIn: c, loose: !!n };
+    if(n.have >= n.full) return { full: c, n };
+    const up = { st:'order', orderId: o.id, orderNumber: o.orderNumber || '', customerName: o.customerName || '', scannedAt: Date.now(), scannedByUsername: me.un, scannedByName: me.nm };
+    tx.update(ref, up);
+    return { added: Object.assign(c, up) };
+  });
+}
+async function ctnOpenCase(code, orderId, keys){
+  const o = S.orders.find(x=>x.id === orderId);
+  if(!o) return { error:'no-order' };
+  const ref = fsDb.collection('cartons').doc(code), me = ctnMe();
+  const r = await fsDb.runTransaction(async tx=>{
+    const sn = await tx.get(ref);
+    if(!sn.exists) return { none:true };
+    const c = Object.assign({}, sn.data(), { code });
+    const st = ctnSt(c);
+    if(st !== 'stock') return { notStock: c };
+    if(!keys.includes(c.itemKey)) return { notIn: c };
+    const up = { st:'open', openedAt: Date.now(), openedByUsername: me.un, openedByName: me.nm, openFor: o.id, openNo: o.orderNumber || '', openParty: o.customerName || '' };
+    tx.update(ref, up);
+    return { opened: Object.assign(c, up) };
+  });
+  if(r.opened) ctnShelfAdd(r.opened.itemKey, Number(r.opened.pcs) || ctnCaseSize(r.opened.itemKey));
+  return r;
+}
+// Undo of a case that came from the godown: it goes back to the godown (only a label made on the order is deleted)
+function ctnBackToStock(c){
+  const FV = firebase.firestore.FieldValue, me = ctnMe();
+  return fsDb.collection('cartons').doc(c.code).update({ st:'stock', orderId: FV.delete(), orderNumber: FV.delete(), customerName: FV.delete(),
+    scannedAt: Date.now(), scannedByUsername: me.un, scannedByName: me.nm });
+}
+function ctnFromStock(c){ return !!(c && c.packedAt && c.st); }
+// is every piece of the order in a scanned box? full cases count their case size, loose boxes their pieces
+function ctnOrderCover(o, cartons){
+  const left = [];
+  orderCaseNeed(o).forEach(n=>{
+    const mine = (cartons || []).filter(c=>c.kind !== 'loose' && c.itemKey === n.key).length;
+    let loosePcs = 0; (cartons || []).filter(c=>c.kind === 'loose').forEach(c=>cartonParts(c).forEach(p=>{ if(p.key === n.key) loosePcs += Number(p.pcs) || 0; }));
+    if(!n.caseSize){ if(!mine && !loosePcs && n.qty > 0) left.push({ key: n.key, label: n.label, boxes: 1, pcs: 0 }); return; }
+    const have = mine * n.caseSize + loosePcs;
+    if(have >= n.qty) return;
+    const fullLeft = Math.max(0, n.full - mine), looseNeed = n.qty % n.caseSize;
+    left.push({ key: n.key, label: n.label, boxes: fullLeft, pcs: Math.max(0, Math.min(n.qty - have - fullLeft * n.caseSize, looseNeed) || (fullLeft ? 0 : n.qty - have)) });
+  });
+  return { ok: !left.length, left };
+}
+let _ctnGatePass = null; // {id, skip}: the gate was passed for this order (skip = the admin's reason)
+function ctnDispatchGate(o, cv){
+  const isAdmin = S.currentUser && S.currentUser.role === 'admin', can = canScanCartons(S.currentUser && S.currentUser.role);
+  showModal(`
+    <h3>🚚 ${esc(t('Scan the boxes first'))} — ${esc(orderDisplayLabel(o))}</h3>
+    <div class="ctn-flash is-bad"><div class="ctn-fi">${cv.left.length}</div><div class="ctn-ft"><b>${esc(t('Not every box of this order is scanned'))}</b><span>${esc(t('Processed & Dispatched opens once every carton and loose box is scanned.'))}</span></div></div>
+    ${cv.left.map(x=>`<div class="ctn-row is-cur"><div class="nm"><b>${esc(x.label)}</b><span>${esc(t('Left to scan'))}</span></div><div class="q">${esc([x.boxes ? `${x.boxes} ${t(x.boxes === 1 ? 'case' : 'cases')}` : '', x.pcs ? `${x.pcs} ${t('pc loose')}` : ''].filter(Boolean).join(' + '))}</div></div>`).join('')}
+    ${isAdmin ? `<details class="ctn-skip"><summary>${esc(t('Admin: dispatch without the full scan'))}</summary><div class="field" style="margin-top:8px;"><label>${esc(t('Why? (saved, shown in Nigrani)'))}</label><input id="ctnSkipWhy" placeholder="${esc(t('e.g. old goods without labels'))}" /></div><button type="button" class="btn btn-outline btn-sm" id="ctnSkipGo">${esc(t('Dispatch anyway'))}</button></details>` : ''}
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button>${can ? `<button type="button" class="btn btn-primary" id="ctnGateScan">📦 ${esc(t('Scan the boxes'))}</button>` : ''}</div>`, 'ctn-modal');
+  const sc = document.getElementById('ctnGateScan');
+  if(sc) sc.addEventListener('click', ()=>openCartonScanModal(o.id, { flow:'dispatch', onContinue: ()=>openDispatchModal(o.id) }));
+  const sk = document.getElementById('ctnSkipGo');
+  if(sk) sk.addEventListener('click', ()=>{
+    const why = String((document.getElementById('ctnSkipWhy') || {}).value || '').trim();
+    if(why.length < 3){ showAlert(t('Write why the boxes are not scanned.')); return; }
+    _ctnGatePass = { id: o.id, skip: { at: Date.now(), by: S.currentUser.username, byName: S.currentUser.name || S.currentUser.username, why, left: cv.left.map(ctnLeftText).join('; ') } };
+    openDispatchModal(o.id);
+  });
+}
+function ctnLeftText(x){ return `${x.label}: ${[x.boxes ? `${x.boxes} ${t(x.boxes === 1 ? 'case' : 'cases')}` : '', x.pcs ? `${x.pcs} ${t('pc loose')}` : ''].filter(Boolean).join(' + ')}`; }
+// the rows of the Ready to Dispatch window: big item names with what is scanned
+function ctnOrderRowsHtml(need, full, loosePcs, looseLeft){
+  let cur = false;
+  return `<div class="ctn-rows">${need.map(n=>{
+    const f = full[n.key] || 0, lp = Math.min(loosePcs[n.key] || 0, looseLeft(n)), ll = n.loose ? looseLeft(n) : 0;
+    const tot = n.full + (ll ? 1 : 0), got = Math.min(f, n.full) + (ll && lp >= ll ? 1 : 0), done = got >= tot;
+    const isCur = !done && !cur; if(isCur) cur = true;
+    const pct = n.full + ll ? Math.round(100 * (Math.min(f, n.full) * (n.caseSize || 1) + lp) / (n.full * (n.caseSize || 1) + ll)) : 100;
+    const q = [n.full ? `${Math.min(f, n.full)} / ${n.full}` : '', ll ? `${t('Loose')} ${lp} / ${ll} ${t('pc')}` : ''].filter(Boolean).join(' · ');
+    return `<div class="ctn-row${done ? ' is-done' : ''}${isCur ? ' is-cur' : ''}"><div class="nm"><b>${esc(n.label)}</b><span>${n.caseSize ? `${n.caseSize} / ${esc(t('case'))} · ` : ''}${n.qty} ${esc(t('pc'))}</span><div class="ctn-bar"><i style="width:${Math.min(100, pct)}%"></i></div></div><div class="q">${esc(q)}${done ? ' ✓' : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+// the loose box helper: what the shelf has, and "Open a case" for what it does not
+function ctnShelfBoxHtml(list, shelf, lp, openMode){
+  const rows = (list || []).map(n=>{
+    const want = lp && lp[n.key] && lp[n.key].on ? Math.round(Number(lp[n.key].pcs) || 0) : 0, sh = shelf ? shelf[n.key] : undefined;
+    const known = sh != null;
+    return `<div class="ctn-step"><div class="s${known && want && sh >= want ? ' d' : ''}">${known ? sh : '…'}</div><div><b>${esc(n.label)}</b><div class="note">${esc(t('Loose pieces shelf'))}: ${known ? `${sh} ${esc(t('pc'))}` : esc(t('Loading…'))}${known && want > sh ? ` — ${esc(t('short'))} ${want - sh} ${esc(t('pc'))}: ${esc(t('open a case'))}` : ''}</div></div></div>`;
+  }).join('');
+  return `<div class="ctn-box" id="ctnShelfBox">${rows}<button type="button" class="btn btn-sm ${openMode ? 'btn-primary' : 'btn-outline'}" id="ctnOpenBtn" style="width:100%;margin-top:8px;">📦 ${esc(t('Open a case for loose pieces'))}</button>
+    <p class="note" style="margin:6px 2px 0;">${esc(t('Take the pieces from the shelf first. Short? Tap Open a case and scan the case you open, then scan a NEW label for the loose box.'))}</p></div>`;
+}
+// ---- 3) godown check ----
+const _ctnChk = { loaded:false, loading:false, list:[] };
+function ctnChecksEnsure(){
+  if(_ctnChk.loaded || _ctnChk.loading || !ctnOn() || !S.currentUser || !ctnCanCheck(S.currentUser.role)) return;
+  _ctnChk.loading = true;
+  fsDb.collection('cartonChecks').where('at', '>=', Date.now() - 30 * 864e5).get().then(q=>{
+    const have = new Set(_ctnChk.list.map(x=>x.id));
+    q.docs.forEach(d=>{ if(!have.has(d.id)) _ctnChk.list.push(Object.assign({}, d.data(), { id: d.id })); });
+    _ctnChk.list.sort((a,b)=>(b.at || 0) - (a.at || 0));
+  }).catch(()=>{}).then(()=>{ _ctnChk.loading = false; _ctnChk.loaded = true; scheduleRender(); });
+}
+function ctnCheckText(ck){
+  const miss = ck.miss || [], odd = ck.odd || [];
+  const lines = [`*${t('Godown check')}* — M A Products INDIA`, `${ck.label || ck.key} · ${fmtDate(ck.at)} · ${ck.byName || ''}`,
+    `${t('Cases found')}: ${(ck.found || []).length} / ${ck.exp || 0}`];
+  if(miss.length){ lines.push(`${t('Missing')}: ${miss.length}`); miss.forEach(m=>lines.push(`• ${m.c}${m.pb ? ` — ${t('packed by')} ${m.pb} ${m.pa ? fmtDate(m.pa) : ''}` : ''}${m.b ? ` · ${t('Batch')} ${m.b}` : ''}`)); }
+  odd.forEach(x=>lines.push(`⚠ ${x.c}: ${x.w}`));
+  if(ck.shelf != null) lines.push(`${t('Loose pieces shelf')}: ${ck.shelf} ${t('pc')}`);
+  return lines.join('\n');
+}
+function ctnCheckResultHtml(ck){
+  const miss = ck.miss || [], odd = ck.odd || [], cs = ctnCaseSize(ck.key);
+  const have = (ck.found || []).length * cs + (Number(ck.shelf) || 0);
+  return `
+    <h3>🔍 ${esc(t('Godown check — result'))}</h3>
+    <p class="desc ctn-sub"><b>${esc(ck.label || ck.key)}</b> · ${esc(fmtDate(ck.at))} · ${esc(ck.byName || '')}</p>
+    ${miss.length ? `<div class="ctn-flash is-bad"><div class="ctn-fi">${miss.length}</div><div class="ctn-ft"><b>${miss.length} ${esc(t(miss.length === 1 ? 'case missing' : 'cases missing'))}</b><span>${esc(t('Saved in Nigrani for the admins'))}</span></div></div>`
+      : `<div class="ctn-flash is-ok"><div class="ctn-fi">✓</div><div class="ctn-ft"><b>${esc(t('All cases found'))}</b><span>${(ck.found || []).length} / ${ck.exp || 0}</span></div></div>`}
+    ${miss.map(m=>`<div class="ctn-row is-bad"><div class="nm"><b class="mono">${esc(m.c)}</b><span>${m.pb ? `${esc(t('Packed by'))} ${esc(m.pb)} · ${esc(m.pa ? fmtDate(m.pa) : '')}` : ''}${m.b ? ` · ${esc(t('Batch'))} ${esc(m.b)}` : ''}${m.old ? ` · ${esc(t('old case'))}` : ''}</span></div></div>`).join('')}
+    ${odd.length ? `<div class="ctn-h">${esc(t('Also scanned'))}</div>${odd.map(x=>`<div class="ctn-row is-${x.s || 'warn'}"><div class="nm"><b class="mono">${esc(x.c)}</b><span>${esc(x.w)}</span></div></div>`).join('')}` : ''}
+    <div class="ctn-h">${esc(t('Count'))}</div>
+    <div class="ctn-row is-ok"><div class="nm"><b>${(ck.found || []).length} ${esc(t('cases found'))}</b><span>${cs ? `× ${cs} ${esc(t('pc'))}` : ''}${ck.shelf != null ? ` + ${ck.shelf} ${esc(t('pc loose'))}` : ''} = ${have} ${esc(t('pc'))}</span></div></div>
+    ${ck.ready != null ? `<div class="ctn-row"><div class="nm"><b>${esc(t('Ready stock in the app'))}: ${ck.ready} ${esc(t('pc'))}</b><span>${esc(t('Includes goods kept for orders that are not dispatched yet.'))}</span></div></div>` : ''}`;
+}
+function openGodownCheckModal(preKey){
+  const role = S.currentUser && S.currentUser.role;
+  if(!ctnCanCheck(role)){ showAlert(t('Only the admin or a manager can do a godown check.')); return; }
+  let key = preKey || '', exp = [], found = new Set(), odd = [], shelfWas = null, loaded = false, busy = false;
+  showModal(`
+    <h3>🔍 ${esc(t('Godown check'))}</h3>
+    <p class="desc ctn-sub">${esc(t('Pick the item, then scan every case of it in the godown. The list shows which cases must be there.'))}</p>
+    <div class="field"><label>${esc(t('Item'))}</label>${itemPickerHtml('gcItem', preKey, 'ready')}</div>
+    <div id="gcBody"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button><button type="button" class="btn btn-primary" id="gcFinish" disabled>${esc(t('Finish check'))}</button></div>`, 'ctn-modal');
+  const body = document.getElementById('gcBody');
+  // the scanner is drawn once per item (a redraw would cut the camera off); only the figures and the lists change
+  const paint = ()=>{
+    const it = findItem(key) || {}, n = exp.length, f = exp.filter(c=>found.has(c.code)).length;
+    const now = document.getElementById('gcNow'), codes = document.getElementById('gcCodes'), od = document.getElementById('gcOdd');
+    if(now){ now.className = 'ctn-now' + (n && f >= n ? ' is-done' : ''); now.innerHTML = `<div class="l">${esc(t('Should be in the godown'))}</div><div class="n">${n} ${esc(t(n === 1 ? 'case' : 'cases'))}</div><div class="c">${f} / ${n}</div><div class="note">${esc(t('found'))}</div>`; }
+    if(codes) codes.innerHTML = exp.length ? exp.map(c=>`<span class="ctn-code ${found.has(c.code) ? 'is-ok' : 'is-wait'}" title="${esc(c.batch || '')}">${esc(c.code)}${found.has(c.code) ? ' ✓' : ''}</span>`).join('') : `<span class="note">${esc(t('No labelled case of this item is in the godown by the app.'))}</span>`;
+    if(od) od.innerHTML = odd.length ? `<div class="ctn-h">${esc(t('Also scanned'))}</div>${odd.map(x=>`<div class="ctn-row is-${x.s || 'warn'}"><div class="nm"><b class="mono">${esc(x.c)}</b><span>${esc(x.w)}</span></div></div>`).join('')}` : '';
+    [now, codes, od].forEach(el=>{ if(el) try{ translateTextNodesIn(el); }catch(e){} });
+  };
+  const draw = ()=>{
+    if(!body) return;
+    stopCameraScan();
+    const fin = document.getElementById('gcFinish'); if(fin) fin.disabled = !(key && loaded);
+    if(!key){ body.innerHTML = ''; return; }
+    if(!loaded){ body.innerHTML = `<div class="note">${esc(t('Loading…'))}</div>`; return; }
+    body.innerHTML = `
+      <div class="ctn-now" id="gcNow"></div>
+      <div class="ctn-flash" id="gcFlash" hidden></div>
+      ${scannerHtml('gcScan')}
+      <div class="ctn-h">${esc(t('Cases (by label)'))}</div>
+      <div class="ctn-codes" id="gcCodes"></div>
+      <div id="gcOdd"></div>
+      <div class="field" style="margin-top:12px;"><label>🗃️ ${esc(t('Loose pieces shelf — count by hand'))}</label><input id="gcShelf" type="number" min="0" inputmode="numeric" value="${shelfWas != null ? shelfWas : ''}" placeholder="${esc(t('pc'))}" /><div class="note">${esc(t('The app says'))}: ${shelfWas != null ? shelfWas : '—'} ${esc(t('pc'))}</div></div>`;
+    try{ translateTextNodesIn(body); }catch(e){}
+    paint();
+    bindScanner('gcScan', onScan);
+    const inp = document.getElementById('gcScanInput'); if(inp && isDesktopLayout()) inp.focus();
+  };
+  const load = k=>{
+    key = k; exp = []; found = new Set(); odd = []; shelfWas = null; loaded = false; draw();
+    if(!k) return;
+    Promise.all([
+      fsDb.collection('cartons').where('itemKey', '==', k).where('st', '==', 'stock').get().then(q=>q.docs.map(d=>Object.assign({}, d.data(), { code: d.id }))),
+      ctnShelfGet([k]).then(m=>m[k]),
+    ]).then(([list, sh])=>{ if(key !== k) return; exp = list.sort((a,b)=>String(a.code).localeCompare(String(b.code))); shelfWas = sh; loaded = true; draw(); })
+      .catch(err=>{ fsReportWriteError(err, 'cartons'); loaded = true; draw(); });
+  };
+  const addOld = async code=>{
+    const it = findItem(key); if(!it) return;
+    const me = ctnMe(), now = Date.now();
+    const rec = { code, st:'stock', old:1, itemKey: key, itemLabel: `${it.name} ${it.size}`, pcs: ctnCaseSize(key), batch: batchTextFor(key, now) || '',
+      packedAt: now, packedByUsername: me.un, packedByName: me.nm, lblAt: now, lblByUsername: me.un, lblByName: me.nm, scannedAt: now, scannedByUsername: me.un, scannedByName: me.nm };
+    try{
+      const r = await fsDb.runTransaction(async tx=>{ const sn = await tx.get(fsDb.collection('cartons').doc(code)); if(sn.exists) return { exists:true }; tx.set(fsDb.collection('cartons').doc(code), rec); return { ok:true }; });
+      if(r.exists){ scanFeedback('bad'); return; }
+      exp.push(rec); found.add(code); odd = odd.filter(x=>x.c !== code); paint(); scanFeedback('ok');
+      ctnFlash('gcFlash', 'ok', `${code} · ${rec.itemLabel}`, t('Labelled as an old case and counted.'));
+    }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
+  };
+  async function onScan(code){
+    if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('gcFlash', 'bad', code, t('is not a carton number.')); return; }
+    const hit = exp.find(c=>c.code === code);
+    if(hit){
+      if(found.has(code)){ scanFeedback('warn'); ctnFlash('gcFlash', 'warn', code, t('already counted')); return; }
+      found.add(code); paint(); scanFeedback('ok');
+      ctnFlash('gcFlash', 'ok', `${code} · ${hit.itemLabel || ''}`, `${exp.filter(c=>found.has(c.code)).length} / ${exp.length}${hit.batch ? ' · ' + t('Batch') + ' ' + hit.batch : ''}`);
+      return;
+    }
+    if(odd.some(x=>x.c === code)){ scanFeedback('warn'); ctnFlash('gcFlash', 'warn', code, t('already counted')); return; }
+    let c = null;
+    try{ const sn = await fsDb.collection('cartons').doc(code).get(); if(sn.exists) c = Object.assign({}, sn.data(), { code }); }catch(e){}
+    if(!c){
+      scanFeedback('warn');
+      ctnFlash('gcFlash', 'warn', `${code} — ${t('no record of this label')}`, t('An old case without a label record?'),
+        `<button type="button" class="btn btn-sm btn-outline ctn-fbtn" id="gcOld">🏷 ${esc(t('Label it as'))} ${esc((findItem(key) || {}).name || '')} ${esc((findItem(key) || {}).size || '')}</button>`);
+      const b = document.getElementById('gcOld'); if(b) b.addEventListener('click', ()=>addOld(code));
+      return;
+    }
+    const st = ctnSt(c), o = c.orderId ? S.orders.find(x=>x.id === c.orderId) : null;
+    let s = 'warn', w = '';
+    if(st === 'order'){
+      if(o && o.status !== 'processed'){ w = `${c.itemLabel || ''} · ${t('on order')} ${cartonOrderRef(c)}${cartonPartyText(c)} — ${t('not dispatched yet')}`; }
+      else { s = 'bad'; w = `${c.itemLabel || ''} · ${t('was dispatched with')} ${cartonOrderRef(c)}${cartonPartyText(c)}${o && o.dispatchedAt ? ' ' + fmtDate(o.dispatchedAt) : ''} — ${t('it should not be here')}`; }
+    } else if(st === 'open'){ s = 'bad'; w = `${c.itemLabel || ''} · ${t('opened for loose pieces')} ${ctnDay(c.openedAt)} — ${t('it should not be here')}`; }
+    else { w = `${t('Another item')}: ${c.itemLabel || c.itemKey || ''} (${t('in the godown')})`; s = 'info'; }
+    odd.push({ c: code, s, w, st }); paint(); scanFeedback(s === 'bad' ? 'bad' : 'warn');
+    ctnFlash('gcFlash', s === 'info' ? 'warn' : s, code, w);
+  }
+  const itemInp = document.getElementById('gcItem');
+  const pick = ()=>{ const it = resolveItemFromText(itemInp.value); const k = it && it.key ? it.key : ''; if(k !== key) load(k); };
+  if(itemInp){ itemInp.addEventListener('change', pick); itemInp.addEventListener('input', ()=>{ const it = resolveItemFromText(itemInp.value); if(it && it.key && it.key !== key) load(it.key); }); }
+  if(preKey) load(preKey);
+  const fin = document.getElementById('gcFinish');
+  if(fin) fin.addEventListener('click', async ()=>{
+    if(busy || !key || !loaded) return;
+    const shInp = document.getElementById('gcShelf'), shv = shInp && String(shInp.value).trim() !== '' ? Math.max(0, Math.round(Number(shInp.value) || 0)) : null;
+    const doSave = async ()=>{
+      busy = true; fin.disabled = true;
+      const it = findItem(key) || {}, me = ctnMe(), now = Date.now(), id = uid();
+      const miss = exp.filter(c=>!found.has(c.code)).map(c=>{ const m = { c: c.code, pa: Number(c.packedAt) || 0, pb: c.packedByName || '', b: c.batch || '' }; if(c.old) m.old = 1; return m; });
+      const ck = { id, at: now, key, label: it.name ? `${it.name} ${it.size}` : key, byUsername: me.un, byName: me.nm,
+        exp: exp.length, found: exp.filter(c=>found.has(c.code)).map(c=>c.code), miss, odd: odd.map(x=>({ c: x.c, s: x.s, w: x.w })),
+        shelfWas: shelfWas, shelf: shv, ready: Math.round(Number((S.readyStock || {})[key]) || 0) };
+      try{
+        fsMeterWrite('cartonChecks');
+        await fsDb.collection('cartonChecks').doc(id).set(ck);
+        if(shv != null && shv !== shelfWas){
+          fsMeterWrite('cartonShelf');
+          fsDb.collection('cartonShelf').doc(String(key)).set({ key, label: ck.label, pcs: shv, at: now, byUsername: me.un, byName: me.nm, checked: now }, { merge:true }).catch(err=>fsReportWriteError(err, 'cartonShelf'));
+        }
+        _ctnChk.list.unshift(ck);
+        showModal(`${ctnCheckResultHtml(ck)}
+          <div class="modal-actions"><button type="button" class="btn btn-outline" id="gcShare">${esc(t('Share on WhatsApp'))}</button><button type="button" class="btn btn-outline" id="gcAgain">🔍 ${esc(t('Check another item'))}</button><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Close'))}</button></div>`, 'ctn-modal');
+        const sh = document.getElementById('gcShare'); if(sh) sh.addEventListener('click', ()=>{ window.open('https://wa.me/?text=' + encodeURIComponent(ctnCheckText(ck)), '_blank'); });
+        const ag = document.getElementById('gcAgain'); if(ag) ag.addEventListener('click', ()=>openGodownCheckModal());
+        scheduleRender();
+      }catch(err){ busy = false; fin.disabled = false; fsReportWriteError(err, 'cartonChecks'); }
+    };
+    const left = exp.filter(c=>!found.has(c.code)).length;
+    if(left) showConfirm(`${left} ${t(left === 1 ? 'case was not scanned. Finish and mark it missing?' : 'cases were not scanned. Finish and mark them missing?')}`, doSave);
+    else doSave();
+  });
+}
+// ---- 4) old cases already in the godown: label them once ----
+function openOldCaseModal(){
+  const role = S.currentUser && S.currentUser.role;
+  if(!canScanCartons(role)){ showAlert(t('You do not have permission to scan cartons.')); return; }
+  let key = '', n = 0;
+  showModal(`
+    <h3>🏷️ ${esc(t('Label the old cases'))}</h3>
+    <p class="desc ctn-sub">${esc(t('Once, for the cases already in the godown without a label: pick the item and the batch, stick a label on each case and scan it.'))}</p>
+    <div class="field"><label>${esc(t('Item'))}</label>${itemPickerHtml('ocItem', '', 'ready')}</div>
+    <div class="field" id="ocBatchF" hidden><label>${esc(t('Batch'))}</label><select id="ocBatch"></select></div>
+    <div id="ocBody"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Done'))}</button></div>`, 'ctn-modal');
+  const body = document.getElementById('ocBody'), bf = document.getElementById('ocBatchF'), bs = document.getElementById('ocBatch');
+  const paint = ()=>{
+    const now = document.getElementById('ocNow'); if(!now) return;
+    const it = findItem(key) || {}, ready = Math.round(Number((S.readyStock || {})[key]) || 0), cs = ctnCaseSize(key);
+    now.innerHTML = `<div class="l">${esc(t('Labelled now'))}</div><div class="n">${esc(it.name || '')} ${esc(it.size || '')}</div><div class="c">${n}</div><div class="note">${cs ? `${esc(t('The app\'s ready stock is about'))} ${Math.floor(ready / cs)} ${esc(t('cases'))}` : esc(t('This item has no case size.'))}</div>`;
+    try{ translateTextNodesIn(now); }catch(e){}
+  };
+  const draw = ()=>{
+    stopCameraScan();
+    if(!key){ body.innerHTML = ''; bf.hidden = true; return; }
+    const cs = ctnCaseSize(key);
+    body.innerHTML = `<div class="ctn-now" id="ocNow"></div><div class="ctn-flash" id="ocFlash" hidden></div>${cs ? scannerHtml('ocScan') : ''}`;
+    try{ translateTextNodesIn(body); }catch(e){}
+    paint();
+    if(cs) bindScanner('ocScan', onScan);
+    const inp = document.getElementById('ocScanInput'); if(inp && isDesktopLayout()) inp.focus();
+  };
+  const setItem = k=>{
+    if(k === key) return; key = k; n = 0;
+    if(key){ bf.hidden = false; bs.innerHTML = batchMonthOptsHtml(key, batchDispatchOffs(), batchMonthKey(Date.now())); try{ batchSelWire(bs); }catch(e){} }
+    draw();
+  };
+  async function onScan(code){
+    if(!isCartonCode(code)){ scanFeedback('bad'); ctnFlash('ocFlash', 'bad', code, t('is not a carton number.')); return; }
+    const it = findItem(key); if(!it) return;
+    const me = ctnMe(), now = Date.now(), bt = batchTextFor(key, batchMonthTs(bs.value) || now) || '';
+    const ref = fsDb.collection('cartons').doc(code);
+    const rec = { code, st:'stock', old:1, itemKey: key, itemLabel: `${it.name} ${it.size}`, pcs: ctnCaseSize(key), batch: bt,
+      packedAt: now, packedByUsername: me.un, packedByName: me.nm, lblAt: now, lblByUsername: me.un, lblByName: me.nm, scannedAt: now, scannedByUsername: me.un, scannedByName: me.nm };
+    try{
+      const r = await fsDb.runTransaction(async tx=>{ const sn = await tx.get(ref); if(sn.exists) return { exists: Object.assign({}, sn.data(), { code }) }; tx.set(ref, rec); return { ok:true }; });
+      if(r.exists){ scanFeedback('bad'); ctnFlash('ocFlash', 'bad', `${code} — ${t('this label is already used')}`, ctnWhereText(r.exists)); return; }
+      n++; paint(); scanFeedback('ok'); ctnFlash('ocFlash', 'ok', `${code} · ${rec.itemLabel}`, `${t('in the godown')}${bt ? ' · ' + t('Batch') + ' ' + bt : ''}`);
+    }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); }
+  }
+  const itemInp = document.getElementById('ocItem');
+  if(itemInp){ const pick = ()=>{ const it = resolveItemFromText(itemInp.value); setItem(it && it.key ? it.key : ''); }; itemInp.addEventListener('change', pick); itemInp.addEventListener('input', ()=>{ const it = resolveItemFromText(itemInp.value); if(it && it.key) setItem(it.key); }); }
+}
+// ---- 5) admin: the switch, the checks and the tools (Cartons tab) ----
+function ctnCardHtml(){
+  if(!S.currentUser || S.currentUser.role !== 'admin') return '';
+  const on = ctnOn();
+  const recent = _ctnChk.list.slice(0, 5);
+  return `<div class="card ctn-card">
+    <h2>📦 ${esc(t('Carton stock'))}</h2>
+    <p class="desc">${esc(t('Cases get their label at packing and stay in the godown list until they are scanned on an order. At Ready to Dispatch the item comes from the label. Godown check: admin and manager.'))}</p>
+    <label class="switch-row" style="display:flex;align-items:center;gap:10px;margin:6px 0 10px;"><input type="checkbox" id="ctnOnSw"${on ? ' checked' : ''} /> <b>${esc(t('Labels at packing + godown check'))}</b></label>
+    ${on ? `<div class="row-actions" style="flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="ctnGc">🔍 ${esc(t('Godown check'))}</button><button type="button" class="btn btn-outline btn-sm" id="ctnOld">🏷️ ${esc(t('Label the old cases'))}</button></div>
+      ${recent.length ? `<div class="ctn-h">${esc(t('Last godown checks'))}</div>${recent.map(ck=>`<div class="ctn-row ${(ck.miss || []).length ? 'is-bad' : 'is-ok'}" data-ctn-ck="${esc(ck.id)}" role="button" tabindex="0"><div class="nm"><b>${esc(ck.label || ck.key)}</b><span>${esc(fmtDate(ck.at))} · ${esc(ck.byName || '')}</span></div><div class="q">${(ck.miss || []).length ? `${(ck.miss || []).length} ${esc(t('missing'))}` : '✓'}</div></div>`).join('')}` : ''}` : `<p class="note">${esc(t('Off: cartons are scanned only at Ready to Dispatch, as before.'))}</p>`}
+  </div>`;
+}
+function bindCtnCard(){
+  const sw = document.getElementById('ctnOnSw');
+  if(sw) sw.addEventListener('change', ()=>{
+    const on = sw.checked, patch = { ctnOn: on };
+    if(on && !(S.attendanceSettings || {}).ctnOnAt) patch.ctnOnAt = Date.now();
+    saveMachineSettings(patch);
+    showToast(t(on ? 'Carton stock is on' : 'Carton stock is off'));
+    render();
+  });
+  const g = document.getElementById('ctnGc'); if(g) g.addEventListener('click', ()=>openGodownCheckModal());
+  const o = document.getElementById('ctnOld'); if(o) o.addEventListener('click', openOldCaseModal);
+  document.querySelectorAll('[data-ctn-ck]').forEach(r=>r.addEventListener('click', ()=>{
+    const ck = _ctnChk.list.find(x=>x.id === r.dataset.ctnCk); if(!ck) return;
+    showModal(`${ctnCheckResultHtml(ck)}<div class="modal-actions"><button type="button" class="btn btn-outline" id="gcShare">${esc(t('Share on WhatsApp'))}</button><button type="button" class="btn btn-primary" id="cancelModal">${esc(t('Close'))}</button></div>`, 'ctn-modal');
+    const sh = document.getElementById('gcShare'); if(sh) sh.addEventListener('click', ()=>{ window.open('https://wa.me/?text=' + encodeURIComponent(ctnCheckText(ck)), '_blank'); });
+  }));
+}
+// the trail of one case (Scan a carton)
+function ctnTrailHtml(c, o){
+  const rows = [];
+  if(c.packedAt) rows.push([c.old ? t('Old case labelled') : t('Packed'), `${c.packedByName || ''} · ${fmtDate(c.packedAt)}${c.lblByName && c.lblByName !== c.packedByName ? ` · ${t('label by')} ${c.lblByName}` : ''}`, c.packedAt]);
+  _ctnChk.list.forEach(ck=>{
+    if((ck.found || []).includes(c.code)) rows.push([t('Found in the godown check'), `${ck.byName || ''} · ${fmtDate(ck.at)}`, ck.at]);
+    else if((ck.miss || []).some(m=>m.c === c.code)) rows.push([t('Missing in the godown check'), `${ck.byName || ''} · ${fmtDate(ck.at)}`, ck.at, 'bad']);
+  });
+  if(c.openedAt) rows.push([t('Opened for loose pieces'), `${c.openedByName || ''} · ${fmtDate(c.openedAt)}${c.openNo ? ` · ${c.openNo}${c.openParty ? ' (' + c.openParty + ')' : ''}` : ''}`, c.openedAt]);
+  if(ctnSt(c) === 'order' && c.scannedAt) rows.push([`${t('Ready to Dispatch')}${o ? ' — ' + (o.customerName || '') : ''}`, `${c.scannedByName || ''} · ${fmtDate(c.scannedAt)}${c.orderNumber ? ' · ' + c.orderNumber : ''}`, c.scannedAt]);
+  if(o && o.status === 'processed') rows.push([t('Dispatched'), `${o.transportName || ''}${o.lrNumber ? ' · LR ' + o.lrNumber : ''}${o.dispatchedAt ? ' · ' + fmtDate(o.dispatchedAt) : ''}`, Number(o.dispatchedAt) || Date.now()]);
+  if(rows.length < 2 && !c.packedAt) return '';
+  rows.sort((a,b)=>a[2] - b[2]);
+  return `<h4 style="margin:10px 0 4px;">${esc(t('The trail of this case'))}</h4><div class="ctn-tl">${rows.map(r=>`<div${r[3] ? ` class="is-${r[3]}"` : ''}><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`;
+}
+function ctnStockCardHtml(c){
+  const st = ctnSt(c);
+  return `<div class="card" style="margin:0 0 10px;">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><b style="font-size:1.05rem;">${esc(c.itemLabel || c.itemKey || '')}${c.pcs ? ` · ${c.pcs} ${esc(t('pc'))}` : ''}</b><span class="badge">${esc(t(st === 'open' ? 'Opened' : 'In the godown'))}</span></div>
+    <div class="note">📦 <b class="mono">${esc(c.code)}</b>${c.batch ? ` · ${esc(t('Batch'))} ${esc(c.batch)}` : ''}${c.old ? ` · ${esc(t('old case'))}` : ''}</div>
+    ${ctnTrailHtml(c, null)}</div>`;
 }
 
 // ---------- goods return ---------------------------------------------
@@ -40112,6 +41149,8 @@ function stockToolsCardHtml(){
     const waiting = isAdmin ? (S.stockCounts || []).filter(c=>c.status !== 'applied').length : 0;
     btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolStockCount">📋 ${esc(t('Stock count'))}${waiting ? ` <span class="badge">${waiting}</span>` : ''}</button>`);
   }
+  if(ctnOn() && ctnCanCheck(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolGodownCheck">🔍 ${esc(t('Godown check'))}</button>`); // ROUND 221
+  if(ctnOn() && canScanCartons(role)) btns.push(`<button type="button" class="btn btn-outline btn-sm" id="toolOldCases">🏷️ ${esc(t('Label the old cases'))}</button>`);
   if(!btns.length) return '';
   return `<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;">${btns.join('')}</div></div>`;
 }
@@ -40120,6 +41159,7 @@ function bindStockTools(){
   on('toolScanCarton', openCartonLookupModal);
   on('toolCartonLabels', openCartonLabelsModal);
   on('toolReturns', openGoodsReturnsListModal);
+  on('toolGodownCheck', ()=>openGodownCheckModal()); on('toolOldCases', openOldCaseModal); // ROUND 221
   on('toolStockCount', ()=> (S.stockCounts || []).length || S.currentUser.role === 'admin' ? openStockCountsListModal() : openStockCountModal(null));
 }
 

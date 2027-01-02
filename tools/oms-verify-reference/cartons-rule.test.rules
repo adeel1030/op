@@ -1,0 +1,49 @@
+rules_version = '2';
+// ROUND 221 -- compact copy of the cartons / cartonShelf / cartonChecks blocks of the owner's firestore.rules, for the emulator test (cartons-rules-test.js).
+// canEntry here: admin / manager / packaging have entry_carton_scan (DEFAULT_ENTRY_PERMS); filling / sales do not.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn(){ return request.auth != null; }
+    function myRole(){ return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isAdmin(){ return signedIn() && myRole() == 'admin'; }
+    function isManagerOrAdmin(){ return signedIn() && (myRole() == 'admin' || myRole() == 'manager'); }
+    function canEntry(key){ return signedIn() && key == 'entry_carton_scan' && myRole() in ['admin','manager','packaging']; }
+    match /users/{u} { allow read: if true; }
+    match /cartons/{code} {
+      allow read: if signedIn();
+      allow create: if canEntry('entry_carton_scan') &&
+        request.resource.data.code == code &&
+        request.resource.data.scannedByUsername == request.auth.token.username;
+      allow update: if isAdmin() || (canEntry('entry_carton_scan') && (
+        (resource.data.get('st', '') == 'stock' && request.resource.data.st == 'order' &&
+          request.resource.data.orderId is string && request.resource.data.orderId != '' &&
+          request.resource.data.scannedByUsername == request.auth.token.username &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','orderId','orderNumber','customerName','scannedAt','scannedByUsername','scannedByName'])) ||
+        (resource.data.get('st', '') == 'stock' && request.resource.data.st == 'open' &&
+          request.resource.data.openedByUsername == request.auth.token.username &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','openedAt','openedByUsername','openedByName','openFor','openNo','openParty'])) ||
+        (resource.data.get('st', '') == 'order' && resource.data.get('packedAt', 0) is number && resource.data.get('packedAt', 0) > 0 &&
+          resource.data.scannedByUsername == request.auth.token.username &&
+          request.resource.data.st == 'stock' && !('orderId' in request.resource.data) &&
+          request.resource.data.scannedByUsername == request.auth.token.username &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','orderId','orderNumber','customerName','scannedAt','scannedByUsername','scannedByName']))
+      ));
+      allow delete: if isAdmin() || (
+        canEntry('entry_carton_scan') && resource.data.scannedByUsername == request.auth.token.username &&
+        resource.data.get('packedAt', 0) == 0
+      );
+    }
+    match /cartonShelf/{key} {
+      allow read: if signedIn();
+      allow create, update: if (canEntry('entry_carton_scan') || isManagerOrAdmin()) && request.resource.data.key == key &&
+        request.resource.data.byUsername == request.auth.token.username;
+      allow delete: if isAdmin();
+    }
+    match /cartonChecks/{id} {
+      allow read: if isManagerOrAdmin();
+      allow create: if isManagerOrAdmin() && request.resource.data.id == id &&
+        request.resource.data.byUsername == request.auth.token.username;
+      allow update, delete: if isAdmin();
+    }
+  }
+}
