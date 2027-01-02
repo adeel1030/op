@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-02-firestore-preview246">
+<meta name="app-build" content="2027-01-02-firestore-preview247">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5620,6 +5620,11 @@ html.tv-lite #faceBox .fb-z{ transition:none; }
 .ctn-row .nm{flex:1;min-width:0;} .ctn-row .nm b{display:block;font-size:1.05rem;line-height:1.25;word-break:break-word;} .ctn-row .nm span{display:block;font-size:.8rem;color:var(--text-muted);}
 .ctn-row .q{font-weight:900;font-size:1.1rem;white-space:nowrap;text-align:right;}
 .ctn-row.is-done{background:var(--success-bg);border-color:#7bc597;} .ctn-row.is-cur{border:2px solid var(--primary);}
+.ctn-row.is-hit{animation:ctnHit .9s ease-out 1;} @keyframes ctnHit{0%{background:#fff3b0;}100%{background:transparent;}}
+.ot-ctn{font-size:.8125rem;margin:4px 0 2px;padding:4px 8px;border-radius:8px;line-height:1.35;}
+.ot-ctn.is-ok{background:var(--success-bg);color:#1c6b3a;} .ot-ctn.is-left{background:#fdecec;color:#a12828;} .ot-ctn.is-none{background:#fff4e0;color:#8a5300;}
+html.dark .ot-ctn.is-ok{background:rgba(60,160,100,.18);color:#8fe0ac;} html.dark .ot-ctn.is-left{background:rgba(220,70,70,.18);color:#ffb4b4;} html.dark .ot-ctn.is-none{background:rgba(230,150,40,.18);color:#ffd08a;}
+input.ctn-auto{background:var(--success-bg);font-weight:700;}
 .ctn-row.is-bad{border-color:#e57373;background:#fdecea;} .ctn-row.is-bad .q{color:#b71c1c;}
 .ctn-row.is-warn{border-color:#f0b160;background:#fff5e6;} .ctn-row.is-info{border-color:#90caf9;}
 html.dark .ctn-row.is-bad{background:rgba(229,115,115,.15);} html.dark .ctn-row.is-warn{background:rgba(240,177,96,.14);}
@@ -5744,7 +5749,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-02-firestore-preview246"; // ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-02-firestore-preview247"; // ROUND 222 (2027-01-02): Ready to Dispatch scan: a case of another item of the order is taken and said so (that item goes on top); Total No. of Cases at dispatch comes from the scan and cannot be typed (admin skip aside); the order tile shows what is scanned and what is left (order.ctnScan, one write after the scans) (owner: "agr vo order me h to Bta k Ok kr de ... No Of Cases Khud hi aaye ... Kch b km ho to Order me dikha do"). ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5973,6 +5978,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview247', date:'2027-01-02', items:[
+    { ico:'scan', t:"Ready to Dispatch scan: a case of another item of the order is taken and said so. Total No. of Cases comes from the scan by itself." },
+    { ico:'cartons', t:"The order shows how many boxes are scanned and what is still left to scan." },
+  ]},
   { build:'preview246', date:'2027-01-02', items:[
     { ico:'cartons', t:"Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused." },
     { ico:'truck', t:"Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing." },
@@ -7400,6 +7409,13 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "box":"डिब्बा",
+    "All boxes scanned":"सारे डिब्बे स्कैन",
+    "Boxes not scanned yet":"डिब्बे अभी स्कैन नहीं हुए",
+    "Counted from the scanned cartons and loose boxes.":"स्कैन हुए कार्टन और खुले डिब्बों से गिना गया।",
+    "Another item of this order — OK, counted under it.":"इस ऑर्डर का दूसरा आइटम — ठीक है, उसी में गिना गया।",
+    "Ready to Dispatch scan: a case of another item of the order is taken and said so. Total No. of Cases comes from the scan by itself.":"रेडी टू डिस्पैच स्कैन: ऑर्डर के दूसरे आइटम का केस भी ले लिया जाता है और बताया जाता है। केस की कुल संख्या स्कैन से खुद आती है।",
+    "The order shows how many boxes are scanned and what is still left to scan.":"ऑर्डर पर दिखता है कितने डिब्बे स्कैन हुए और क्या स्कैन बाकी है।",
     "Plastic shining? Tilt the box a little or use the light.": "पन्नी चमक रही है? डिब्बे को थोड़ा तिरछा करें या लाइट जलाएँ।",
     "Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused.": "कार्टन स्टॉक (Cartons में स्विच): पैकिंग पर हर केस पर लेबल लगता है; Ready to Dispatch पर आइटम लेबल से अपने आप आता है और गलत केस रुक जाता है।",
     "Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing.": "Processed & Dispatched तभी खुलेगा जब ऑर्डर का हर बॉक्स स्कैन हो जाए। गोदाम चेक (एडमिन, मैनेजर) बताता है कि लेबल वाला कौन सा केस गायब है।",
@@ -10221,6 +10237,13 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "box":"ڈبہ",
+    "All boxes scanned":"سارے ڈبے اسکین",
+    "Boxes not scanned yet":"ڈبے ابھی اسکین نہیں ہوئے",
+    "Counted from the scanned cartons and loose boxes.":"اسکین ہوئے کارٹن اور کھلے ڈبوں سے گنا گیا۔",
+    "Another item of this order — OK, counted under it.":"اس آرڈر کا دوسرا آئٹم — ٹھیک ہے، اسی میں گنا گیا۔",
+    "Ready to Dispatch scan: a case of another item of the order is taken and said so. Total No. of Cases comes from the scan by itself.":"ریڈی ٹو ڈسپیچ اسکین: آرڈر کے دوسرے آئٹم کا کیس بھی لے لیا جاتا ہے اور بتایا جاتا ہے۔ کیسز کی کل تعداد اسکین سے خود آتی ہے۔",
+    "The order shows how many boxes are scanned and what is still left to scan.":"آرڈر پر دکھتا ہے کتنے ڈبے اسکین ہوئے اور کیا اسکین باقی ہے۔",
     "Plastic shining? Tilt the box a little or use the light.": "پنّی چمک رہی ہے؟ ڈبے کو تھوڑا ترچھا کریں یا لائٹ جلائیں۔",
     "Carton stock (switch in Cartons): every case gets its label at packing; at Ready to Dispatch the item comes from the label and a wrong case is refused.": "کارٹن اسٹاک (Cartons میں سوئچ): پیکنگ پر ہر کیس پر لیبل لگتا ہے؛ Ready to Dispatch پر آئٹم لیبل سے خود آتا ہے اور غلط کیس رک جاتا ہے۔",
     "Processed & Dispatched opens only once every box of the order is scanned. Godown check (admin, manager) shows which labelled case is missing.": "Processed & Dispatched تبھی کھلے گا جب آرڈر کا ہر باکس اسکین ہو جائے۔ گودام چیک (ایڈمن، مینیجر) بتاتا ہے کہ لیبل والا کون سا کیس غائب ہے۔",
@@ -22062,11 +22085,14 @@ function openDispatchModal(orderId){
     fsDb.collection('cartons').where('orderId', '==', orderId).get().then(q=>{
       const cs = q.docs.map(d=>Object.assign({}, d.data(), { code: d.id }));
       const cv = ctnOrderCover(o, cs);
-      if(cv.ok){ _ctnGatePass = { id: orderId }; openDispatchModal(orderId); return; }
+      if(cv.ok){ _ctnGatePass = { id: orderId, n: cs.length }; openDispatchModal(orderId); return; }
       ctnDispatchGate(o, cv);
     }).catch(err=>{ fsReportWriteError(err, 'cartons'); });
     return;
   }
+  // ROUND 222 -- owner: "No Of Cases Khud hi aaye or hume dalne ka option na do": with carton stock on the count comes from
+  // the scan (only the admin's dispatch without the full scan keeps the box to type in).
+  const ctnCasesAuto = ctnOn() && ctnPass && !ctnPass.skip && ctnPass.n > 0;
   const cust = liveCustomerFor(o);
   const prefillTransport = (cust && cust.transport) || '';
   showModal(`
@@ -22076,7 +22102,7 @@ function openDispatchModal(orderId){
       <input id="dispatchTransport" list="dispatchTransportList" value="${esc(prefillTransport)}" placeholder="${esc(t('e.g. XYZ Roadways'))}" required />
       <datalist id="dispatchTransportList">${S.transports.map(tr=>`<option value="${esc(tr)}"></option>`).join('')}</datalist>
     </div>
-    <div class="field"><label>${esc(t('Total No. of Cases'))}</label><input id="dispatchCases" type="number" min="0" placeholder="${esc(t('e.g. 12'))}" /></div>
+    ${ctnCasesAuto ? `<div class="field"><label>${esc(t('Total No. of Cases'))}</label><input id="dispatchCases" type="number" readonly value="${ctnPass.n}" class="ctn-auto" /><p class="note" style="margin:4px 2px 0;">📦 ${esc(t('Counted from the scanned cartons and loose boxes.'))}</p></div>` : `<div class="field"><label>${esc(t('Total No. of Cases'))}</label><input id="dispatchCases" type="number" min="0" placeholder="${esc(t('e.g. 12'))}" /></div>`}
     ${photoTypeToggleHtml('lr')}
     <div class="field"><label>${esc(t('Photo (optional)'))}</label><input id="dispatchLRFile" type="file" accept="image/*" capture="environment" /></div>
     <div class="field" id="dispatchLRNumberField"><label>${esc(t('LR Number (optional)'))}</label><input id="dispatchLRNumber" placeholder="${esc(t('e.g. LR-4821'))}" /></div>
@@ -22091,7 +22117,7 @@ function openDispatchModal(orderId){
   // (still editable, and only if nobody has typed a number yet).
   try{ fsDb.collection('cartons').where('orderId', '==', orderId).get().then(q=>{
     const el = document.getElementById('dispatchCases');
-    if(el && !el.value && q.size) el.value = String(q.size);
+    if(el && !el.value && !el.readOnly && q.size) el.value = String(q.size);
   }).catch(()=>{}); }catch(e){}
   const dispatchLRNumberField = document.getElementById('dispatchLRNumberField');
   const lrFileInputEl = document.getElementById('dispatchLRFile');
@@ -32245,6 +32271,7 @@ function renderOrderTile(o, showUndoDispatch, fifoShortages){
     ${orderDispatchLineHtml(o)}
     ${orderEtaHtml(o) /* ROUND 130 */}
     ${orderBillHtml(o) /* ROUND 168 */}
+    ${ctnScanTileHtml(o) /* ROUND 222 */}
     ${isAdmin && bookDiff(o) && !(o.billSent && billOn()) /* ROUND 184 -- sent for bill: the bill chip says what to do */ ? `<div class="ot-rebook">✏️ ${esc(t('Changed after booking'))} — ${esc(t('book it again in Daily Work'))}</div>` : '' /* ROUND 171 */}
     <div class="ot-meta ot-line ot-valrow">
       ${isAdmin ? (()=>orderValueHtml(o))() : '<span></span>'}
@@ -39973,7 +40000,7 @@ function orderCaseNeed(o){
   });
 }
 let _cartonModalUnsub = null;
-function closeCartonListener(){ if(_cartonModalUnsub){ try{ _cartonModalUnsub(); }catch(e){} _cartonModalUnsub = null; } }
+function closeCartonListener(){ ctnScanFlush(); if(_cartonModalUnsub){ try{ _cartonModalUnsub(); }catch(e){} _cartonModalUnsub = null; } }
 // ROUND 90 -- dispatched = final (Undo Dispatch reopens it). Deliberately NOT
 // locked by `booked`: the bill is normally booked before the goods are packed.
 function cartonOrderLocked(o){ return !o || o.status === 'processed' || o.status === 'rejected'; }
@@ -39992,7 +40019,7 @@ function openCartonScanModal(orderId, opts){
   // flow 'dispatch': the window the Dispatch gate opened (every box must be scanned before Processed & Dispatched).
   const ctn = ctnOn(), dispFlow = !!(opts && opts.flow === 'dispatch' && typeof opts.onContinue === 'function');
   let openMode = false, shelf = {}, shelfAsked = false;
-  let cartons = [];
+  let cartons = [], snapOk = false, hotKey = '', hotMoved = false; // ROUND 222: hotKey = the item on top (the last one scanned)
   const need = orderCaseNeed(o);
   let pickKey = (need[0] || {}).key || '';
   let kind = 'carton';
@@ -40060,7 +40087,8 @@ function openCartonScanModal(orderId, opts){
     const anyLoose = need.some(n=>n.loose);
     if(!lpTouched) drawLoosePick();
     const body = document.getElementById('cartonScanBody'); if(!body) return;
-    body.innerHTML = (ctn ? ctnOrderRowsHtml(need, full, loosePcs, looseLeft) : '') + `
+    if(ctn && snapOk) ctnScanSave(orderId, cartons); // ROUND 222: what is scanned goes on the order (one write, a few seconds after the last scan)
+    body.innerHTML = (ctn ? ctnOrderRowsHtml(need, full, loosePcs, looseLeft, hotKey) : '') + `
       <table data-no-stack${ctn ? ' hidden' : ''}><thead><tr><th>${esc(t('Item'))}</th><th class="num">${esc(t('Cartons'))}</th>${anyLoose ? `<th class="num">${esc(t('Loose box'))}</th>` : ''}</tr></thead><tbody>
         ${need.map(n=>{ const done = (full[n.key] || 0) >= n.full && looseStill(n) === 0;
           return `<tr${done ? ' style="background:var(--success-bg);"' : ''}><td><b>${esc(n.label)}</b><div class="note">${n.qty} ${esc(t('pc'))}${n.caseSize ? ` · ${n.caseSize}/${esc(t('case'))}` : ''}</div></td>
@@ -40069,6 +40097,7 @@ function openCartonScanModal(orderId, opts){
       <p class="note" style="margin:6px 0 10px;"><b>${cartons.length}/${totalNeed}</b> ${esc(t('boxes scanned'))}${cartons.length >= totalNeed && totalNeed ? ' ✅' : ''}</p>
       ${cartons.length ? `<table data-no-stack><tbody>${cartons.slice().sort((a,b)=>(b.scannedAt||0)-(a.scannedAt||0)).map(c=>`<tr><td><b class="mono">${esc(c.code)}</b> ${c.kind === 'loose' ? `<span class="badge">${esc(t('Loose box'))}</span>` : ''}<div class="note">${esc(cartonPartsText(c))} · ${esc(c.scannedByName || '')} · ${esc(fmtTime(c.scannedAt))}</div></td>
           <td class="row-actions" style="width:1%;">${(!locked && (role === 'admin' || c.scannedByUsername === S.currentUser.username)) ? `<button type="button" class="btn btn-sm btn-outline" data-carton-remove="${esc(c.code)}">${esc(t('↩ Undo'))}</button>` : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="empty" style="padding:14px;">${esc(t('No carton scanned yet.'))}</div>`}`;
+    if(hotMoved){ hotMoved = false; const hr = body.querySelector('.ctn-row.is-cur'); if(hr){ hr.classList.add('is-hit'); try{ hr.scrollIntoView({ block:'nearest', behavior:'smooth' }); }catch(e){} } }
     body.querySelectorAll('[data-carton-remove]').forEach(b=>b.addEventListener('click', ()=>removeCartonFromOrder(b.dataset.cartonRemove, orderId, cartons.find(c=>c.code === b.dataset.cartonRemove))));
     const scanArea = document.getElementById('cartonScanArea'); if(scanArea) scanArea.hidden = locked;
     const lockNote = document.getElementById('cartonLockNote'); if(lockNote) lockNote.hidden = !locked;
@@ -40135,12 +40164,17 @@ function openCartonScanModal(orderId, opts){
     const needMap = {};
     need.forEach(n=>{ needMap[n.key] = { full: n.full, have: cartons.filter(c=>c.kind !== 'loose' && c.itemKey === n.key).length }; });
     let r;
+    const topEl = document.querySelector('#cartonScanBody .ctn-row.is-cur'), topKey = topEl ? topEl.dataset.ck : '';
     try{ r = await ctnAssignCarton(code, orderId, needMap); }catch(err){ scanFeedback('bad'); fsReportWriteError(err, 'cartons'); return; }
     if(r.added){
       const c = r.added; scanFeedback('ok');
-      if(!cartons.some(x=>x.code === c.code)){ cartons.push(c); draw(); }
+      // ROUND 222 -- owner: "Jo item upr dikha rha h Uske alawa kisi or Item ko Humne Scan kr diya to agr vo order me h to Bta k Ok kr de"
+      const other = !!(topKey && c.itemKey !== topKey);
+      if(hotKey !== c.itemKey || other){ hotKey = c.itemKey; hotMoved = true; }
+      if(!cartons.some(x=>x.code === c.code)) cartons.push(c);
+      draw();
       const n = needMap[c.itemKey];
-      ctnFlash('ctnRdFlash', 'ok', `${code} · ${c.itemLabel || ''}`, `${[c.batch ? t('Batch') + ' ' + c.batch : '', c.packedByName ? t('packed by') + ' ' + c.packedByName + ' ' + ctnDay(c.packedAt) : ''].filter(Boolean).join(' · ')} · ${Math.min(n.full, n.have + 1)} / ${n.full}`);
+      ctnFlash('ctnRdFlash', 'ok', `${code} · ${c.itemLabel || ''}`, `${other ? t('Another item of this order — OK, counted under it.') + ' · ' : ''}${[c.batch ? t('Batch') + ' ' + c.batch : '', c.packedByName ? t('packed by') + ' ' + c.packedByName + ' ' + ctnDay(c.packedAt) : ''].filter(Boolean).join(' · ')} · ${Math.min(n.full, n.have + 1)} / ${n.full}`);
       return;
     }
     if(r.on){ const same = r.on.orderId === orderId; scanFeedback(same ? 'warn' : 'bad'); ctnFlash('ctnRdFlash', same ? 'warn' : 'bad', `${code} · ${r.on.itemLabel || ''}`, same ? t('already scanned on this order') : `${t('Already on another order')}: ${cartonOrderRef(r.on)}${cartonPartyText(r.on)}`); return; }
@@ -40161,14 +40195,14 @@ function openCartonScanModal(orderId, opts){
   }
   const goBtn = document.getElementById('cartonFlowGo');
   if(goBtn) goBtn.addEventListener('click', ()=>{ if(goBtn.disabled) return;
-    if(dispFlow){ _ctnGatePass = { id: orderId }; opts.onContinue(); return; } // every box scanned here: the dispatch form replaces this window (no back step)
+    if(dispFlow){ ctnScanSave(orderId, cartons, true); _ctnGatePass = { id: orderId, n: cartons.length }; opts.onContinue(); return; } // every box scanned here: the dispatch form replaces this window (no back step)
     closeModal('instant'); opts.onContinue(); });
   drawLoosePickBind();
   closeCartonListener();
   const _cms = {}; // ROUND 112
   _cartonModalUnsub = fsDb.collection('cartons').where('orderId', '==', orderId).onSnapshot(snap=>{
     fsMeterSnap('cartons', snap, _cms);
-    cartons = snap.docs.map(d=>Object.assign({}, d.data(), { code: d.id }));
+    cartons = snap.docs.map(d=>Object.assign({}, d.data(), { code: d.id })); snapOk = true;
     draw();
   }, err=>{ fsReportWriteError(err, 'cartons'); });
   draw();
@@ -40489,6 +40523,54 @@ function ctnBackToStock(c){
     scannedAt: Date.now(), scannedByUsername: me.un, scannedByName: me.nm });
 }
 function ctnFromStock(c){ return !!(c && c.packedAt && c.st); }
+// ROUND 222 -- owner: "Kch b km ho to Order me dikha do". What the scan found is kept on the order as a short summary
+// (order.ctnScan = {at, un, nm, n boxes, by:{itemKey:[full cases, loose pieces]}}): one write a few seconds after the last
+// scan (or when the window closes / the dispatch form opens), only when it changed. The tile compares it with the order
+// as it is now (ctnScanCover), so an order edited after the scan shows what it still needs. 0 extra reads.
+function ctnScanSum(cartons){
+  const by = {};
+  (cartons || []).forEach(c=>{
+    if(c.kind === 'loose') cartonParts(c).forEach(p=>{ const b = by[p.key] || (by[p.key] = [0, 0]); b[1] += Number(p.pcs) || 0; });
+    else if(c.itemKey){ const b = by[c.itemKey] || (by[c.itemKey] = [0, 0]); b[0]++; }
+  });
+  return { n: (cartons || []).length, by };
+}
+function ctnScanSig(s){ if(!s || !s.by) return ''; return (Number(s.n) || 0) + '|' + Object.keys(s.by).sort().map(k=>k + ':' + (s.by[k] || []).join(',')).join(';'); }
+const _ctnSaveT = {};
+function ctnScanSave(orderId, cartons, now){
+  if(!ctnOn() || !orderId) return;
+  if(_ctnSaveT[orderId]) clearTimeout(_ctnSaveT[orderId].t);
+  const list = (cartons || []).slice();
+  const go = ()=>{
+    delete _ctnSaveT[orderId];
+    const o = S.orders.find(x=>x.id === orderId); if(!o || cartonOrderLocked(o)) return;
+    const s = ctnScanSum(list); if(ctnScanSig(s) === ctnScanSig(o.ctnScan)) return;
+    const me = ctnMe(), val = Object.assign({ at: Date.now(), un: me.un, nm: me.nm }, s);
+    o.ctnScan = val;
+    // update (never a create: an order deleted meanwhile stays deleted); refused before the rule is deployed = nothing shown
+    fsDb.collection('orders').doc(orderId).update({ ctnScan: val }).catch(()=>{});
+  };
+  if(now) go(); else _ctnSaveT[orderId] = { t: setTimeout(go, 4000), go };
+}
+function ctnScanFlush(){ Object.keys(_ctnSaveT).forEach(id=>{ const p = _ctnSaveT[id]; if(p){ clearTimeout(p.t); p.go(); } }); }
+function ctnScanCover(o){
+  const s = o && o.ctnScan; if(!s || !s.by) return null;
+  const cs = [];
+  Object.keys(s.by).forEach(k=>{ const b = s.by[k] || [];
+    for(let i = 0; i < (Number(b[0]) || 0); i++) cs.push({ itemKey: k });
+    if(Number(b[1]) > 0) cs.push({ kind:'loose', items:[{ key: k, pcs: Number(b[1]) }] }); });
+  return Object.assign(ctnOrderCover(o, cs), { n: Number(s.n) || 0, at: s.at });
+}
+// the line on the order tile: green when every box is scanned, red with what is left
+function ctnScanTileHtml(o){
+  if(!ctnOn() || !o || !['ready','packed'].includes(o.status)) return '';
+  const cv = ctnScanCover(o);
+  if(!cv){ if(o.status !== 'packed') return '';
+    const nb = orderCaseNeed(o).reduce((s, n)=>s + (n.full || 0) + (n.loose ? 1 : 0), 0);
+    return `<div class="ot-ctn is-none">📦 ${esc(t('Boxes not scanned yet'))}${nb ? ` · ${nb} ${esc(t(nb === 1 ? 'box' : 'boxes'))}` : ''}</div>`; }
+  if(cv.ok) return `<div class="ot-ctn is-ok">📦 ${esc(t('All boxes scanned'))} ✓ · ${cv.n} ${esc(t(cv.n === 1 ? 'box' : 'boxes'))}</div>`;
+  return `<div class="ot-ctn is-left">📦 ${esc(t('Scanned'))} ${cv.n} ${esc(t(cv.n === 1 ? 'box' : 'boxes'))} · <b>${esc(t('Left to scan'))}:</b> ${cv.left.map(x=>esc(ctnLeftText(x))).join(' · ')}</div>`;
+}
 // is every piece of the order in a scanned box? full cases count their case size, loose boxes their pieces
 function ctnOrderCover(o, cartons){
   const left = [];
@@ -40524,15 +40606,19 @@ function ctnDispatchGate(o, cv){
 }
 function ctnLeftText(x){ return `${x.label}: ${[x.boxes ? `${x.boxes} ${t(x.boxes === 1 ? 'case' : 'cases')}` : '', x.pcs ? `${x.pcs} ${t('pc loose')}` : ''].filter(Boolean).join(' + ')}`; }
 // the rows of the Ready to Dispatch window: big item names with what is scanned
-function ctnOrderRowsHtml(need, full, loosePcs, looseLeft){
+function ctnOrderRowsHtml(need, full, loosePcs, looseLeft, hot){
+  const info = n=>{ const f = full[n.key] || 0, lp = Math.min(loosePcs[n.key] || 0, looseLeft(n)), ll = n.loose ? looseLeft(n) : 0;
+    const tot = n.full + (ll ? 1 : 0), got = Math.min(f, n.full) + (ll && lp >= ll ? 1 : 0); return { f, lp, ll, done: got >= tot }; };
+  // ROUND 222: the item scanned last stays on top (lit) until it is complete, then the first one still open
+  const hn = hot && need.find(n=>n.key === hot && !info(n).done);
+  const rows = hn ? [hn].concat(need.filter(n=>n !== hn)) : need;
   let cur = false;
-  return `<div class="ctn-rows">${need.map(n=>{
-    const f = full[n.key] || 0, lp = Math.min(loosePcs[n.key] || 0, looseLeft(n)), ll = n.loose ? looseLeft(n) : 0;
-    const tot = n.full + (ll ? 1 : 0), got = Math.min(f, n.full) + (ll && lp >= ll ? 1 : 0), done = got >= tot;
+  return `<div class="ctn-rows">${rows.map(n=>{
+    const { f, lp, ll, done } = info(n);
     const isCur = !done && !cur; if(isCur) cur = true;
     const pct = n.full + ll ? Math.round(100 * (Math.min(f, n.full) * (n.caseSize || 1) + lp) / (n.full * (n.caseSize || 1) + ll)) : 100;
     const q = [n.full ? `${Math.min(f, n.full)} / ${n.full}` : '', ll ? `${t('Loose')} ${lp} / ${ll} ${t('pc')}` : ''].filter(Boolean).join(' · ');
-    return `<div class="ctn-row${done ? ' is-done' : ''}${isCur ? ' is-cur' : ''}"><div class="nm"><b>${esc(n.label)}</b><span>${n.caseSize ? `${n.caseSize} / ${esc(t('case'))} · ` : ''}${n.qty} ${esc(t('pc'))}</span><div class="ctn-bar"><i style="width:${Math.min(100, pct)}%"></i></div></div><div class="q">${esc(q)}${done ? ' ✓' : ''}</div></div>`;
+    return `<div class="ctn-row${done ? ' is-done' : ''}${isCur ? ' is-cur' : ''}" data-ck="${esc(n.key)}"><div class="nm"><b>${esc(n.label)}</b><span>${n.caseSize ? `${n.caseSize} / ${esc(t('case'))} · ` : ''}${n.qty} ${esc(t('pc'))}</span><div class="ctn-bar"><i style="width:${Math.min(100, pct)}%"></i></div></div><div class="q">${esc(q)}${done ? ' ✓' : ''}</div></div>`;
   }).join('')}</div>`;
 }
 // the loose box helper: what the shelf has, and "Open a case" for what it does not

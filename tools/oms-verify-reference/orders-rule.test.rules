@@ -37,6 +37,10 @@ service cloud.firestore {
             // ROUND 168: Tally bills -- "Send for bill" and the auto send at Ready to dispatch
             'billWant','billSent','billPay'
           ])
+        ) || (
+          // ROUND 222: the carton scan's summary on the order
+          signedIn() && canEntry('entry_carton_scan') &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ctnScan'])
         )
       );
     }
