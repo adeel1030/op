@@ -78,6 +78,6 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   ok('manager: comparison card on the Cartons tab', await ev(`!!document.getElementById('ctnCmpCard')`));
   await as('p1'); await ev(`(()=>{ S.view = 'cartons'; lastRenderedHtml = null; render(); })()`); await W(600);
   ok('packer: Work for today, no comparison card', await ev(`!!document.querySelector('.ctn-todo') && !document.getElementById('ctnCmpCard')`));
-  ok("What's new preview251 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview251'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && APP_BUILD.endsWith('preview251') && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
+  ok("What's new preview251 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview251'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
   ok('no page errors', o.errs.length === 0, o.errs); await o.b.close(); console.log(`RESULT ${pass} passed, ${fail} failed`);
 })();
