@@ -58,6 +58,13 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await yes(as('a1').doc('cartonChecks/k1').delete()), 'admin may delete a check');
   ok(await yes(as('m1').doc('cartonChecks/k2').get()), 'manager reads checks');
   ok(await no(as('p1').doc('cartonChecks/k2').get()), 'packing cannot read checks');
+  // ROUND 224 -- the manager fixes a label's batch / item, nothing else; packers cannot; delete stays admin
+  await put('F1', stock('F1', 'p1'));
+  ok(await yes(as('m1').doc('cartons/F1').update({ batch:'001 / Jan 2027', itemKey:'K2', itemLabel:'K2 1L', pcs:12, editAt:9, editByUsername:'m1', editByName:'M' })), 'manager: correct batch / item of a label');
+  ok(await no(as('m1').doc('cartons/F1').update({ batch:'002', st:'open', editAt:9, editByUsername:'m1', editByName:'M' })), 'manager: cannot move the case with it');
+  ok(await no(as('m1').doc('cartons/F1').update({ batch:'002', editAt:9, editByUsername:'a1', editByName:'A' })), 'manager: only in own name');
+  ok(await no(as('p1').doc('cartons/F1').update({ batch:'003', editAt:9, editByUsername:'p1', editByName:'P' })), 'packer: cannot fix a label');
+  ok(await no(as('m1').doc('cartons/F1').delete()), 'manager: cannot delete a label');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

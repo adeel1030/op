@@ -10,7 +10,7 @@
      the whole 1.35 MB down again on a phone. Up here it lands inside the
      first kilobyte, so the check costs a few KB instead of the entire app.
      The two can never be allowed to drift -- test_round60 fails if they do. -->
-<meta name="app-build" content="2027-01-02-firestore-preview248">
+<meta name="app-build" content="2027-01-02-firestore-preview249">
 <meta name="theme-color" content="#1E3F1B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5760,7 +5760,7 @@ const COMPANY_LOGO = "icon-512.png";
 const COMPANY_NAME = "M A Products INDIA";
 const COMPANY_ADDRESS = "1310A, Near Chaman Wada, Tilak Bazar, Delhi-110006";
 const COMPANY_GSTIN = "07EHRPK1709L2ZU";
-const APP_BUILD = "2027-01-02-firestore-preview248"; // ROUND 223 (2027-01-02): cases packed without a label: Home card for packers / manager / admin (whose cases still have none), a new label at Ready to Dispatch goes on that packing entry (an old case without a record: admin / manager only), godown check lists them apart, fewer cases / delete of a labelled entry = admin only (its labels go), switch: no new packing entry while own labels are 2 h late; open a case in the godown (loose / damaged / sample / other); loose pieces shelf (pack a full case of loose pieces, admin sets the count); the admin edits a label and closes an entry without labels (owner: "jb tk unhone bar code nhi lagaaye"; "kiska case h kiska nhi"; "loose hi jata h"; "koi carton agr khulta h"; "admin ko powers do editing krne ki"). ROUND 222 (2027-01-02): Ready to Dispatch scan: a case of another item of the order is taken and said so (that item goes on top); Total No. of Cases at dispatch comes from the scan and cannot be typed (admin skip aside); the order tile shows what is scanned and what is left (order.ctnScan, one write after the scans) (owner: "agr vo order me h to Bta k Ok kr de ... No Of Cases Khud hi aaye ... Kch b km ho to Order me dikha do"). ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
+const APP_BUILD = "2027-01-02-firestore-preview249"; // ROUND 224 (2027-01-02): Cartons tab for manager and packers (Scan a carton, cases without a label, godown tools); permission entry_carton_fix (manager): correct a label's item / batch, batch of many cases; delete and print / reprint stay admin only (owner: "Manager ki delet krne ka haq nahi. Na Hi label print ya Reprint ka"). ROUND 223 (2027-01-02): cases packed without a label: Home card for packers / manager / admin (whose cases still have none), a new label at Ready to Dispatch goes on that packing entry (an old case without a record: admin / manager only), godown check lists them apart, fewer cases / delete of a labelled entry = admin only (its labels go), switch: no new packing entry while own labels are 2 h late; open a case in the godown (loose / damaged / sample / other); loose pieces shelf (pack a full case of loose pieces, admin sets the count); the admin edits a label and closes an entry without labels (owner: "jb tk unhone bar code nhi lagaaye"; "kiska case h kiska nhi"; "loose hi jata h"; "koi carton agr khulta h"; "admin ko powers do editing krne ki"). ROUND 222 (2027-01-02): Ready to Dispatch scan: a case of another item of the order is taken and said so (that item goes on top); Total No. of Cases at dispatch comes from the scan and cannot be typed (admin skip aside); the order tile shows what is scanned and what is left (order.ctnScan, one write after the scans) (owner: "agr vo order me h to Bta k Ok kr de ... No Of Cases Khud hi aaye ... Kch b km ho to Order me dikha do"). ROUND 221 (2027-01-02): carton stock: cases are labelled at packing (godown list), at Ready to Dispatch the item comes from the label (wrong item / already used / opened = red), loose pieces come from a shelf or an opened case, Processed & Dispatched needs every box scanned (admin may skip with a reason, shown in Nigrani), godown check for admin + manager with the missing cases, packer and batch (owner: "Mal niklne ko Or secure kro ... 1 case gyab h"; "processed & Dispatched pe click krne se phle Carton Scan ko Mandatory krdo"). ROUND 220 (2027-01-01): the factory TV was slow to show changes: the two face engines kept about 300 MB after the camera went off (2 GB PC); now both close a minute after the camera is off, and a stuck eye engine can no longer keep the camera on (owner: "TV me updates der se arhe h"). ROUND 219 (2027-01-01): face attendance in a moment: Quick (marks at the first clear look, then a blink is looked for; a photo shows "No blink" to the admin), Blink (marks after a blink) or the old head turn, chosen by the admin; the eye engine (MediaPipe, face/eye.js) follows the face and the picture zooms towards it; the TV measures its own speed; faces are saved only with the TV's camera (owner: "Kuch hi mili seconds me attendance lag jye"; "Face add krne ka Option Sirf TV me hi dalna hai"). ROUND 218 (2027-01-01): face attendance for people who were stuck at "Look at the camera" / "Turn your head": straight up to .15, a turned head is the same face up to .62 and never starts it over, a lost picture keeps the progress; a face can be saved AT the TV; the server learns the TV's camera; the admin sees today's tries that gave no mark (owner: "Kuch employees ke Face Recognition me Abhi b problem ho rhi h"). ROUND 217 (2026-12-31): test faces with a name (Admin, Test 1 ...) that the TV recognises without saving attendance, and a 10-minute test on the TV (owner: "Kuch faces Test k liye b add kro")
 // was: ROUND 216 (2026-12-31): face marking on a slow TV PC: the move may show in 2 of 3 pictures, "Hold your head there", worker.js?v=3 (owner: "face nhi pehchan pa raha")
 // was: ROUND 215 (2026-12-30): no red sign on the TV while the admin watches / listens (owner: everybody has agreed)
 // was: ROUND 214 (2026-12-30): Live camera with sound (faceMic, the microphone is open only while the admin listens)
@@ -5989,6 +5989,10 @@ function sendProblemReport(){
 // Newest first. `build` is the end of APP_BUILD. Each line is an English key with
 // its Hindi / Urdu translation in the dictionaries; `ico` is an app icon.
 const WHATS_NEW = [
+  { build:'preview249', date:'2027-01-02', items:[
+    { ico:'cartons', t:"Cartons tab for the manager and the packers: scan a case, cases without a label, godown tools." },
+    { ico:'edit', t:"The manager can correct a label's item and batch; deleting and printing labels stay with the admin." },
+  ]},
   { build:'preview248', date:'2027-01-02', items:[
     { ico:'cartons', t:"Home shows whose packed cases still have no label; a new label at Ready to Dispatch goes on that packing entry." },
     { ico:'cartons', t:"Open a case (loose pieces, damaged, sample) and the loose pieces shelf: a full case of loose pieces can be packed and labelled." },
@@ -7044,6 +7048,8 @@ function applyRolePermissionsToROLES(){
       const at = ROLES[role].tabs.indexOf('salary'); // under More -- the bottom bar keeps its five
       ROLES[role].tabs.splice(at === -1 ? ROLES[role].tabs.length : at + 1, 0, 'cartons');
     }
+    // ROUND 224 -- owner: "Manager or Packing wlo k liye Carton ka option do": their own Cartons tab (no print, no delete, no Excel list of boxes)
+    if(role !== 'admin' && canScanCartons(role) && !ROLES[role].tabs.includes('cartons')) ROLES[role].tabs.push('cartons');
     // ROUND 113 -- Document Verification: admin only, not in the Permission Manager.
     if(role==='admin' && !ROLES[role].tabs.includes('verify')) ROLES[role].tabs.push('verify');
     // ROUND 85 -- "Employees ko b Salary ka Tab do Attendance ke sath".
@@ -7136,10 +7142,11 @@ ENTRY_MODULES.push(
   {key:'entry_carton_scan', label:'Scan cartons (Ready to Dispatch)'},
   {key:'entry_goods_return', label:'Record goods returns'},
   {key:'entry_stock_count', label:'Count stock (reconciliation)'},
-  {key:'entry_labels', label:'Quick Action: Order labels'} // ROUND 201
+  {key:'entry_labels', label:'Quick Action: Order labels'}, // ROUND 201
+  {key:'entry_carton_fix', label:'Fix carton labels (item / batch)'} // ROUND 224: manager by default; delete / print stay admin only
 );
-Object.assign(DEFAULT_ENTRY_PERMS.admin,     {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true});
-Object.assign(DEFAULT_ENTRY_PERMS.manager,   {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true});
+Object.assign(DEFAULT_ENTRY_PERMS.admin,     {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true, entry_carton_fix:true});
+Object.assign(DEFAULT_ENTRY_PERMS.manager,   {entry_carton_scan:true,  entry_goods_return:true,  entry_stock_count:true, entry_labels:true, entry_carton_fix:true});
 Object.assign(DEFAULT_ENTRY_PERMS.sales,     {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false, entry_labels:false});
 Object.assign(DEFAULT_ENTRY_PERMS.filling,   {entry_carton_scan:false, entry_goods_return:false, entry_stock_count:false, entry_labels:false});
 Object.assign(DEFAULT_ENTRY_PERMS.packaging, {entry_carton_scan:true,  entry_goods_return:false, entry_stock_count:false, entry_labels:false});
@@ -7427,6 +7434,13 @@ function normalizeTheme(code){
 }
 const I18N = {
   hi: {
+    "Fix carton labels (item / batch)":"कार्टन लेबल ठीक करना (आइटम / बैच)",
+    "Scan any case to see its item, batch, who packed it and on which order it went.":"कोई भी केस स्कैन करें: आइटम, बैच, किसने पैक किया और किस ऑर्डर पर गया।",
+    "Carton stock is off (the admin turns it on).":"कार्टन स्टॉक बंद है (एडमिन चालू करता है)।",
+    "Godown":"गोदाम",
+    "You can correct the item and batch of a label. Deleting a label and printing labels: admin only.":"आप लेबल का आइटम और बैच ठीक कर सकते हैं। लेबल हटाना और लेबल छापना: सिर्फ़ एडमिन।",
+    "Cartons tab for the manager and the packers: scan a case, cases without a label, godown tools.":"मैनेजर और पैकिंग टीम के लिए कार्टन टैब: केस स्कैन, बिना लेबल के केस, गोदाम के काम।",
+    "The manager can correct a label's item and batch; deleting and printing labels stay with the admin.":"मैनेजर लेबल का आइटम और बैच ठीक कर सकता है; लेबल हटाना और छापना एडमिन के पास।",
     "Cases of an item":"एक आइटम के केस",
     "Pick the item: its cases in the godown, by batch. Tick them (or scan their labels), then change their batch or delete their labels together.":"आइटम चुनें: गोदाम में उसके केस, बैच के हिसाब से। टिक करें (या लेबल स्कैन करें), फिर सबका बैच एक साथ बदलें या लेबल हटाएँ।",
     "No batch":"कोई बैच नहीं",
@@ -10354,6 +10368,13 @@ const I18N = {
     'Only an admin can write an order note':'ऑर्डर नोट सिर्फ़ एडमिन लिख सकता है',
   },
   ur: {
+    "Fix carton labels (item / batch)":"کارٹن لیبل ٹھیک کرنا (آئٹم / بیچ)",
+    "Scan any case to see its item, batch, who packed it and on which order it went.":"کوئی بھی کیس اسکین کریں: آئٹم، بیچ، کس نے پیک کیا اور کس آرڈر پر گیا۔",
+    "Carton stock is off (the admin turns it on).":"کارٹن اسٹاک بند ہے (ایڈمن چالو کرتا ہے)۔",
+    "Godown":"گودام",
+    "You can correct the item and batch of a label. Deleting a label and printing labels: admin only.":"آپ لیبل کا آئٹم اور بیچ ٹھیک کر سکتے ہیں۔ لیبل ہٹانا اور لیبل چھاپنا: صرف ایڈمن۔",
+    "Cartons tab for the manager and the packers: scan a case, cases without a label, godown tools.":"مینیجر اور پیکنگ ٹیم کے لیے کارٹن ٹیب: کیس اسکین، بغیر لیبل کے کیس، گودام کے کام۔",
+    "The manager can correct a label's item and batch; deleting and printing labels stay with the admin.":"مینیجر لیبل کا آئٹم اور بیچ ٹھیک کر سکتا ہے؛ لیبل ہٹانا اور چھاپنا ایڈمن کے پاس۔",
     "Cases of an item":"ایک آئٹم کے کیس",
     "Pick the item: its cases in the godown, by batch. Tick them (or scan their labels), then change their batch or delete their labels together.":"آئٹم چنیں: گودام میں اس کے کیس، بیچ کے حساب سے۔ ٹک کریں (یا لیبل اسکین کریں)، پھر سب کا بیچ ایک ساتھ بدلیں یا لیبل ہٹائیں۔",
     "No batch":"کوئی بیچ نہیں",
@@ -36214,6 +36235,7 @@ function cartonTabRowData(c){
   };
 }
 function renderCartonsTab(){
+  if(S.currentUser && S.currentUser.role !== 'admin' && canScanCartons(S.currentUser.role)) return renderCartonsStaff(); // ROUND 224
   if(!S.currentUser || S.currentUser.role !== 'admin') return `<div class="card"><div class="empty">${esc(t('Only admin can open this.'))}</div></div>`;
   const rangeLabel = { '30': t('Last 30 days'), '90': t('Last 90 days'), 'all': t('All') };
   // ROUND 223 -- no list of boxes on the tab (it read every box of 90 days on each opening): find one with Scan a carton, all of them in the Excel
@@ -36235,7 +36257,41 @@ function renderCartonsTab(){
   ${ctnCardHtml()}
   </div>`;
 }
+// ROUND 224 -- the Cartons tab of a manager / packer: find a case, the cases without a label, the godown tools. 0 reads on opening.
+function ctnCanFix(role){ return role === 'admin' || canDoEntry(role, 'entry_carton_fix'); }
+function renderCartonsStaff(){
+  const role = S.currentUser.role, on = ctnOn(), mgr = ctnCanCheck(role), fix = ctnCanFix(role);
+  const b = (id, ico, txt, pri)=>`<button type="button" class="btn ${pri ? 'btn-primary' : 'btn-outline'} btn-sm" id="${id}">${ico} ${esc(t(txt))}</button>`;
+  return `
+  <div class="card">
+    <h2>🏷️ ${esc(t('Cartons'))}</h2>
+    <p class="desc">${esc(t('Scan any case to see its item, batch, who packed it and on which order it went.'))}</p>
+    <div class="row-actions" style="flex-wrap:wrap;">${b('csScan', '🔎', 'Scan a carton', true)}</div>
+    ${on ? '' : `<p class="note" style="margin-top:8px;">${esc(t('Carton stock is off (the admin turns it on).'))}</p>`}
+  </div>
+  ${on ? `${ctnHomeCardHtml()}
+  <div class="card">
+    <h2>📦 ${esc(t('Godown'))}</h2>
+    <div class="row-actions" style="flex-wrap:wrap;">
+      ${mgr ? b('csGc', '🔍', 'Godown check', true) : ''}
+      ${b('csOld', '🏷️', 'Label the old cases')}
+      ${b('csOpen', '📦', 'Open a case')}
+      ${b('csShelf', '🗃️', 'Loose pieces shelf')}
+      ${fix ? b('csBulk', '✏️', 'Cases of an item') : ''}
+      ${mgr ? b('csGcX', '⬇', 'Godown checks (Excel, 30 days)') : ''}
+    </div>
+    ${fix && role !== 'admin' ? `<p class="note" style="margin-top:8px;">${esc(t('You can correct the item and batch of a label. Deleting a label and printing labels: admin only.'))}</p>` : ''}
+  </div>` : ''}`;
+}
+function bindCartonsStaff(){
+  const on = (id, fn)=>{ const x = document.getElementById(id); if(x) x.addEventListener('click', fn); };
+  on('csScan', openCartonLookupModal); on('csGc', ()=>openGodownCheckModal()); on('csOld', openOldCaseModal); on('csOpen', openCtnOpenModal);
+  on('csShelf', openCtnShelfModal); on('csBulk', ()=>openCtnBulkModal());
+  const gx = document.getElementById('csGcX'); if(gx) gx.addEventListener('click', ()=>exportGodownChecksExcel(gx));
+  bindCtnHome();
+}
 function bindCartonsTab(){
+  if(S.currentUser && S.currentUser.role !== 'admin'){ bindCartonsStaff(); return; } // ROUND 224
   const on = (id, fn)=>{ const b = document.getElementById(id); if(b) b.addEventListener('click', fn); };
   on('ctScan', openCartonLookupModal);
   bindCtnCard(); // ROUND 221
@@ -40553,7 +40609,7 @@ function cartonBillHtml(r){
     </div>`;
 }
 function openCartonLookupModal(){
-  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  if(!S.currentUser || !(S.currentUser.role === 'admin' || canScanCartons(S.currentUser.role))) return; // ROUND 224: manager / packers too
   showModal(`
     <h3>🔎 ${esc(t('Scan a carton'))}</h3>
     <p class="desc" style="margin-top:-6px;">${esc(t('Scan any carton to see whose order it is and the full bill.'))}</p>
@@ -40571,8 +40627,8 @@ function openCartonLookupModal(){
         b2.innerHTML = cartonBillHtml(r);
         // ROUND 97 -- a torn sticker: print this box's label again, right here
         if(r.found){
-          b2.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-outline btn-sm" data-carton-reprint="${esc(r.code)}" style="margin-top:10px;">🖨️ ${esc(t('Print this label again'))}</button>`);
-          { b2.insertAdjacentHTML('beforeend', ` <button type="button" class="btn btn-outline btn-sm" data-ctn-edit="${esc(r.code)}" style="margin-top:10px;">✏️ ${esc(t('Edit label'))}</button>`); // ROUND 223 -- admin: any carton, also a wrong scan
+          if(S.currentUser.role === 'admin') b2.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-outline btn-sm" data-carton-reprint="${esc(r.code)}" style="margin-top:10px;">🖨️ ${esc(t('Print this label again'))}</button>`); // ROUND 224: print = admin only
+          if(ctnCanFix(S.currentUser.role)){ b2.insertAdjacentHTML('beforeend', ` <button type="button" class="btn btn-outline btn-sm" data-ctn-edit="${esc(r.code)}" style="margin-top:10px;">✏️ ${esc(t('Edit label'))}</button>`); // ROUND 223 -- admin: any carton, also a wrong scan
             const eb = b2.querySelector('[data-ctn-edit]'); if(eb) eb.addEventListener('click', ()=>openCtnEditModal(r.code)); }
           const rb = b2.querySelector('[data-carton-reprint]');
           if(rb) rb.addEventListener('click', ()=>{ const m = String(r.code).match(/^([A-Z]+)(\d+)$/); if(m) reprintCartonLabels(m[1], Number(m[2]), Number(m[2])); });
@@ -41382,7 +41438,8 @@ function openCtnShelfModal(){
 }
 // ---- the admin corrects a label: item, pieces, batch, state; back to the godown; delete ----
 function openCtnEditModal(code){
-  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  if(!S.currentUser || !ctnCanFix(S.currentUser.role)) return;
+  const adm = S.currentUser.role === 'admin'; // ROUND 224: a manager corrects item / pieces / batch only (no delete, no moving it)
   fsDb.collection('cartons').doc(code).get().then(sn=>{
     if(!sn.exists){ showAlert(`${code} — ${t('no record of this label')}`); return; }
     const c = Object.assign({}, sn.data(), { code }), st = ctnSt(c), loose = c.kind === 'loose';
@@ -41393,7 +41450,7 @@ function openCtnEditModal(code){
       ${loose ? '' : `<div class="field"><label>${esc(t('Item'))}</label>${itemPickerHtml('ceItem', c.itemKey || '', 'ready')}</div>
       <div class="field"><label>${esc(t('Pieces in the case'))}</label><input id="cePcs" type="number" min="0" inputmode="numeric" value="${Number(c.pcs) || 0}" /></div>
       <div class="field"><label>${esc(t('Batch'))}</label><input id="ceBatch" value="${esc(c.batch || '')}" /></div>`}
-      <div class="field"><label>${esc(t('Where is it?'))}</label><select id="ceSt">
+      <div class="field"${adm ? '' : ' hidden'}><label>${esc(t('Where is it?'))}</label><select id="ceSt">
         <option value="stock"${st === 'stock' ? ' selected' : ''}>${esc(t('In the godown'))}</option>
         <option value="open"${st === 'open' ? ' selected' : ''}>${esc(t('Opened'))}</option>
         ${st === 'order' ? `<option value="order" selected>${esc(t('On order'))} ${esc(cartonOrderRef(c))}</option>` : ''}
@@ -41402,7 +41459,7 @@ function openCtnEditModal(code){
       <div class="modal-actions" style="flex-wrap:wrap;">
         <button type="button" class="btn btn-outline" id="cancelModal">${esc(t('Cancel'))}</button>
         ${!loose && c.itemKey ? `<button type="button" class="btn btn-outline" id="ceAll">✏️ ${esc(t('All cases of this item'))}</button>` : ''}
-        <button type="button" class="btn btn-danger" id="ceDel"${sent ? ' disabled' : ''}>🗑 ${esc(t('Delete label'))}</button>
+        ${adm ? `<button type="button" class="btn btn-danger" id="ceDel"${sent ? ' disabled' : ''}>🗑 ${esc(t('Delete label'))}</button>` : ''}
         <button type="button" class="btn btn-primary" id="ceSave"${sent ? ' disabled' : ''}>${esc(t('Save'))}</button>
       </div>`, 'ctn-modal');
     const FV = firebase.firestore.FieldValue, me = ctnMe();
@@ -41416,7 +41473,7 @@ function openCtnEditModal(code){
         up.pcs = Math.max(0, Math.round(Number((document.getElementById('cePcs') || {}).value) || 0));
         up.batch = String((document.getElementById('ceBatch') || {}).value || '').trim();
       }
-      const ns = (document.getElementById('ceSt') || {}).value || st;
+      const ns = adm ? ((document.getElementById('ceSt') || {}).value || st) : st;
       if(ns !== st){
         up.st = ns;
         if(st === 'order'){ up.orderId = FV.delete(); up.orderNumber = FV.delete(); up.customerName = FV.delete(); }
@@ -41438,7 +41495,7 @@ function openCtnEditModal(code){
 // ka bhi option ... 11 peti dec ki thi or 30 Jan ki, sb ek sath dec me hi scan ho gye"): the item's godown cases by batch; tick them
 // (or scan their labels); change their batch or delete their labels in one go. Reads: the item's godown cases once.
 function openCtnBulkModal(preKey){
-  if(!S.currentUser || S.currentUser.role !== 'admin') return;
+  if(!S.currentUser || !ctnCanFix(S.currentUser.role)) return; // ROUND 224: manager changes the batch; delete = admin only
   let key = '', list = [], sel = new Set(), loaded = false, busy = false;
   showModal(`
     <h3>✏️ ${esc(t('Cases of an item'))}</h3>
@@ -41470,7 +41527,7 @@ function openCtnBulkModal(preKey){
       <div id="ckList"></div>
       <div id="ckActs" class="ck-acts" hidden>
         <div class="field"><label>${esc(t('New batch for the ticked cases'))}</label><select id="ckMonth">${batchMonthOptsHtml(key, [1, 0, -1, -2, -3, -4, -5, -6], batchMonthKey(Date.now()))}</select></div>
-        <div class="row-actions" style="flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="ckSetB">${esc(t('Change batch'))}</button><button type="button" class="btn btn-danger btn-sm" id="ckDel">🗑 ${esc(t('Delete labels'))}</button></div>
+        <div class="row-actions" style="flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="ckSetB">${esc(t('Change batch'))}</button>${S.currentUser.role === 'admin' ? `<button type="button" class="btn btn-danger btn-sm" id="ckDel">🗑 ${esc(t('Delete labels'))}</button>` : ''}</div>
       </div>`;
     try{ translateTextNodesIn(body); }catch(e){}
     try{ batchSelWire(document.getElementById('ckMonth')); }catch(e){}
