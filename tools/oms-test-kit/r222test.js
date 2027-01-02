@@ -51,7 +51,7 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   cs = (await doc('orders', 'OR1')).ctnScan;
   ok('closing the window saves at once (n 4)', cs && cs.n === 4 && JSON.stringify(cs.by[K.key]) === '[2,0]', cs);
   const w1 = await ev(`__dbStats.writes`);
-  ok('writes: 4 case moves + 2 order summaries', w1 - w0 <= 7, w1 - w0);
+  ok('writes: 4 case moves + 4 godown counts (ROUND 226) + 2 order summaries', w1 - w0 <= 11, w1 - w0);
   ok('tile: green, all 4 boxes', /is-ok/.test(await ev(`ctnScanTileHtml(S.orders.find(x=>x.id === 'OR1'))`)) && /All boxes scanned/.test(await ev(`ctnScanTileHtml(S.orders.find(x=>x.id === 'OR1'))`)));
   await ev(`openCartonScanModal('OR1')`); await W(700); await ev(`document.getElementById('cancelModal').click()`); await W(500);
   ok('opening again without a change writes nothing', (await ev(`__dbStats.writes`)) === w1, (await ev(`__dbStats.writes`)) - w1);

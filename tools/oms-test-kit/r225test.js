@@ -48,6 +48,6 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   // carton buttons only on the Cartons tab
   for(const un of ['p1', 'm1', 'a1']){ await as(un); await ev(`(()=>{ S.view = 'stock'; lastRenderedHtml = null; render(); })()`); await W(600);
     ok(`${un}: Stock tab has no carton buttons`, await ev(`!['toolGodownCheck','toolOldCases','toolOpenCase','toolShelf'].some(id=>document.getElementById(id))`)); }
-  ok("What's new preview250 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview250'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && APP_BUILD.endsWith('preview250') && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
+  ok("What's new preview250 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview250'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
   ok('no page errors', o.errs.length === 0, o.errs); await o.b.close(); console.log(`RESULT ${pass} passed, ${fail} failed`);
 })();
