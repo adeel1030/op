@@ -21,7 +21,7 @@ service cloud.firestore {
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','orderId','orderNumber','customerName','scannedAt','scannedByUsername','scannedByName'])) ||
         (resource.data.get('st', '') == 'stock' && request.resource.data.st == 'open' &&
           request.resource.data.openedByUsername == request.auth.token.username &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','openedAt','openedByUsername','openedByName','openFor','openNo','openParty'])) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','openedAt','openedByUsername','openedByName','openFor','openNo','openParty','openWhy'])) ||
         (resource.data.get('st', '') == 'order' && resource.data.get('packedAt', 0) is number && resource.data.get('packedAt', 0) > 0 &&
           resource.data.scannedByUsername == request.auth.token.username &&
           request.resource.data.st == 'stock' && !('orderId' in request.resource.data) &&

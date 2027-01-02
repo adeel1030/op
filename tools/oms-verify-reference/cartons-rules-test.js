@@ -27,6 +27,7 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await no(toOrder('s1', 'C6')), 'sales (no carton permission): cannot');
   // open for loose
   await put('C7', stock('C7', 'p1')); ok(await yes(as('m1').doc('cartons/C7').update({ st:'open', openedAt:9, openedByUsername:'m1', openedByName:'M', openFor:'O1', openNo:'O1', openParty:'Sagar' })), 'manager: open a godown case for loose pieces');
+  await put('C7b', stock('C7b', 'p1')); ok(await yes(as('p2').doc('cartons/C7b').update({ st:'open', openedAt:9, openedByUsername:'p2', openedByName:'P', openFor:'', openNo:'', openParty:'', openWhy:'damage' })), 'packer: open a godown case with a reason (ROUND 223)');
   ok(await no(as('p1').doc('cartons/C7').update({ st:'stock' })), 'an opened case cannot go back to the godown (staff)');
   // back to the godown
   await put('C8', Object.assign(stock('C8', 'p1'), { st:'order', orderId:'O1', orderNumber:'O1', customerName:'S', scannedByUsername:'p2' }));

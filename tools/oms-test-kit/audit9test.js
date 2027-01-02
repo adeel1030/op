@@ -42,8 +42,7 @@ const K='Olife__1L';
   await ev(`__db.get('cartons').set('MAP000002', { kind:'loose', orderId:'r1', orderNumber:'R1', customerName:'Sharma Traders', scannedAt:Date.now(), scannedByName:'Adeel Khan', items:[{ key:'${K}', label:'Olife 1L', pcs:3 }, { key:'Castor Oil__100ml', label:'Castor Oil 100ml', pcs:5 }] })`);
   // ---- cartons tab
   await ev(`(()=>{ S.view='cartons'; render(); })()`); await pg.waitForTimeout(900);
-  const ct = await ev(`document.getElementById('root').innerText`);
-  ok('cartons tab lists both boxes, the loose one with its 2 items', /MAP000001/.test(ct) && /MAP000002/.test(ct) && /Olife 1L \(3 pc\) \+ Castor Oil 100ml \(5 pc\)/.test(ct), ct.slice(0, 600));
+  ok('cartons tab: no list of boxes on screen (ROUND 223: Excel only)', await ev(`!document.getElementById('ctTable') && !!document.getElementById('ctExport')`));
   await ev(`document.getElementById('ctExport').click()`); await pg.waitForTimeout(1500);
   const xl = await ev(`window.__xls || []`);
   ok('cartons Excel: 2 sheets (cartons + labels printed), 2 boxes + 3 print rows', xl.length === 1 && xl[0].sheets.length === 2 && xl[0].rows[0] === 3 && xl[0].rows[1] === 4, xl);

@@ -14,6 +14,8 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
     const db = c.firestore();
     await db.doc('users/a1').set({ role:'admin' });
     await db.doc('users/f1').set({ role:'filling' });
+    await db.doc('users/p2').set({ role:'packaging', perms:{ entry_carton_scan:true } });
+    await db.doc('activityLog/p1e').set({ kind:'packaging', qty:48, byUsername:'p1', booked:true });
     await db.doc('activityLog/e1').set({ kind:'filling', qty:10, byUsername:'f1' });
     await db.doc('activityLog/e2').set({ kind:'filling', qty:10, byUsername:'f1', tallyWant:true, tallySent:{ at:1, rev:1, op:'book' } });
     await db.doc('activityLog/e3').set({ kind:'filling', qty:10, byUsername:'f1' });
@@ -31,6 +33,11 @@ const yes = p=>assertSucceeds(p).then(()=>1, ()=>0), no = p=>assertFails(p).then
   ok(await yes(a1.doc('activityLog/e1').set({ tallyWant:true, tallySent:{ at:2, rev:1, op:'book' } }, { merge:true })), 'admin: Book sends it to Office Pro');
   ok(await yes(a1.doc('activityLog/e4').update({ tallyWant: DEL(), tallySent: DEL() })), 'admin: take it back before Office Pro took it');
   ok(await yes(f1.doc('activityLog/e4').set({ qty:9 }, { merge:true })), 'staff: editable again once taken back');
+  // ROUND 223 -- labels counted on somebody else's / a booked packing entry
+  const p2 = env.authenticatedContext('p2', { username:'p2' }).firestore();
+  ok(await yes(p2.doc('activityLog/p1e').update({ ctn:{ n:4, got:2, at:3 } })), 'carton scanner: ctn on another packer\'s booked entry');
+  ok(await no(p2.doc('activityLog/p1e').update({ ctn:{ n:4, got:3, at:4 }, qty:60 })), 'carton scanner: nothing else with it');
+  ok(await no(f1.doc('activityLog/p1e').update({ ctn:{ n:4, got:4, at:5 } })), 'no carton permission: cannot');
   await env.cleanup();
   console.log(`RULES RESULT: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

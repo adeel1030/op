@@ -60,8 +60,10 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   await scan('cartonScan', 'MAP000001'); await W(500);
   ok('the same case again: amber "already scanned"', /is-warn/.test(await flash('ctnRdFlash')));
   await scan('cartonScan', 'MAP000099'); await W(500);
-  ok('an unknown label: asks which item (old case)', /no packing record/.test(await flash('ctnRdFlash')) && await ev(`document.querySelectorAll('[data-ctn-old]').length`) === 1, await flash('ctnRdFlash'));
-  await ev(`document.querySelector('[data-ctn-old]').click()`); await W(600);
+  ok('an unknown label, packer: red, no old-case way (ROUND 223)', /is-bad/.test(await flash('ctnRdFlash')) && /no packing record/.test(await flash('ctnRdFlash')) && await ev(`!document.querySelector('[data-ctn-old]')`), await flash('ctnRdFlash'));
+  await as('m1'); await scan('cartonScan', 'MAP000099'); await W(500);
+  ok('an unknown label, manager: asks which item (old case)', /no packing record/.test(await flash('ctnRdFlash')) && await ev(`document.querySelectorAll('[data-ctn-old]').length`) === 1, await flash('ctnRdFlash'));
+  await ev(`document.querySelector('[data-ctn-old]').click()`); await W(600); await as('p1');
   const c99 = await doc('cartons', 'MAP000099'); ok('old case added to the order with its item', c99 && c99.orderId === 'OR1' && c99.itemKey === K2.key, c99);
   // loose: 6 pc of K; the shelf has 2 -> open a case
   await ev(`document.querySelector('[data-box-kind="loose"]').click()`); await W(700);
@@ -139,7 +141,7 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   ok('a case on an order shows packed + Ready to Dispatch', /The trail of this case/.test(tr1) && /Ready to Dispatch/.test(tr1), tr1.replace(/<[^>]+>/g, ' ').slice(0, 300));
   // Cartons tab card
   await ev(`(()=>{ S.view = 'cartons'; lastRenderedHtml = null; render(); })()`); await W(900);
-  ok('Cartons tab: the switch + godown check + last checks', await ev(`!!document.getElementById('ctnOnSw') && document.getElementById('ctnOnSw').checked && !!document.getElementById('ctnGc') && document.querySelectorAll('[data-ctn-ck]').length >= 1`));
+  ok('Cartons tab: the switch + godown check + checks Excel', await ev(`!!document.getElementById('ctnOnSw') && document.getElementById('ctnOnSw').checked && !!document.getElementById('ctnGc') && !!document.getElementById('ctnGcX')`));
 
   // ---- 6) switch off = as before ----
   await ev(`fsDb.collection('attendanceSettings').doc('current').set({ ctnOn:false }, { merge:true })`); await W(400);

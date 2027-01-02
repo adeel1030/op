@@ -5,6 +5,7 @@ service cloud.firestore {
     function signedIn(){ return request.auth != null; }
     function myRole(){ return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
     function isAdmin(){ return signedIn() && myRole() == 'admin'; }
+    function canEntry(k){ return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('perms', {}).get(k, false) == true; }
     match /users/{u} { allow read: if true; }
     match /activityLog/{id} {
       allow read: if signedIn();
@@ -20,6 +21,10 @@ service cloud.firestore {
         request.resource.data.get('booked', false) != true &&
         resource.data.get('tallySent', null) == null &&
         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['tallyWant','tallySent','tallyTook','tally','tallyMsg'])
+      ) || (
+        // ROUND 223: whoever scans cartons may update ctn (cases labelled) on any packing entry
+        canEntry('entry_carton_scan') &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ctn'])
       );
       allow delete: if isAdmin() || (
         signedIn() &&

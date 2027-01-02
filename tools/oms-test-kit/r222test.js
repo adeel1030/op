@@ -86,6 +86,6 @@ let pass = 0, fail = 0; const ok = (n, c, i)=>{ if(c){ pass++; console.log('  ok
   dc = await ev(`(()=>{ const i = document.getElementById('dispatchCases'); return i ? { v:i.value, ro:i.readOnly } : null; })()`);
   ok('switch off: the box can be typed (filled from the scans as before)', dc && dc.ro === false && dc.v === '4', dc);
   await ev(`closeModal('instant')`); await W(300);
-  ok("What's new preview247 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview247'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && APP_BUILD.endsWith('preview247') && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
+  ok("What's new preview247 with hi + ur, build and meta match", await ev(`(()=>{ const e = WHATS_NEW.find(x=>x.build === 'preview247'); return !!e && e.items.every(i=>I18N.hi[i.t] && I18N.ur[i.t] && !!oi(i.ico)) && document.querySelector('meta[name="app-build"]').content === APP_BUILD; })()`));
   ok('no page errors', o.errs.length === 0, o.errs); await o.b.close(); console.log(`RESULT ${pass} passed, ${fail} failed`);
 })();
